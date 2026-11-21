@@ -1,0 +1,62 @@
+$root = 'C:\Dev\OM3-tasks\T13c-display-sample-audit\ws'
+Set-Location $root
+$files = @(
+  'brief.md',
+  'TASK.md',
+  'templates\result.md',
+  'audit\previous-review.md',
+  'om-emu\.git\logs\HEAD',
+  'om-emu\emu\src\lab\play.mjs',
+  'om-emu\emu\src\lab\display.mjs',
+  'om-emu\emu\src\lab\sim.mjs',
+  'om-emu\emu\src\lab\menu.mjs',
+  'om-emu\emu\src\lab\menuwalk.mjs',
+  'om-emu\emu\src\lab\hle.mjs',
+  'om-emu\emu\src\lab\kernel.mjs',
+  'om-emu\emu\src\lab\rtos.mjs',
+  'om-emu\emu\src\lab\osd.mjs',
+  'om-emu\emu\src\lab\irq.mjs',
+  'om-emu\emu\src\lab\nav.mjs',
+  'om-emu\emu\src\lab\camapp.mjs',
+  'om-emu\emu\src\lab\subject.mjs',
+  'om-emu\emu\src\lab\mdet.mjs',
+  'om-emu\emu\src\lab\audiohw.mjs',
+  'om-emu\emu\src\dev\vsc.mjs',
+  'om-emu\emu\src\dev\vsccompose.mjs',
+  'om-emu\emu\src\dev\vsccompose2.mjs',
+  'om-emu\emu\src\dev\vscregs.mjs',
+  'om-emu\emu\src\dev\intc.mjs',
+  'om-emu\emu\src\dev\timer.mjs',
+  'om-emu\emu\src\dev\bus.mjs',
+  'om-emu\emu\src\dev\pdt.mjs',
+  'om-emu\emu\src\dev\imgpipe.mjs',
+  'om-emu\emu\src\dev\imgpro.mjs',
+  'om-emu\emu\src\dev\dml.mjs',
+  'om-emu\emu\src\dev\ems1.mjs',
+  'om-emu\emu\src\dev\audio.mjs',
+  'om-emu\emu\src\machine.mjs',
+  'om-emu\emu\src\core\cpu.mjs',
+  'om-emu\emu\src\core\interp.mjs',
+  'om-emu\emu\src\core\mem.mjs',
+  'om-emu\emu\src\fw\model.mjs',
+  'om-emu\emu\src\fw\board.mjs',
+  'om-emu\emu\src\fw\ports.mjs',
+  'ref\analysis\button-af\readiness\t13b-afon-core-proof\harness\afon_hooks_v7.mjs',
+  'ref\analysis\button-af\readiness\t13b-afon-core-proof\harness\refresh_v4.mjs',
+  'ref\analysis\button-af\readiness\t13b-afon-core-proof\harness\session_v2.mjs',
+  'ref\analysis\button-af\readiness\t13b-afon-core-proof\harness\state_v1.mjs',
+  'ref\analysis\button-af\readiness\t13b-afon-core-proof\harness\real_v2.mjs',
+  'ref\analysis\button-af\readiness\t13b-afon-core-proof\harness\exec_v4.mjs',
+  'inputs\00_0100_50000020.decoded.bin',
+  'inputs\02_0106_458c0020.decoded.bin',
+  'work\result.md',
+  'work\out\call-chains.md',
+  'work\result-v2.md',
+  'work\out\call-chains-v2.md'
+)
+foreach ($f in $files) {
+  $h = Get-FileHash -Algorithm SHA256 -LiteralPath $f
+  $len = (Get-Item -LiteralPath $f).Length
+  $rel = $f.Replace('\', '/')
+  Write-Output ("{0} {1} {2}" -f $h.Hash.ToLower(), $len, $rel)
+}

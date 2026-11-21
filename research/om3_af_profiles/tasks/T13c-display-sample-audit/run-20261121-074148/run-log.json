@@ -1,0 +1,67 @@
+﻿{
+    "task":  "T13c-display-sample-audit",
+    "batch":  [
+                  "T13c-display-sample-audit"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "0ca0e2cabb194444ce59094f2eea2a55a36b570455214b7609128428454712d1",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T13c-display-sample-audit\\launch-20261121-074148.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T13c-display-sample-audit\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-11-21T07:46:45.9808122-05:00",
+    "ended":  "2026-11-21T08:05:36.9448796-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 12 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  7560,
+                          "sha256":  "d13d4ef94e12635382d2143c8074eefefac7eb977fc3a3417f9b01b6a256639f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result-v2.md",
+                          "bytes":  24371,
+                          "sha256":  "ba49e039c0e3f00247ec9ad52bf0a2ae8f5d9b88d0b6539fd51c56cf178c1c97",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  14291,
+                          "sha256":  "a0172395cc249abdca3ca87c900341d0ab7141220374c884aabdbf5051942f92",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\call-chains-v2.md",
+                          "bytes":  30949,
+                          "sha256":  "13cd84c9a497df97f251fe474a63bd85970aa518124d73958c9e0306cd3badfd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\call-chains.md",
+                          "bytes":  14450,
+                          "sha256":  "1a6ccdb3f2af4b63fa7fe01f952e79d5e028097d04645a80a4d667e07510bbe7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\hash-evidence.ps1",
+                          "bytes":  2338,
+                          "sha256":  "a5562427138e2856063e08cfe5a692d1f43d9af721fb52a17510b9feb04c1002",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  467369,
+                  "outputTokens":  92013,
+                  "cacheReadTokens":  11512192,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  42086
+              },
+    "ok":  true
+}

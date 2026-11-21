@@ -1,0 +1,70 @@
+{
+  "task": "T13c-display-sample-audit",
+  "brief_sha256": "0ca0e2cabb194444ce59094f2eea2a55a36b570455214b7609128428454712d1",
+  "inputs": [
+    {"path": "inputs/00_0100_50000020.decoded.bin", "sha256": "5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59"},
+    {"path": "inputs/02_0106_458c0020.decoded.bin", "sha256": "3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059"}
+  ],
+  "sources": [
+    {"path": "brief.md", "sha256": "0ca0e2cabb194444ce59094f2eea2a55a36b570455214b7609128428454712d1"},
+    {"path": "TASK.md", "sha256": "3032cbc987dd9fae4912e458b283f0e882210ed6631be305f0aa32792e33b14f"},
+    {"path": "templates/result.md", "sha256": "18d605fc1f70369c40245130cdd499288bd3ae1a8fe1bdb84575cb58532d0110"},
+    {"path": "audit/previous-review.md", "sha256": "c965c84c09726b490d923f5cddaf775c980abff356c837628a810c258023c51c"},
+    {"path": "om-emu/.git/logs/HEAD", "sha256": "c496825ea8e251de31d8d2e6333940676bf3e351804e292c86ab9c944636cbc3"},
+    {"path": "om-emu/emu/src/lab/play.mjs", "sha256": "ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8"},
+    {"path": "om-emu/emu/src/lab/display.mjs", "sha256": "7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb"},
+    {"path": "om-emu/emu/src/lab/sim.mjs", "sha256": "aab4081dcfc9fb63ca8e84f7f100f84a0ce6dc91a633595cb05446a5d480e6be"},
+    {"path": "om-emu/emu/src/lab/menu.mjs", "sha256": "f1fbb65e5a9d30e90ac4eb5565ad6852733d4ae20ff3a3de590d916cf4ec4e94"},
+    {"path": "om-emu/emu/src/lab/menuwalk.mjs", "sha256": "d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1"},
+    {"path": "om-emu/emu/src/lab/hle.mjs", "sha256": "5648a293d1f6ede0eda8e29d4dc9e6f683210a28935b02b4e6c0af2a03da0520"},
+    {"path": "om-emu/emu/src/lab/kernel.mjs", "sha256": "6ceee4bf9962892c0d025be0d70a92ccbb53cdb0ef009b5b9e312586302f47f8"},
+    {"path": "om-emu/emu/src/lab/rtos.mjs", "sha256": "ea7e06666d37aaa97d06142febdbe853d996f68705bcca35f7ff11b4c6ed4b5d"},
+    {"path": "om-emu/emu/src/lab/osd.mjs", "sha256": "a0887531c74d890dca3a12b26d7aea57009da602ffbb6fff8382f89a119176b8"},
+    {"path": "om-emu/emu/src/lab/irq.mjs", "sha256": "8fec8ed6abe08a9b83845eae044fc3fcc43f2e339f95d872489152b4de9c072f"},
+    {"path": "om-emu/emu/src/lab/nav.mjs", "sha256": "f0062a533f6caf7a37e600364a0d645ffa184deb7892c385b9bba5f58390baef"},
+    {"path": "om-emu/emu/src/lab/camapp.mjs", "sha256": "363891a90afc7e77e57abd1638e31f0a7badc09b81778e90ac8d42fb640b33f3"},
+    {"path": "om-emu/emu/src/lab/subject.mjs", "sha256": "a5bd078b39c2f8594b13f564e5086eb56e8f22bbcdbac115e226e19220b5b317"},
+    {"path": "om-emu/emu/src/lab/mdet.mjs", "sha256": "89c61056df82fe1a159e684cdee0810af38d60c986ab0bf33a6e90e1c504bdde"},
+    {"path": "om-emu/emu/src/lab/audiohw.mjs", "sha256": "c8b414b7217647d696c67aa84ffd273680d325f0119576aa480416791932d705"},
+    {"path": "om-emu/emu/src/dev/vsc.mjs", "sha256": "38de0fa08a4ff6197c60868c6b893d46775908ccf9389f1d1ddcc5f6b6342602"},
+    {"path": "om-emu/emu/src/dev/vsccompose.mjs", "sha256": "ba3da9916f999ca91b4c1b9857c13f95239628be334e58478154e682aa05971c"},
+    {"path": "om-emu/emu/src/dev/vsccompose2.mjs", "sha256": "234572564acef358dd7084d35ca624d62312c42f005ef9c3dcb314fcc1a4d638"},
+    {"path": "om-emu/emu/src/dev/vscregs.mjs", "sha256": "d29e6661e27212b466035b13ca9ceb9f2bcbafe8026328659d65382f0b806265"},
+    {"path": "om-emu/emu/src/dev/intc.mjs", "sha256": "85b6b7d21652ac1a057e19fdc1e214154ac52bceec47a8f4afdac1661788dada"},
+    {"path": "om-emu/emu/src/dev/timer.mjs", "sha256": "b03f10e8d4d622d3fb2fcd6b8b39943c69c98d17241dd4e5026c338fbe0b4739"},
+    {"path": "om-emu/emu/src/dev/bus.mjs", "sha256": "e537c4ed7e90f6bc2b4a7fef2a35d856af5ffc5ae446ee9336a87e5b4e6e397f"},
+    {"path": "om-emu/emu/src/dev/pdt.mjs", "sha256": "9377aa4bfd22964c40c672c44f7eb48c5955e5faa6f98a44525497afecb716c9"},
+    {"path": "om-emu/emu/src/dev/imgpipe.mjs", "sha256": "924001331674b9e6642c2c9c052fe75a4aff78d8a16f41dd2e2191046ef94daa"},
+    {"path": "om-emu/emu/src/dev/imgpro.mjs", "sha256": "275680322384425d95a05c39178a70091ed8d3ff897ae04ab504004029066664"},
+    {"path": "om-emu/emu/src/dev/dml.mjs", "sha256": "cb8761cb0d5531eb4e7ff46fb3c1cba535afcf6719220ca670ec3c94d9b0a890"},
+    {"path": "om-emu/emu/src/dev/ems1.mjs", "sha256": "68deb7a62e8d6d7d1fb11e49baed979dcf01012e07074ec19bf4e8c39db9d371"},
+    {"path": "om-emu/emu/src/dev/audio.mjs", "sha256": "2a41fcd1bd0152e5b2b54f3cad314a7e77c5741787d761d69df9e023d41ad571"},
+    {"path": "om-emu/emu/src/machine.mjs", "sha256": "9c10e396d122722a486fa73dedabb0c19ad45033c59c172ec6bcaa37d031cd63"},
+    {"path": "om-emu/emu/src/core/cpu.mjs", "sha256": "94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e"},
+    {"path": "om-emu/emu/src/core/interp.mjs", "sha256": "660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2"},
+    {"path": "om-emu/emu/src/core/mem.mjs", "sha256": "adfe9bca23723f22b490c99047b6ad32c291f495492c98138d1da3c20ab5a676"},
+    {"path": "om-emu/emu/src/fw/model.mjs", "sha256": "f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44"},
+    {"path": "om-emu/emu/src/fw/board.mjs", "sha256": "6a02f7c74bee6f0b6409c57c3ee78c62e16280794ee55557edb42d2f723d7875"},
+    {"path": "om-emu/emu/src/fw/ports.mjs", "sha256": "6c81c9955e9baba6c165ed3affb69fd5208bb44e6a9dba5dc6094935074ce0b0"},
+    {"path": "ref/analysis/button-af/readiness/t13b-afon-core-proof/harness/afon_hooks_v7.mjs", "sha256": "488e6973767a246b24130173edf16fa4082dafb2ce00dcf8622150db8dc1fcd0"},
+    {"path": "ref/analysis/button-af/readiness/t13b-afon-core-proof/harness/refresh_v4.mjs", "sha256": "01e4714d9f3067f1972e113ffc693bdb8a5dc847800b80604eed827bc1e75f48"},
+    {"path": "ref/analysis/button-af/readiness/t13b-afon-core-proof/harness/session_v2.mjs", "sha256": "13efef80fcf3bfe1b280d8834ccd7a70a49d63668e4f02864a8b140a6c1a83ca"},
+    {"path": "ref/analysis/button-af/readiness/t13b-afon-core-proof/harness/state_v1.mjs", "sha256": "8b5752adcf905e53af86d92e640135e3e9a83ed50bf3743f9e74a6f1c3da0677"},
+    {"path": "ref/analysis/button-af/readiness/t13b-afon-core-proof/harness/real_v2.mjs", "sha256": "6c47d56883927e00f3c7667ee6fc9f2574fa4b10183187beecc7a9df9409a43d"},
+    {"path": "ref/analysis/button-af/readiness/t13b-afon-core-proof/harness/exec_v4.mjs", "sha256": "f80307fdb22274464e9c3a9243022f4b4c30c729c81032209486e44821750f91"}
+  ],
+  "outputs": [
+    {"path": "work/result.md", "sha256": "a0172395cc249abdca3ca87c900341d0ab7141220374c884aabdbf5051942f92", "bytes": 14291},
+    {"path": "work/out/call-chains.md", "sha256": "1a6ccdb3f2af4b63fa7fe01f952e79d5e028097d04645a80a4d667e07510bbe7", "bytes": 14450},
+    {"path": "work/result-v2.md", "sha256": "ba49e039c0e3f00247ec9ad52bf0a2ae8f5d9b88d0b6539fd51c56cf178c1c97", "bytes": 24371},
+    {"path": "work/out/call-chains-v2.md", "sha256": "13cd84c9a497df97f251fe474a63bd85970aa518124d73958c9e0306cd3badfd", "bytes": 30949},
+    {"path": "work/scripts/hash-evidence.ps1", "sha256": "a5562427138e2856063e08cfe5a692d1f43d9af721fb52a17510b9feb04c1002", "bytes": 2338}
+  ],
+  "commands": [
+    "cmd /c powershell -NoProfile -File work\\scripts\\hash-evidence.ps1",
+    "cmd /c powershell -NoProfile -Command \"Get-FileHash -Algorithm SHA256 -LiteralPath work\\result-v2.md, work\\scripts\\hash-evidence.ps1 | Format-List Path, Hash; Get-Item work\\result-v2.md, work\\scripts\\hash-evidence.ps1 | Format-Table Name, Length -AutoSize\""
+  ],
+  "tool_versions": {
+    "hasher": "PowerShell Get-FileHash -Algorithm SHA256"
+  }
+}
