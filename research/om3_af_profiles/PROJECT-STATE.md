@@ -8,7 +8,7 @@ Last updated: 2026-11-17 (Phase 1 preparation).
 
 ## 1. Continuation point
 
-- **Now:** T13d v11 Sol code review. The accepted AF-ON hook is unchanged; display checks expect the stock writer record on AF-ON takeover and the stock reconcile record while AF-ON stays owner (owner decision "Behave like stock"). A third six-process run follows. Open owner item: optional stock-camera frame comparison (AF-ON vs half-press drawn frame).
+- **Now:** **Blocked:** T13d v11 waits for Sol code review. The Sol run of 2026-11-21 17:23 stopped on the Codex usage limit (resets 2026-11-24 15:45); there is no verdict. Owner choice: wait, or add Codex credits (a paid change, which needs owner approval). Open owner item: optional stock-camera frame comparison (AF-ON vs half-press drawn frame).
 - **Previous step:** escalation resolved by the owner: Opus writes the harness, Grok only runs it, Sol reviews both.
 - **Previous step:** T8d and T9d round 1 (both REJECT).
   - **T8d.** After the same edit, the stock half-press writer records size bytes 3/3 for the zone T6 calls
@@ -512,6 +512,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-11-21 | T13f accepted with corrections: the e9 target equals T9d SMALL; the relation literal WRITER_A is the writer product, mislabelled as the T9d record. Owner decision: the AF-ON profile size (bytes 4 and 6) must hold through a half-press while AF-ON owns the target. T13g trace opened. | Owner / Grok / Sol / Opus | T13f decision.md; T13g brief.md |
 | 2026-11-21 | T13g accepted with corrections (faithful rerun): the e9 size bytes are the stock converter's fixed 1×1 for zone Small. The stock rule (fixed 1×1 for zones 0, 1, 2, 3, 5 and 10) was put to the owner as a corrected question; owner decision "Match stock sizes" supersedes "profile size must hold". T13d v10 (afon_hooks_v8, relations_v3) written and sent to code review. | Owner / Grok / Sol / Opus | T13g decision.md; T13f decision-size.md; T13d result.md |
 | 2026-11-21 | T13d v10 ACCEPT-CODE-WITH-CHANGES: Sol showed the stock writer copies the size cells for every zone (T13b K1e records), so v10's fixed 1×1 at takeover was not stock. The owner was told the earlier description was wrong; decision "Behave like stock". v10 withdrawn; v11 keeps hook v7 and expects writer then reconcile records. | Owner / Sol / Opus | T13f decision-size-2.md; T13d result.md |
+| 2026-11-21 | T13d v11 Sol review run 20261121-172318 incomplete (Codex usage limit, reset 2026-11-24 15:45). No Grok run without review. | Opus | T13d run-20261121-172318-review/NOTE-INCOMPLETE.txt |
 
 ## 12. Session resumption checklist (Opus)
 
