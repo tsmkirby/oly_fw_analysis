@@ -72,3 +72,22 @@ reading:
 Correction 2 (the invariant wording): the result's "invariant evidence" paragraph is now historical; say whether the
 adapter comment needs a change before the run, or can be noted in the run brief. Verdict: ACCEPT-CODE,
 ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 6: v10, the AF-ON size rule (T13f, T13g, owner decisions)
+
+Read `audit/t13f-decision.md`, `audit/t13f-decision-size.md` and `audit/t13g-decision.md`. Under review: the top
+section of `work/result.md` (v10), `afon_hooks_v8`, `relations_v3`, `fake_v4`, `exec_v4`, `real_v8`, `run_v10`,
+`exitcheck_v10`, `launch_v10`, `make_freeze_v10`, `test_v10`, and the regenerated freeze, outputs, scratch and
+manifest. The external freeze digest is `88d1b7648469b997b8e298be02d5042a5bdcf9838a1c3c11adc460d2d96a1813`. v9 and
+run 2 are in `work/superseded-5/`.
+
+Check:
+1. **The rule.** The fixed-size zone set matches the stock converter table (T5 `target-bytes.md`; T14
+   `listings/converter.txt`). The profile-zone rule equals the `RET_ZONE` answer.
+2. **The hook change.** `afon_hooks_v8` changes nothing else. The change cannot alter custom zones, the editor
+   (`MODE` 1) path, the display-size hook, or any session that does not use the hook.
+3. **The relations.** `relations_v3` judges seed-a owner-2 edges against the T9d record, and `fake_v4` is consistent.
+4. **The tests.** The new tests exercise the actual writer window, and the mutation evidence is honest.
+5. **The core sessions.** Assess the risk for `candidate` and `zcand`.
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.

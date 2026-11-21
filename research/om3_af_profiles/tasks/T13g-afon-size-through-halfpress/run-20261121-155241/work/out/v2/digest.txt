@@ -1,0 +1,626 @@
+writes 84 dropped 0 reads 19 readDrop 0 readOther 14
+getterRows 4000 dropped 14278 outside 74904 hist 2951
+sizeHook 200 conv 6 errors []
+EDGE seed-a-e7 before insns=597 t=9027405620 cons=14,2,2,0,1,0,1,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=1 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=192,237,49,160
+EDGE seed-a-e7 after insns=597 t=9627987140 cons=14,2,2,0,1,0,1,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=0 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=208,237,49,160
+EDGE seed-a-e8 before insns=597 t=9627987140 cons=14,2,2,0,1,0,1,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=0 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=208,237,49,160
+EDGE seed-a-e8 after insns=597 t=10228568660 cons=17,2,3,0,3,0,3,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=2 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=224,237,49,160
+EDGE seed-a-e9 before insns=597 t=10228568660 cons=17,2,3,0,3,0,3,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=2 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=224,237,49,160
+EDGE seed-a-e9 after insns=597 t=10845833000 cons=17,2,3,0,1,0,1,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=2 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=240,237,49,160
+EDGE seed-a-e10 before insns=597 t=10845833000 cons=17,2,3,0,1,0,1,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=2 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=240,237,49,160
+EDGE seed-a-e10 after insns=597 t=11463097340 cons=17,2,3,0,1,0,1,0,0,0 live@0x62920982=1,1 half@0xa33f2ce0=14,2,2,0,1,0,1,0,0,0 mirror@0xa031eec6=3,3 owner@0xa031ed04=2 f0@0xa031edf0=17,2,3,0,1,0,1,0,0,0 stg@0xa031ee80=17,2,3,0,1,0,1,0,0,0 sel@0xa031ed08=240,237,49,160
+--- conv ---
+call seed-a-e8 during insns=68130 t=9627987140 d0=0x2 d2=undefined d3=undefined b4=undefined b5=undefined b6=undefined sp=undefined stack=
+back seed-a-e8 during insns=68153 t=9627987140 d0=0x0 d2=0x0 d3=0x0 b4=3 b5=1 b6=1 sp=0x62458304 stack=38,247,168,96,3,1,1,0,48,89,70,98
+call seed-a-e9 during insns=49591 t=10228568660 d0=0x2 d2=undefined d3=undefined b4=undefined b5=undefined b6=undefined sp=undefined stack=
+back seed-a-e9 during insns=49614 t=10228568660 d0=0x0 d2=0x0 d3=0x0 b4=3 b5=1 b6=1 sp=0x62458304 stack=38,247,168,96,3,1,1,0,48,89,70,98
+call seed-a-e10 during insns=40328 t=10845833000 d0=0x2 d2=undefined d3=undefined b4=undefined b5=undefined b6=undefined sp=undefined stack=
+back seed-a-e10 during insns=40351 t=10845833000 d0=0x0 d2=0x0 d3=0x0 b4=3 b5=1 b6=1 sp=0x62458304 stack=38,247,168,96,3,1,1,0,48,89,70,98
+insn check store 49872 insns32 49872
+--- e9 consumer writes ---
+during pc=0x60903e5f addr=0xa33ca384 off=0 sz=2 val=0x211 insns=49866 a0=0xa031edf0 a2=0xa33ca384 mdr=0x60903e5d stack=0x60903e5d,0xa33f2c9c,0x60902a36,0x603cee25,0x62458510,0xa031edf0,0x2,0x60a8f226,0x612f5dd9,0x0,0x1,0x624582dc
+during pc=0x60903e64 addr=0xa33ca386 off=2 sz=1 val=0x3 insns=49868 a0=0xa031edf0 a2=0xa33ca384 mdr=0x60903e5d stack=0x60903e5d,0xa33f2c9c,0x60902a36,0x603cee25,0x62458510,0xa031edf0,0x2,0x60a8f226,0x612f5dd9,0x0,0x1,0x624582dc
+during pc=0x60903e6a addr=0xa33ca387 off=3 sz=1 val=0x0 insns=49870 a0=0xa031edf0 a2=0xa33ca384 mdr=0x60903e5d stack=0x60903e5d,0xa33f2c9c,0x60902a36,0x603cee25,0x62458510,0xa031edf0,0x2,0x60a8f226,0x612f5dd9,0x0,0x1,0x624582dc
+during pc=0x60903e70 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=49872 a0=0xa031edf0 a2=0xa33ca384 mdr=0x60903e5d stack=0x60903e5d,0xa33f2c9c,0x60902a36,0x603cee25,0x62458510,0xa031edf0,0x2,0x60a8f226,0x612f5dd9,0x0,0x1,0x624582dc
+during pc=0x60903e76 addr=0xa33ca38a off=6 sz=2 val=0x1 insns=49874 a0=0xa031edf0 a2=0xa33ca384 mdr=0x60903e5d stack=0x60903e5d,0xa33f2c9c,0x60902a36,0x603cee25,0x62458510,0xa031edf0,0x2,0x60a8f226,0x612f5dd9,0x0,0x1,0x624582dc
+during pc=0x60903e7c addr=0xa33ca38c off=8 sz=1 val=0x0 insns=49876 a0=0xa031edf0 a2=0xa33ca384 mdr=0x60903e5d stack=0x60903e5d,0xa33f2c9c,0x60902a36,0x603cee25,0x62458510,0xa031edf0,0x2,0x60a8f226,0x612f5dd9,0x0,0x1,0x624582dc
+during pc=0x60903e82 addr=0xa33ca38d off=9 sz=1 val=0x0 insns=49878 a0=0xa031edf0 a2=0xa33ca384 mdr=0x60903e5d stack=0x60903e5d,0xa33f2c9c,0x60902a36,0x603cee25,0x62458510,0xa031edf0,0x2,0x60a8f226,0x612f5dd9,0x0,0x1,0x624582dc
+--- size-byte writes by id during e8-e10 ---
+seed-a-e8 during id=sel pc=0x60a8f342 addr=0xa031ed01 sz=1 val=0x1 insns=67449 a0=0x62f1dca8 a1=0x97f00004
+seed-a-e8 during id=sel pc=0x60a8f3a3 addr=0xa031ed07 sz=1 val=0x1 insns=67456 a0=0x62f1dca8 a1=0x97f00004
+seed-a-e8 during id=rec pc=0x60a8f3e4 addr=0xa031edc0 sz=2 val=0x20e insns=67903 a0=0xa33f2ce0 a1=0xa031edc0
+seed-a-e8 during id=rec pc=0x60a8f3ec addr=0xa031edc2 sz=2 val=0x2 insns=67907 a0=0xa33f2ce2 a1=0xa031edc2
+seed-a-e8 during id=rec pc=0x60a8f3f4 addr=0xa031edc4 sz=2 val=0x1 insns=67911 a0=0xa33f2ce4 a1=0xa031edc4
+seed-a-e8 during id=rec pc=0x60a8f3fc addr=0xa031edc6 sz=2 val=0x1 insns=67915 a0=0xa33f2ce6 a1=0xa031edc6
+seed-a-e8 during id=rec pc=0x60a8f404 addr=0xa031edc8 sz=2 val=0x0 insns=67919 a0=0xa33f2ce8 a1=0xa031edc8
+seed-a-e8 during id=stg pc=0x60a8f729 addr=0xa031ee82 sz=1 val=0x3 insns=68154 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e8 during id=stg pc=0x60a8f72f addr=0xa031ee84 sz=2 val=0x1 insns=68156 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e8 during id=stg pc=0x60a8f735 addr=0xa031ee86 sz=2 val=0x1 insns=68158 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e8 during id=stg pc=0x60a8f73b addr=0xa031ee88 sz=1 val=0x0 insns=68160 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e8 during id=stg pc=0x60a8f757 addr=0xa031ee83 sz=1 val=0x0 insns=68166 a0=0x0 a1=0x609b3eef
+seed-a-e8 during id=stg pc=0x60a8f76e addr=0xa031ee80 sz=2 val=0x211 insns=68172 a0=0x0 a1=0x609b3eef
+seed-a-e8 during id=stg pc=0x60a8f789 addr=0xa031ee89 sz=1 val=0x0 insns=68178 a0=0x0 a1=0x609b3eef
+seed-a-e8 during id=rec pc=0x60a8f50b addr=0xa031ede0 sz=2 val=0x211 insns=68206 a0=0xa031ee80 a1=0xa031ede0
+seed-a-e8 during id=rec pc=0x60a8f513 addr=0xa031ede2 sz=2 val=0x3 insns=68210 a0=0xa031ee82 a1=0xa031ede2
+seed-a-e8 during id=rec pc=0x60a8f51b addr=0xa031ede4 sz=2 val=0x1 insns=68214 a0=0xa031ee84 a1=0xa031ede4
+seed-a-e8 during id=rec pc=0x60a8f523 addr=0xa031ede6 sz=2 val=0x1 insns=68218 a0=0xa031ee86 a1=0xa031ede6
+seed-a-e8 during id=rec pc=0x60a8f52b addr=0xa031ede8 sz=2 val=0x0 insns=68222 a0=0xa031ee88 a1=0xa031ede8
+seed-a-e8 during id=sel pc=0x60a8f5f5 addr=0xa031ed05 sz=1 val=0x5 insns=68238 a0=0xa031ede0 a1=0xa33ca384
+seed-a-e8 during id=sel pc=0x60a8f20c addr=0xa031ed08 sz=4 val=0xa031ede0 insns=68332 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=sel pc=0x60a8f213 addr=0xa031ed04 sz=1 val=0x2 insns=68334 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=a pc=0x60903e5f addr=0xa33ca384 sz=2 val=0x211 insns=68385 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=a pc=0x60903e64 addr=0xa33ca386 sz=1 val=0x3 insns=68387 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=a pc=0x60903e6a addr=0xa33ca387 sz=1 val=0x0 insns=68389 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=a pc=0x60903e70 addr=0xa33ca388 sz=2 val=0x1 insns=68391 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=a pc=0x60903e76 addr=0xa33ca38a sz=2 val=0x1 insns=68393 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=a pc=0x60903e7c addr=0xa33ca38c sz=1 val=0x0 insns=68395 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=a pc=0x60903e82 addr=0xa33ca38d sz=1 val=0x0 insns=68397 a0=0xa031ede0 a1=0x6
+seed-a-e8 during id=sel pc=0x60a8f270 addr=0xa031ed03 sz=1 val=0x0 insns=69800 a0=0xa33f3648 a1=0x6
+seed-a-e8 during id=sel pc=0x60a8f27c addr=0xa031ed05 sz=1 val=0x0 insns=69802 a0=0xa33f3648 a1=0x6
+seed-a-e8 during id=sel pc=0x60a8f60e addr=0xa031ed07 sz=1 val=0x0 insns=69806 a0=0xa33f3648 a1=0x6
+seed-a-e9 during id=sel pc=0x60a8f320 addr=0xa031ed00 sz=1 val=0x1 insns=48910 a0=0x62f1dca8 a1=0x97f00004
+seed-a-e9 during id=sel pc=0x60a8f3a3 addr=0xa031ed07 sz=1 val=0x1 insns=48917 a0=0x62f1dca8 a1=0x97f00004
+seed-a-e9 during id=rec pc=0x60a8f3e4 addr=0xa031edc0 sz=2 val=0x20e insns=49364 a0=0xa33f2ce0 a1=0xa031edc0
+seed-a-e9 during id=rec pc=0x60a8f3ec addr=0xa031edc2 sz=2 val=0x2 insns=49368 a0=0xa33f2ce2 a1=0xa031edc2
+seed-a-e9 during id=rec pc=0x60a8f3f4 addr=0xa031edc4 sz=2 val=0x1 insns=49372 a0=0xa33f2ce4 a1=0xa031edc4
+seed-a-e9 during id=rec pc=0x60a8f3fc addr=0xa031edc6 sz=2 val=0x1 insns=49376 a0=0xa33f2ce6 a1=0xa031edc6
+seed-a-e9 during id=rec pc=0x60a8f404 addr=0xa031edc8 sz=2 val=0x0 insns=49380 a0=0xa33f2ce8 a1=0xa031edc8
+seed-a-e9 during id=stg pc=0x60a8f729 addr=0xa031ee82 sz=1 val=0x3 insns=49615 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e9 during id=stg pc=0x60a8f72f addr=0xa031ee84 sz=2 val=0x1 insns=49617 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e9 during id=stg pc=0x60a8f735 addr=0xa031ee86 sz=2 val=0x1 insns=49619 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e9 during id=stg pc=0x60a8f73b addr=0xa031ee88 sz=1 val=0x0 insns=49621 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e9 during id=stg pc=0x60a8f757 addr=0xa031ee83 sz=1 val=0x0 insns=49627 a0=0x0 a1=0x609b3eef
+seed-a-e9 during id=stg pc=0x60a8f76e addr=0xa031ee80 sz=2 val=0x211 insns=49633 a0=0x0 a1=0x609b3eef
+seed-a-e9 during id=stg pc=0x60a8f789 addr=0xa031ee89 sz=1 val=0x0 insns=49639 a0=0x0 a1=0x609b3eef
+seed-a-e9 during id=rec pc=0x60a8f50b addr=0xa031edf0 sz=2 val=0x211 insns=49667 a0=0xa031ee80 a1=0xa031edf0
+seed-a-e9 during id=rec pc=0x60a8f513 addr=0xa031edf2 sz=2 val=0x3 insns=49671 a0=0xa031ee82 a1=0xa031edf2
+seed-a-e9 during id=rec pc=0x60a8f51b addr=0xa031edf4 sz=2 val=0x1 insns=49675 a0=0xa031ee84 a1=0xa031edf4
+seed-a-e9 during id=rec pc=0x60a8f523 addr=0xa031edf6 sz=2 val=0x1 insns=49679 a0=0xa031ee86 a1=0xa031edf6
+seed-a-e9 during id=rec pc=0x60a8f52b addr=0xa031edf8 sz=2 val=0x0 insns=49683 a0=0xa031ee88 a1=0xa031edf8
+seed-a-e9 during id=sel pc=0x60a8f5f5 addr=0xa031ed05 sz=1 val=0x5 insns=49711 a0=0xa031edf4 a1=0xa33ca388
+seed-a-e9 during id=sel pc=0x60a8f20c addr=0xa031ed08 sz=4 val=0xa031edf0 insns=49811 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=sel pc=0x60a8f213 addr=0xa031ed04 sz=1 val=0x2 insns=49813 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=a pc=0x60903e5f addr=0xa33ca384 sz=2 val=0x211 insns=49866 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=a pc=0x60903e64 addr=0xa33ca386 sz=1 val=0x3 insns=49868 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=a pc=0x60903e6a addr=0xa33ca387 sz=1 val=0x0 insns=49870 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=a pc=0x60903e70 addr=0xa33ca388 sz=2 val=0x1 insns=49872 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=a pc=0x60903e76 addr=0xa33ca38a sz=2 val=0x1 insns=49874 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=a pc=0x60903e7c addr=0xa33ca38c sz=1 val=0x0 insns=49876 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=a pc=0x60903e82 addr=0xa33ca38d sz=1 val=0x0 insns=49878 a0=0xa031edf0 a1=0xf06
+seed-a-e9 during id=sel pc=0x60a8f270 addr=0xa031ed03 sz=1 val=0x0 insns=51287 a0=0xa33f3648 a1=0xf06
+seed-a-e9 during id=sel pc=0x60a8f27c addr=0xa031ed05 sz=1 val=0x0 insns=51289 a0=0xa33f3648 a1=0xf06
+seed-a-e9 during id=sel pc=0x60a8f60e addr=0xa031ed07 sz=1 val=0x0 insns=51293 a0=0xa33f3648 a1=0xf06
+seed-a-e10 during id=sel pc=0x60a8f331 addr=0xa031ed00 sz=1 val=0x0 insns=39647 a0=0x62f1dca8 a1=0x97f00004
+seed-a-e10 during id=sel pc=0x60a8f3a3 addr=0xa031ed07 sz=1 val=0x1 insns=39654 a0=0x62f1dca8 a1=0x97f00004
+seed-a-e10 during id=rec pc=0x60a8f3e4 addr=0xa031edc0 sz=2 val=0x20e insns=40101 a0=0xa33f2ce0 a1=0xa031edc0
+seed-a-e10 during id=rec pc=0x60a8f3ec addr=0xa031edc2 sz=2 val=0x2 insns=40105 a0=0xa33f2ce2 a1=0xa031edc2
+seed-a-e10 during id=rec pc=0x60a8f3f4 addr=0xa031edc4 sz=2 val=0x1 insns=40109 a0=0xa33f2ce4 a1=0xa031edc4
+seed-a-e10 during id=rec pc=0x60a8f3fc addr=0xa031edc6 sz=2 val=0x1 insns=40113 a0=0xa33f2ce6 a1=0xa031edc6
+seed-a-e10 during id=rec pc=0x60a8f404 addr=0xa031edc8 sz=2 val=0x0 insns=40117 a0=0xa33f2ce8 a1=0xa031edc8
+seed-a-e10 during id=stg pc=0x60a8f729 addr=0xa031ee82 sz=1 val=0x3 insns=40352 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e10 during id=stg pc=0x60a8f72f addr=0xa031ee84 sz=2 val=0x1 insns=40354 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e10 during id=stg pc=0x60a8f735 addr=0xa031ee86 sz=2 val=0x1 insns=40356 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e10 during id=stg pc=0x60a8f73b addr=0xa031ee88 sz=1 val=0x0 insns=40358 a0=0x60a7da08 a1=0x609b3eef
+seed-a-e10 during id=stg pc=0x60a8f757 addr=0xa031ee83 sz=1 val=0x0 insns=40364 a0=0x0 a1=0x609b3eef
+seed-a-e10 during id=stg pc=0x60a8f76e addr=0xa031ee80 sz=2 val=0x211 insns=40370 a0=0x0 a1=0x609b3eef
+seed-a-e10 during id=stg pc=0x60a8f789 addr=0xa031ee89 sz=1 val=0x0 insns=40376 a0=0x0 a1=0x609b3eef
+seed-a-e10 during id=rec pc=0x60a8f50b addr=0xa031ede0 sz=2 val=0x211 insns=40404 a0=0xa031ee80 a1=0xa031ede0
+seed-a-e10 during id=rec pc=0x60a8f513 addr=0xa031ede2 sz=2 val=0x3 insns=40408 a0=0xa031ee82 a1=0xa031ede2
+seed-a-e10 during id=rec pc=0x60a8f51b addr=0xa031ede4 sz=2 val=0x1 insns=40412 a0=0xa031ee84 a1=0xa031ede4
+seed-a-e10 during id=rec pc=0x60a8f523 addr=0xa031ede6 sz=2 val=0x1 insns=40416 a0=0xa031ee86 a1=0xa031ede6
+seed-a-e10 during id=rec pc=0x60a8f52b addr=0xa031ede8 sz=2 val=0x0 insns=40420 a0=0xa031ee88 a1=0xa031ede8
+seed-a-e10 during id=sel pc=0x60a8f60e addr=0xa031ed07 sz=1 val=0x0 insns=40503 a0=0xa031edea a1=0xa33ca38e
+--- reads ---
+seed-a-e8 during id=a pc=0x609dc32a addr=0xa33ca38a off=6 sz=2 val=0x1 insns=68619 a0=0xa33ca384 a1=0x6245828e a2=0xa33ca38a mdr=0x609dc324 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x85b1,0x6006339f,0x0,0x62458510
+seed-a-e8 during id=a pc=0x609dc347 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=68635 a0=0xa33ca388 a1=0x6245828e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x8515,0x211,0x0,0x62458510
+seed-a-e8 during id=a pc=0x609dc357 addr=0xa33ca38a off=6 sz=2 val=0x1 insns=68644 a0=0xa33ca388 a1=0x6245828e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x8515,0x211,0x0,0x62458510
+seed-a-e8 during id=a pc=0x609dc364 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=68651 a0=0xa33ca388 a1=0x6245828e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x8515,0x211,0xc,0x62458510
+seed-a-e8 during id=a pc=0x609dc32a addr=0xa33ca38a off=6 sz=2 val=0x1 insns=68779 a0=0xa33ca384 a1=0x6245829e a2=0xa33ca38a mdr=0x609dc324 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e8 during id=a pc=0x609dc347 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=68795 a0=0xa33ca388 a1=0x6245829e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e8 during id=a pc=0x609dc357 addr=0xa33ca38a off=6 sz=2 val=0x1 insns=68804 a0=0xa33ca388 a1=0x6245829e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e8 during id=a pc=0x609dc364 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=68811 a0=0xa33ca388 a1=0x6245829e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e9 during id=a pc=0x60a8f57b addr=0xa33ca388 off=4 sz=2 val=0x3 insns=49706 a0=0xa031edf4 a1=0xa33ca388 a2=0x624583d4 mdr=0x60a8f789 stack=0x60a8f4c8,0x60031cf3,0x0,0x97f00004,0x60036ea4,0x60038c9a,0x62f0ded0,0x60032419
+seed-a-e9 during id=a pc=0x609dc32a addr=0xa33ca38a off=6 sz=2 val=0x1 insns=50100 a0=0xa33ca384 a1=0x6245828e a2=0xa33ca38a mdr=0x609dc324 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x85b1,0x6006339f,0x0,0x62458510
+seed-a-e9 during id=a pc=0x609dc347 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=50116 a0=0xa33ca388 a1=0x6245828e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x8515,0x211,0x0,0x62458510
+seed-a-e9 during id=a pc=0x609dc357 addr=0xa33ca38a off=6 sz=2 val=0x1 insns=50125 a0=0xa33ca388 a1=0x6245828e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x8515,0x211,0x0,0x62458510
+seed-a-e9 during id=a pc=0x609dc364 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=50132 a0=0xa33ca388 a1=0x6245828e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245828e,0x6245828c,0x62458292,0x8515,0x211,0xc,0x62458510
+seed-a-e9 during id=a pc=0x609dc32a addr=0xa33ca38a off=6 sz=2 val=0x1 insns=50260 a0=0xa33ca384 a1=0x6245829e a2=0xa33ca38a mdr=0x609dc324 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e9 during id=a pc=0x609dc347 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=50276 a0=0xa33ca388 a1=0x6245829e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e9 during id=a pc=0x609dc357 addr=0xa33ca38a off=6 sz=2 val=0x1 insns=50285 a0=0xa33ca388 a1=0x6245829e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e9 during id=a pc=0x609dc364 addr=0xa33ca388 off=4 sz=2 val=0x1 insns=50292 a0=0xa33ca388 a1=0x6245829e a2=0xa33ca38a mdr=0x1 stack=0x609dc324,0x6245829e,0x6245829c,0x624582a2,0x8515,0x211,0xc,0x62458510
+seed-a-e10 during id=a pc=0x60a8f57b addr=0xa33ca388 off=4 sz=2 val=0x1 insns=40443 a0=0xa031ede4 a1=0xa33ca388 a2=0x624583d4 mdr=0x60a8f789 stack=0x60a8f4c8,0x60031cf3,0x0,0x97f00004,0x60036ea4,0x60038c9a,0x62f0ded0,0x60032419
+seed-a-e10 during id=a pc=0x60a8f58b addr=0xa33ca38a off=6 sz=2 val=0x1 insns=40449 a0=0xa031ede6 a1=0xa33ca38a a2=0x624583d4 mdr=0x60a8f789 stack=0x60a8f4c8,0x60031cf3,0x0,0x97f00004,0x60036ea4,0x60038c9a,0x62f0ded0,0x60032419
+--- size hook ---
+seed-a-e8 during key=c341 i=0 back=0x60419360 insns=1191
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=26574
+seed-a-e8 during key=ecc2 i=0 back=0x60419360 insns=26706
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=36896
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=37454
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=37835
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=38660
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=39323
+seed-a-e8 during key=8321 i=0 back=0x60419360 insns=40138
+seed-a-e8 during key=56b1 i=0 back=0x60419360 insns=41676
+seed-a-e8 during key=56c1 i=0 back=0x60419360 insns=42475
+seed-a-e8 during key=a941 i=0 back=0x60419360 insns=43396
+seed-a-e8 during key=8a31 i=0 back=0x60419360 insns=45094
+seed-a-e8 during key=dea1 i=0 back=0x60419360 insns=45579
+seed-a-e8 during key=dea1 i=1 back=0x60419360 insns=45717
+seed-a-e8 during key=dea1 i=2 back=0x60419360 insns=45855
+seed-a-e8 during key=dea1 i=3 back=0x60419360 insns=45993
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=46231
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=47023
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=47503
+seed-a-e8 during key=ecc2 i=22 back=0x60419360 insns=48198
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=49249
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=51116
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=51674
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=52055
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=52880
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=53543
+seed-a-e8 during key=8321 i=0 back=0x60419360 insns=54358
+seed-a-e8 during key=56b1 i=0 back=0x60419360 insns=55896
+seed-a-e8 during key=56c1 i=0 back=0x60419360 insns=56695
+seed-a-e8 during key=a941 i=0 back=0x60419360 insns=57616
+seed-a-e8 during key=8a31 i=0 back=0x60419360 insns=59314
+seed-a-e8 during key=dea1 i=0 back=0x60419360 insns=59799
+seed-a-e8 during key=dea1 i=1 back=0x60419360 insns=59937
+seed-a-e8 during key=dea1 i=2 back=0x60419360 insns=60075
+seed-a-e8 during key=dea1 i=3 back=0x60419360 insns=60213
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=60451
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=61243
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=61723
+seed-a-e8 during key=ecc2 i=22 back=0x60419360 insns=62418
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=63469
+seed-a-e8 during key=4fc1 i=0 back=0x60419360 insns=64367
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=64851
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=65676
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=66339
+seed-a-e8 during key=c341 i=0 back=0x60419360 insns=70650
+seed-a-e8 during key=f1c1 i=0 back=0x60419360 insns=71200
+seed-a-e8 during key=4fc1 i=0 back=0x60419360 insns=72015
+seed-a-e8 during key=7e61 i=0 back=0x60419360 insns=72853
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=75295
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=75853
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=76234
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=77059
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=77722
+seed-a-e8 during key=8321 i=0 back=0x60419360 insns=78537
+seed-a-e8 during key=56b1 i=0 back=0x60419360 insns=80075
+seed-a-e8 during key=56c1 i=0 back=0x60419360 insns=80874
+seed-a-e8 during key=a941 i=0 back=0x60419360 insns=81795
+seed-a-e8 during key=8a31 i=0 back=0x60419360 insns=83493
+seed-a-e8 during key=dea1 i=0 back=0x60419360 insns=83978
+seed-a-e8 during key=dea1 i=1 back=0x60419360 insns=84116
+seed-a-e8 during key=dea1 i=2 back=0x60419360 insns=84254
+seed-a-e8 during key=dea1 i=3 back=0x60419360 insns=84392
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=84630
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=85422
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=85902
+seed-a-e8 during key=ecc2 i=22 back=0x60419360 insns=86597
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=87648
+seed-a-e8 during key=c341 i=0 back=0x60419360 insns=88391
+seed-a-e8 during key=e331 i=1 back=0x60419360 insns=89025
+seed-a-e8 during key=36a1 i=0 back=0x60419360 insns=89636
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=91004
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=99147
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=99705
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=100086
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=100911
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=101574
+seed-a-e8 during key=8321 i=0 back=0x60419360 insns=102389
+seed-a-e8 during key=56b1 i=0 back=0x60419360 insns=103927
+seed-a-e8 during key=56c1 i=0 back=0x60419360 insns=104726
+seed-a-e8 during key=a941 i=0 back=0x60419360 insns=105647
+seed-a-e8 during key=8a31 i=0 back=0x60419360 insns=107345
+seed-a-e8 during key=dea1 i=0 back=0x60419360 insns=107830
+seed-a-e8 during key=dea1 i=1 back=0x60419360 insns=107968
+seed-a-e8 during key=dea1 i=2 back=0x60419360 insns=108106
+seed-a-e8 during key=dea1 i=3 back=0x60419360 insns=108244
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=108482
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=109274
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=109754
+seed-a-e8 during key=ecc2 i=22 back=0x60419360 insns=110449
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=111500
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=113369
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=113927
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=114308
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=115133
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=115796
+seed-a-e8 during key=8321 i=0 back=0x60419360 insns=116611
+seed-a-e8 during key=56b1 i=0 back=0x60419360 insns=118149
+seed-a-e8 during key=56c1 i=0 back=0x60419360 insns=118948
+seed-a-e8 during key=a941 i=0 back=0x60419360 insns=119869
+seed-a-e8 during key=8a31 i=0 back=0x60419360 insns=121567
+seed-a-e8 during key=dea1 i=0 back=0x60419360 insns=122052
+seed-a-e8 during key=dea1 i=1 back=0x60419360 insns=122190
+seed-a-e8 during key=dea1 i=2 back=0x60419360 insns=122328
+seed-a-e8 during key=dea1 i=3 back=0x60419360 insns=122466
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=122704
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=123496
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=123976
+seed-a-e8 during key=ecc2 i=22 back=0x60419360 insns=124671
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=125722
+seed-a-e8 during key=4fc1 i=0 back=0x60419360 insns=126607
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=127091
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=127916
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=128579
+seed-a-e8 during key=c341 i=0 back=0x60419360 insns=130304
+seed-a-e8 during key=f1c1 i=0 back=0x60419360 insns=130854
+seed-a-e8 during key=4fc1 i=0 back=0x60419360 insns=131669
+seed-a-e8 during key=7e61 i=0 back=0x60419360 insns=132507
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=133722
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=134280
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=134661
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=135486
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=136149
+seed-a-e8 during key=8321 i=0 back=0x60419360 insns=136964
+seed-a-e8 during key=56b1 i=0 back=0x60419360 insns=138502
+seed-a-e8 during key=56c1 i=0 back=0x60419360 insns=139301
+seed-a-e8 during key=a941 i=0 back=0x60419360 insns=140222
+seed-a-e8 during key=8a31 i=0 back=0x60419360 insns=141920
+seed-a-e8 during key=dea1 i=0 back=0x60419360 insns=142405
+seed-a-e8 during key=dea1 i=1 back=0x60419360 insns=142543
+seed-a-e8 during key=dea1 i=2 back=0x60419360 insns=142681
+seed-a-e8 during key=dea1 i=3 back=0x60419360 insns=142819
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=143057
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=143849
+seed-a-e8 during key=e1e1 i=0 back=0x60419360 insns=144329
+seed-a-e8 during key=ecc2 i=22 back=0x60419360 insns=145024
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=146075
+seed-a-e8 during key=56b1 i=0 back=0x60419360 insns=146749
+seed-a-e8 during key=56c1 i=0 back=0x60419360 insns=147548
+seed-a-e8 during key=6782 i=0 back=0x60419360 insns=149111
+seed-a-e8 during key=c021 i=0 back=0x60419360 insns=151778
+seed-a-e8 during key=8de1 i=0 back=0x60419360 insns=151922
+seed-a-e8 during key=6761 i=0 back=0x60419360 insns=152066
+seed-a-e8 during key=8791 i=0 back=0x60419360 insns=152210
+seed-a-e8 during key=b981 i=0 back=0x60419360 insns=152354
+seed-a-e8 during key=5311 i=0 back=0x60419360 insns=156855
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=164253
+seed-a-e8 during key=9321 i=0 back=0x60419360 insns=166194
+seed-a-e8 during key=8d91 i=0 back=0x60419360 insns=166325
+seed-a-e8 during key=de84 i=0 back=0x60419360 insns=166650
+seed-a-e8 during key=de11 i=0 back=0x60419360 insns=166903
+seed-a-e8 during key=8141 i=0 back=0x60419360 insns=167303
+seed-a-e8 during key=8231 i=0 back=0x60419360 insns=167436
+seed-a-e8 during key=85c1 i=0 back=0x60419360 insns=167584
+seed-a-e8 during key=3081 i=0 back=0x60419360 insns=167852
+seed-a-e8 during key=85c1 i=0 back=0x60419360 insns=168010
+seed-a-e8 during key=de11 i=0 back=0x60419360 insns=168142
+seed-a-e8 during key=8081 i=0 back=0x60419360 insns=170518
+seed-a-e8 during key=8991 i=0 back=0x60419360 insns=170683
+seed-a-e8 during key=9751 i=0 back=0x60419360 insns=170815
+seed-a-e8 during key=9dd1 i=0 back=0x60419360 insns=170947
+seed-a-e8 during key=ddd1 i=0 back=0x60419360 insns=171082
+seed-a-e8 during key=c011 i=0 back=0x60419360 insns=171214
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=172015
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=172576
+seed-a-e8 during key=52b1 i=0 back=0x60419360 insns=173121
+seed-a-e8 during key=52c1 i=0 back=0x60419360 insns=173893
+seed-a-e8 during key=3341 i=0 back=0x60419360 insns=174882
+seed-a-e8 during key=ffa1 i=0 back=0x60419360 insns=175975
+seed-a-e8 during key=7e61 i=0 back=0x60419360 insns=176474
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=177599
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=178424
+seed-a-e8 during key=6721 i=0 back=0x60419360 insns=179087
+seed-a-e8 during key=3a41 i=1 back=0x60419360 insns=183834
+seed-a-e8 during key=c321 i=0 back=0x6044c297 insns=184089
+seed-a-e8 during key=8331 i=0 back=0x60419360 insns=184914
+seed-a-e8 during key=b981 i=0 back=0x60419360 insns=189260
+seed-a-e8 during key=6501 i=0 back=0x60419360 insns=189826
+seed-a-e8 during key=c021 i=0 back=0x60419360 insns=190739
+seed-a-e8 during key=8de1 i=0 back=0x60419360 insns=190883
+seed-a-e8 during key=6761 i=0 back=0x60419360 insns=191027
+seed-a-e8 during key=8791 i=0 back=0x60419360 insns=191171
+seed-a-e8 during key=b981 i=0 back=0x60419360 insns=191315
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=192843
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=193401
+seed-a-e8 during key=eeb1 i=0 back=0x60419360 insns=194816
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=195965
+seed-a-e8 during key=ffa1 i=0 back=0x60419360 insns=198666
+seed-a-e8 during key=ffa1 i=0 back=0x60419360 insns=252239
+seed-a-e8 during key=85c1 i=0 back=0x60419360 insns=252946
+seed-a-e8 during key=8f31 i=0 back=0x60419360 insns=253078
+seed-a-e8 during key=1841 i=0 back=0x60419360 insns=253240
+seed-a-e8 during key=c021 i=0 back=0x60419360 insns=254398
+seed-a-e8 during key=8551 i=0 back=0x60419360 insns=260470
+seed-a-e8 during key=c341 i=0 back=0x60419360 insns=300520
+seed-a-e8 during key=e331 i=1 back=0x60419360 insns=301154
+seed-a-e8 during key=36a1 i=0 back=0x60419360 insns=301765
+seed-a-e8 during key=ea51 i=0 back=0x60419360 insns=303088
+seed-a-e8 during key=3e91 i=0 back=0x60419360 insns=290
+seed-a-e8 during key=3ef1 i=0 back=0x60419360 insns=283
+--- getter returns e8-e10 non-harness interesting ---
+13 seed-a-e8 during kc341 i0 b6041a202 r0 hook_rt
+109 seed-a-e8 during k8551 i0 b6041a202 r0 hook_rt
+1 seed-a-e8 during kecc2 i0 b6041a202 r3341 hook_rt
+41 seed-a-e8 during kea51 i0 b6041a202 r0 hook_rt
+31 seed-a-e8 during kc321 i0 b6041a202 r0 hook_rt
+90 seed-a-e8 during k11a1 i0 b6041aee8 r1 finish
+16 seed-a-e8 during k8331 i0 b6041a202 r1 hook_rt
+21 seed-a-e8 during k6721 i0 b6041a202 r0 hook_rt
+11 seed-a-e8 during k8321 i0 b6041a202 r17 hook_rt
+9 seed-a-e8 during k56b1 i0 b6041a202 r0 hook_rt
+9 seed-a-e8 during k56c1 i0 b6041a202 r0 hook_rt
+14 seed-a-e8 during ka941 i0 b6041a202 r0 hook_rt
+20 seed-a-e8 during k8a31 i0 b6041a202 r0 hook_rt
+20 seed-a-e8 during kdea1 i0 b6041a202 r0 hook_rt
+20 seed-a-e8 during kdea1 i1 b6041a202 r0 hook_rt
+20 seed-a-e8 during kdea1 i2 b6041a202 r0 hook_rt
+20 seed-a-e8 during kdea1 i3 b6041a202 r0 hook_rt
+44 seed-a-e8 during ke1e1 i0 b6041a202 r4 hook_rt
+6 seed-a-e8 during kecc2 i22 b6041a202 r69 hook_rt
+4 seed-a-e8 during k4fc1 i0 b6041a202 r0 hook_rt
+1 seed-a-e8 during k9a41 i0 b609b3c89 r0 hook_rt
+1 seed-a-e8 during k1dd1 i0 b609b3c99 r1 hook_rt
+1 seed-a-e8 during k1dd1 i1 b609b3caa r1 hook_rt
+1 seed-a-e8 during k84d1 i0 b609b3cbd r2 hook_rt
+1 seed-a-e8 during k88b2 i0 b609b3cd0 r526 hook_rt
+1 seed-a-e8 during k1df1 i0 b609b3ce0 r1 hook_rt
+1 seed-a-e8 during k1e01 i0 b609b3cee r0 hook_rt
+1 seed-a-e8 during ke91 i3 b60a8f423 r0 hook_rt
+1 seed-a-e8 during k1db1 i0 b60a8f44a r1 hook_rt
+1 seed-a-e8 during k1dc1 i0 b60a8f491 r1 hook_rt
+1 seed-a-e8 during k99a1 i0 b60a8f71c r2 finish
+1 seed-a-e8 during kdfa1 i0 b60a8f757 r0 finish
+1 seed-a-e8 during k99d2 i0 b60a8f76e r529 finish
+1 seed-a-e8 during k1e01 i0 b60a8f789 r0 finish
+1 seed-a-e8 during k8551 i0 b609b3c02 r0 hook_rt
+1 seed-a-e8 during kece2 i0 b609b3c1c r3209 hook_rt
+2 seed-a-e8 during kf1c1 i0 b6041a202 r0 hook_rt
+6 seed-a-e8 during k7e61 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during ke331 i1 b6041a202 r0 hook_rt
+4 seed-a-e8 during k36a1 i0 b6041a202 r0 hook_rt
+1 seed-a-e8 during k6782 i0 b6041a202 r32768 hook_rt
+12 seed-a-e8 during kc021 i0 b6041a202 r0 hook_rt
+9 seed-a-e8 during k8de1 i0 b6041a202 r0 hook_rt
+9 seed-a-e8 during k6761 i0 b6041a202 r0 hook_rt
+9 seed-a-e8 during k8791 i0 b6041a202 r0 hook_rt
+12 seed-a-e8 during kb981 i0 b6041a202 r0 hook_rt
+1 seed-a-e8 during k5311 i0 b6041a202 r1 hook_rt
+15 seed-a-e8 during k9321 i0 b6041a202 r0 hook_rt
+15 seed-a-e8 during k8d91 i0 b6041a202 r0 hook_rt
+9 seed-a-e8 during kde84 i0 b6041a202 r0 hook_rt
+18 seed-a-e8 during kde11 i0 b6041a202 r0 hook_rt
+11 seed-a-e8 during k8141 i0 b6041a202 r1 hook_rt
+11 seed-a-e8 during k8231 i0 b6041a202 r0 hook_rt
+78 seed-a-e8 during k85c1 i0 b6041a202 r3 hook_rt
+15 seed-a-e8 during k3081 i0 b6041a202 r1 hook_rt
+17 seed-a-e8 during k8081 i0 b6041a202 r0 hook_rt
+13 seed-a-e8 during k8991 i0 b6041a202 r0 hook_rt
+13 seed-a-e8 during k9751 i0 b6041a202 r0 hook_rt
+15 seed-a-e8 during k9dd1 i0 b6041a202 r1 hook_rt
+15 seed-a-e8 during kddd1 i0 b6041a202 r0 hook_rt
+58 seed-a-e8 during kc011 i0 b6041a202 r3 hook_rt
+61 seed-a-e8 during k52b1 i0 b6041a202 r0 hook_rt
+71 seed-a-e8 during k52c1 i0 b6041a202 r0 hook_rt
+3 seed-a-e8 during k3341 i0 b6041a202 r0 hook_rt
+19 seed-a-e8 during kffa1 i0 b6041a202 r0 hook_rt
+14 seed-a-e8 during k3a41 i1 b6041a202 r0 hook_rt
+1 seed-a-e8 during k6501 i0 b6041a202 r2 hook_rt
+1 seed-a-e8 during keeb1 i0 b6041a202 r0 hook_rt
+62 seed-a-e8 during k8f31 i0 b6041a202 r0 hook_rt
+5 seed-a-e8 during k1841 i0 b6041a202 r0 hook_rt
+1 seed-a-e8 during k9a41 i0 b609b3c89 r0 finish
+1 seed-a-e8 during k1dd1 i0 b609b3c99 r3 finish
+1 seed-a-e8 during k1dd1 i1 b609b3caa r3 finish
+1 seed-a-e8 during k84d1 i0 b609b3cbd r3 finish
+1 seed-a-e8 during k88b2 i0 b609b3cd0 r529 finish
+1 seed-a-e8 during k1df1 i0 b609b3ce0 r255 finish
+1 seed-a-e8 during k1e01 i0 b609b3cee r0 finish
+1 seed-a-e8 during k3e91 i0 b6041a202 r7 hook_rt
+1 seed-a-e8 during k3ef1 i0 b6041a202 r1 hook_rt
+3 seed-a-e8 during k8a81 i0 b6041a202 r2 hook_rt
+3 seed-a-e8 during k8971 i0 b6041a202 r3 hook_rt
+9 seed-a-e8 during k6771 i0 b6041a202 r0 hook_rt
+5 seed-a-e8 during k4501 i0 b6041a202 r0 hook_rt
+5 seed-a-e8 during k91b1 i1 b6041a202 r0 hook_rt
+3 seed-a-e8 during ke1e1 i1 b6041a202 r4 hook_rt
+5 seed-a-e8 during k2871 i0 b6041a202 r1 hook_rt
+5 seed-a-e8 during ked02 i0 b6041a202 r86 hook_rt
+5 seed-a-e8 during ked12 i0 b6041a202 r2 hook_rt
+3 seed-a-e8 during k4521 i0 b6041a202 r0 hook_rt
+64 seed-a-e8 during k5341 i0 b6041a202 r0 hook_rt
+52 seed-a-e8 during k52e1 i0 b6041a202 r0 hook_rt
+16 seed-a-e8 during ke321 i0 b6041a202 r0 hook_rt
+16 seed-a-e8 during kc9f1 i0 b6041a202 r0 hook_rt
+18 seed-a-e8 during kde22 i0 b6041a202 r100 hook_rt
+18 seed-a-e8 during ke911 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k44f1 i0 b6041a202 r0 hook_rt
+18 seed-a-e8 during k80da i0 b6041a202 r2048 hook_rt
+4 seed-a-e8 during k8391 i0 b6041a202 r0 hook_rt
+6 seed-a-e8 during k85b1 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during k9a01 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during k8e61 i0 b6041a202 r2 hook_rt
+4 seed-a-e8 during k8e71 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during kf101 i0 b6041a202 r0 hook_rt
+10 seed-a-e8 during k53f1 i0 b6041a202 r0 hook_rt
+8 seed-a-e8 during k5681 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during kf251 i10 b6041a202 r2 hook_rt
+2 seed-a-e8 during ke2d1 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during k8121 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during k8131 i0 b6041a202 r8 hook_rt
+4 seed-a-e8 during k8a61 i0 b6041a202 r1 hook_rt
+4 seed-a-e8 during k8e41 i0 b6041a202 r1 hook_rt
+10 seed-a-e8 during k810a i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kc55a i0 b6041a202 r1706 hook_rt
+4 seed-a-e8 during ka03a i0 b6041a202 r761 hook_rt
+10 seed-a-e8 during kc10a i0 b6041a202 r761 hook_rt
+12 seed-a-e8 during kc36a i0 b6041a202 r761 hook_rt
+42 seed-a-e8 during k8bea i0 b6041a202 r85 hook_rt
+4 seed-a-e8 during k80da i1 b6041a202 r2048 hook_rt
+6 seed-a-e8 during ka02a i0 b6041a202 r945 hook_rt
+10 seed-a-e8 during kf0c1 i0 b6041a202 r0 hook_rt
+10 seed-a-e8 during k83a1 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during ka081 i0 b6041a202 r8 hook_rt
+4 seed-a-e8 during k7e71 i0 b6041a202 r1 hook_rt
+12 seed-a-e8 during k8601 i0 b6041a202 r0 hook_rt
+6 seed-a-e8 during k96f2 i0 b6041a202 r85 hook_rt
+6 seed-a-e8 during k80ba i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during kddf1 i0 b6041a202 r0 hook_rt
+6 seed-a-e8 during k96c1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k81aa i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during k9a31 i0 b6041a202 r1 hook_rt
+6 seed-a-e8 during k1e41 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during ka999 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during ka999 i1 b6041a202 r0 hook_rt
+2 seed-a-e8 during ka982 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k6b51 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during kf251 i4 b6041a202 r1 hook_rt
+2 seed-a-e8 during kf251 i3 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf251 i12 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf251 i13 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1d91 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k5241 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k9b21 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kd191 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k96da i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kddea i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k6651 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k3091 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k8372 i0 b6041a202 r100 hook_rt
+2 seed-a-e8 during ka951 i0 b6041a202 r3 hook_rt
+2 seed-a-e8 during ka961 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during k8b91 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during kf251 i0 b6041a202 r1 hook_rt
+6 seed-a-e8 during k97d1 i0 b6041a202 r1 hook_rt
+6 seed-a-e8 during k8171 i0 b6041a202 r1 hook_rt
+6 seed-a-e8 during k8181 i0 b6041a202 r0 hook_rt
+6 seed-a-e8 during k85a1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during keee1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k80a1 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during k9699 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during keed1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k57c1 i0 b6041a202 r0 hook_rt
+8 seed-a-e8 during kf021 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k9dea i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during k1e31 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k9891 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k98b1 i0 b6041a202 r4 hook_rt
+8 seed-a-e8 during k9361 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1d41 i0 b6041a202 r254 hook_rt
+2 seed-a-e8 during k9481 i0 b6041a202 r11 hook_rt
+2 seed-a-e8 during k44c1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6b1 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during kf731 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i1 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i2 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i3 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i4 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i5 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i6 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i7 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i8 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i9 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i10 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6fa i11 b6041a202 r0 hook_rt
+26 seed-a-e8 during ke371 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k28a1 i0 b6041a202 r0 hook_rt
+4 seed-a-e8 during k56f1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k9389 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf709 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf719 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf729 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6ca i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf6da i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k9771 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k8c01 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k9781 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k9761 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kfe71 i4 b6041a202 r0 hook_rt
+2 seed-a-e8 during k84f9 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k9679 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k99e1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k7ff1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during ke851 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during kf1a1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1941 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k1961 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during ked42 i1 b6041a202 r175 hook_rt
+2 seed-a-e8 during k8151 i1 b6041a202 r1 hook_rt
+2 seed-a-e8 during kfe91 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k6c31 i0 b6041a202 r0 hook_rt
+8 seed-a-e8 during kf031 i1 b6041a202 r8 hook_rt
+2 seed-a-e8 during kf041 i1 b6041a202 r8 hook_rt
+2 seed-a-e8 during kf061 i1 b6041a202 r30 hook_rt
+2 seed-a-e8 during k6c22 i1 b6041a202 r0 hook_rt
+2 seed-a-e8 during k8e5a i0 b6041a202 r0 hook_rt
+8 seed-a-e8 during k52d1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf081 i7 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf091 i7 b6041a202 r0 hook_rt
+2 seed-a-e8 during kefb1 i0 b6041a202 r0 hook_rt
+10 seed-a-e8 during k5301 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf201 i0 b6041a202 r1 hook_rt
+4 seed-a-e8 during kf211 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k8481 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k3739 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k3719 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kefc9 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k97f1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kecc2 i12 b6041a202 r3200 hook_rt
+2 seed-a-e8 during k5bf1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k5251 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k5031 i0 b6041a202 r38 hook_rt
+2 seed-a-e8 during k5031 i1 b6041a202 r38 hook_rt
+2 seed-a-e8 during k5031 i2 b6041a202 r38 hook_rt
+2 seed-a-e8 during k5031 i3 b6041a202 r75 hook_rt
+2 seed-a-e8 during k5991 i0 b6041a202 r1 hook_rt
+10 seed-a-e8 during ke1f1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1db1 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during kf8c1 i0 b6041a202 r1 hook_rt
+8 seed-a-e8 during k5981 i0 b6041a202 r1 hook_rt
+4 seed-a-e8 during kc021 i1 b6041a202 r0 hook_rt
+4 seed-a-e8 during k8de1 i1 b6041a202 r0 hook_rt
+4 seed-a-e8 during k6761 i1 b6041a202 r0 hook_rt
+4 seed-a-e8 during k8791 i1 b6041a202 r0 hook_rt
+4 seed-a-e8 during kb981 i1 b6041a202 r0 hook_rt
+2 seed-a-e8 during k83c1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k45d1 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k83c1 i2 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1e71 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k5391 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k3261 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kfde1 i1 b6041a202 r0 hook_rt
+2 seed-a-e8 during kf8e2 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during ked02 i2 b6041a202 r1697 hook_rt
+2 seed-a-e8 during ked12 i2 b6041a202 r2 hook_rt
+2 seed-a-e8 during ked02 i1 b6041a202 r1699 hook_rt
+2 seed-a-e8 during ked12 i1 b6041a202 r2 hook_rt
+2 seed-a-e8 during ked02 i3 b6041a202 r1699 hook_rt
+2 seed-a-e8 during ked12 i3 b6041a202 r1697 hook_rt
+2 seed-a-e8 during k8692 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during k86a2 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during k86d2 i0 b6041a202 r1698 hook_rt
+2 seed-a-e8 during k86e2 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during k8712 i0 b6041a202 r1700 hook_rt
+2 seed-a-e8 during k8722 i0 b6041a202 r2 hook_rt
+2 seed-a-e8 during k8752 i0 b6041a202 r1700 hook_rt
+2 seed-a-e8 during k8762 i0 b6041a202 r1698 hook_rt
+2 seed-a-e8 during kde0a i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1861 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k6de1 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k5701 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during kc021 i3 b6041a202 r2 hook_rt
+2 seed-a-e8 during k8de1 i3 b6041a202 r0 hook_rt
+2 seed-a-e8 during k6761 i3 b6041a202 r0 hook_rt
+2 seed-a-e8 during k8791 i2 b6041a202 r0 hook_rt
+4 seed-a-e8 during k5bd1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1d71 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k1e51 i0 b6041a202 r3 hook_rt
+2 seed-a-e8 during k1e61 i0 b6041a202 r1 hook_rt
+2 seed-a-e8 during k1d51 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k8451 i0 b6041a202 r6 hook_rt
+2 seed-a-e8 during k3ae1 i0 b6041a202 r0 hook_rt
+2 seed-a-e8 during k9261 i0 b6041a202 r1 hook_rt
+4 seed-a-e8 during k9192 i0 b6041a202 r255 hook_rt
+4 seed-a-e8 during k9192 i1 b6041a202 r0 hook_rt
+--- sample row insns vs entry ---
+--- hist e9 1dd1 and 99a1 returns ---
+during k=1dd1 i=0 back=0x609b3c99 ret=1 via=hook_rt n=1
+during k=1dd1 i=1 back=0x609b3caa ret=1 via=hook_rt n=1
+during k=84d1 i=0 back=0x609b3cbd ret=2 via=hook_rt n=1
+during k=1e01 i=0 back=0x609b3cee ret=0 via=hook_rt n=1
+during k=99a1 i=0 back=0x60a8f71c ret=2 via=finish n=1
+during k=1e01 i=0 back=0x60a8f789 ret=0 via=finish n=1
