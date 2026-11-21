@@ -55,3 +55,20 @@ the "v9 corrections" section at the top of `work/result.md`, the v9 files (`real
 digest: `14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b`. v8 is in `work/superseded-4/`.
 For each required correction report DONE / NOT DONE / WRONG, then the verdict (ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES,
 REJECT-CODE).
+
+## Round 5: v9 against the owner's deadline reading
+
+Your previous review (`audit/previous-review.md`, `run-20261121-090751-review`) required a proven return-time bound
+(correction 1). T13e (static audit, `audit/t13e-decision.md`) closed with conclusion (c): no bound was established.
+The owner has now decided how the deadline is read (`audit/decision-owner-deadline.md`): it judges the actual
+capture times; a late sample is kept and fails the edge. Correction 1 is superseded by that decision.
+
+Review the unchanged v9 (freeze `14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b`) against that
+reading:
+1. Every retained sample is judged on its actual time, and none can be dropped or hidden.
+2. A late sample cannot lead to a pass.
+3. The records let a reader see any late return.
+
+Correction 2 (the invariant wording): the result's "invariant evidence" paragraph is now historical; say whether the
+adapter comment needs a change before the run, or can be noted in the run brief. Verdict: ACCEPT-CODE,
+ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.

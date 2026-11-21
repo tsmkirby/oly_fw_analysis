@@ -1,0 +1,63 @@
+{
+  "task": "T13e-screenshot-time-audit",
+  "brief_sha256": "782c3456a6b32e7936c44fa8fc283a61f55a19b85e09b08655d38ba0d45211c8",
+  "inputs": [
+    {"path": "brief.md", "sha256": "782c3456a6b32e7936c44fa8fc283a61f55a19b85e09b08655d38ba0d45211c8"},
+    {"path": "audit/previous-review.md", "sha256": "4f0f1e81a8d5e7807fbe72942b5d5e1215b8f069101bfeabbf87159c3d595c30"},
+    {"path": "TASK.md", "sha256": "bf6266ff008bd1836056d55c299f29fabd7395839c3cbc98495e3223417c4c96"},
+    {"path": "templates/result.md", "sha256": "18d605fc1f70369c40245130cdd499288bd3ae1a8fe1bdb84575cb58532d0110"},
+    {"path": "ref/tasks/T13d-display-proof/run-20261121-085859-review/review.md", "sha256": "c6bb2605c7196df81f96f4593b1d94979c4b8d0880d84087f84e38191e26cf53"},
+    {"path": "ref/tasks/T13d-display-proof/run-20261121-090751-review/review.md", "sha256": "50c7fcba589526f0ef7e8e1e1d7adfe716d928459554ffcfb11bdfab012a3d78"},
+    {"path": "ref/tasks/T13d-display-proof/decision-run1.md", "sha256": "d7dfd95ffb3131d1ca2055035c383bcadfd9a0b558f1da72f454b0b668352530"},
+    {"path": "ref/tasks/T13c-display-sample-audit/decision.md", "sha256": "ca9306f82f7d90667c90d2abddd2891ba85e0a923ea122de4a85a63facedcf89"},
+    {"path": "ref/tasks/T13c-display-sample-audit/run-20261121-074148/work/out/call-chains-v2.md", "sha256": "13cd84c9a497df97f251fe474a63bd85970aa518124d73958c9e0306cd3badfd"},
+    {"path": "ref/tasks/T13c-display-sample-audit/run-20261121-080622-review/review.md", "sha256": "b6c15fcfc0d7a1c0de786de3a069727ba2774ddbf373aa9872ea1bf6fa27f6f2"}
+  ],
+  "sources": [
+    {"path": "om-emu/emu/src/lab/play.mjs", "sha256": "ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8"},
+    {"path": "om-emu/emu/src/lab/kernel.mjs", "sha256": "6ceee4bf9962892c0d025be0d70a92ccbb53cdb0ef009b5b9e312586302f47f8"},
+    {"path": "om-emu/emu/src/lab/display.mjs", "sha256": "7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb"},
+    {"path": "om-emu/emu/src/lab/irq.mjs", "sha256": "8fec8ed6abe08a9b83845eae044fc3fcc43f2e339f95d872489152b4de9c072f"},
+    {"path": "om-emu/emu/src/lab/menu.mjs", "sha256": "f1fbb65e5a9d30e90ac4eb5565ad6852733d4ae20ff3a3de590d916cf4ec4e94"},
+    {"path": "om-emu/emu/src/lab/camapp.mjs", "sha256": "363891a90afc7e77e57abd1638e31f0a7badc09b81778e90ac8d42fb640b33f3"},
+    {"path": "om-emu/emu/src/lab/audiohw.mjs", "sha256": "c8b414b7217647d696c67aa84ffd273680d325f0119576aa480416791932d705"},
+    {"path": "om-emu/emu/src/lab/mdet.mjs", "sha256": "89c61056df82fe1a159e684cdee0810af38d60c986ab0bf33a6e90e1c504bdde"},
+    {"path": "om-emu/emu/src/lab/subject.mjs", "sha256": "a5bd078b39c2f8594b13f564e5086eb56e8f22bbcdbac115e226e19220b5b317"},
+    {"path": "om-emu/emu/src/lab/rtos.mjs", "sha256": "ea7e06666d37aaa97d06142febdbe853d996f68705bcca35f7ff11b4c6ed4b5d"},
+    {"path": "om-emu/emu/src/lab/hle.mjs", "sha256": "5648a293d1f6ede0eda8e29d4dc9e6f683210a28935b02b4e6c0af2a03da0520"},
+    {"path": "om-emu/emu/src/lab/sim.mjs", "sha256": "aab4081dcfc9fb63ca8e84f7f100f84a0ce6dc91a633595cb05446a5d480e6be"},
+    {"path": "om-emu/emu/src/lab/nav.mjs", "sha256": "f0062a533f6caf7a37e600364a0d645ffa184deb7892c385b9bba5f58390baef"},
+    {"path": "om-emu/emu/src/lab/power.mjs", "sha256": "ec16f3c8dfbd67a7802e9718ce930e00d2889b0e5dc37fc7e040a255ea92f549"},
+    {"path": "om-emu/emu/src/lab/shoe.mjs", "sha256": "d6675b13346890962de1eec8930f763312f7f7d59ccb5b869a0607bf03840e98"},
+    {"path": "om-emu/emu/src/lab/take.mjs", "sha256": "8c6dc9cc84ee43a46e22d542f79bb6a5138b9ed686f089b0e17d7c500f66d4ee"},
+    {"path": "om-emu/emu/src/lab/lens.mjs", "sha256": "b92b12d381f3389fa8802f1e9ef3bde4291c45e8cb386619ff6fcf25099a96e5"},
+    {"path": "om-emu/emu/src/lab/media.mjs", "sha256": "373ceb78980f1c9a7098d56b573e86b00595392fe4e5a69e7c93af970a6ef248"},
+    {"path": "om-emu/emu/src/lab/cpu2.mjs", "sha256": "9a6877013f48a51f56a94bb1185d827c50b8d427b2db375d0d6a3964f0736666"},
+    {"path": "om-emu/emu/src/dev/vsc.mjs", "sha256": "38de0fa08a4ff6197c60868c6b893d46775908ccf9389f1d1ddcc5f6b6342602"},
+    {"path": "om-emu/emu/src/dev/intc.mjs", "sha256": "85b6b7d21652ac1a057e19fdc1e214154ac52bceec47a8f4afdac1661788dada"},
+    {"path": "om-emu/emu/src/dev/timer.mjs", "sha256": "b03f10e8d4d622d3fb2fcd6b8b39943c69c98d17241dd4e5026c338fbe0b4739"},
+    {"path": "om-emu/emu/src/dev/dml.mjs", "sha256": "cb8761cb0d5531eb4e7ff46fb3c1cba535afcf6719220ca670ec3c94d9b0a890"},
+    {"path": "om-emu/emu/src/dev/audio.mjs", "sha256": "2a41fcd1bd0152e5b2b54f3cad314a7e77c5741787d761d69df9e023d41ad571"},
+    {"path": "om-emu/emu/src/machine.mjs", "sha256": "9c10e396d122722a486fa73dedabb0c19ad45033c59c172ec6bcaa37d031cd63"},
+    {"path": "om-emu/emu/src/fw/model.mjs", "sha256": "f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44"},
+    {"path": "om-emu/emu/src/fw/board.mjs", "sha256": "6a02f7c74bee6f0b6409c57c3ee78c62e16280794ee55557edb42d2f723d7875"},
+    {"path": "om-emu/emu/src/fw/models.mjs", "sha256": "115c8349e4f0aadbe56f24638db4e195ca3ba59739c64607eb5b34e4e14db3db"},
+    {"path": "om-emu/emu/src/core/mem.mjs", "sha256": "adfe9bca23723f22b490c99047b6ad32c291f495492c98138d1da3c20ab5a676"}
+  ],
+  "outputs": [
+    {"path": "work/result.md", "sha256": "afc865d84ed301ba4d5a8fd4287193e27d2cc85e16caf10052b9611257e6b277", "bytes": 16360},
+    {"path": "work/out/time-chain.md", "sha256": "febb885956b755263854f0f0526b9ded7cc2f7002f94fb136a40761b861de9ea", "bytes": 18833},
+    {"path": "work/scripts/hash-sources.py", "sha256": "c36460c2cd34802b9cc3bac5f71be7fd8a5680c555149289c407fe2588f94414", "bytes": 1498},
+    {"path": "work/result-v2.md", "sha256": "b70e77314d58987ccdad5bcc023759d9ac10567c69bd031f346de25393ae9e39", "bytes": 21232},
+    {"path": "work/out/time-chain-v2.md", "sha256": "c4abc27b3457b2ec1893878655036200d14f6e8f70a501cc4136cd0f6570651f", "bytes": 38343}
+  ],
+  "commands": [
+    "python -I work\\scripts\\hash-sources.py",
+    "python -I -c \"import hashlib,pathlib\nfor p in ['work/result.md','work/out/time-chain.md']:\n d=pathlib.Path(p).read_bytes(); print(p, hashlib.sha256(d).hexdigest(), len(d))\"",
+    "python -I -c \"import sys; print(sys.version)\"",
+    "python -I -c \"import hashlib,pathlib,sys; files=['brief.md','audit/previous-review.md','om-emu/emu/src/lab/take.mjs','om-emu/emu/src/lab/lens.mjs','om-emu/emu/src/lab/media.mjs','om-emu/emu/src/dev/intc.mjs','work/result.md','work/out/time-chain.md','work/scripts/hash-sources.py','work/result-v2.md','work/out/time-chain-v2.md']; [print(p, hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest(), len(pathlib.Path(p).read_bytes())) for p in files]; print('PY', sys.version)\""
+  ],
+  "tool_versions": {
+    "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct 1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]"
+  }
+}
