@@ -32,3 +32,26 @@ section at the top of `work/result.md`, the v7 files (`real_v5`, `run_v7`, `exit
 `make_freeze_v7`, `test_v7`), and the regenerated freeze, outputs, scratch and manifest. External freeze digest:
 `8ddd458701677393a716914ed2578015af619f34394572b21592d5a7739c11ac`. v6 is preserved in `work/superseded-2/`.
 For each of your three required corrections report DONE / NOT DONE / WRONG, then the verdict.
+
+## Round 3: the failed run and its correction
+
+Grok's run-only stage `run-20261121-083634` stopped in the identity process at `seed-a-e1` on the deadline relation.
+Its records are preserved unchanged in `work/superseded-3/` (`out/t13d-identity*`, `result-grok-run.md`,
+`evidence-manifest-grok-run.json`). Your previous code review (ACCEPT-CODE) is `audit/previous-review.md`.
+Under review: the run records, the top section of `work/result.md` (v8), the v8 files (`real_v6`, `run_v8`,
+`exitcheck_v8`, `launch_v8`, `make_freeze_v8`, `test_v8`), and the regenerated freeze, outputs, scratch and manifest.
+External freeze digest: `0d6b745b9ebc073f1e8a784ce946ab1f35905aa1dc77ec493accfe9c28ea3943`.
+
+Check: (1) the run followed its brief and the records support the stated passes and the failure; (2) the cause is
+as stated (boundary-advancing shots against a pre-idle guard) and nothing else in the records points elsewhere;
+(3) the correction is minimal, correct, and keeps the strict deadline; the new test exercises it; (4) readiness for a
+new six-process run. Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 4: corrections to v8
+
+Your previous review (`audit/previous-review.md`, ACCEPT-CODE-WITH-CHANGES) required two corrections. Under review:
+the "v9 corrections" section at the top of `work/result.md`, the v9 files (`real_v7`, `run_v9`, `exitcheck_v9`,
+`launch_v9`, `make_freeze_v9`, `test_v9`), and the regenerated freeze, outputs, scratch and manifest. External freeze
+digest: `14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b`. v8 is in `work/superseded-4/`.
+For each required correction report DONE / NOT DONE / WRONG, then the verdict (ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES,
+REJECT-CODE).
