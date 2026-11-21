@@ -1,0 +1,350 @@
+patched 3262
+--- 0x60a8f6bb ---
+0x60a8f6bb  cff0            
+0x60a8f6bd  f8fee0          
+0x60a8f6c0  82              mov D0,D2
+0x60a8f6c1  aa00            cmp 0,D2
+0x60a8f6c3  c907            bne 0x60a8f6ca
+0x60a8f6c5  dc22000000      jmp 0x60a8f6e7
+0x60a8f6ca  aa01            cmp 1,D2
+0x60a8f6cc  c907            bne 0x60a8f6d3
+0x60a8f6ce  dc24000000      jmp 0x60a8f6f2
+0x60a8f6d3  aa02            cmp 2,D2
+0x60a8f6d5  c907            bne 0x60a8f6dc
+0x60a8f6d7  dc26000000      jmp 0x60a8f6fd
+0x60a8f6dc  fccc01000000    mov 0x1,D0
+0x60a8f6e2  dcf0000000      jmp 0x60a8f7d2
+0x60a8f6e7  fcdf80ee31a0    mov 0xa031ee80,A3
+0x60a8f6ed  dc1b000000      jmp 0x60a8f708
+0x60a8f6f2  fcdf90ee31a0    mov 0xa031ee90,A3
+0x60a8f6f8  dc10000000      jmp 0x60a8f708
+0x60a8f6fd  fcdfa0ee31a0    mov 0xa031eea0,A3
+0x60a8f703  dc05000000      jmp 0x60a8f708
+0x60a8f708  fccca1990000    mov 0x99a1,D0
+0x60a8f70e  89              mov D2,D1
+0x60a8f70f  fcdc00000000    mov 0x0,A0
+0x60a8f715  dd6b3c5dffc00c  call 0x60063380
+0x60a8f71c  3c              
+0x60a8f71d  2004            add 4,A0
+0x60a8f71f  ddae47f2ffe014  call 0x609b3ecd
+0x60a8f726  f8b804          
+0x60a8f729  f85302          
+0x60a8f72c  f8b805          
+0x60a8f72f  f87304          
+0x60a8f732  f8b806          
+0x60a8f735  f87306          
+0x60a8f738  f8b807          
+0x60a8f73b  f85308          
+0x60a8f73e  fccca1df0000    mov 0xdfa1,D0
+0x60a8f744  fccd00000000    mov 0x0,D1
+0x60a8f74a  fcdc00000000    mov 0x0,A0
+0x60a8f750  dd303c5dffc00c  call 0x60063380
+0x60a8f757  f85303          
+0x60a8f75a  fcccd2990000    mov 0x99d2,D0
+0x60a8f760  8d              mov D3,D1
+0x60a8f761  fcdc00000000    mov 0x0,A0
+0x60a8f767  dd193c5dffc00c  call 0x60063380
+0x60a8f76e  f073            movhu D0,(A3)
+0x60a8f770  fccc011e0000    mov 0x1e01,D0
+0x60a8f776  fccd00000000    mov 0x0,D1
+0x60a8f77c  fcdc00000000    mov 0x0,A0
+0x60a8f782  ddfe3b5dffc00c  call 0x60063380
+0x60a8f789  f85309          
+0x60a8f78c  f84302          
+0x60a8f78f  a002            cmp 2,D0
+0x60a8f791  c907            bne 0x60a8f798
+0x60a8f793  dc28000000      jmp 0x60a8f7bb
+0x60a8f798  a000            cmp 0,D0
+0x60a8f79a  c907            bne 0x60a8f7a1
+0x60a8f79c  dc27000000      jmp 0x60a8f7c3
+0x60a8f7a1  a003            cmp 3,D0
+0x60a8f7a3  c807            beq 0x60a8f7aa
+0x60a8f7a5  dc27000000      jmp 0x60a8f7cc
+0x60a8f7aa  f86304          
+0x60a8f7ad  a003            cmp 3,D0
+0x60a8f7af  c807            beq 0x60a8f7b6
+0x60a8f7b1  dc1b000000      jmp 0x60a8f7cc
+0x60a8f7b6  dc0d000000      jmp 0x60a8f7c3
+0x60a8f7bb  fccc0e020000    mov 0x20e,D0
+0x60a8f7c1  f073            movhu D0,(A3)
+0x60a8f7c3  fccc00000000    mov 0x0,D0
+0x60a8f7c9  f85308          
+0x60a8f7cc  fccc00000000    mov 0x0,D0
+0x60a8f7d2  dff030          ret
+0x60a8f7d5  ff              
+0x60a8f7d6  ff              
+0x60a8f7d7  ff              
+0x60a8f7d8  ff              
+0x60a8f7d9  ff              
+0x60a8f7da  ff              
+0x60a8f7db  ff              
+0x60a8f7dc  ff              
+0x60a8f7dd  ff              
+--- 0x60a8f480 ---
+0x60a8f480  00              
+0x60a8f481  00              
+0x60a8f482  00              
+0x60a8f483  00              
+0x60a8f484  fcdc00000000    mov 0x0,A0
+0x60a8f48a  ddf63e5dffc00c  call 0x60063380
+0x60a8f491  a001            cmp 1,D0
+0x60a8f493  c807            beq 0x60a8f49a
+0x60a8f495  dc2a000000      jmp 0x60a8f4bf
+0x60a8f49a  5808            
+0x60a8f49c  a004            cmp 4,D0
+0x60a8f49e  c907            bne 0x60a8f4a5
+0x60a8f4a0  dc19000000      jmp 0x60a8f4b9
+0x60a8f4a5  a005            cmp 5,D0
+0x60a8f4a7  c807            beq 0x60a8f4ae
+0x60a8f4a9  dc16000000      jmp 0x60a8f4bf
+0x60a8f4ae  fccf02000000    mov 0x2,D3
+0x60a8f4b4  dc0b000000      jmp 0x60a8f4bf
+0x60a8f4b9  fccf01000000    mov 0x1,D3
+0x60a8f4bf  88              mov D2,D0
+0x60a8f4c0  8d              mov D3,D1
+0x60a8f4c1  ddfa0100000000  call 0x60a8f6bb
+0x60a8f4c8  a000            cmp 0,D0
+0x60a8f4ca  c807            beq 0x60a8f4d1
+0x60a8f4cc  dc4d010000      jmp 0x60a8f619
+0x60a8f4d1  fca408ed31a0    mov (0xa031ed08),D0
+0x60a8f4d7  fcc8e0ed31a0    cmp 0xa031ede0,D0
+0x60a8f4dd  c907            bne 0x60a8f4e4
+0x60a8f4df  dc10000000      jmp 0x60a8f4ef
+0x60a8f4e4  fcdde0ed31a0    mov 0xa031ede0,A1
+0x60a8f4ea  dc0b000000      jmp 0x60a8f4f5
+0x60a8f4ef  fcddf0ed31a0    mov 0xa031edf0,A1
+0x60a8f4f5  f1d4            mov A1,D0
+0x60a8f4f7  fc813ced31a0    fc.81 0xa031ed3c
+0x60a8f4fd  fcdc80ee31a0    mov 0xa031ee80,A0
+0x60a8f503  88              mov D2,D0
+0x60a8f504  f8c004          
+0x60a8f507  f160            
+0x60a8f509  f060            movhu (A0),D0
+0x60a8f50b  f071            movhu D0,(A1)
+0x60a8f50d  2002            add 2,A0
+0x60a8f50f  2102            add 2,A1
+0x60a8f511  f060            movhu (A0),D0
+0x60a8f513  f071            movhu D0,(A1)
+0x60a8f515  2002            add 2,A0
+0x60a8f517  2102            add 2,A1
+0x60a8f519  f060            movhu (A0),D0
+0x60a8f51b  f071            movhu D0,(A1)
+0x60a8f51d  2002            add 2,A0
+0x60a8f51f  2102            add 2,A1
+0x60a8f521  f060            movhu (A0),D0
+0x60a8f523  f071            movhu D0,(A1)
+0x60a8f525  2002            add 2,A0
+0x60a8f527  2102            add 2,A1
+0x60a8f529  f060            movhu (A0),D0
+0x60a8f52b  f071            movhu D0,(A1)
+0x60a8f52d  2002            add 2,A0
+0x60a8f52f  2102            add 2,A1
+0x60a8f531  fca801ed31a0    movbu (0xa031ed01),D0
+0x60a8f537  a000            cmp 0,D0
+0x60a8f539  c907            bne 0x60a8f540
+0x60a8f53b  dc10000000      jmp 0x60a8f54b
+0x60a8f540  fca43ced31a0    mov (0xa031ed3c),D0
+0x60a8f546  dc0b000000      jmp 0x60a8f551
+0x60a8f54b  fca42ced31a0    mov (0xa031ed2c),D0
+0x60a8f551  f1e0            mov D0,A0
+0x60a8f553  fcdd84a33ca3    mov 0xa33ca384,A1
+0x60a8f559  f060            movhu (A0),D0
+0x60a8f55b  f065            movhu (A1),D1
+0x60a8f55d  a4              cmp D1,D0
+imm ee80 at 0x60a8f4ff insn 0x60a8f4fd  fcdc80ee31a0    mov 0xa031ee80,A0
+imm ee80 at 0x60a8f6e9 insn 0x60a8f6e7  fcdf80ee31a0    mov 0xa031ee80,A3
+--- 0x60a8f64a ---
+0x60a8f64a  fca806ed31a0    movbu (0xa031ed06),D0
+0x60a8f650  a001            cmp 1,D0
+0x60a8f652  c807            beq 0x60a8f659
+0x60a8f654  dc57000000      jmp 0x60a8f6ab
+0x60a8f659  fca804ed31a0    movbu (0xa031ed04),D0
+0x60a8f65f  a001            cmp 1,D0
+0x60a8f661  c907            bne 0x60a8f668
+0x60a8f663  dc0e000000      jmp 0x60a8f671
+0x60a8f668  a002            cmp 2,D0
+0x60a8f66a  c807            beq 0x60a8f671
+0x60a8f66c  dc3f000000      jmp 0x60a8f6ab
+0x60a8f671  fca408ed31a0    mov (0xa031ed08),D0
+0x60a8f677  fcc8c0ed31a0    cmp 0xa031edc0,D0
+0x60a8f67d  c907            bne 0x60a8f684
+0x60a8f67f  dc37000000      jmp 0x60a8f6b6
+0x60a8f684  fcc8d0ed31a0    cmp 0xa031edd0,D0
+0x60a8f68a  c907            bne 0x60a8f691
+0x60a8f68c  dc2a000000      jmp 0x60a8f6b6
+0x60a8f691  fcc8e0ed31a0    cmp 0xa031ede0,D0
+0x60a8f697  c907            bne 0x60a8f69e
+0x60a8f699  dc1d000000      jmp 0x60a8f6b6
+0x60a8f69e  fcc8f0ed31a0    cmp 0xa031edf0,D0
+0x60a8f6a4  c907            bne 0x60a8f6ab
+0x60a8f6a6  dc10000000      jmp 0x60a8f6b6
+0x60a8f6ab  fca8ea2c3fa3    movbu (0xa33f2cea),D0
+0x60a8f6b1  dc0745f2ff      jmp 0x609b3bb8
+0x60a8f6b6  f1e0            mov D0,A0
+0x60a8f6b8  df0004          ret
+0x60a8f6bb  cff0            
+0x60a8f6bd  f8fee0          
+0x60a8f6c0  82              mov D0,D2
+0x60a8f6c1  aa00            cmp 0,D2
+0x60a8f6c3  c907            bne 0x60a8f6ca
+0x60a8f6c5  dc22000000      jmp 0x60a8f6e7
+0x60a8f6ca  aa01            cmp 1,D2
+0x60a8f6cc  c907            bne 0x60a8f6d3
+--- 0x60a8f4c1 ---
+0x60a8f4c1  ddfa0100000000  call 0x60a8f6bb
+0x60a8f4c8  a000            cmp 0,D0
+0x60a8f4ca  c807            beq 0x60a8f4d1
+0x60a8f4cc  dc4d010000      jmp 0x60a8f619
+0x60a8f4d1  fca408ed31a0    mov (0xa031ed08),D0
+0x60a8f4d7  fcc8e0ed31a0    cmp 0xa031ede0,D0
+0x60a8f4dd  c907            bne 0x60a8f4e4
+0x60a8f4df  dc10000000      jmp 0x60a8f4ef
+0x60a8f4e4  fcdde0ed31a0    mov 0xa031ede0,A1
+0x60a8f4ea  dc0b000000      jmp 0x60a8f4f5
+0x60a8f4ef  fcddf0ed31a0    mov 0xa031edf0,A1
+0x60a8f4f5  f1d4            mov A1,D0
+--- 0x60a8f540 ---
+0x60a8f540  fca43ced31a0    mov (0xa031ed3c),D0
+0x60a8f546  dc0b000000      jmp 0x60a8f551
+0x60a8f54b  fca42ced31a0    mov (0xa031ed2c),D0
+0x60a8f551  f1e0            mov D0,A0
+0x60a8f553  fcdd84a33ca3    mov 0xa33ca384,A1
+0x60a8f559  f060            movhu (A0),D0
+0x60a8f55b  f065            movhu (A1),D1
+0x60a8f55d  a4              cmp D1,D0
+0x60a8f55e  c807            beq 0x60a8f565
+0x60a8f560  dc8f000000      jmp 0x60a8f5ef
+0x60a8f565  2002            add 2,A0
+0x60a8f567  2102            add 2,A1
+0x60a8f569  f060            movhu (A0),D0
+0x60a8f56b  f065            movhu (A1),D1
+0x60a8f56d  a4              cmp D1,D0
+0x60a8f56e  c807            beq 0x60a8f575
+0x60a8f570  dc7f000000      jmp 0x60a8f5ef
+0x60a8f575  2002            add 2,A0
+0x60a8f577  2102            add 2,A1
+0x60a8f579  f060            movhu (A0),D0
+0x60a8f57b  f065            movhu (A1),D1
+0x60a8f57d  a4              cmp D1,D0
+0x60a8f57e  c807            beq 0x60a8f585
+0x60a8f580  dc6f000000      jmp 0x60a8f5ef
+0x60a8f585  2002            add 2,A0
+0x60a8f587  2102            add 2,A1
+0x60a8f589  f060            movhu (A0),D0
+0x60a8f58b  f065            movhu (A1),D1
+0x60a8f58d  a4              cmp D1,D0
+0x60a8f58e  c807            beq 0x60a8f595
+0x60a8f590  dc5f000000      jmp 0x60a8f5ef
+0x60a8f595  2002            add 2,A0
+0x60a8f597  2102            add 2,A1
+0x60a8f599  f060            movhu (A0),D0
+0x60a8f59b  f065            movhu (A1),D1
+0x60a8f59d  a4              cmp D1,D0
+0x60a8f59e  c807            beq 0x60a8f5a5
+0x60a8f5a0  dc4f000000      jmp 0x60a8f5ef
+0x60a8f5a5  2002            add 2,A0
+0x60a8f5a7  2102            add 2,A1
+--- 0x609029f1 ---
+0x609029f1  82              mov D0,D2
+0x609029f2  cdf1b80000      call 0x608fe2e3
+0x609029f7  93              mov A0,A3
+0x609029f8  dd890a0b000000  call 0x609b3481
+0x609029ff  fcac14a33ca3    fc.ac 0xa33ca314
+0x60902a05  92              mov A0,A2
+0x60902a06  1e              
+0x60902a07  f202            
+0x60902a09  bf00            
+0x60902a0b  c905            bne 0x60902a10
+0x60902a0d  dfb014          ret
+0x60902a10  b000            
+0x60902a12  c905            bne 0x60902a17
+0x60902a14  dfb014          ret
+0x60902a17  f063            movhu (A3),D0
+0x60902a19  fac80030        
+0x60902a1d  c905            bne 0x60902a22
+0x60902a1f  dfb014          ret
+0x60902a22  1e              
+0x60902a23  8501            mov 1,D1
+--- 0x609dc2e0 ---
+0x609dc2e0  18              
+0x609dc2e1  363fa3          
+0x609dc2e4  f8702e          
+0x609dc2e7  dfa024          ret
+0x609dc2ea  f1e2            mov D0,A2
+0x609dc2ec  fca4bc20a860    mov (0x60a820bc),D0
+0x609dc2f2  f070            movhu D0,(A0)
+0x609dc2f4  fca45c21a860    mov (0x60a8215c),D0
+0x609dc2fa  f1e4            mov D1,A0
+0x609dc2fc  f071            movhu D0,(A1)
+0x609dc2fe  fca45821a860    mov (0x60a82158),D0
+0x609dc304  f072            movhu D0,(A2)
+0x609dc306  fca4c821a860    mov (0x60a821c8),D0
+0x609dc30c  f070            movhu D0,(A0)
+0x609dc30e  de2004          ret
+0x609dc311  460c            
+0x609dc313  4704            
+0x609dc315  4308            
+0x609dc317  9a06            mov 6,A2
+0x609dc319  8f27            mov 39,D3
+0x609dc31b  f1e3            mov D0,A3
+0x609dc31d  dd4769f2ff0000  call 0x60902c64
+0x609dc324  f060            movhu (A0),D0
+0x609dc326  f064            movhu (A0),D1
+0x609dc328  f172            
+0x609dc32a  f06a            movhu (A2),D2
+0x609dc32c  4614            
+0x609dc32e  f2d0            
+0x609dc330  f26c            
+0x609dc332  f2e0            
+0x609dc334  14              
+0x609dc335  8502            mov 2,D1
+0x609dc337  f2d2            
+0x609dc339  f266            
+0x609dc33b  81              mov D0,D1
+0x609dc33c  f109            
+0x609dc33e  86              mov D1,D2
+0x609dc33f  5914            
+0x609dc341  2aff            
+0x609dc343  f89a10          
+0x609dc346  50              
+0x609dc347  f068            movhu (A0),D2
+0x609dc349  f2d1            
+0x609dc34b  f26d            
+0x609dc34d  15              
+0x609dc34e  f2d2            
+0x609dc350  8f02            mov 2,D3
+0x609dc352  f26e            
+0x609dc354  87              mov D1,D3
+0x609dc355  f10b            
+--- 0x60063380 ---
+0x60063380  87              mov D1,D3
+0x60063381  82              mov D0,D2
+0x60063382  b000            
+0x60063384  c912            bne 0x60063396
+0x60063386  1c              
+0x60063387  cd4cf18014      call 0x600624d3
+0x6006338c  b000            
+0x6006338e  c905            bne 0x60063393
+0x60063390  00              
+0x60063391  ca0e            bra 0x6006339f
+0x60063393  f82004          
+0x60063396  1e              
+0x60063397  1f              
+0x60063398  8d              mov D3,D1
+0x60063399  88              mov D2,D0
+0x6006339a  cd8606c00c      call 0x60063a20
+0x6006339f  dfc00c          ret
+0x600633a2  93              mov A0,A3
+0x600633a3  82              mov D0,D2
+0x600633a4  1e              
+0x600633a5  88              mov D2,D0
+0x600633a6  cd2df18014      call 0x600624d3
+0x600633ab  b000            
+0x600633ad  c906            bne 0x600633b3
+before 0x60902a36 : 0x60902a31  cd24142008      call 0x60903e55
+before 0x60a8f226 : 0x60a8f21f  ddd237e7ffb014  call 0x609029f1
+before 0x603cee25 : 0x603cee20  cd08000004      call 0x603cee28
+before 0x609dc1c7 : 0x609dc1c2  cd4f01f02c      call 0x609dc311
+before 0x6006339f : 0x6006339a  cd8606c00c      call 0x60063a20
+before 0x60a8f4c8 : 0x60a8f4c1  ddfa0100000000  call 0x60a8f6bb
+before 0x60a8f789 : 0x60a8f782  ddfe3b5dffc00c  call 0x60063380

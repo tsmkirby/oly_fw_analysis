@@ -58,3 +58,40 @@ through a half-press (`s1 down`).
 ## 3. Out of scope
 
 Changing the hook or the harness; any acceptance decision; hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261121-154625-review`: ACCEPT-WITH-CORRECTIONS)
+
+Your previous work is in `work\`. Sol's full review is `audit\previous-review.md`; read it completely. Do not start
+over: write new versioned files only (`work\result-v2.md`, `work\out\e9-store-trace-v2.md`, `work\out\readers-v2.md`,
+new scripts and new output folders), and keep v1 unchanged.
+
+**A faithful rerun comes first.** Your drivers called `gate.perform(op)`. The accepted executor calls
+`gate.perform(op, value)` (`exec_v3.mjs` lines 104–113), so every plant ran with value 0, including the size, kind
+and link plants.
+- Rerun the `disp-seed-a` session to e10 with the accepted value-passing convention.
+- Before going on, show the live `0x1dd1` values (1,1) and the half buffer `[14,2,2,0,1,0,1,0,0,0]` at the e8
+  after-state, which match T13d run 2.
+- Use at most four new observation processes.
+- Tag every getter entry and return with its operation phase (operation id, before/during/after) and the
+  instruction count, so that edge boundaries cannot be confused.
+
+Then do each of Sol's five required corrections exactly as worded in its item 8:
+1. **Fidelity.** State that the v1 session was not faithful and why. Limit the v1 dynamic conclusions to that setup.
+   Base the v2 conclusions on the faithful rerun, and say which v1 findings it confirms or changes.
+2. **Getter attribution.** Correct the getter evidence attribution and labels, using the phase-tagged records.
+   Label the converter provenance reconstruction `STATIC` or `INFERRED` wherever it is not observed.
+3. **Remove** the profile-restoration uncertainty and the cached-alias follow-up.
+4. **Make the fix description concrete**, as Sol states:
+   - the override of the converter's two output bytes (caller stack +5/+6 at `BACK_CONV`) before the builder
+     consumes them, and its guard (owner, profile, arm);
+   - the fallback when the mirror is unset;
+   - the release-order and other-zone risks;
+   - which sessions are hooked (`disp-seed-a`, `disp-seed-b`, `disp-k2`, `candidate`, `zcand`) and which are not
+     (`k2`, `k1e`, `zk1e`, `disp-k1`).
+
+   Description only; do not implement it.
+5. **Restrict the reader conclusions** to the observed consumers and the inferred reconcile or settings roles.
+   Amend the deviations and the completeness statements, including the process-03 watch expansion and the missing
+   ancillary command logs.
+
+Sol's optional items are welcome: per-edge reader samples, and the actual address beside every named snapshot.

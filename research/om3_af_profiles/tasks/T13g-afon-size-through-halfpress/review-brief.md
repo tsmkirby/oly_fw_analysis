@@ -13,3 +13,12 @@ Check:
 
 Rules: read-only; do not run anything. Give the verdict in the structure of `templates\review.md`: ACCEPT,
 ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
+
+6. Fidelity: the trace reports live `0x1dd1` = 0,0 and half-buffer size bytes 0, while the harness plan plants `0x1dd1[0]` = `0x1dd1[1]` = 1 (`plan_v2.mjs` line 208) and T13d run 2 recorded the half buffer `[14,2,2,0,1,0,1,0,0,0]`. Say whether Grok's session reproduced the harness `disp-seed-a` session faithfully, and whether any difference affects the store, coverage or fix conclusions.
+
+## Correction round
+
+Also read `brief.md` §4 and your previous review (`audit\previous-review.md`). Review the v2 files and the new
+processes. Confirm first that the rerun is faithful (values passed, the e8 after-state matches T13d run 2). Then, for
+each of your five required corrections, report DONE / NOT DONE / WRONG. Judge whether the store, coverage and fix
+conclusions now hold for the accepted session.
