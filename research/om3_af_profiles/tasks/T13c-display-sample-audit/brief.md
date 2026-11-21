@@ -69,3 +69,28 @@ and stored with the window.
 ## 3. Out of scope
 
 Running anything; editing OM-Emu or the harness; any display relation or acceptance decision; hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261121-073646-review`: ACCEPT-WITH-CORRECTIONS)
+
+Conclusion (a) is accepted in principle. Your previous work is in `work\`; Sol's full review is
+`audit\previous-review.md`. Read it completely. Do not start over; new versioned files only
+(`work\result-v2.md`, `work\out\call-chains-v2.md`; keep v1 unchanged). Still static only.
+
+Do each of Sol's five required corrections exactly as worded in its item 8:
+1. complete the residual-mutation assessment (`CH.COMPOSE`, lifetime `v.noted`, host table/blend caches, the
+   `zeroReg → note → noted.add → noteRecord` chain, note suppression persisting after `CMD_CLEAR`, and how accumulated
+   errors/notes can change later wrapper success or failure); narrow "harmless" to what the source supports;
+2. complete the call chains and repair citations (compositor helper leaves, table loading, `elapse_until`
+   semaphore creation and `in_interrupt → isr_call`, the session `kernel.deliver` wrapper, `idle_slice →
+   camapp.tick`, clock-fired event sources; fix the noted citation and ordering errors);
+3. correct the image-check condition (bus-backed `img` only);
+4. make getter separation explicit at instrumentation entry: classify by `MDR === 0xa2100007` before recording or
+   installing return hooks, preserve non-sentinel firmware entries during advancing reads, map `refresh`, subject
+   capture, link read-back and mode-entry calls separately (completed `h.finish` versus passthrough), state that
+   filtering only `onGetter` leaves return-hook installation active, and account for the session `readKey`/`cells`
+   paths;
+5. label derived conclusions `INFERRED`, state the conditions (unchanged inputs, successful composite) under which
+   the equality and safety claims hold, and regenerate the manifest hashes.
+
+Also include Sol's optional separation of firmware-state preservation, pixel determinism and diagnostic
+idempotence, and the warning that the sentinel identifies direct getter calls, not all harness-caused execution.

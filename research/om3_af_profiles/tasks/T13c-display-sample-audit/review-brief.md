@@ -13,3 +13,9 @@ Check:
 
 Rules: read-only; PowerShell; do not run OM-Emu, Node, Ghidra or Java. Verdict in the structure of
 `templates\review.md`: ACCEPT, ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
+
+## Correction round
+
+Also read `brief.md` §4 and your previous review (`audit\previous-review.md`). Review `work\result-v2.md` and
+`work\out\call-chains-v2.md`. For each of your five required corrections report DONE / NOT DONE / WRONG, and judge
+whether conclusion (a) and the getter discriminator stand.
