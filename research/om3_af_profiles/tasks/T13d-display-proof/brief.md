@@ -1,8 +1,18 @@
 # T13d: run the display stage of the AF-ON acceptance harness (Grok 4.7 High, run-only)
 
 Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
-Brief version: 2026-11-21 (run-only stage). Opus wrote the harness; Sol accepted it (`run-20261121-082734-review`,
-ACCEPT-CODE). **Coordinator authorization:** this brief authorizes exactly the six emulator processes in §2.
+Brief version: 2026-11-21 (run-only stage, second run). Opus wrote the harness, v9. Sol accepted it
+(`run-20261121-104458-review`, ACCEPT-CODE) against the owner's deadline reading
+(`ref	asksT13d-display-proofdecision-owner-deadline.md`). **Coordinator authorization:** this brief authorizes
+exactly the six emulator processes in §2.
+
+**Context.**
+- **First run.** It stopped at `seed-a-e1` on the deadline and is preserved in `work/superseded-3/`. Do not read
+  from or write to `work/superseded-*`.
+- **The deadline reading.** The deadline judges actual capture times. A late sample is kept and fails its edge, and
+  a `settle-late-return` row in the log marks a shot that returned later than predicted.
+- **The adapter comment.** The comment in `real_v7.mjs` that calls the frame-grid observation an "invariant" is
+  unsupported historical commentary. The `next_boundary()` prediction is an efficiency measure only.
 
 ## 0. Rules that override everything below
 
@@ -29,12 +39,12 @@ A run is valid only if its `exit.json` has `"ok": true`, `"valid": true` and `"m
 ## 2. Commands
 
 ```
-node26 work/harness/launch_v7.mjs identity t13d-identity --freeze-sha 8ddd458701677393a716914ed2578015af619f34394572b21592d5a7739c11ac
-node26 work/harness/launch_v7.mjs proof t13d-proof --freeze-sha 8ddd458701677393a716914ed2578015af619f34394572b21592d5a7739c11ac --identity t13d-identity
-node26 work/harness/launch_v7.mjs display-a t13d-display-a --freeze-sha 8ddd458701677393a716914ed2578015af619f34394572b21592d5a7739c11ac --identity t13d-identity
-node26 work/harness/launch_v7.mjs display-b t13d-display-b --freeze-sha 8ddd458701677393a716914ed2578015af619f34394572b21592d5a7739c11ac --identity t13d-identity
-node26 work/harness/launch_v7.mjs display-k2 t13d-display-k2 --freeze-sha 8ddd458701677393a716914ed2578015af619f34394572b21592d5a7739c11ac --identity t13d-identity
-node26 work/harness/launch_v7.mjs display-k1 t13d-display-k1 --freeze-sha 8ddd458701677393a716914ed2578015af619f34394572b21592d5a7739c11ac --identity t13d-identity
+node26 work/harness/launch_v9.mjs identity t13d2-identity --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b
+node26 work/harness/launch_v9.mjs proof t13d2-proof --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
+node26 work/harness/launch_v9.mjs display-a t13d2-display-a --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
+node26 work/harness/launch_v9.mjs display-b t13d2-display-b --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
+node26 work/harness/launch_v9.mjs display-k2 t13d2-display-k2 --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
+node26 work/harness/launch_v9.mjs display-k1 t13d2-display-k1 --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
 ```
 
 After each, read `work/out/<tag>.launch/exit.json` (`ok`, `valid`, `mode`, `problems`, `completion`). On a failure,
@@ -51,3 +61,5 @@ report from `exit.json` `problems`, `work/out/<tag>/complete.json` `error`, the 
 - `work/evidence-manifest.json`: every file under `work/out/<tag>/` and `work/out/<tag>.launch/` for each tag you
   started (path, sha256, bytes), and the commands. Overwrite the existing file; the implementation-stage files are
   kept as `work/result-impl.md` and `work/evidence-manifest-impl.json` (do not edit them).
+- In `work/result.md`, also report every `settle-late-return` row (op, predicted, actual, overNs) and, per display
+  session, the largest actual sample time relative to `t0` for each edge.
