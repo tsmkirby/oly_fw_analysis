@@ -75,3 +75,26 @@ while (ctx.l.lab_time() + 25e6 <= cap) {
 ## 3. Out of scope
 
 Running anything; editing OM-Emu or the harness; any display relation or acceptance decision; hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261121-094532-review`: ACCEPT-WITH-CORRECTIONS)
+
+Your previous work is in `work\`. Sol's full review is `audit\previous-review.md`; read it completely. Do not start
+over. Write new versioned files only (`work\result-v2.md`, `work\out\time-chain-v2.md`) and keep v1 unchanged.
+Still static only. Do each of Sol's three required corrections exactly as worded in its item 8:
+
+1. **Correct the conclusion and maxima.** Use conclusion (c) unless you prove an aggregate bound, or prove an
+   arbitrarily late successful return. For every step, separate three cases: possible advancement, an unknown
+   maximum, and mathematical unboundedness. Account for finite register values, hook budgets and nested budgets.
+2. **Complete the timing chain, or establish that a branch does not apply.**
+   - Include the omitted tick/pump, TAKE, MDET and subject paths.
+   - Place nested shoe waits under their actual caller, and justify whether a lens run is reachable.
+   - State the model and session conditions explicitly. The sessions are the E147 harness display sessions: menu
+     screens, no live view started by the harness. Say which conditions you could and could not settle from source.
+3. **Repair conditional claims and evidence labels.**
+   - Qualify IRQ presentation, primary versus alias vsync behaviour, and sleep-hook gating.
+   - Where you inspected only hook arming, label callee reachability and timing consequences `INFERRED`.
+   - Remove unsupported universal ε claims and the out-of-scope remedies.
+   - Refresh the affected output hashes in `work\evidence-manifest.json`.
+
+Sol's optional items are welcome: list your assumptions about installed observers and research callbacks; and if
+you derive a conditional bound, give each check the harness can read before the shot, with its source citation.

@@ -14,3 +14,9 @@ Check:
 
 Rules: read-only; PowerShell; do not run OM-Emu, Node, Ghidra or Java. Give the verdict in the structure of
 `templates\review.md`: ACCEPT, ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
+
+## Correction round
+
+Also read `brief.md` §4 and your previous review (`audit\previous-review.md`). Review `work\result-v2.md` and
+`work\out\time-chain-v2.md`. For each of your three required corrections report DONE / NOT DONE / WRONG. Then judge
+whether the conclusion letter stands and whether any bound stated would close T13d required correction 1.
