@@ -91,3 +91,22 @@ Check:
 5. **The core sessions.** Assess the risk for `candidate` and `zcand`.
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 7: v11 (v10 withdrawn)
+
+Your v10 review is `audit/previous-review.md` (`run-20261121-170144-review`). The owner decision that followed it
+is `audit/t13f-decision-size-2.md` ("Behave like stock"). Under review: the top section of `work/result.md` (v11),
+`relations_v4`, `fake_v5`, `exec_v5`, `exitcheck_v11`, `run_v11`, `launch_v11`, `make_freeze_v11` and
+`test_v11`, plus the regenerated freeze, outputs, scratch and manifest. The external freeze digest is `80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49`. v10
+is in `work/superseded-6/`.
+
+Check:
+1. **Your two v10 corrections:** DONE / NOT DONE / WRONG.
+2. **The hook.** v11 runs the unchanged `afon_hooks_v7` and `real_v7`, and real mode cannot load a v10 module or a
+   fake.
+3. **The relations.** The takeover/held rule matches the stock two-step behaviour (writer, then reconcile) and the T9d
+   seed-a records. It cannot relax any core relation.
+4. **The fake.** `fake_v5`'s toy reconcile and drawn-frame rule are consistent with the relations and with the run-2
+   observations.
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
