@@ -8,7 +8,7 @@ Last updated: 2026-11-17 (Phase 1 preparation).
 
 ## 1. Continuation point
 
-- **Now:** T13f Grok read-only diagnosis: T13d run 2 passed the core sessions and display edges e0 to e8 (the real-time deadline is met), then stopped at `seed-a-e9` (half-press while AF-ON is held): target bytes 4 and 6 read 1 instead of the seeded 3, with the frame unchanged. Open owner item: optional stock-camera frame comparison (AF-ON vs half-press drawn frame).
+- **Now:** T13g Grok emulator trace: what resets the AF-ON size bytes (target bytes 4 and 6) on a half-press while AF-ON is held, and which firmware reads them. Owner decision: the profile size must hold while AF-ON owns the target. Open owner item: optional stock-camera frame comparison (AF-ON vs half-press drawn frame).
 - **Previous step:** escalation resolved by the owner: Opus writes the harness, Grok only runs it, Sol reviews both.
 - **Previous step:** T8d and T9d round 1 (both REJECT).
   - **T8d.** After the same edit, the stock half-press writer records size bytes 3/3 for the zone T6 calls
@@ -283,7 +283,8 @@ The autonomous programme ends at either of these:
 | T13c | Static audit (OM-Emu source): passive display sample and harness-getter separation | **Accepted with corrections** | [decision](tasks/T13c-display-sample-audit/decision.md) |
 | T13d | Display stage of the harness: passive device-direct display sample and entry-time getter separation (on T13c), six-process run | **Closed partial**: run 2 passed the core sessions and display edges e0 to e8, then stopped at `seed-a-e9` on the target bytes | [decision-run1](tasks/T13d-display-proof/decision-run1.md), [owner deadline](tasks/T13d-display-proof/decision-owner-deadline.md), [decision-run2](tasks/T13d-display-proof/decision-run2.md) |
 | T13e | Static audit (OM-Emu source): upper bound on the screenshot return time of `frame('boundary')` | **Closed partial**: conclusion (c), undecidable statically | [decision](tasks/T13e-screenshot-time-audit/decision.md) |
-| T13f | Read-only diagnosis: `seed-a-e9` target bytes 4 and 6 (harness, reference or candidate behaviour) | Approved; Grok | [brief](tasks/T13f-seed-a-e9-target-diagnosis/brief.md) |
+| T13f | Read-only diagnosis: `seed-a-e9` target bytes 4 and 6 | **Accepted with corrections**: `WRITER_A` is the writer product, not the T9d record; owner decided that the profile size must hold | [decision](tasks/T13f-seed-a-e9-target-diagnosis/decision.md) |
+| T13g | Emulator trace: the store resetting the AF-ON size bytes on a half-press, its readers, and fix options | Approved; Grok | [brief](tasks/T13g-afon-size-through-halfpress/brief.md) |
 | T14 | Owner request: does stock AF-ON ("Always tracks") write the same target record as stock half-press, byte for byte? Static trace (bare stock does not reach the writer in OM-Emu) | **Accepted with corrections: undecided (c)** (writer formula and 1×1 centre shadow replacement confirmed; reachability from each button, shadow selection and publication timing unresolved; deciding evidence = paired stock publication records) | [decision](tasks/T14-stock-afon-vs-halfpress/decision.md) |
 | â€” | Q7 option (b): new registered settings key (owner wants it researched later) | **Planned**, not started | owner, 19 Nov |
 | â€” | Beyond T3: persistence, display, hook point (Q4), acceptance matrix | Planned by Opus as results arrive | Â§2 |
@@ -508,6 +509,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-11-21 | T13d run 1 (v7) stopped at seed-a-e1 on the strict deadline (617.26 ms vs 599.61 ms); the core sessions repeated T13b. The v8 and v9 corrections were both ACCEPT-CODE-WITH-CHANGES (prediction not a proven bound). Correction round spent; T13e static audit opened. | Grok / Opus / Sol | T13d decision-run1.md; T13e brief.md |
 | 2026-11-21 | T13e closed partial: conclusion (c), no static bound on the screenshot return time (two Sol reviews). Owner decision: the display deadline judges actual capture times; a late sample is kept and fails the edge. T13d v9 back to code review. | Owner / Grok / Sol / Opus | T13e decision.md; T13d decision-owner-deadline.md |
 | 2026-11-21 | T13d v9 ACCEPT-CODE under the owner deadline reading. Run 2: core sessions and disp-seed-a e0 to e8 passed, with all samples within the deadline; it stopped at seed-a-e9 on the target (bytes 4 and 6 = 1, want 3). T13d closed partial; T13f diagnosis opened. | Grok / Sol / Opus | T13d decision-code-v9.md, decision-run2.md; T13f brief.md |
+| 2026-11-21 | T13f accepted with corrections: the e9 target equals T9d SMALL; the relation literal WRITER_A is the writer product, mislabelled as the T9d record. Owner decision: the AF-ON profile size (bytes 4 and 6) must hold through a half-press while AF-ON owns the target. T13g trace opened. | Owner / Grok / Sol / Opus | T13f decision.md; T13g brief.md |
 
 ## 12. Session resumption checklist (Opus)
 
