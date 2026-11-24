@@ -1,0 +1,48 @@
+command: node26 work/scripts/orphan-sites.mjs
+exit: 0
+
+
+--- stdout ---
+{
+  "sites": 339,
+  "records": 63967,
+  "roll": {
+    "getter": {
+      "sites": 60,
+      "n": 40305,
+      "nulls": 0
+    },
+    "memcpy": {
+      "sites": 68,
+      "n": 8945,
+      "nulls": 8945
+    },
+    "other": {
+      "sites": 29,
+      "n": 3532,
+      "nulls": 339
+    },
+    "memset": {
+      "sites": 161,
+      "n": 8835,
+      "nulls": 8835
+    },
+    "core-id": {
+      "sites": 1,
+      "n": 618,
+      "nulls": 0
+    },
+    "free": {
+      "sites": 10,
+      "n": 871,
+      "nulls": 871
+    },
+    "malloc": {
+      "sites": 10,
+      "n": 861,
+      "nulls": 861
+    }
+  }
+}
+
+--- stderr ---

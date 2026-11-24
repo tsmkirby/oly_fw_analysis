@@ -1,0 +1,156 @@
+command: node26 work/scripts/analyze-refresh.mjs
+exit: 0
+
+
+--- stdout ---
+{
+  "kinds": {
+    "window": 33,
+    "outside": 1754,
+    "orphan": 63967,
+    "sample": 220,
+    "end": 1
+  },
+  "endRow": {
+    "kind": "end",
+    "windows": 33,
+    "outside": 1754,
+    "orphans": 63967,
+    "samples": 220,
+    "calls": 779
+  },
+  "refused": 0,
+  "problemsTotal": 84904,
+  "windowSpans": {
+    "n": 33,
+    "allClosed": true,
+    "allStamped": true,
+    "equalSpan": 33,
+    "phases": [
+      "seed",
+      "edges"
+    ]
+  },
+  "orphanN": 63967,
+  "orphanBacks": 339,
+  "orphanTriples": 977,
+  "reachBacks": 341,
+  "reachYes": 52,
+  "reachNo": 289,
+  "orphanReach": "339/52",
+  "causes": {
+    "aOneshot": 0,
+    "aOtherTemporary": 0,
+    "trailing": 20937,
+    "knownHookNulls": 0,
+    "byClass": {
+      "window": {
+        "n": 779,
+        "nulls": 534
+      },
+      "outside": {
+        "n": 1754,
+        "nulls": 552
+      },
+      "orphan": {
+        "n": 63967,
+        "nulls": 19851
+      }
+    }
+  },
+  "substAll": {
+    "n": 40,
+    "retPresent": 40,
+    "retNull": 0,
+    "inWindow": 0,
+    "inWindowRet": 6,
+    "outside": 0,
+    "orphan": 34,
+    "window": null
+  },
+  "displayOrphans": {
+    "n": 114,
+    "nulls": 0,
+    "byKey": {
+      "0x1dd1": {
+        "n": 38,
+        "nulls": 0,
+        "indexes": {
+          "0": 19,
+          "1": 19
+        }
+      },
+      "0x1e01": {
+        "n": 31,
+        "nulls": 0,
+        "indexes": {
+          "0": 31
+        }
+      },
+      "0x1e71": {
+        "n": 45,
+        "nulls": 0,
+        "indexes": {
+          "0": 45
+        }
+      }
+    }
+  },
+  "shared": {
+    "records": 39518,
+    "nulls": 4014,
+    "backs": 10
+  },
+  "place": {
+    "beforeFirst": 0,
+    "afterLast": 108,
+    "coincident": 49259,
+    "strictlyInside": 0,
+    "between": 14600,
+    "onEdgeEqualOnly": 0
+  },
+  "outsideByCat": {
+    "seed": {
+      "n": 1726,
+      "nulls": 546,
+      "tMin": 4356216020,
+      "tMax": 4673189600,
+      "inOutsideSet": true
+    },
+    "assert": {
+      "n": 28,
+      "nulls": 6,
+      "tMin": 5314000000,
+      "tMax": 12063678860,
+      "inOutsideSet": true
+    }
+  },
+  "nullSites": 257,
+  "rangeMiss": [],
+  "refreshRets": [],
+  "edgePlaceKeys": [
+    "before-seed-a-e0-settle",
+    "settle:seed-a-e0",
+    "settle:seed-a-e1",
+    "gap:seed-a-e1..seed-a-e2",
+    "settle:seed-a-e2",
+    "gap:seed-a-e2..seed-a-e3",
+    "settle:seed-a-e3",
+    "gap:seed-a-e3..seed-a-e4",
+    "settle:seed-a-e4",
+    "settle:seed-a-e5",
+    "settle:seed-a-e6",
+    "gap:seed-a-e6..seed-a-e7",
+    "settle:seed-a-e7",
+    "settle:seed-a-e8",
+    "gap:seed-a-e8..seed-a-e9",
+    "settle:seed-a-e9",
+    "gap:seed-a-e9..seed-a-e10",
+    "settle:seed-a-e10",
+    "gap:seed-a-e10..seed-a-e11",
+    "settle:seed-a-e11",
+    "after-seed-a-e11-settle"
+  ]
+}
+
+--- stderr ---

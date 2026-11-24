@@ -1,0 +1,108 @@
+command: node26 work/scripts/summarize-calls.mjs
+exit: 0
+
+
+--- stdout ---
+bytes 0x50002900 flash0x50000000 off 0x2900 9861ca69b502c930fcdd180c109871a000c90afcdcc55f0260ca2efcdc080c10
+bytes 0x50002909 flash0x50000000 off 0x2909 dd180c109871a000c90afcdcc55f0260ca2efcdc080c109870f8e41060db70f8
+bytes 0x50002a15 flash0x50000000 off 0x2a15 6301f020cd3100f024cd32010000df0004cf808200891da1c01afac9b500c214
+bytes 0x50000000 flash0x50000000 off 0x0 fafcfff0cbcbf8fefcfcff8c000000f8fe04f8fefcfcff75000000f8fe04fcde
+bytes 0x50000082 flash0x50000000 off 0x82 fcdcc5100260f0f4387080f8e403037080f0fcfcdc9c00e09870fcdc80c68a62
+bytes 0x60023929 imagebase off 0x2909 dd180c109871a000c90afcdcc55f0260ca2efcdc080c109870f8e41060db70f8
+bytes 0x60419315 imagebase off 0x3f82f5 1ccd0800e014df0004820042041e2d7017a6c014a6c111eaf1eafcd238201fa3
+TARGET COUNT 20
+0x50002909 CALL d32 sites 68 calls 9582
+0x50002a15 CALL d32 sites 162 calls 9238
+0x60419315 CALL d16 sites 2 calls 1646
+0x60024018 CALL d32 sites 10 calls 889
+0x60023fe6 CALL d32 sites 10 calls 879
+0x50002900 CALL d32 sites 1 calls 641
+0x6007f883 CALL d32 sites 4 calls 480
+0x6004cd97 CALL d32 sites 1 calls 463
+0x6003193e CALL d32 sites 4 calls 388
+0x6129278a CALL d16 sites 5 calls 270
+0x6004cefd CALL d32 sites 1 calls 102
+0x6004cdf8 CALL d32 sites 1 calls 102
+0x6004f3bd CALL d32 sites 5 calls 99
+0x6004d087 CALL d32 sites 1 calls 94
+indirect-or-none none sites 8 calls 91
+0x60068a54 CALL d32 sites 1 calls 78
+0x60419696 CALL d16 sites 1 calls 34
+0x6004d171 CALL d32 sites 2 calls 33
+0x6041a1f9 CALL d16 sites 1 calls 6
+0x60023deb CALL d16 sites 1 calls 1
+--- none form rows ---
+0x60a8f423,12,0,12,0,0,0,null,false,none,,0,0,0,0,12,0
+0x60a8f44a,12,0,12,0,0,0,null,false,none,,0,0,0,0,12,0
+0x60a8f491,12,0,12,0,0,0,null,false,none,,0,0,0,0,12,0
+0x60a8f71c,12,0,0,0,0,0,null,false,none,,0,0,0,0,12,0
+0x60a8f757,12,0,0,0,0,0,null,false,none,,0,0,0,0,12,0
+0x60a8f76e,12,0,0,0,0,0,null,false,none,,0,0,0,0,12,0
+0x60a8f789,12,0,0,0,0,0,null,false,none,,0,0,0,0,12,0
+0x60a8f15f,7,0,7,0,0,0,null,false,none,,0,0,0,0,7,0
+--- seed windows ---
+r0 t 4432000000 n 55 nulls 46 subst 0 retPresentSubst 0
+window nulls 534 of 779
+--- r0 null groups ---
+r0 55 nulls 46 subst 0
+  12 0x610f3b48 key 0x8 index 265
+  12 0x610f3b99 key 0x8 index 1
+  3 0x610f3a78 key 0x8 index 16948
+  3 0x610f3a78 key 0x8 index 16052
+  3 0x610f3a78 key 0x8 index 62388
+  3 0x610f3a78 key 0x8 index 29400
+  1 0x60411ca6 key 0x0 index 6
+  1 0x601f22bc key 0x0 index 4
+  1 0x601f22ca key 0x0 index 4
+  1 0x601f22d8 key 0x0 index 4
+  1 0x610cd723 key 0x38 index 1076
+  1 0x610cd723 key 0x148 index 980
+  1 0x610f3a78 key 0x8 index 16940
+  1 0x610f3a78 key 0x8 index 16044
+  1 0x610f3a78 key 0x8 index 62380
+  1 0x610f3a78 key 0x8 index 29392
+r0 subst []
+--- nulls per window ---
+r0 seed n 55 nulls 46 subst 0 t 4432000000
+r1 edges n 11 nulls 4 subst 0 t 4689872420
+r2 edges n 11 nulls 4 subst 0 t 4738000000
+r3 edges n 11 nulls 4 subst 0 t 5056000000
+r4 edges n 11 nulls 4 subst 0 t 5398000000
+r5 edges n 11 nulls 4 subst 0 t 5694000000
+r6 edges n 11 nulls 4 subst 0 t 5840987000
+r7 edges n 155 nulls 146 subst 2 t 5974449560
+r8 edges n 55 nulls 46 subst 0 t 6591713900
+r9 edges n 11 nulls 4 subst 0 t 7208978240
+r10 edges n 11 nulls 4 subst 0 t 7298000000
+r11 edges n 11 nulls 4 subst 0 t 7518000000
+r12 edges n 11 nulls 4 subst 0 t 7736000000
+r13 edges n 59 nulls 50 subst 2 t 7952000000
+r14 edges n 11 nulls 4 subst 0 t 8168000000
+r15 edges n 11 nulls 4 subst 0 t 8374000000
+r16 edges n 55 nulls 46 subst 0 t 8602000000
+r17 edges n 11 nulls 4 subst 0 t 8820000000
+r18 edges n 11 nulls 4 subst 0 t 9036000000
+r19 edges n 11 nulls 4 subst 0 t 9254000000
+r20 edges n 11 nulls 4 subst 0 t 9458000000
+r21 edges n 59 nulls 50 subst 2 t 9686000000
+r22 edges n 11 nulls 4 subst 0 t 9904000000
+r23 edges n 11 nulls 4 subst 0 t 10120000000
+r24 edges n 11 nulls 4 subst 0 t 10228568660
+r25 edges n 11 nulls 4 subst 0 t 10354000000
+r26 edges n 11 nulls 4 subst 0 t 10560000000
+r27 edges n 11 nulls 4 subst 0 t 10788000000
+r28 edges n 11 nulls 4 subst 0 t 11004000000
+r29 edges n 11 nulls 4 subst 0 t 11222000000
+r30 edges n 11 nulls 4 subst 0 t 11438000000
+r31 edges n 55 nulls 46 subst 0 t 11644000000
+r32 edges n 11 nulls 4 subst 0 t 11872000000
+--- nulls by target ---
+0x50002909 { sites: 68, nulls: 9582, filled: 0 }
+0x50002a15 { sites: 162, nulls: 9238, filled: 0 }
+0x60024018 { sites: 10, nulls: 889, filled: 0 }
+0x60023fe6 { sites: 10, nulls: 879, filled: 0 }
+0x6129278a { sites: 5, nulls: 270, filled: 0 }
+0x60068a54 { sites: 1, nulls: 78, filled: 0 }
+0x60023deb { sites: 1, nulls: 1, filled: 0 }
+
+--- stderr ---

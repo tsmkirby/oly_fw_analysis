@@ -1,0 +1,51 @@
+command: node26 work/scripts/decode-patched.mjs
+exit: 0
+
+
+--- stdout ---
+patched bytes 3262
+{
+  "reaches direct CALL d32": {
+    "sites": 60,
+    "n": 41475,
+    "nulls": 0,
+    "orphanN": 40305
+  },
+  "no other CALL d32": {
+    "sites": 273,
+    "n": 23419,
+    "nulls": 20705,
+    "orphanN": 22165
+  },
+  "no other CALL d16": {
+    "sites": 8,
+    "n": 1606,
+    "nulls": 232,
+    "orphanN": 1497
+  }
+}
+nulls on reaching sites 0 nulls on others 20937
+misses 281
+0x608bd1fd n 2023 nulls 2023 CALL d32 other target 0x50002909 bytes dd135774eff01c stop unmapped at 0x50002909  inner 
+0x610cd723 n 1779 nulls 1779 CALL d32 other target 0x50002909 bytes dded51f3eef01c stop unmapped at 0x50002909  inner 
+0x6041aee8 n 1334 nulls 0 CALL d16 other target 0x60419315 bytes cd32e40004 stop insn at 0x60419315 1ccd0800e014df00 inner 
+0x603f1819 n 1233 nulls 1233 CALL d32 other target 0x50002a15 bytes dd0312c1efa008 stop unmapped at 0x50002a15  inner 
+0x610c238a n 816 nulls 816 CALL d32 other target 0x50002909 bytes dd8605f4eef01c stop unmapped at 0x50002909  inner 
+0x6082b3ce n 665 nulls 665 CALL d32 other target 0x50002909 bytes dd42757deff01c stop unmapped at 0x50002909  inner 
+0x600239c5 n 641 nulls 0 CALL d32 other target 0x50002900 bytes dd42effdef0000 stop unmapped at 0x50002900  inner 
+0x610f3a78 n 564 nulls 564 CALL d32 other target 0x50002909 bytes dd98eef0eef01c stop unmapped at 0x50002909  inner 
+0x61045d82 n 551 nulls 551 CALL d32 other target 0x50002a15 bytes dd9accfbeea008 stop unmapped at 0x50002a15  inner 
+0x6020d2a1 n 463 nulls 0 CALL d32 other target 0x6004cd97 bytes ddfdfae3ffe01c stop insn at 0x6004cd97 86839a00cdc212c0 inner 
+0x60411ca6 n 424 nulls 424 CALL d32 other target 0x50002a15 bytes dd760dbfefa008 stop unmapped at 0x50002a15  inner 
+0x601f22bc n 424 nulls 424 CALL d32 other target 0x50002a15 bytes dd6007e1efa008 stop unmapped at 0x50002a15  inner 
+--- known builder site ---
+{
+  "form": "CALL d32",
+  "target": "0x60063380",
+  "callAt": "0x60a8f715",
+  "bytes": "dd6b3c5dffc00c",
+  "reaches": true,
+  "via": "direct"
+}
+
+--- stderr ---

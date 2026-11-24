@@ -1,0 +1,211 @@
+﻿{
+    "task":  "T13h-refresh-record-diagnosis",
+    "batch":  [
+                  "T13h-refresh-record-diagnosis"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "5e86eea98a3c307d38b79ae95d24d796da72768c5c4979b78d0dc585bb4fd15a",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T13h-refresh-record-diagnosis\\launch-20261124-164213.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T13h-refresh-record-diagnosis\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-11-24T16:50:59.3663986-05:00",
+    "ended":  "2026-11-24T17:28:56.8982360-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 16.1 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  9302,
+                          "sha256":  "2b522c07d1c2509ee696ab60568fcd323a179e89acf48ae5d30cc881afc693dd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  12797,
+                          "sha256":  "4a3a6e4634a5a4eb13e066c8aff208a8a98b9d59c741b9c3a8bac277560a70bb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\analysis.json",
+                          "bytes":  617892,
+                          "sha256":  "e26d7fb2090a88f5a0b71020d2eaed64a3047ff7207cbe41cd413eabe820eff6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\breakdown.json",
+                          "bytes":  48351,
+                          "sha256":  "b7753fd4e32f06e10f8218b0ae298af289c602a14d83681e2e0c96ee70be1a27",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\nulls.md",
+                          "bytes":  7962,
+                          "sha256":  "f9c63a5dbed52f2d6526225828ea89647560ddb41e8a11280f5341ed5111832a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\options.md",
+                          "bytes":  6320,
+                          "sha256":  "dd3310919ada282be3d1939365539b6cdc5bb06de6a725b7f0d5a76d40b11cc2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\orphan-by-site.csv",
+                          "bytes":  22564,
+                          "sha256":  "82fd2bf9088383e7cbdc6b4b5016fadb25fd1b778f2b4b00602d5101533ba3c9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\orphan-triples.csv",
+                          "bytes":  46544,
+                          "sha256":  "28e18fc820f9d5f7c5f57616fbfa98b11b2c5667460e08248ae606a8b82e6971",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\orphans.md",
+                          "bytes":  10029,
+                          "sha256":  "ec8f08a27a5da32e4ecc38d4cc443e92e33e544e280f5341692133796a12c8bb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\sites.csv",
+                          "bytes":  24016,
+                          "sha256":  "5bc569c511c814587db902d0d6b5c8eb9e2a220d8f55eee45b479321f7355c64",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\tables.json",
+                          "bytes":  5464,
+                          "sha256":  "0cb31069090f376e03f777ececc81515a66b5a0ff4e9bf52bc80454b34c43811",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\analyze-refresh.txt",
+                          "bytes":  2826,
+                          "sha256":  "b14464b556e4ad8dcd2d941246c5018711fd21735456a6d2e38abd0426637a8f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\breakdown.txt",
+                          "bytes":  10306,
+                          "sha256":  "78d10b61c2d1d684b4e15bed0d4c6cc811f1d78a58501c69d96e6fc0e2bb1eec",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\decode-patched.txt",
+                          "bytes":  2076,
+                          "sha256":  "e1cbca403f3d1bb4441483d4631ecfe9295286d906575c5f0e9f07173c6f7df4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\decode-targets.txt",
+                          "bytes":  1233,
+                          "sha256":  "9b061351ed90ca825b3558c51a1acc33a7c3bdbec1837663296a99b2ca5dd355",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\index.json",
+                          "bytes":  1007,
+                          "sha256":  "cf56ae6656fef1b961fb437074fddb732bee709e774de77e293fb4dcffaf8fc0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\node26-version.txt",
+                          "bytes":  61,
+                          "sha256":  "8f713cd8f7d0c0d4fa5c415f6c1ad87434019b4ad38957a054234f5447ad4401",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\orphan-sites.txt",
+                          "bytes":  682,
+                          "sha256":  "753d1acd89f1aa81481b6c9a6806fbb6f4e172f46f716721fa306417f2b1a987",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\report-tables.txt",
+                          "bytes":  5575,
+                          "sha256":  "064c36ddd319df314f0a6bc51cb1a0196bc9f85226a769c2ef921118197cd726",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\save-cmd.txt",
+                          "bytes":  1143,
+                          "sha256":  "a8647fae27b50cbce755ce35c1d884e5a57dd936d961df31bab94c538403c5ef",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\summarize-calls.txt",
+                          "bytes":  4611,
+                          "sha256":  "6512c8d508455055ce9e479b824125a21a300cbba62c93ba10b6f9e2fafe3207",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\analyze-refresh.mjs",
+                          "bytes":  25044,
+                          "sha256":  "ef98b0b5e964555ea047e849323806d44aa3a73c77a5819caa123d780f361677",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\breakdown.mjs",
+                          "bytes":  8059,
+                          "sha256":  "1736d66b934f05350afc822eb24f29091f79220a75d805a5cb1d5cd521e2340d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\decode-patched.mjs",
+                          "bytes":  5602,
+                          "sha256":  "1bccb4c997379ea426837b89642ad885736fa7e95af579416d6fc0f529ece4f3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\decode-targets.mjs",
+                          "bytes":  3507,
+                          "sha256":  "4fa721fcf5145a6fe82c7033d42cdc170b45a5b0ae56411dc30015f97cbd8c37",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\orphan-sites.mjs",
+                          "bytes":  2933,
+                          "sha256":  "4ce01f4f5ad1ea0df7e709c2a21a1e7d697c70150363bd2a5e00e2070af32d4d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\report-tables.mjs",
+                          "bytes":  5190,
+                          "sha256":  "dd6af0493c10150f689cd144b3c63acc85d0677d2cdbc0d538b62d4624370149",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\save-cmd.mjs",
+                          "bytes":  1733,
+                          "sha256":  "618230be98c6b929bd9f3c2e92b7b24ba0215ae6582158f601d240a1952361b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\summarize-calls.mjs",
+                          "bytes":  2690,
+                          "sha256":  "21d289a07a83274fa45bc8f0f72bf76117f24f8eec82f7d22b32d5b124bb9f5c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\write-manifest.mjs",
+                          "bytes":  3718,
+                          "sha256":  "de51645df69e68ea1b33feabce9c7ef523e8c43d8864cfddb00ca486ea762fcc",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  404789,
+                  "outputTokens":  161335,
+                  "cacheReadTokens":  13798016,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  104343
+              },
+    "ok":  true
+}

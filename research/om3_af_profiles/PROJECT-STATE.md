@@ -8,7 +8,7 @@ Last updated: 2026-11-17 (Phase 1 preparation).
 
 ## 1. Continuation point
 
-- **Now:** T13h Grok diagnosis of the display refresh record. T13d run 3 passed the core sessions and all twelve seed-a edges, then failed the session-end recorder check (63,967 orphan firmware getter calls and about 20,900 null returns). Open owner item: optional stock-camera frame comparison (AF-ON vs half-press drawn frame).
+- **Now:** **Owner decision pending:** whether firmware getter calls during the display edges, outside the refresh function, may be recorded under a declared category without failing (T13h option A). The null returns are a harness defect (shared-finish wrapper) and will be fixed regardless. Open owner item: optional stock-camera frame comparison (AF-ON vs half-press drawn frame).
 - **Previous step:** escalation resolved by the owner: Opus writes the harness, Grok only runs it, Sol reviews both.
 - **Previous step:** T8d and T9d round 1 (both REJECT).
   - **T8d.** After the same edit, the stock half-press writer records size bytes 3/3 for the zone T6 calls
@@ -285,7 +285,7 @@ The autonomous programme ends at either of these:
 | T13e | Static audit (OM-Emu source): upper bound on the screenshot return time of `frame('boundary')` | **Closed partial**: conclusion (c), undecidable statically | [decision](tasks/T13e-screenshot-time-audit/decision.md) |
 | T13f | Read-only diagnosis: `seed-a-e9` target bytes 4 and 6 | **Accepted with corrections**: `WRITER_A` is the writer product, not the T9d record; owner decision "Behave like stock" (second correction) | [decision](tasks/T13f-seed-a-e9-target-diagnosis/decision.md), [size decisions](tasks/T13f-seed-a-e9-target-diagnosis/decision-size-2.md) |
 | T13g | Emulator trace: the store resetting the AF-ON size bytes on a half-press, its readers, and fix options | **Accepted with corrections**: the e9 bytes are the stock converter's fixed 1×1 for the Small zone | [decision](tasks/T13g-afon-size-through-halfpress/decision.md) |
-| T13h | Diagnosis of the display refresh record: orphan getter calls, null returns, recorder rule options | Approved; Grok | [brief](tasks/T13h-refresh-record-diagnosis/brief.md) |
+| T13h | Diagnosis of the display refresh record: orphan getter calls, null returns, recorder rule options | **Accepted with corrections**: every null comes from the hook wrapping the shared HLE `finish` (harness defect); 40,305 real firmware getter calls during the edges lie outside the refresh function (owner decision) | [decision](tasks/T13h-refresh-record-diagnosis/decision.md) |
 | T14 | Owner request: does stock AF-ON ("Always tracks") write the same target record as stock half-press, byte for byte? Static trace (bare stock does not reach the writer in OM-Emu) | **Accepted with corrections: undecided (c)** (writer formula and 1×1 centre shadow replacement confirmed; reachability from each button, shadow selection and publication timing unresolved; deciding evidence = paired stock publication records) | [decision](tasks/T14-stock-afon-vs-halfpress/decision.md) |
 | â€” | Q7 option (b): new registered settings key (owner wants it researched later) | **Planned**, not started | owner, 19 Nov |
 | â€” | Beyond T3: persistence, display, hook point (Q4), acceptance matrix | Planned by Opus as results arrive | Â§2 |
@@ -516,6 +516,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-11-21 | T13d v11 Sol review run 20261121-172318 incomplete (Codex usage limit, reset 2026-11-24 15:45). No Grok run without review. | Opus | T13d run-20261121-172318-review/NOTE-INCOMPLETE.txt |
 | 2026-11-24 | T13d v11 ACCEPT-CODE (`run-20261124-160916-review`, no required corrections; all 1,018 manifest entries and the 508-file freeze verified). Run-only brief for run 3 (`t13d3-*`) authorized. | Sol / Opus | T13d decision-code-v11.md |
 | 2026-11-24 | T13d run 3 (`run-20261124-161518`) CLOSED-PARTIAL: core sessions and seed-a e0 to e11 passed; `disp-seed-a-refresh` failed the refresh_v4 rules (63,967 orphans, about 20,900 null returns; first real completion of a display session). T13h diagnosis opened. | Grok / Opus | T13d decision-run3.md; T13h brief.md |
+| 2026-11-24 | T13h accepted with corrections: orphans = 40,305 firmware getter calls + 34 substitutions + 23,628 stub finishes logged by the shared-finish wrapper (the source of all 20,937 nulls). Windows clean. Option A (category for edge-phase getters) sent to the owner. | Grok / Sol / Opus | T13h decision.md |
 
 ## 12. Session resumption checklist (Opus)
 

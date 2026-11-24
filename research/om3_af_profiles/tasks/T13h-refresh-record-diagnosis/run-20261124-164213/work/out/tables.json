@@ -1,0 +1,272 @@
+{
+  "patched": 3262,
+  "at": {
+    "0x6041a1fb": "dd8591c4ffc00cdf",
+    "0x6041935b": "cd9e0e0004dfe014",
+    "0x60a8f715": "dd6b3c5dffc00c3c"
+  },
+  "decoded": {
+    "0x6041a202": {
+      "form": "CALL d32",
+      "at": 1614914043,
+      "target": 1611019136,
+      "reaches": true,
+      "bytes": "dd8591c4ffc00c"
+    },
+    "0x60419360": {
+      "form": "CALL d16",
+      "at": 1614910299,
+      "target": 1614914041,
+      "reaches": false,
+      "bytes": "cd9e0e0004"
+    },
+    "0x60a8f71c": {
+      "form": "CALL d32",
+      "at": 1621686037,
+      "target": 1611019136,
+      "reaches": true,
+      "bytes": "dd6b3c5dffc00c"
+    }
+  },
+  "edge": {
+    "before-seed-a-e0-settle": {
+      "getter": 1228,
+      "spill": 707,
+      "spillNull": 644,
+      "total": 1935
+    },
+    "settle:seed-a-e0": {
+      "getter": 1995,
+      "spill": 1438,
+      "spillNull": 1105,
+      "total": 3433
+    },
+    "settle:seed-a-e1": {
+      "getter": 3035,
+      "spill": 1882,
+      "spillNull": 1517,
+      "total": 4917
+    },
+    "gap:seed-a-e1..seed-a-e2": {
+      "getter": 1258,
+      "spill": 637,
+      "spillNull": 556,
+      "total": 1895
+    },
+    "settle:seed-a-e2": {
+      "getter": 2932,
+      "spill": 1542,
+      "spillNull": 1294,
+      "total": 4474
+    },
+    "gap:seed-a-e2..seed-a-e3": {
+      "getter": 1601,
+      "spill": 667,
+      "spillNull": 588,
+      "total": 2268
+    },
+    "settle:seed-a-e3": {
+      "getter": 2942,
+      "spill": 1464,
+      "spillNull": 1238,
+      "total": 4406
+    },
+    "gap:seed-a-e3..seed-a-e4": {
+      "getter": 1227,
+      "spill": 694,
+      "spillNull": 641,
+      "total": 1921
+    },
+    "settle:seed-a-e4": {
+      "getter": 2971,
+      "spill": 1772,
+      "spillNull": 1489,
+      "total": 4743
+    },
+    "settle:seed-a-e5": {
+      "getter": 3345,
+      "spill": 2014,
+      "spillNull": 1688,
+      "total": 5359
+    },
+    "settle:seed-a-e6": {
+      "getter": 2176,
+      "spill": 1439,
+      "spillNull": 1182,
+      "total": 3615
+    },
+    "gap:seed-a-e6..seed-a-e7": {
+      "getter": 0,
+      "spill": 1,
+      "spillNull": 0,
+      "total": 1
+    },
+    "settle:seed-a-e7": {
+      "getter": 3014,
+      "spill": 1784,
+      "spillNull": 1503,
+      "total": 4798
+    },
+    "settle:seed-a-e8": {
+      "getter": 3214,
+      "spill": 1937,
+      "spillNull": 1627,
+      "total": 5151
+    },
+    "gap:seed-a-e8..seed-a-e9": {
+      "getter": 1224,
+      "spill": 704,
+      "spillNull": 649,
+      "total": 1928
+    },
+    "settle:seed-a-e9": {
+      "getter": 2965,
+      "spill": 1783,
+      "spillNull": 1489,
+      "total": 4748
+    },
+    "gap:seed-a-e9..seed-a-e10": {
+      "getter": 0,
+      "spill": 2,
+      "spillNull": 0,
+      "total": 2
+    },
+    "settle:seed-a-e10": {
+      "getter": 2011,
+      "spill": 1286,
+      "spillNull": 1049,
+      "total": 3297
+    },
+    "gap:seed-a-e10..seed-a-e11": {
+      "getter": 985,
+      "spill": 570,
+      "spillNull": 497,
+      "total": 1555
+    },
+    "settle:seed-a-e11": {
+      "getter": 2182,
+      "spill": 1338,
+      "spillNull": 1095,
+      "total": 3520
+    },
+    "after-seed-a-e11": {
+      "getter": 0,
+      "spill": 1,
+      "spillNull": 0,
+      "total": 1
+    }
+  },
+  "subst": {
+    "window 0x1dd1 back 0x60419360 ret 3": 6,
+    "orphan 0x99a1 back 0x6041934a ret 2": 17,
+    "orphan 0x88b2 back 0x6041934a ret 529": 17
+  },
+  "dispBacks": {
+    "0x1dd1 0x609b3c99 index 0": 19,
+    "0x1dd1 0x609b3caa index 1": 19,
+    "0x1e01 0x609b3cee index 0": 19,
+    "0x1e01 0x60a8f789 index 0": 12,
+    "0x1e71 0x60a8f15f index 0": 7,
+    "0x1e71 0x6041a202 index 0": 38
+  },
+  "sharedBoth": [
+    {
+      "back": "0x6041a202",
+      "window": 173,
+      "orphan": 34266,
+      "nulls": 0,
+      "kind": "getter",
+      "target": "0x60063380"
+    },
+    {
+      "back": "0x610cd723",
+      "window": 14,
+      "orphan": 1718,
+      "nulls": 1718,
+      "kind": "memcpy",
+      "target": "0x50002909"
+    },
+    {
+      "back": "0x6041aee8",
+      "window": 66,
+      "orphan": 1238,
+      "nulls": 0,
+      "kind": "other",
+      "target": "0x60419315"
+    },
+    {
+      "back": "0x610f3a78",
+      "window": 144,
+      "orphan": 408,
+      "nulls": 408,
+      "kind": "memcpy",
+      "target": "0x50002909"
+    },
+    {
+      "back": "0x60411ca6",
+      "window": 33,
+      "orphan": 383,
+      "nulls": 383,
+      "kind": "memset",
+      "target": "0x50002a15"
+    },
+    {
+      "back": "0x601f22bc",
+      "window": 33,
+      "orphan": 383,
+      "nulls": 383,
+      "kind": "memset",
+      "target": "0x50002a15"
+    },
+    {
+      "back": "0x601f22ca",
+      "window": 33,
+      "orphan": 383,
+      "nulls": 383,
+      "kind": "memset",
+      "target": "0x50002a15"
+    },
+    {
+      "back": "0x601f22d8",
+      "window": 33,
+      "orphan": 383,
+      "nulls": 383,
+      "kind": "memset",
+      "target": "0x50002a15"
+    },
+    {
+      "back": "0x610f3b48",
+      "window": 116,
+      "orphan": 178,
+      "nulls": 178,
+      "kind": "memcpy",
+      "target": "0x50002909"
+    },
+    {
+      "back": "0x610f3b99",
+      "window": 116,
+      "orphan": 178,
+      "nulls": 178,
+      "kind": "memcpy",
+      "target": "0x50002909"
+    }
+  ],
+  "windowOther": [
+    {
+      "target": "0x60419315",
+      "n": 66,
+      "nulls": 0,
+      "backs": [
+        "0x6041aee8"
+      ]
+    },
+    {
+      "target": "0x6041a1f9",
+      "n": 6,
+      "nulls": 0,
+      "backs": [
+        "0x60419360"
+      ]
+    }
+  ]
+}
