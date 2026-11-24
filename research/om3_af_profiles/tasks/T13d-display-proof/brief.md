@@ -1,16 +1,20 @@
 # T13d: run the display stage of the AF-ON acceptance harness (Grok 4.7 High, run-only)
 
 Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
-Brief version: 2026-11-21 (run-only stage, second run). Opus wrote the harness, v9. Sol accepted it
-(`run-20261121-104458-review`, ACCEPT-CODE) against the owner's deadline reading
-(`ref	asksT13d-display-proofdecision-owner-deadline.md`). **Coordinator authorization:** this brief authorizes
-exactly the six emulator processes in §2.
+Brief version: 2026-11-24 (run-only stage, third run). Opus wrote the harness, v11. Sol accepted it
+(`run-20261124-160916-review`, ACCEPT-CODE). **Coordinator authorization:** this brief authorizes exactly the six emulator
+processes in §2.
 
 **Context.**
-- **First run.** It stopped at `seed-a-e1` on the deadline and is preserved in `work/superseded-3/`. Do not read
-  from or write to `work/superseded-*`.
-- **The deadline reading.** The deadline judges actual capture times. A late sample is kept and fails its edge, and
-  a `settle-late-return` row in the log marks a shot that returned later than predicted.
+- **Earlier runs.** The first run stopped at `seed-a-e1` on the deadline and is in `work/superseded-3/`. The second
+  run passed the core sessions and seed-a e0 to e8, and stopped at `seed-a-e9` on a wrong expectation; it is in
+  `work/superseded-5/`. Do not read from or write to `work/superseded-*`.
+- **The size expectation (owner decision "Behave like stock",
+  `ref/tasks/T13f-seed-a-e9-target-diagnosis/decision-size-2.md`).** An AF-ON takeover edge expects the stock writer
+  record; an edge where AF-ON stays the owner expects the stock reconcile record. The hook is unchanged from run 2.
+- **The deadline reading** (`ref/tasks/T13d-display-proof/decision-owner-deadline.md`). The deadline judges actual
+  capture times. A late sample is kept and fails its edge, and a `settle-late-return` row in the log marks a shot that
+  returned later than predicted.
 - **The adapter comment.** The comment in `real_v7.mjs` that calls the frame-grid observation an "invariant" is
   unsupported historical commentary. The `next_boundary()` prediction is an efficiency measure only.
 
@@ -28,7 +32,7 @@ exactly the six emulator processes in §2.
 ## 1. What the processes do
 
 1. `identity` — all nine sessions: K1e, K2, candidate, zone K1e, zone candidate (the core AF-ON behaviour, already
-   proven in T13b) and the four display sessions (seeded A, seeded B, K2, K1 stock): 436 operations, all relations,
+   proven in T13b) and the four display sessions (seeded A, seeded B, K2, K1 stock): all operations, all relations,
    identity seal.
 2. `proof` — reproduces the core sessions against the sealed identity.
 3.–6. `display-a`, `display-b`, `display-k2`, `display-k1` — reproduce one display session each and check its
@@ -39,12 +43,12 @@ A run is valid only if its `exit.json` has `"ok": true`, `"valid": true` and `"m
 ## 2. Commands
 
 ```
-node26 work/harness/launch_v9.mjs identity t13d2-identity --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b
-node26 work/harness/launch_v9.mjs proof t13d2-proof --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
-node26 work/harness/launch_v9.mjs display-a t13d2-display-a --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
-node26 work/harness/launch_v9.mjs display-b t13d2-display-b --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
-node26 work/harness/launch_v9.mjs display-k2 t13d2-display-k2 --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
-node26 work/harness/launch_v9.mjs display-k1 t13d2-display-k1 --freeze-sha 14414d46dc03b477bfdbeb4513375cff98f08f46be9d48372f5624a14106df5b --identity t13d2-identity
+node26 work/harness/launch_v11.mjs identity t13d3-identity --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49
+node26 work/harness/launch_v11.mjs proof t13d3-proof --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
+node26 work/harness/launch_v11.mjs display-a t13d3-display-a --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
+node26 work/harness/launch_v11.mjs display-b t13d3-display-b --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
+node26 work/harness/launch_v11.mjs display-k2 t13d3-display-k2 --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
+node26 work/harness/launch_v11.mjs display-k1 t13d3-display-k1 --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
 ```
 
 After each, read `work/out/<tag>.launch/exit.json` (`ok`, `valid`, `mode`, `problems`, `completion`). On a failure,
@@ -63,3 +67,5 @@ report from `exit.json` `problems`, `work/out/<tag>/complete.json` `error`, the 
   kept as `work/result-impl.md` and `work/evidence-manifest-impl.json` (do not edit them).
 - In `work/result.md`, also report every `settle-late-return` row (op, predicted, actual, overNs) and, per display
   session, the largest actual sample time relative to `t0` for each edge.
+- For `display-a`, report the expected and observed target record for each owner-2 edge (2, 5, 8, 9, 10) and the
+  relation source string that judged it.
