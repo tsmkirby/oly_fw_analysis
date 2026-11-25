@@ -110,3 +110,23 @@ Check:
    observations.
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 8: v12, the recorder (T13h, owner decision)
+
+Read `audit/decision-run3.md`, `audit/t13h-decision.md` (with Sol's six corrections) and
+`audit/t13h-decision-owner.md` ("Record, don't fail"). Your v11 review is `audit/previous-review.md`. Under review:
+the top section of `work/result.md` (v12), and the files `afon_hooks_v9`, `refresh_v5`, `real_v9`, `exec_v6`,
+`exitcheck_v12`, `run_v12`, `launch_v12`, `make_freeze_v12` and `test_v12`. Also review the regenerated freeze,
+outputs, scratch and manifest. The external freeze digest is `28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb`. v11 and run 3 are in `work/superseded-7/`.
+
+Check:
+1. **The hook.** `afon_hooks_v9` changes instrumentation only: no answer, predicate or window differs from the
+   T12 `afon_hooks_v7`. Every getter path that knows its answer records it once, and stub and setter finishes are no
+   longer recorded.
+2. **The rule.** `frame` applies only to getter calls outside a window during the edges. Every failure the owner
+   decision keeps still fails, in the child (`refresh_v5`) and in the parent (`exitcheck_v12`).
+3. **The tests.** The shared-object lab matches OM-Emu's HLE (`hle.mjs`). The discrimination against v11 is honest,
+   and the text-identity test is sound.
+4. **Readiness.** Is v12 ready for a fourth six-process run (`launch_v12`, tags `t13d4-*`)?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
