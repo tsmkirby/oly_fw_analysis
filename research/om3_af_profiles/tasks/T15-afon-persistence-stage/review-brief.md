@@ -77,3 +77,16 @@ The external freeze digest is `2f265a1cf6bfd05733a020a77802a4c3bbcba30061c6384cd
 7. **Readiness.** Is v13 ready for a seven-process run (`launch_v13`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 5: v14, the correction round
+
+Your v13 code review is `audit/previous-review.md`. Under review:
+- the top section of `work/result.md` (v14);
+- the v14 files (session_v4, gate_v5, real_v11, plan_v4, relations_t15_v2, exec_v8, fake_v7, run_v14, exitcheck_v14, launch_v14, make_freeze_v14, test_v14, fixtures/references_v2.json);
+- the regenerated freeze, outputs, scratch and manifest.
+
+The external freeze digest is `785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0`. v13's outputs are in `work/superseded-1/`.
+
+For each of your five required corrections, say DONE, NOT DONE or WRONG. Then check that v14 introduces no new defect, including the `fake_v7` toy menu depth. Then say whether v14 is ready for the seven-process run (`launch_v14`).
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
