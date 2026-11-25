@@ -1,0 +1,324 @@
+{
+  "uiDump": [
+    {
+      "id": 85,
+      "name": "MODE_AF_FRAME",
+      "key": "0x88b2",
+      "index": 0,
+      "workOff": 205176,
+      "workAddr": "0x62952878",
+      "a32": 526,
+      "k32": 526
+    },
+    {
+      "id": 1338,
+      "name": "MODE_AF_FRAME_POS",
+      "key": "0x5962",
+      "index": 0,
+      "workOff": 210188,
+      "workAddr": "0x62953c0c",
+      "a32": 292,
+      "k32": 526
+    },
+    {
+      "id": 1339,
+      "name": "MODE_AF_FRAME_POS_CHANGE",
+      "key": "0x5962",
+      "index": 1,
+      "workOff": 210192,
+      "workAddr": "0x62953c10",
+      "a32": 526,
+      "k32": 526
+    },
+    {
+      "id": 1642,
+      "name": "MODE_AF_AREA_TYPE_CCW",
+      "key": "0x99a1",
+      "index": 2,
+      "workOff": 211404,
+      "workAddr": "0x629540cc",
+      "a32": 2,
+      "k32": 2
+    },
+    {
+      "id": 1643,
+      "name": "MODE_AF_AREA_TYPE_CHANGE_CCW",
+      "key": "0x99a1",
+      "index": 3,
+      "workOff": 211408,
+      "workAddr": "0x629540d0",
+      "a32": 0,
+      "k32": 0
+    },
+    {
+      "id": 1644,
+      "name": "MODE_AF_AREA_TYPE_CW",
+      "key": "0x99a1",
+      "index": 4,
+      "workOff": 211412,
+      "workAddr": "0x629540d4",
+      "a32": 2,
+      "k32": 2
+    },
+    {
+      "id": 1645,
+      "name": "MODE_AF_AREA_TYPE_CHANGE_CW",
+      "key": "0x99a1",
+      "index": 5,
+      "workOff": 211416,
+      "workAddr": "0x629540d8",
+      "a32": 0,
+      "k32": 0
+    },
+    {
+      "id": 1646,
+      "name": "MODE_AF_FRAME_POS_CCW",
+      "key": "0x5962",
+      "index": 2,
+      "workOff": 211420,
+      "workAddr": "0x629540dc",
+      "a32": 526,
+      "k32": 526
+    },
+    {
+      "id": 1647,
+      "name": "MODE_AF_FRAME_POS_CHANGE_CCW",
+      "key": "0x5962",
+      "index": 3,
+      "workOff": 211424,
+      "workAddr": "0x629540e0",
+      "a32": 526,
+      "k32": 526
+    },
+    {
+      "id": 1648,
+      "name": "MODE_AF_FRAME_POS_CW",
+      "key": "0x5962",
+      "index": 4,
+      "workOff": 211428,
+      "workAddr": "0x629540e4",
+      "a32": 409,
+      "k32": 526
+    },
+    {
+      "id": 1649,
+      "name": "MODE_AF_FRAME_POS_CHANGE_CW",
+      "key": "0x5962",
+      "index": 5,
+      "workOff": 211432,
+      "workAddr": "0x629540e8",
+      "a32": 526,
+      "k32": 526
+    }
+  ],
+  "workDiffs": [
+    {
+      "index": 1338,
+      "name": "MODE_AF_FRAME_POS",
+      "off": 210188,
+      "a": 292,
+      "k": 526
+    },
+    {
+      "index": 1648,
+      "name": "MODE_AF_FRAME_POS_CW",
+      "off": 211428,
+      "a": 409,
+      "k": 526
+    }
+  ],
+  "sibling": [
+    {
+      "key": "0x85d4",
+      "count": 50600,
+      "width": 4,
+      "addr": "0x62920fd0",
+      "live": 2256
+    },
+    {
+      "key": "0x8b64",
+      "count": 4600,
+      "width": 4,
+      "addr": "0x62954b14",
+      "live": 214036
+    }
+  ],
+  "seqA": [
+    {
+      "step": "nvram-save",
+      "name": "E",
+      "why": null,
+      "kind": "store"
+    },
+    {
+      "step": "nvram-save",
+      "name": null,
+      "why": null,
+      "kind": "scpu"
+    },
+    {
+      "step": "nvram-save",
+      "name": "M",
+      "why": null,
+      "kind": "store"
+    },
+    {
+      "step": "nvram-save",
+      "name": null,
+      "why": null,
+      "kind": "scpu"
+    },
+    {
+      "step": "afon-load",
+      "name": null,
+      "why": "load-op",
+      "kind": null
+    },
+    {
+      "step": "afon-store",
+      "name": null,
+      "why": "editor-exit",
+      "kind": null
+    },
+    {
+      "step": "writer",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "pose-copy-restore",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "afon-store",
+      "name": null,
+      "why": "editor-exit",
+      "kind": null
+    },
+    {
+      "step": "nvram-save",
+      "name": "M",
+      "why": null,
+      "kind": "store"
+    },
+    {
+      "step": "nvram-save",
+      "name": null,
+      "why": null,
+      "kind": "scpu"
+    },
+    {
+      "step": "writer",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "pose-copy-restore",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "pose-copy-restore",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "writer",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "pose-copy-restore",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "pose-copy-restore",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "afon-store",
+      "name": null,
+      "why": "editor-exit",
+      "kind": null
+    },
+    {
+      "step": "writer",
+      "name": null,
+      "why": null,
+      "kind": null
+    },
+    {
+      "step": "nvram-save",
+      "name": "M",
+      "why": null,
+      "kind": "store"
+    },
+    {
+      "step": "nvram-save",
+      "name": null,
+      "why": null,
+      "kind": "scpu"
+    },
+    {
+      "step": "done",
+      "name": null,
+      "why": null,
+      "kind": null
+    }
+  ],
+  "seqK": [
+    {
+      "step": "nvram-save",
+      "name": "E",
+      "why": null,
+      "kind": "store"
+    },
+    {
+      "step": "nvram-save",
+      "name": null,
+      "why": null,
+      "kind": "scpu"
+    },
+    {
+      "step": "nvram-save",
+      "name": "M",
+      "why": null,
+      "kind": "store"
+    },
+    {
+      "step": "nvram-save",
+      "name": null,
+      "why": null,
+      "kind": "scpu"
+    },
+    {
+      "step": "nvram-save",
+      "name": "M",
+      "why": null,
+      "kind": "store"
+    },
+    {
+      "step": "nvram-save",
+      "name": null,
+      "why": null,
+      "kind": "scpu"
+    },
+    {
+      "step": "done",
+      "name": null,
+      "why": null,
+      "kind": null
+    }
+  ]
+}
