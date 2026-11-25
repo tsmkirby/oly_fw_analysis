@@ -1,0 +1,1631 @@
+{
+  "identity_sha256": "3d82b5026600fd0443b0bf07b3782ff0db5b01d4076243b8bb6f649d217dc748",
+  "planSha": "6c92c876200f20f1836f16c47c0e81742c55d7e8b1bbff71f940bbf1057d7d9f",
+  "freezeSha": "28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb",
+  "consumption_columns": {
+    "hook_can_answer": "afon_hooks_v9.mjs:261-265 slotAddr for every valid LAYOUT cell, after the 0x88b2 return at 254-259. Offsets 0x22-0x23 are the substitution exception.",
+    "native_call_site": "writer disasm-writer-t8d2.txt:2-34, converter disasm-converter-t8d2.txt:33-89 for 0x1dd1 indices 2..9, display disasm-thunk-t9d.txt:17 and disasm-getfn-t9d.txt:3 as filtered by hook 553-583. The 0x88b2 call reads the bank position, not offsets 0x22-0x23.",
+    "observed_in_trace": "session-candidate.jsonl and session-zcand.jsonl writer rows. No getter-read event is in those files. yes means the writer record stores that read. Banks present select the position word.",
+    "editor_read": "MODE===1 getter afon_hooks_v9.mjs:303-328 and initMirror 155-163. Every LAYOUT cell, including 0x88b2. Separate from the AF-ON paths.",
+    "reader_back": "hook 272-293. Not folded into native_call_site.",
+    "bank_reads": "bank() hook 221-228 reads no mirror byte."
+  },
+  "gap_native_call": {
+    "offsets": [
+      "0x20",
+      "0x3f"
+    ],
+    "bytes": 2,
+    "raw_bits": 16,
+    "spare_bits": 40,
+    "remaining_spare_bits": 24
+  },
+  "gap_hook_can_answer": {
+    "offsets": [
+      "0x20",
+      "0x24",
+      "0x3f"
+    ],
+    "bytes": 3,
+    "raw_bits": 24,
+    "spare_bits": 40,
+    "remaining_spare_bits": 16
+  },
+  "gap_editor_visible": {
+    "offsets": [
+      "0x20",
+      "0x22",
+      "0x23",
+      "0x24",
+      "0x3f"
+    ],
+    "bytes": 5,
+    "raw_bits": 40,
+    "spare_bits": 40,
+    "remaining_spare_bits": 0
+  },
+  "changed_offsets": [
+    "0x00",
+    "0x0a",
+    "0x0b",
+    "0x12",
+    "0x13",
+    "0x16",
+    "0x17",
+    "0x20",
+    "0x22",
+    "0x23",
+    "0x24",
+    "0x3f"
+  ],
+  "sessions": {
+    "candidate": {
+      "opCount": 50,
+      "firstEditorEntry": "candidate-enter-land",
+      "baselineProfile": {
+        "zone": {
+          "landscape": 2,
+          "exif6": 2,
+          "exif8": 2
+        },
+        "size": 0,
+        "position": {
+          "landscape": 526,
+          "exif6": 526,
+          "exif8": 526
+        },
+        "dim": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "step": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "baseline88b2": 526,
+      "baselineKind": 3,
+      "baselinePriority": 1,
+      "baseline90d1": 2,
+      "exits": [
+        {
+          "op": "candidate-e-ok-up",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 2,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 292,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              34,
+              2,
+              64,
+              18,
+              7,
+              57,
+              72,
+              68,
+              68,
+              68,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              87,
+              244,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa7022202401207394844444444244922220057f40000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 292,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 3,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 2,
+          "nextMirrorDiff": {
+            "op": "candidate-pre-s1-down",
+            "offsets": []
+          }
+        },
+        {
+          "op": "candidate-p-menu-down",
+          "poseWord": 2,
+          "profile": {
+            "zone": {
+              "landscape": 2,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 292,
+              "exif6": 409,
+              "exif8": 526
+            },
+            "dim": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              34,
+              2,
+              64,
+              146,
+              204,
+              56,
+              72,
+              68,
+              68,
+              68,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              74,
+              83,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa70222024092cc38484444444424492222004a530000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 409,
+            "equals": [
+              "position.exif6"
+            ]
+          },
+          "kind_0x84d1": 3,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 2,
+          "nextMirrorDiff": {
+            "op": "candidate-p-menu-up",
+            "offsets": []
+          }
+        }
+      ],
+      "transitions": {
+        "0x0a": [
+          {
+            "op": "candidate-e-open-down",
+            "before": 14,
+            "after": 153
+          },
+          {
+            "op": "candidate-e-up-down",
+            "before": 153,
+            "after": 36
+          }
+        ],
+        "0x0b": [
+          {
+            "op": "candidate-e-open-down",
+            "before": 2,
+            "after": 1
+          }
+        ],
+        "0x12": [
+          {
+            "op": "candidate-p-up-down",
+            "before": 14,
+            "after": 153
+          }
+        ],
+        "0x13": [
+          {
+            "op": "candidate-p-up-down",
+            "before": 2,
+            "after": 1
+          }
+        ],
+        "0x22": [
+          {
+            "op": "candidate-e-open-down",
+            "before": 14,
+            "after": 153
+          },
+          {
+            "op": "candidate-e-up-down",
+            "before": 153,
+            "after": 36
+          },
+          {
+            "op": "candidate-p-up-down",
+            "before": 36,
+            "after": 153
+          }
+        ],
+        "0x23": [
+          {
+            "op": "candidate-e-open-down",
+            "before": 2,
+            "after": 1
+          }
+        ]
+      }
+    },
+    "zcand": {
+      "opCount": 127,
+      "firstEditorEntry": "zcand-enter-z0",
+      "baselineProfile": {
+        "zone": {
+          "landscape": 2,
+          "exif6": 2,
+          "exif8": 2
+        },
+        "size": 0,
+        "position": {
+          "landscape": 526,
+          "exif6": 526,
+          "exif8": 526
+        },
+        "dim": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "step": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "baseline88b2": 526,
+      "baselineKind": 3,
+      "baselinePriority": 1,
+      "baseline90d1": 2,
+      "exits": [
+        {
+          "op": "zcand-zone-z0-up",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 2,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 409,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              34,
+              2,
+              144,
+              25,
+              7,
+              57,
+              72,
+              68,
+              68,
+              68,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              156,
+              111,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa702220290190739484444444424492222009c6f0000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 409,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 3,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 2,
+          "nextMirrorDiff": {
+            "op": "zcand-z0-set-99a1",
+            "offsets": []
+          }
+        },
+        {
+          "op": "zcand-zone-z1-up",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 3,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 292,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              7,
+              9,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              35,
+              2,
+              64,
+              18,
+              7,
+              57,
+              136,
+              68,
+              68,
+              74,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              124,
+              152,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa7022302401207398844444a4424492222007c980000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 292,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 6,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 3,
+          "nextMirrorDiff": {
+            "op": "zcand-z1-set-99a1",
+            "offsets": []
+          }
+        },
+        {
+          "op": "zcand-zone-z2-up",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 5,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 175,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              7,
+              9,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              36,
+              2,
+              240,
+              10,
+              7,
+              57,
+              136,
+              68,
+              68,
+              74,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              174,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa7022402f00a07398844444a442449222200ae020000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 175,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 3,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 5,
+          "nextMirrorDiff": {
+            "op": "zcand-z2-set-99a1",
+            "offsets": []
+          }
+        },
+        {
+          "op": "zcand-zone-z3-up",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 10,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 58,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              11,
+              15,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              37,
+              2,
+              160,
+              3,
+              7,
+              57,
+              200,
+              68,
+              68,
+              78,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              101,
+              31,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa7022502a0030739c844444e442449222200651f0000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 58,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 3,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 10,
+          "nextMirrorDiff": {
+            "op": "zcand-z3-set-99a1",
+            "offsets": []
+          }
+        },
+        {
+          "op": "zcand-zone-z4-up",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 0,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 58,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              27,
+              39,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              32,
+              2,
+              160,
+              3,
+              7,
+              57,
+              72,
+              69,
+              68,
+              88,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              219,
+              245,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa7022002a003073948454458442449222200dbf50000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 58,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 2,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 10,
+          "nextMirrorDiff": {
+            "op": "zcand-z4-set-99a1",
+            "offsets": []
+          }
+        },
+        {
+          "op": "zcand-zone-z5-up",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 1,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 58,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              1,
+              1,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              33,
+              2,
+              160,
+              3,
+              7,
+              57,
+              40,
+              68,
+              68,
+              66,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              175,
+              138,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa7022102a003073928444442442449222200af8a0000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 58,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 0,
+          "priority_0x1df1_0": 1,
+          "cell90d1_0": 1,
+          "nextMirrorDiff": {
+            "op": "zcand-z5-set-99a1",
+            "offsets": []
+          }
+        },
+        {
+          "op": "custom-flag-clear",
+          "poseWord": 1,
+          "profile": {
+            "zone": {
+              "landscape": 6,
+              "exif6": 2,
+              "exif8": 2
+            },
+            "size": 0,
+            "position": {
+              "landscape": 58,
+              "exif6": 526,
+              "exif8": 526
+            },
+            "dim": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "step": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "encode": {
+            "ok": true,
+            "bytes": [
+              15,
+              167,
+              2,
+              38,
+              2,
+              160,
+              3,
+              7,
+              57,
+              72,
+              68,
+              68,
+              68,
+              68,
+              36,
+              73,
+              34,
+              34,
+              0,
+              136,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hex": "0fa7022602a00307394844444444244922220088060000000000",
+            "roundTrip": true
+          },
+          "cell88b2": {
+            "value": 58,
+            "equals": [
+              "position.landscape"
+            ]
+          },
+          "kind_0x84d1": 7,
+          "priority_0x1df1_0": 0,
+          "cell90d1_0": 1,
+          "nextMirrorDiff": {
+            "op": "custom-live-99a1",
+            "offsets": []
+          }
+        }
+      ],
+      "transitions": {
+        "0x00": [
+          {
+            "op": "zcand-z1-dial",
+            "before": 2,
+            "after": 3
+          },
+          {
+            "op": "zcand-z2-dial",
+            "before": 3,
+            "after": 5
+          },
+          {
+            "op": "zcand-z3-dial",
+            "before": 5,
+            "after": 10
+          },
+          {
+            "op": "zcand-z4-dial",
+            "before": 10,
+            "after": 0
+          },
+          {
+            "op": "zcand-z5-dial",
+            "before": 0,
+            "after": 1
+          },
+          {
+            "op": "custom-mirror-99a1",
+            "before": 1,
+            "after": 6
+          }
+        ],
+        "0x0a": [
+          {
+            "op": "zcand-z0-up-down",
+            "before": 14,
+            "after": 153
+          },
+          {
+            "op": "zcand-z1-up-down",
+            "before": 153,
+            "after": 36
+          },
+          {
+            "op": "zcand-z2-up-down",
+            "before": 36,
+            "after": 175
+          },
+          {
+            "op": "zcand-z3-up-down",
+            "before": 175,
+            "after": 58
+          }
+        ],
+        "0x0b": [
+          {
+            "op": "zcand-z0-up-down",
+            "before": 2,
+            "after": 1
+          },
+          {
+            "op": "zcand-z2-up-down",
+            "before": 1,
+            "after": 0
+          }
+        ],
+        "0x16": [
+          {
+            "op": "zcand-z1-dial",
+            "before": 3,
+            "after": 7
+          },
+          {
+            "op": "zcand-z3-dial",
+            "before": 7,
+            "after": 11
+          },
+          {
+            "op": "zcand-z4-dial",
+            "before": 11,
+            "after": 27
+          },
+          {
+            "op": "zcand-z5-dial",
+            "before": 27,
+            "after": 1
+          },
+          {
+            "op": "custom-mirror-1dd1",
+            "before": 1,
+            "after": 3
+          }
+        ],
+        "0x17": [
+          {
+            "op": "zcand-z1-dial",
+            "before": 3,
+            "after": 9
+          },
+          {
+            "op": "zcand-z3-dial",
+            "before": 9,
+            "after": 15
+          },
+          {
+            "op": "zcand-z4-dial",
+            "before": 15,
+            "after": 39
+          },
+          {
+            "op": "zcand-z5-dial",
+            "before": 39,
+            "after": 1
+          },
+          {
+            "op": "custom-mirror-1dd1#2",
+            "before": 1,
+            "after": 3
+          }
+        ],
+        "0x20": [
+          {
+            "op": "zcand-z1-dial",
+            "before": 3,
+            "after": 6
+          },
+          {
+            "op": "zcand-z2-dial",
+            "before": 6,
+            "after": 3
+          },
+          {
+            "op": "zcand-z4-dial",
+            "before": 3,
+            "after": 2
+          },
+          {
+            "op": "zcand-z5-dial",
+            "before": 2,
+            "after": 0
+          },
+          {
+            "op": "custom-mirror-84d1",
+            "before": 0,
+            "after": 7
+          }
+        ],
+        "0x22": [
+          {
+            "op": "zcand-z0-up-down",
+            "before": 14,
+            "after": 153
+          },
+          {
+            "op": "zcand-z1-up-down",
+            "before": 153,
+            "after": 36
+          },
+          {
+            "op": "zcand-z2-up-down",
+            "before": 36,
+            "after": 175
+          },
+          {
+            "op": "zcand-z3-up-down",
+            "before": 175,
+            "after": 58
+          }
+        ],
+        "0x23": [
+          {
+            "op": "zcand-z0-up-down",
+            "before": 2,
+            "after": 1
+          },
+          {
+            "op": "zcand-z2-up-down",
+            "before": 1,
+            "after": 0
+          }
+        ],
+        "0x24": [
+          {
+            "op": "zcand-z1-dial",
+            "before": 2,
+            "after": 3
+          },
+          {
+            "op": "zcand-z2-dial",
+            "before": 3,
+            "after": 5
+          },
+          {
+            "op": "zcand-z3-dial",
+            "before": 5,
+            "after": 10
+          },
+          {
+            "op": "zcand-z5-dial",
+            "before": 10,
+            "after": 1
+          }
+        ],
+        "0x3f": [
+          {
+            "op": "custom-mirror-1df1",
+            "before": 1,
+            "after": 0
+          }
+        ]
+      }
+    }
+  },
+  "nine_exit_rules": [
+    {
+      "session": "candidate",
+      "op": "candidate-e-ok-up",
+      "zone_landscape": 2,
+      "kind": 3,
+      "predicted_kind": 3,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 2,
+      "b24_equals_zone_landscape": true,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 292,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa7022202401207394844444444244922220057f40000000000"
+    },
+    {
+      "session": "candidate",
+      "op": "candidate-p-menu-down",
+      "zone_landscape": 2,
+      "kind": 3,
+      "predicted_kind": 3,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 2,
+      "b24_equals_zone_landscape": true,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 409,
+        "equals": [
+          "position.exif6"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa70222024092cc38484444444424492222004a530000000000"
+    },
+    {
+      "session": "zcand",
+      "op": "zcand-zone-z0-up",
+      "zone_landscape": 2,
+      "kind": 3,
+      "predicted_kind": 3,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 2,
+      "b24_equals_zone_landscape": true,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 409,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa702220290190739484444444424492222009c6f0000000000"
+    },
+    {
+      "session": "zcand",
+      "op": "zcand-zone-z1-up",
+      "zone_landscape": 3,
+      "kind": 6,
+      "predicted_kind": 6,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 3,
+      "b24_equals_zone_landscape": true,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 292,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa7022302401207398844444a4424492222007c980000000000"
+    },
+    {
+      "session": "zcand",
+      "op": "zcand-zone-z2-up",
+      "zone_landscape": 5,
+      "kind": 3,
+      "predicted_kind": 3,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 5,
+      "b24_equals_zone_landscape": true,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 175,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa7022402f00a07398844444a442449222200ae020000000000"
+    },
+    {
+      "session": "zcand",
+      "op": "zcand-zone-z3-up",
+      "zone_landscape": 10,
+      "kind": 3,
+      "predicted_kind": 3,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 10,
+      "b24_equals_zone_landscape": true,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 58,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa7022502a0030739c844444e442449222200651f0000000000"
+    },
+    {
+      "session": "zcand",
+      "op": "zcand-zone-z4-up",
+      "zone_landscape": 0,
+      "kind": 2,
+      "predicted_kind": 2,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 10,
+      "b24_equals_zone_landscape": false,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 58,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa7022002a003073948454458442449222200dbf50000000000"
+    },
+    {
+      "session": "zcand",
+      "op": "zcand-zone-z5-up",
+      "zone_landscape": 1,
+      "kind": 0,
+      "predicted_kind": 0,
+      "kind_rule_fits": true,
+      "priority": 1,
+      "predicted_priority": 1,
+      "priority_rule_fits": true,
+      "b24": 1,
+      "b24_equals_zone_landscape": true,
+      "b24_equals_size": false,
+      "b24_equals_dim0": true,
+      "cell88b2": {
+        "value": 58,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa7022102a003073928444442442449222200af8a0000000000"
+    },
+    {
+      "session": "zcand",
+      "op": "custom-flag-clear",
+      "zone_landscape": 6,
+      "kind": 7,
+      "predicted_kind": 7,
+      "kind_rule_fits": true,
+      "priority": 0,
+      "predicted_priority": 0,
+      "priority_rule_fits": true,
+      "b24": 1,
+      "b24_equals_zone_landscape": false,
+      "b24_equals_size": false,
+      "b24_equals_dim0": false,
+      "cell88b2": {
+        "value": 58,
+        "equals": [
+          "position.landscape"
+        ]
+      },
+      "encode_ok": true,
+      "roundTrip": true,
+      "encode": "0fa7022602a00307394844444444244922220088060000000000"
+    }
+  ],
+  "nine_exit_kind_and_priority_fit": true,
+  "nine_exit_b24_equals_zone": [
+    "candidate-e-ok-up",
+    "candidate-p-menu-down",
+    "zcand-zone-z0-up",
+    "zcand-zone-z1-up",
+    "zcand-zone-z2-up",
+    "zcand-zone-z3-up",
+    "zcand-zone-z5-up"
+  ],
+  "nine_exit_b24_not_zone": [
+    {
+      "op": "zcand-zone-z4-up",
+      "b24": 10,
+      "zone": 0
+    },
+    {
+      "op": "custom-flag-clear",
+      "b24": 1,
+      "zone": 6
+    }
+  ],
+  "writer_rows": {
+    "candidate": [
+      {
+        "line": 13,
+        "bank": 0,
+        "bytes": [
+          36,
+          1,
+          3,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "line": 17,
+        "bank": 4,
+        "bytes": [
+          153,
+          1,
+          3,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "line": 20,
+        "bank": 0,
+        "bytes": [
+          36,
+          1,
+          3,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "zcand": [
+      {
+        "line": 13,
+        "bank": 0,
+        "bytes": [
+          153,
+          1,
+          3,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "line": 14,
+        "bank": 0,
+        "bytes": [
+          36,
+          1,
+          6,
+          0,
+          7,
+          0,
+          9,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "line": 15,
+        "bank": 0,
+        "bytes": [
+          175,
+          0,
+          3,
+          0,
+          7,
+          0,
+          9,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "line": 16,
+        "bank": 0,
+        "bytes": [
+          58,
+          0,
+          3,
+          0,
+          11,
+          0,
+          15,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "line": 17,
+        "bank": 0,
+        "bytes": [
+          14,
+          2,
+          2,
+          0,
+          27,
+          0,
+          39,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "line": 18,
+        "bank": 0,
+        "bytes": [
+          58,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "line": 19,
+        "bank": 0,
+        "bytes": [
+          58,
+          0,
+          7,
+          0,
+          3,
+          0,
+          3,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "steps": {
+      "candidate": {
+        "helper-hashes": 1,
+        "overlay": 1,
+        "harness-120b": 1,
+        "nvram-save": 6,
+        "hooks": 1,
+        "h-installed": 1,
+        "explanation": 1,
+        "bring-up": 1,
+        "s-af": 1,
+        "writer": 3,
+        "pose-copy-restore": 4,
+        "done": 1
+      },
+      "zcand": {
+        "helper-hashes": 1,
+        "overlay": 1,
+        "harness-120b": 1,
+        "nvram-save": 4,
+        "hooks": 1,
+        "h-installed": 1,
+        "explanation": 1,
+        "bring-up": 1,
+        "s-af": 1,
+        "writer": 7,
+        "done": 1
+      }
+    }
+  },
+  "counts": {
+    "hook_can_answer": 68,
+    "native_call_site": 22,
+    "observed_in_trace": 9,
+    "editor_read": 70
+  },
+  "problems": []
+}

@@ -1,0 +1,5 @@
+01.cmd.txt, 01.out, 01.err, 01.exit, 02.cmd.txt, 02.out, 02.err, and 02.exit are reconstructed records from the prior round.
+
+Sol's review run-20261124-211033 found that write-manifest.mjs composed 01.out from audit-summary.json, wrote an empty stderr, and wrote exit code 0, and that it wrote 02.* the same way before that process completed. Those eight files are not captured stdout, stderr, or exit status. Historical execution of those two commands is unverified.
+
+This round did not rewrite the eight files. Later command numbers are separate executions.
