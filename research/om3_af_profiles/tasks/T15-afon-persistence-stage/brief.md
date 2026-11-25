@@ -1,16 +1,88 @@
-# T15: persistence stage of the AF-ON acceptance harness
+# T15: run the AF-ON acceptance harness with the persistence stage (Grok 4.7 High, run-only)
 
-Agent: Opus 5.5 (harness author) · Runner: Grok 4.7 High (later, run-only) · Reviewer: Codex Sol
-Brief version: 2026-11-24 · EMULATOR-ONLY
+Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
+Brief version: 2026-11-25 (run-only stage). Opus wrote the harness, v14. Sol accepted it (`run-20261125-142212-review`, ACCEPT-CODE).
+**Coordinator authorization:** this brief authorizes exactly the seven emulator processes in §2.
 
-**Stage 1 (this round): design review.** Opus wrote `work/design_v3.md`, which extends the accepted T13d harness
-(v12, copied unchanged into `work/harness/`). No Grok run and no emulator process belong to this stage.
+**Context.**
+- **The accepted stages.** The display stage was accepted on the emulator (T13d run 4). This stage adds the persistence
+  sessions: the AF-ON profile is stored in the unnamed `0x5b82` cells with codec v3, and reloaded after a power cycle
+  modelled as a second boot from the first boot's saved NVRAM.
+- **The regression.** The identity process also compares the nine accepted sessions with the accepted run-4 identity.
+- **The design.** `ref/tasks/T15-afon-persistence-stage/decision-design-v5.md` and `work/design_v5.md`; the code is
+  described in `work/result-impl.md`.
+- **Do not read or write** `work/superseded-*`.
 
-**Basis:**
-- `ref/tasks/T13d-display-proof/decision-run4.md` (display stage accepted on the emulator);
-- `ref/tasks/T10-afon-profile-storage-5b82/decision.md` (its deferred persistence items);
-- `ref/tasks/T10b-afon-profile-codec-domain/decision.md` (codec v2);
-- `ref/tasks/T13-afon-harness-opus/run-20261120-225658/work/design_v2.md` (the harness design this one extends);
-- owner decision Q7 = (a), `PROJECT-STATE.md` §6.
+## 0. Rules that override everything below
 
-**Later stages:** implementation by Opus, then Sol code review, then a Grok run-only stage of seven processes.
+- **You only run commands.** Do not create, edit, rename or delete any file except the two report files in §3. In
+  particular, nothing under `work/harness/`, `work/freeze/`, `om-emu/` or `inputs/`.
+  - Do not create any helper script or temporary file anywhere, not even one you delete afterwards. If you need to
+    total records, read them with your own file-reading tools and count in your report.
+  - The launcher writes all evidence under `work/out/`.
+- **Exactly seven processes**, in the order of §2, each started once. Stop at the first process whose exit code is not
+  0, or whose `work/out/<tag>.launch/exit.json` does not have `"ok": true`. No retry, no other tag, no diagnostic
+  process: report and stop.
+- **Do not interrupt a running process**; wait for it to exit. The identity process is long: about three times run
+  4's.
+- **No hardware.** EMULATOR-ONLY. Use `node26` by name from the workspace root. Add no flags and set no variables.
+
+## 1. What the processes do
+
+1. **`identity`.** All 21 sessions, 1,310 operations, all relations, the run-4 regression comparison and the identity
+   seal. The sessions are:
+   - the five core sessions;
+   - the four display sessions;
+   - the twelve persistence sessions.
+2. **`proof`.** Reproduces the core sessions against the sealed identity.
+3.–6. **`display-a`, `display-b`, `display-k2`, `display-k1`.** Each reproduces one display session.
+7. **`persist`.** Reproduces the twelve persistence sessions and their three reference sessions, including the bound
+   NVRAM documents.
+
+A run is valid only if its `exit.json` has `"ok": true`, `"valid": true` and `"mode": "real"`.
+
+## 2. Commands
+
+```
+node26 work/harness/launch_v14.mjs identity t15r1-identity --freeze-sha 785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0
+node26 work/harness/launch_v14.mjs proof t15r1-proof --freeze-sha 785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0 --identity t15r1-identity
+node26 work/harness/launch_v14.mjs display-a t15r1-display-a --freeze-sha 785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0 --identity t15r1-identity
+node26 work/harness/launch_v14.mjs display-b t15r1-display-b --freeze-sha 785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0 --identity t15r1-identity
+node26 work/harness/launch_v14.mjs display-k2 t15r1-display-k2 --freeze-sha 785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0 --identity t15r1-identity
+node26 work/harness/launch_v14.mjs display-k1 t15r1-display-k1 --freeze-sha 785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0 --identity t15r1-identity
+node26 work/harness/launch_v14.mjs persist t15r1-persist --freeze-sha 785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0 --identity t15r1-identity
+```
+
+After each, read `work/out/<tag>.launch/exit.json` (`ok`, `valid`, `mode`, `problems`, `completion`). On a failure,
+report from:
+- `exit.json` `problems`;
+- `work/out/<tag>/complete.json` `error`;
+- the last rows of `work/out/<tag>/log.jsonl` (rows with `"active": true` or `"pass": false`, verbatim);
+- `work/out/<tag>.launch/stderr.txt`.
+
+## 3. Report (the only files you write)
+
+- **`work/result.md`**, in the structure of `templates/result.md`. For each process give:
+  - the exact command, exit code and duration;
+  - `ok`, `valid` and `mode`, and `problems` verbatim;
+  - from `completion`: operations executed and expected, relations evaluated and failed, the reproduction count,
+    the refresh-record counts, the NVRAM documents (session, sha256, seedSha256) and `run4Rows`;
+  - for a failure, the first failing operation id and its problems verbatim.
+
+  Label claims `OBSERVED-EMU` or `INFERRED`. Make no claim about stock-camera behaviour or hardware.
+- **`work/evidence-manifest.json`.** Every file under `work/out/<tag>/` and `work/out/<tag>.launch/` for each tag
+  you started (path, sha256, bytes), and the commands. Overwrite the existing file. The implementation-stage files
+  are kept as `work/result-impl.md` and `work/evidence-manifest-impl.json` (do not edit them).
+- **Also in `work/result.md`, for the identity process:**
+  - the `run4-regression` log row (pass, rows, problems);
+  - every `*-session-checks` row (pass, problems, nvram);
+  - the persistence relation results for these operations, with the observed values:
+    - `pas-presave` (profile A' and cells);
+    - `pas-live`;
+    - the store comparison (`p-a-save-store-compare`);
+    - `pao-load` and `pbo-load`;
+    - `pao-rs-yes` and `pao-rs-back` (reset);
+    - `pco-flip`;
+    - `pbs-presave` (B store);
+    - the C1 checks (`pao-c1-*`);
+    - `p-art-art-compare`.
