@@ -47,3 +47,33 @@ For each of the five v4 corrections, say DONE, NOT DONE or WRONG. Then check:
 4. **The run-4 authentication chain** (§5.6).
 
 Verdict: ACCEPT-DESIGN, ACCEPT-DESIGN-WITH-CHANGES (numbered), or REJECT-DESIGN.
+## Round 4: code review of the v13 implementation
+
+**Read first.**
+- `audit/t15-decision-design-v5.md`, which gives the binding amendments;
+- your design-v5 review `audit/previous-review.md`;
+- `work/design_v5.md`;
+- the top section of `work/result.md` (v13), which lists every new file and every implementation choice.
+
+**Under review.**
+- the new files in `work/harness/` (the list in `work/result.md` §1);
+- the regenerated freeze, outputs, scratch and manifest.
+
+The external freeze digest is `2f265a1cf6bfd05733a020a77802a4c3bbcba30061c6384cd567f8cc8d8dcf81`. The v12 files are unchanged copies of the accepted T13d harness.
+
+**Check:**
+1. **The amendments.** Each one is implemented as decided (DONE / NOT DONE / WRONG). In particular, assess the B
+   editor exit (enter, up, down, ok) against amendment 2's wording.
+2. **The hook.** The store and load blocks are the only change from v9. Unarmed sessions run exactly v9. The order,
+   the guards and the closed failures hold.
+3. **The session and the adapter.** For non-persistence sessions they behave exactly as v12. The seed fold, the clock,
+   the teardown capture and the witness are correct, and the NVRAM documents are bound.
+4. **The relations.** Each one has an independent source and fails on a wrong value. The fake-mode non-evaluation of
+   the fixture relations is acceptable, given that fake runs are never valid.
+5. **The run-4 regression.** The authentication (manifest pin, then entries) together with the freeze listing is an
+   acceptable replacement for a separate launcher input extension. The comparison covers the observations, and its
+   permitted differences are right.
+6. **The tests.** The new tests exercise the real hook module in the controlled lab, and the negative cases are real.
+7. **Readiness.** Is v13 ready for a seven-process run (`launch_v13`)?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
