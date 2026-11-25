@@ -24,3 +24,14 @@ Check:
 
 Rules: read-only; do not run anything. Verdict: ACCEPT-DESIGN, ACCEPT-DESIGN-WITH-CHANGES (numbered), or
 REJECT-DESIGN.
+
+## Round 2: design v4
+
+Your round-1 review is `audit/previous-review.md`. Read `work/design_v4.md` completely. For each of your eight required corrections, say DONE, NOT DONE or WRONG, with the design section. Then check that v4 introduces no new defect, in particular:
+- the canonical mirror and the full-mirror relation;
+- the callback-depth guard and the store, reload and writer order;
+- the run-4 comparison through the input extension;
+- the C1 witness;
+- the fixed clock for persistence sessions only.
+
+Verdict: ACCEPT-DESIGN, ACCEPT-DESIGN-WITH-CHANGES (numbered), or REJECT-DESIGN.
