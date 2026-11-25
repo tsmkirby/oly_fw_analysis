@@ -1,0 +1,127 @@
+﻿{
+    "task":  "T15a-afon-mirror-field-audit",
+    "batch":  [
+                  "T15a-afon-mirror-field-audit"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "a4217bed0e3eeade62b14d327ac92e8e8df2780e6d657c024d467246f3ef50d0",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T15a-afon-mirror-field-audit\\launch-20261124-203528.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T15a-afon-mirror-field-audit\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-11-24T20:46:19.3212203-05:00",
+    "ended":  "2026-11-24T21:09:47.9784669-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 17 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  7697,
+                          "sha256":  "2a9fffa350da1cdb109da9cb2afa21ee5ace02e2931690d77db0357fc33583b0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  15398,
+                          "sha256":  "418e33a7674f96cb91dd30e8e22f704f09e129dd6c0de6dca77055324cf90413",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\audit-summary.json",
+                          "bytes":  7623,
+                          "sha256":  "78f3e7afe9bd2ebb64da1b5812fa1f1614c9efa31edb7ebd1dfacd68181776b9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\edit-projections.json",
+                          "bytes":  34702,
+                          "sha256":  "b61a66eaea15cd2bf1f529aed20a50654373ef5817db0a535d8a7e9228296706",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\gap.md",
+                          "bytes":  10961,
+                          "sha256":  "287c65467d31afe9ab95bf624060c51ad6b298829785e9a5830cc7ee27e17886",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\mirror-bytes.csv",
+                          "bytes":  6563,
+                          "sha256":  "cb1cb722a8f25a20b984ea33a9ee15af575ae1121d90395f4aed6977af763f89",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01.cmd.txt",
+                          "bytes":  37,
+                          "sha256":  "f3d03688d25acdbcfdda82379706e6ce64b9141bd73560203e512d57f1ad7edf",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01.err",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01.exit",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01.out",
+                          "bytes":  7889,
+                          "sha256":  "4f48e27db15711e456b14bccee0ea6d871643292f06b85cc7ae6d512e72b0473",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02.cmd.txt",
+                          "bytes":  39,
+                          "sha256":  "fd04ae423887b32ed12e56b5a9387c9329f4046b8ae2bcf970be1efe4ec0e3ff",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02.err",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02.exit",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02.out",
+                          "bytes":  148,
+                          "sha256":  "b65ee9de6c0a7ef5cde415c0b022e6ff321dd52868c51851816ffc2eb5dc5976",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\audit-mirror.mjs",
+                          "bytes":  15168,
+                          "sha256":  "73160532b384c9d9026586929f66d862d7f67f0f708d0a8d5a970674ca33f90b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\write-manifest.mjs",
+                          "bytes":  6557,
+                          "sha256":  "2e28e98464f6ba1f37cab1cfd57a552edf9c800356117bf684fe2c8c5389eda4",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  236234,
+                  "outputTokens":  92473,
+                  "cacheReadTokens":  8448000,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  64065
+              },
+    "ok":  true
+}

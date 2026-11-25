@@ -64,3 +64,18 @@ Read these first:
 ## 3. Out of scope
 
 Changing the codec, the hook or the harness; any acceptance decision; hardware.
+
+## Correction round (Sol review `run-20261124-211033-review`, REJECT)
+
+Read the review in `ref\tasks\T15a-afon-mirror-field-audit\run-20261124-211033-review\review.md`. Make its five required corrections in `work\` only. Do not run an emulator process; a script process for the analysis is allowed.
+
+1. **The consumption table.** Add separate columns for:
+   - "hook can answer": the writer window's generic `slotAddr` branch, `afon_hooks_v9.mjs` lines 261–265, covers every valid `LAYOUT` cell;
+   - "native call site established": the writer, converter and display listings;
+   - "observed in a retained trace".
+
+   Keep the `0x88b2[0]` substitution exception. Name the editor-only reads (`MODE === 1`, lines 303–328, and `initMirror`) as their own column.
+2. **The gap list and reload conclusions.** Update both under the "hook can answer" meaning; this includes `0x24` (`0x90d1[0]`). Give the raw bit budget for each set (native-call, hook-can-answer, editor-visible) against the 40 spare bits.
+3. **Reconstruction claims.** Limit them to the nine demonstrated exits. Do not claim general codec completeness.
+4. **Command records.** Label the existing command records as reconstructed. From now on, capture real stdout, stderr and exit codes for every process you run in this round.
+5. **The manifest.** Correct the manifest's self-listing statement, and refresh all affected hashes.
