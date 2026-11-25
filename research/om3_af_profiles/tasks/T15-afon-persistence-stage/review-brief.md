@@ -88,5 +88,36 @@ Your v13 code review is `audit/previous-review.md`. Under review:
 The external freeze digest is `785cabb9c775a942ac66f337e25bcb2bbae1a262530af5f1d8d3b7ce3c823ef0`. v13's outputs are in `work/superseded-1/`.
 
 For each of your five required corrections, say DONE, NOT DONE or WRONG. Then check that v14 introduces no new defect, including the `fake_v7` toy menu depth. Then say whether v14 is ready for the seven-process run (`launch_v14`).
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 6: v15, the fix for the run-1 store leak
+
+**Read first.**
+- `audit/t15-decision-run1.md`: run 1 stopped at the store comparison;
+- `audit/t15b-decision.md`: the leaked working-copy keys, their writer, why the restores missed them, and your T15b
+  corrections 2–3 as constraints on the fix;
+- `audit/t15b-decision-owner.md`: the owner allows M offset 4, the bank generation;
+- your v14 code review `audit/previous-review.md`;
+- the top section of `work/result.md` (v15).
+
+**Under review.**
+- the v15 files: afon_hooks_v11, relations_t15_v3, plan_v5, gate_v6, real_v12, fake_v8, exec_v9, run_v15,
+  exitcheck_v15, launch_v15, make_freeze_v15, test_v15;
+- the regenerated freeze, outputs, scratch and manifest.
+
+The external freeze digest is `f5952a7273b840963afc3e53d11b124be0a8045ce001374034df11ed4a630725`. v14's outputs are in
+`work/superseded-2/`.
+
+**Check:**
+1. **The restore.** `restoreWork` restores exactly `0x8b54[1338]`, `[1646]` and `[1648]` on both aliases, to their
+   values at the editor entry. It runs only at the editor exit (`leave`), not from the editor-copy returns. The
+   snapshot is taken before any native setter body can write those cells while MODE is 1. It runs before the deferred
+   profile store.
+2. **The rest of the hook.** The restore and the snapshot are the only change from v10.
+3. **Offset 4.** The store comparison implements the owner decision exactly, and nothing more.
+4. **The risk to the accepted sessions.** The run-4 regression would detect any change the restore causes in the nine
+   accepted sessions. Name anything it would not detect.
+5. **The tests.** The new tests exercise the real v11 module, and the negative cases are real.
+6. **Readiness.** Is v15 ready for a seven-process run (`launch_v15`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
