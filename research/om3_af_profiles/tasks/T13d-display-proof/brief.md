@@ -1,17 +1,23 @@
 # T13d: run the display stage of the AF-ON acceptance harness (Grok 4.7 High, run-only)
 
 Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
-Brief version: 2026-11-24 (run-only stage, third run). Opus wrote the harness, v11. Sol accepted it
-(`run-20261124-160916-review`, ACCEPT-CODE). **Coordinator authorization:** this brief authorizes exactly the six emulator
+Brief version: 2026-11-24 (run-only stage, fourth run). Opus wrote the harness, v12. Sol accepted it
+(`run-20261124-192246-review`, ACCEPT-CODE). **Coordinator authorization:** this brief authorizes exactly the six emulator
 processes in §2.
 
 **Context.**
-- **Earlier runs.** The first run stopped at `seed-a-e1` on the deadline and is in `work/superseded-3/`. The second
-  run passed the core sessions and seed-a e0 to e8, and stopped at `seed-a-e9` on a wrong expectation; it is in
-  `work/superseded-5/`. Do not read from or write to `work/superseded-*`.
+- **Earlier runs.** The first run stopped at `seed-a-e1` on the deadline (`work/superseded-3/`). The second stopped
+  at `seed-a-e9` on a wrong expectation (`work/superseded-5/`). The third passed the core sessions and all twelve
+  seed-a edges, and failed the session-end recorder check `disp-seed-a-refresh` (`work/superseded-7/`). Do not read
+  from or write to `work/superseded-*`.
+- **The recorder (owner decision "Record, don't fail",
+  `ref/tasks/T13h-refresh-record-diagnosis/decision-owner.md`).** Getter calls during the edges outside a refresh
+  window are recorded under the category `frame` and do not fail. A null return, an uncategorised (orphan) call, or
+  an unclosed or unstamped window still fails. v12 also fixes the defect that recorded library stub finishes as
+  getter calls (T13h).
 - **The size expectation (owner decision "Behave like stock",
   `ref/tasks/T13f-seed-a-e9-target-diagnosis/decision-size-2.md`).** An AF-ON takeover edge expects the stock writer
-  record; an edge where AF-ON stays the owner expects the stock reconcile record. The hook is unchanged from run 2.
+  record; an edge where AF-ON stays the owner expects the stock reconcile record.
 - **The deadline reading** (`ref/tasks/T13d-display-proof/decision-owner-deadline.md`). The deadline judges actual
   capture times. A late sample is kept and fails its edge, and a `settle-late-return` row in the log marks a shot that
   returned later than predicted.
@@ -43,12 +49,12 @@ A run is valid only if its `exit.json` has `"ok": true`, `"valid": true` and `"m
 ## 2. Commands
 
 ```
-node26 work/harness/launch_v11.mjs identity t13d3-identity --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49
-node26 work/harness/launch_v11.mjs proof t13d3-proof --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
-node26 work/harness/launch_v11.mjs display-a t13d3-display-a --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
-node26 work/harness/launch_v11.mjs display-b t13d3-display-b --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
-node26 work/harness/launch_v11.mjs display-k2 t13d3-display-k2 --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
-node26 work/harness/launch_v11.mjs display-k1 t13d3-display-k1 --freeze-sha 80e9f493e3631dc4500387f3bc532bd3bd4b97a0fb4f7e069f439cdd0a812a49 --identity t13d3-identity
+node26 work/harness/launch_v12.mjs identity t13d4-identity --freeze-sha 28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb
+node26 work/harness/launch_v12.mjs proof t13d4-proof --freeze-sha 28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb --identity t13d4-identity
+node26 work/harness/launch_v12.mjs display-a t13d4-display-a --freeze-sha 28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb --identity t13d4-identity
+node26 work/harness/launch_v12.mjs display-b t13d4-display-b --freeze-sha 28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb --identity t13d4-identity
+node26 work/harness/launch_v12.mjs display-k2 t13d4-display-k2 --freeze-sha 28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb --identity t13d4-identity
+node26 work/harness/launch_v12.mjs display-k1 t13d4-display-k1 --freeze-sha 28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb --identity t13d4-identity
 ```
 
 After each, read `work/out/<tag>.launch/exit.json` (`ok`, `valid`, `mode`, `problems`, `completion`). On a failure,
@@ -69,3 +75,7 @@ report from `exit.json` `problems`, `work/out/<tag>/complete.json` `error`, the 
   session, the largest actual sample time relative to `t0` for each edge.
 - For `display-a`, report the expected and observed target record for each owner-2 edge (2, 5, 8, 9, 10) and the
   relation source string that judged it.
+- For each display session, from its `refresh-<session>.jsonl`: the counts of windows, in-window calls, `outside`
+  calls by category (`frame`, `assert` and the others), orphans and null returns. Also give the number of `frame`
+  calls with keys `0x1dd1`, `0x1e01` and `0x1e71`, each with its distinct return sites (`back`). Report
+  `disp-k1` (stock) beside the AF-ON sessions.
