@@ -8,7 +8,7 @@ Last updated: 2026-11-17 (Phase 1 preparation).
 
 ## 1. Continuation point
 
-- **Now:** T13d display stage **accepted on the emulator** (run 4, ACCEPT-RUN-WITH-CORRECTIONS). Next: plan the remaining condition-A requirements (persistence with codec v2, lifecycle exits, packaging). Open items: AF-ON sessions read `0x1dd1`/`0x1e01` outside refresh windows where stock does not (unexplained; recorded under "Record, don't fail"); optional stock-camera frame comparison (AF-ON vs half-press drawn frame).
+- **Now:** T15 persistence stage, design v3 in Sol design review (store at editor exit through the settle wrapper, load armed by an explicit operation, two-boot sessions seeded from the previous boot's saves; reopen per bank, reset, corruption, C1, art filters, store comparison against K2). Open items: AF-ON sessions read `0x1dd1`/`0x1e01` outside refresh windows where stock does not; optional stock-camera frame comparison.
 - **Previous step:** escalation resolved by the owner: Opus writes the harness, Grok only runs it, Sol reviews both.
 - **Previous step:** T8d and T9d round 1 (both REJECT).
   - **T8d.** After the same edit, the stock half-press writer records size bytes 3/3 for the zone T6 calls
@@ -286,6 +286,7 @@ The autonomous programme ends at either of these:
 | T13f | Read-only diagnosis: `seed-a-e9` target bytes 4 and 6 | **Accepted with corrections**: `WRITER_A` is the writer product, not the T9d record; owner decision "Behave like stock" (second correction) | [decision](tasks/T13f-seed-a-e9-target-diagnosis/decision.md), [size decisions](tasks/T13f-seed-a-e9-target-diagnosis/decision-size-2.md) |
 | T13g | Emulator trace: the store resetting the AF-ON size bytes on a half-press, its readers, and fix options | **Accepted with corrections**: the e9 bytes are the stock converter's fixed 1×1 for the Small zone | [decision](tasks/T13g-afon-size-through-halfpress/decision.md) |
 | T13h | Diagnosis of the display refresh record: orphan getter calls, null returns, recorder rule options | **Accepted with corrections**: every null comes from the hook wrapping the shared HLE `finish` (harness defect); 40,305 real firmware getter calls during the edges lie outside the refresh function (owner decision "Record, don't fail") | [decision](tasks/T13h-refresh-record-diagnosis/decision.md), [owner decision](tasks/T13h-refresh-record-diagnosis/decision-owner.md) |
+| T15 | Persistence stage of the harness: codec v2 store and load in `0x5b82`, two-boot sessions, reopen per bank, reset, corruption, C1, art filters, store comparison | Design v3 in review (Sol) | [brief](tasks/T15-afon-persistence-stage/brief.md) |
 | T14 | Owner request: does stock AF-ON ("Always tracks") write the same target record as stock half-press, byte for byte? Static trace (bare stock does not reach the writer in OM-Emu) | **Accepted with corrections: undecided (c)** (writer formula and 1×1 centre shadow replacement confirmed; reachability from each button, shadow selection and publication timing unresolved; deciding evidence = paired stock publication records) | [decision](tasks/T14-stock-afon-vs-halfpress/decision.md) |
 | â€” | Q7 option (b): new registered settings key (owner wants it researched later) | **Planned**, not started | owner, 19 Nov |
 | â€” | Beyond T3: persistence, display, hook point (Q4), acceptance matrix | Planned by Opus as results arrive | Â§2 |
@@ -520,6 +521,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-11-24 | Owner decision "Record, don't fail": edge-phase getter calls outside a refresh window are recorded under `frame` and do not fail; nulls, orphans and window failures still fail. T13d v12 (afon_hooks_v9, refresh_v5, real_v9) written: 60/60 tests, freeze 28226bd5…d6cb; sent to code review. | Owner / Opus | T13h decision-owner.md; T13d result.md |
 | 2026-11-24 | T13d v12 ACCEPT-CODE (`run-20261124-192246-review`, no required corrections; 1,400 manifest entries and the 517-file freeze verified). Run-only brief for run 4 (`t13d4-*`) authorized. | Sol / Opus | T13d decision-code-v12.md |
 | 2026-11-24 | T13d run 4 (`run-20261124-192825`) ACCEPT-RUN-WITH-CORRECTIONS (`run-20261124-200357-review`): display stage accepted on the emulator under the three owner decisions. Two report corrections recorded (sourceMap.fields differs by design; Grok's temporary summary script breached brief §0 after the runs). AF-ON sessions read 0x1dd1/0x1e01 outside refresh windows; stock k1 does not. | Grok / Sol / Opus | T13d decision-run4.md |
+| 2026-11-24 | T15 opened: persistence stage design v3 (Opus) sent to Sol design review. | Opus | T15 brief.md |
 
 ## 12. Session resumption checklist (Opus)
 
