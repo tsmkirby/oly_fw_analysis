@@ -18,7 +18,7 @@
 - the EXIF 8 coverage;
 - the K2 control without edits, with live-settings equality and a strict M/E comparison;
 - the chained seed document with the fixed clock and teardown capture;
-- the explicit scope (Â§0, Â§9).
+- the explicit scope (§0, §9).
 
 **Why it was rejected** (`OBSERVED-EMU` from the accepted run 4, through Sol):
 1. **The fixture.** The T8d editor steps do not produce T10b `PROFILE_A`. At `candidate-e-ok-up` the zones are

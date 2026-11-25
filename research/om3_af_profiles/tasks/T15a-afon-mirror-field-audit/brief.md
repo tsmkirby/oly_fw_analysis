@@ -1,14 +1,14 @@
 # T15a: which AF-ON mirror bytes the editor changes, the AF-ON paths consume, and codec v2 stores
 
-Agent: Grok 4.7 High Â· Coordinator: Opus 5.5 Â· Reviewer: Codex Sol
-Brief version: 2026-11-24 Â· Workspace: `om-emu\` (pinned OM-Emu), `ref\` (research tree), `inputs\`
+Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
+Brief version: 2026-11-24 · Workspace: `om-emu\` (pinned OM-Emu), `ref\` (research tree), `inputs\`
 
 ## 0. Context and rules
 
 Read these first:
 - `ref\tasks\T15-afon-persistence-stage\decision-design.md`;
 - Sol's review `ref\tasks\T15-afon-persistence-stage\run-20261124-202803-review\review.md`;
-- design v4, `ref\tasks\T15-afon-persistence-stage\run-20261124-202617-opus-design2\design_v4.md` (Â§1.1, the field
+- design v4, `ref\tasks\T15-afon-persistence-stage\run-20261124-202617-opus-design2\design_v4.md` (§1.1, the field
   table).
 
 **The sources:**
