@@ -1,0 +1,138 @@
+{
+  "ok": true,
+  "valid": false,
+  "problems": [],
+  "start": "2026-11-21T21:59:36.245Z",
+  "mode": "fake",
+  "plan": "identity",
+  "tag": "f-identity",
+  "identityTag": null,
+  "runtime": {
+    "path": "C:/Dev/OM3-research/tooling/node-v26.12.1-win-x64/node.exe",
+    "version": "v26.12.1",
+    "bytes": 105319752,
+    "sha256": "1c63f1417e2e26d83ca9a9ec1d548524ab1305bc7209d90ebca56257ff0d84ed"
+  },
+  "freezeSha": "ee6c26403e22e05956680d46a7a22a805e32d5ec582220c9d96b7db46f208da2",
+  "planSha": "6c92c876200f20f1836f16c47c0e81742c55d7e8b1bbff71f940bbf1057d7d9f",
+  "extensionSha": "0341d125157941c28f65a8726e2123932f1e594172950867c2e377bfc6f1985c",
+  "childExit": 0,
+  "inventory": {
+    "count": 54,
+    "chain": "76936fc31ca983b5231f7964515672e2721d247edb494fc8a6ff3c7abc122ab7"
+  },
+  "outputs": [
+    {
+      "path": "complete.json",
+      "bytes": 15166,
+      "sha256": "2698c155c3e3c6fff351b405ebcddd20ec7ee6c3d773403ae5ed6e34aae09602"
+    },
+    {
+      "path": "identity.json",
+      "bytes": 2853763,
+      "sha256": "21452dbd5c4da06dbf292971baac9797886d27ac6d62117162d4e0246e492fb1"
+    },
+    {
+      "path": "identity.seal.json",
+      "bytes": 312,
+      "sha256": "d78085cedc4289b4828c3391df2b2ae9fe817987b2d159573277f8bd1d8365bd"
+    },
+    {
+      "path": "inventory.jsonl",
+      "bytes": 11952,
+      "sha256": "fa3b44d02e976396f3495252d6daed6f904bd9752ff9c5d18c76e8f824db5daf"
+    },
+    {
+      "path": "log.jsonl",
+      "bytes": 397175,
+      "sha256": "33bff9972cc8f0f7fb87581bffe37b2cf53c9d7e7ac37d108538bce50c1de7c3"
+    },
+    {
+      "path": "refresh-disp-k1.jsonl",
+      "bytes": 48844,
+      "sha256": "bbd6b52014a518843b63e3b0bc843772dda4d9d740bfeb50dc3ffa360a84496e"
+    },
+    {
+      "path": "refresh-disp-k2.jsonl",
+      "bytes": 47292,
+      "sha256": "19efe346fc42d08c36543af8ddf8749124df0cf5078cb3b5a7c47998bbda7db1"
+    },
+    {
+      "path": "refresh-disp-seed-a.jsonl",
+      "bytes": 47292,
+      "sha256": "54482ef4c8bb969159e4aa7693dd7d284a484d3988fefef42598c102fae2a3c5"
+    },
+    {
+      "path": "refresh-disp-seed-b.jsonl",
+      "bytes": 47292,
+      "sha256": "9d1d5de05c76c061f5cb58a051f27e60468648220a8a6476a4aeec3b7b93d392"
+    }
+  ],
+  "completion": {
+    "executed": 436,
+    "expected": 436,
+    "relations": {
+      "evaluated": 1862,
+      "failed": 0
+    },
+    "reproduction": {
+      "evaluated": 0
+    },
+    "pressReference": "k1e-s1-down-halfTarget",
+    "identity": {
+      "sha256": "21452dbd5c4da06dbf292971baac9797886d27ac6d62117162d4e0246e492fb1",
+      "bytes": 2853763,
+      "file": "identity.json",
+      "planSha": "6c92c876200f20f1836f16c47c0e81742c55d7e8b1bbff71f940bbf1057d7d9f",
+      "freezeSha": "ee6c26403e22e05956680d46a7a22a805e32d5ec582220c9d96b7db46f208da2",
+      "mode": "fake"
+    },
+    "recorder": [
+      {
+        "session": "disp-seed-a",
+        "file": "refresh-disp-seed-a.jsonl",
+        "bytes": 47292,
+        "sha256": "54482ef4c8bb969159e4aa7693dd7d284a484d3988fefef42598c102fae2a3c5",
+        "windows": 97,
+        "outside": 0,
+        "orphans": 0,
+        "samples": 97,
+        "calls": 97
+      },
+      {
+        "session": "disp-seed-b",
+        "file": "refresh-disp-seed-b.jsonl",
+        "bytes": 47292,
+        "sha256": "9d1d5de05c76c061f5cb58a051f27e60468648220a8a6476a4aeec3b7b93d392",
+        "windows": 97,
+        "outside": 0,
+        "orphans": 0,
+        "samples": 97,
+        "calls": 97
+      },
+      {
+        "session": "disp-k2",
+        "file": "refresh-disp-k2.jsonl",
+        "bytes": 47292,
+        "sha256": "19efe346fc42d08c36543af8ddf8749124df0cf5078cb3b5a7c47998bbda7db1",
+        "windows": 97,
+        "outside": 0,
+        "orphans": 0,
+        "samples": 97,
+        "calls": 97
+      },
+      {
+        "session": "disp-k1",
+        "file": "refresh-disp-k1.jsonl",
+        "bytes": 48844,
+        "sha256": "bbd6b52014a518843b63e3b0bc843772dda4d9d740bfeb50dc3ffa360a84496e",
+        "windows": 97,
+        "outside": 0,
+        "orphans": 0,
+        "samples": 97,
+        "calls": 97
+      }
+    ]
+  },
+  "end": "2026-11-21T21:59:36.726Z"
+}

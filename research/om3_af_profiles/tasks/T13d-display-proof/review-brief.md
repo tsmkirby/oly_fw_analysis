@@ -130,3 +130,31 @@ Check:
 4. **Readiness.** Is v12 ready for a fourth six-process run (`launch_v12`, tags `t13d4-*`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 9: run 4 (results)
+
+Grok's run-only stage `run-20261124-192825` ran the six processes on `launch_v12` (freeze
+`28226bd5dce5a281ce0481bb5c78620e932b6c15a44e392c2cb18106bbc0d6cb`), and all six report `ok`, `valid` and `real`.
+Under review: `work/result.md` (Grok's run report), `work/evidence-manifest.json` and everything under
+`work/out/t13d4-*`. The accepted code is described in `work/result-impl.md`, and your code review of it is
+`audit/previous-review.md`.
+
+Check:
+1. **Brief compliance.** The run followed `brief.md`: six processes in order, once each, no extra process, no file
+   written outside the report files and the launcher's outputs.
+2. **Validity.** Recompute what the parent checks rely on. For each process:
+   - the freeze and identity binding;
+   - the inventory end record;
+   - the completion (operations, relations, reproduction, seal);
+   - each refresh record against the v12 rules: windows closed and stamped, no orphan, no null return, only declared
+     categories, no refused return.
+3. **The display relations.** Owner, target (writer/reconcile), frame, the actual-time deadline including the
+   `settle-late-return` rows, and preservation, for all four display sessions. Check the identity rows and the
+   display-process rows.
+4. **The report.** Grok's claims and labels are supported by the records, in particular the `frame` counts per key,
+   and the stock `disp-k1` comparison.
+5. **What this run establishes, and what it does not.** In particular, say whether the run supports a display
+   acceptance under the owner's decisions ("Judge real times", "Behave like stock", "Record, don't fail"). Note the
+   out-of-window reads of `0x1dd1` and `0x1e01`: AF-ON sessions have them and `disp-k1` does not.
+
+Verdict: ACCEPT-RUN, ACCEPT-RUN-WITH-CORRECTIONS (numbered), or REJECT-RUN.
