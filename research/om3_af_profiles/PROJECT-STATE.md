@@ -8,7 +8,7 @@ Last updated: 2026-11-17 (Phase 1 preparation).
 
 ## 1. Continuation point
 
-- **Now:** T15 design v5 (Opus): persistence with codec v3. Owner decision "Store all four": kind `0x84d1[0]`, priority `0x1df1[0]` and `0x90d1[0]` raw, plus `0x88b2[0]` as a position, in the same `0x5b82` record. Open items: AF-ON sessions read `0x1dd1`/`0x1e01` outside refresh windows where stock does not; optional stock-camera frame comparison.
+- **Now:** T15 implementation (Opus): harness v13 with codec v3, after design v5 was accepted with three binding amendments. Open items: AF-ON sessions read `0x1dd1`/`0x1e01` outside refresh windows where stock does not; optional stock-camera frame comparison.
 - **Previous step:** escalation resolved by the owner: Opus writes the harness, Grok only runs it, Sol reviews both.
 - **Previous step:** T8d and T9d round 1 (both REJECT).
   - **T8d.** After the same edit, the stock half-press writer records size bytes 3/3 for the zone T6 calls
@@ -286,7 +286,7 @@ The autonomous programme ends at either of these:
 | T13f | Read-only diagnosis: `seed-a-e9` target bytes 4 and 6 | **Accepted with corrections**: `WRITER_A` is the writer product, not the T9d record; owner decision "Behave like stock" (second correction) | [decision](tasks/T13f-seed-a-e9-target-diagnosis/decision.md), [size decisions](tasks/T13f-seed-a-e9-target-diagnosis/decision-size-2.md) |
 | T13g | Emulator trace: the store resetting the AF-ON size bytes on a half-press, its readers, and fix options | **Accepted with corrections**: the e9 bytes are the stock converter's fixed 1×1 for the Small zone | [decision](tasks/T13g-afon-size-through-halfpress/decision.md) |
 | T13h | Diagnosis of the display refresh record: orphan getter calls, null returns, recorder rule options | **Accepted with corrections**: every null comes from the hook wrapping the shared HLE `finish` (harness defect); 40,305 real firmware getter calls during the edges lie outside the refresh function (owner decision "Record, don't fail") | [decision](tasks/T13h-refresh-record-diagnosis/decision.md), [owner decision](tasks/T13h-refresh-record-diagnosis/decision-owner.md) |
-| T15 | Persistence stage of the harness: codec v3 store and load in `0x5b82`, two-boot sessions, reopen per bank, reset, corruption, C1, art filters, store comparison | **Design v5 in review** (v4 rejected → T15a → owner codec decision) | [design decision](tasks/T15-afon-persistence-stage/decision-design.md) |
+| T15 | Persistence stage of the harness: codec v3 store and load in `0x5b82`, two-boot sessions, reopen per bank, reset, corruption, C1, art filters, store comparison | **Design v5 accepted with changes**; implementation in progress | [design decisions](tasks/T15-afon-persistence-stage/decision-design-v5.md) |
 | T15a | Audit of the 71 AF-ON mirror bytes: changed by the editor, consumed by the AF-ON paths, stored by codec v2; actual edit projections | **Accepted with corrections**: the writer reads kind `0x84d1[0]` and priority `0x1df1[0]`, which codec v2 does not store; the hook can also answer `0x90d1[0]`; `0x88b2[0]` is read by the editor only | [decision](tasks/T15a-afon-mirror-field-audit/decision.md), [owner decision](tasks/T15a-afon-mirror-field-audit/decision-owner.md) |
 | T14 | Owner request: does stock AF-ON ("Always tracks") write the same target record as stock half-press, byte for byte? Static trace (bare stock does not reach the writer in OM-Emu) | **Accepted with corrections: undecided (c)** (writer formula and 1×1 centre shadow replacement confirmed; reachability from each button, shadow selection and publication timing unresolved; deciding evidence = paired stock publication records) | [decision](tasks/T14-stock-afon-vs-halfpress/decision.md) |
 | â€” | Q7 option (b): new registered settings key (owner wants it researched later) | **Planned**, not started | owner, 19 Nov |
@@ -525,6 +525,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-11-24 | T15 opened: persistence stage design v3 (Opus) sent to Sol design review. | Opus | T15 brief.md |
 | 2026-11-24 | T15 design v3 ACCEPT-WITH-CHANGES, v4 REJECT-DESIGN: the T8d edits do not produce T10b PROFILE_A, and the editor changes mirror `0x88b2[0]`, which codec v2 does not store. Different approach: T15a mirror-field audit. | Sol / Opus | T15 decision-design.md |
 | 2026-11-25 | T15a accepted with corrections (round 1 REJECT for missing generic writer coverage; correction round accepted). Codec v2 misses writer-read kind and priority. Owner decision "Store all four": codec v3 stores kind, priority, `0x90d1[0]` and `0x88b2[0]`. | Grok / Sol / Owner / Opus | T15a decision.md, decision-owner.md |
+| 2026-11-25 | T15 design v5 ACCEPT-DESIGN-WITH-CHANGES: codec v3 and the persistence architecture accepted; three binding amendments (one expected A profile anchored to the K1e EXIF 8 edit; B gets an explicit editor exit and store; B runs the full zone-candidate sequence). | Sol / Opus | T15 decision-design-v5.md |
 
 ## 12. Session resumption checklist (Opus)
 
