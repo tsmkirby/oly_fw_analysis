@@ -1,0 +1,445 @@
+{
+  "work": {
+    "key": "0x8b54",
+    "addr": "0x62952724",
+    "count": 2300,
+    "width": 4,
+    "live": 204836,
+    "rom": "0x601179c8"
+  },
+  "registered": {
+    "163": [
+      {
+        "id": 163,
+        "map": "below-2256",
+        "at": "0x606257e8",
+        "key": "0x99a1",
+        "index": 0,
+        "name": "MODE_AF_AREA_TYPE",
+        "bytes": "a1990000"
+      }
+    ],
+    "240": [
+      {
+        "id": 240,
+        "map": "below-2256",
+        "at": "0x6062591c",
+        "key": "0x90d1",
+        "index": 0,
+        "name": "MODE_AF_AREA_TYPE_SAVE",
+        "bytes": "d1900000"
+      }
+    ],
+    "1338": [
+      {
+        "id": 1338,
+        "map": "below-2256",
+        "at": "0x60626a44",
+        "key": "0x5962",
+        "index": 0,
+        "name": "MODE_AF_FRAME_POS",
+        "bytes": "62590000"
+      }
+    ],
+    "1339": [
+      {
+        "id": 1339,
+        "map": "below-2256",
+        "at": "0x60626a48",
+        "key": "0x5962",
+        "index": 1,
+        "name": "MODE_AF_FRAME_POS_CHANGE",
+        "bytes": "62590100"
+      }
+    ],
+    "1646": [
+      {
+        "id": 1646,
+        "map": "below-2256",
+        "at": "0x60626f14",
+        "key": "0x5962",
+        "index": 2,
+        "name": "MODE_AF_FRAME_POS_CCW",
+        "bytes": "62590200"
+      }
+    ],
+    "1648": [
+      {
+        "id": 1648,
+        "map": "below-2256",
+        "at": "0x60626f1c",
+        "key": "0x5962",
+        "index": 4,
+        "name": "MODE_AF_FRAME_POS_CW",
+        "bytes": "62590400"
+      }
+    ]
+  },
+  "cells": [
+    {
+      "id": 163,
+      "name": "MODE_AF_AREA_TYPE",
+      "workAddr": "0x629529b0",
+      "mOffset": 205488,
+      "a": 2,
+      "k": 2,
+      "equal": true
+    },
+    {
+      "id": 240,
+      "name": "MODE_AF_AREA_TYPE_SAVE",
+      "workAddr": "0x62952ae4",
+      "mOffset": 205796,
+      "a": 2,
+      "k": 2,
+      "equal": true
+    },
+    {
+      "id": 1338,
+      "name": "MODE_AF_FRAME_POS",
+      "workAddr": "0x62953c0c",
+      "mOffset": 210188,
+      "a": 292,
+      "k": 526,
+      "equal": false
+    },
+    {
+      "id": 1339,
+      "name": "MODE_AF_FRAME_POS_CHANGE",
+      "workAddr": "0x62953c10",
+      "mOffset": 210192,
+      "a": 526,
+      "k": 526,
+      "equal": true
+    },
+    {
+      "id": 1646,
+      "name": "MODE_AF_FRAME_POS_CCW",
+      "workAddr": "0x629540dc",
+      "mOffset": 211420,
+      "a": 526,
+      "k": 526,
+      "equal": true
+    },
+    {
+      "id": 1648,
+      "name": "MODE_AF_FRAME_POS_CW",
+      "workAddr": "0x629540e4",
+      "mOffset": 211428,
+      "a": 409,
+      "k": 526,
+      "equal": false
+    }
+  ],
+  "workDiffs": [
+    {
+      "index": 1338,
+      "name": "MODE_AF_FRAME_POS",
+      "off": 210188,
+      "a": 292,
+      "k": 526
+    },
+    {
+      "index": 1648,
+      "name": "MODE_AF_FRAME_POS_CW",
+      "off": 211428,
+      "a": 409,
+      "k": 526
+    }
+  ],
+  "firstDiff": {
+    "id": "zcand-z5-af-down",
+    "v14": {
+      "id": "zcand-z5-af-down",
+      "pass": true,
+      "before": [
+        14,
+        2,
+        2,
+        0,
+        27,
+        0,
+        39,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        58,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "beforeFlag": 0,
+      "afterFlag": 0,
+      "problems": []
+    },
+    "v15": {
+      "id": "zcand-z5-af-down",
+      "pass": false,
+      "before": [
+        14,
+        2,
+        2,
+        0,
+        27,
+        0,
+        39,
+        0,
+        0,
+        0
+      ],
+      "after": [
+        14,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "beforeFlag": 0,
+      "afterFlag": 0,
+      "problems": [
+        "relation target [ref:zk1e:z5:s1-down:target] {\"got\":[14,2,0,0,1,0,1,0,0,0],\"want\":[58,0,0,0,1,0,1,0,0,0]}"
+      ]
+    }
+  },
+  "sameOps": 105,
+  "diffOps": [
+    "zcand-z5-af-down"
+  ],
+  "absent": [
+    "zcand-z5-af-up",
+    "zcand-enter-custom",
+    "custom-mirror-99a1",
+    "custom-mirror-84d1",
+    "custom-mirror-1dd1",
+    "custom-mirror-1dd1#2",
+    "custom-mirror-88b2",
+    "custom-mirror-5962",
+    "custom-mirror-9a41",
+    "custom-mirror-1df1",
+    "custom-flag-clear",
+    "custom-live-99a1",
+    "custom-live-84d1",
+    "custom-live-1dd1",
+    "custom-live-1dd1#2",
+    "custom-live-88b2",
+    "custom-live-5962",
+    "custom-live-9a41",
+    "custom-live-1df1",
+    "zcand-custom-af-down",
+    "zcand-custom-af-up",
+    "zcand-writer-calls"
+  ],
+  "targetCheck": [
+    {
+      "id": "zk1e-z0-s1-down",
+      "match": true,
+      "identity": [
+        153,
+        1,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "t15log": [
+        153,
+        1,
+        3,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "zk1e-z1-s1-down",
+      "match": true,
+      "identity": [
+        36,
+        1,
+        6,
+        0,
+        7,
+        0,
+        9,
+        0,
+        1,
+        0
+      ],
+      "t15log": [
+        36,
+        1,
+        6,
+        0,
+        7,
+        0,
+        9,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "zk1e-z2-s1-down",
+      "match": true,
+      "identity": [
+        175,
+        0,
+        3,
+        0,
+        7,
+        0,
+        9,
+        0,
+        1,
+        0
+      ],
+      "t15log": [
+        175,
+        0,
+        3,
+        0,
+        7,
+        0,
+        9,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "zk1e-z3-s1-down",
+      "match": true,
+      "identity": [
+        58,
+        0,
+        3,
+        0,
+        11,
+        0,
+        15,
+        0,
+        1,
+        0
+      ],
+      "t15log": [
+        58,
+        0,
+        3,
+        0,
+        11,
+        0,
+        15,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "zk1e-z4-s1-down",
+      "match": true,
+      "identity": [
+        14,
+        2,
+        2,
+        0,
+        27,
+        0,
+        39,
+        0,
+        0,
+        0
+      ],
+      "t15log": [
+        14,
+        2,
+        2,
+        0,
+        27,
+        0,
+        39,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "zk1e-z5-s1-down",
+      "match": true,
+      "identity": [
+        58,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "t15log": [
+        58,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "custom-s1-down",
+      "match": true,
+      "identity": [
+        58,
+        0,
+        7,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "t15log": [
+        58,
+        0,
+        7,
+        0,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "v14ops": 128,
+  "v15ops": 106
+}

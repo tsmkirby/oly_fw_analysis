@@ -121,3 +121,40 @@ The external freeze digest is `f5952a7273b840963afc3e53d11b124be0a8045ce00137403
 6. **Readiness.** Is v15 ready for a seven-process run (`launch_v15`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 7: v16, the fix after run 2
+
+**Read first.**
+- `audit/t15-decision-run2.md`: run 2 stopped in `zcand`;
+- `audit/t15c-decision.md`: the measured cells, your T15c corrections, the fix decided, and the validation the run
+  must provide;
+- your v15 code review `audit/previous-review.md`;
+- the top section of `work/result.md` (v16).
+
+**Under review.**
+- the v16 files: afon_hooks_v12, relations_t15_v4, plan_v6, gate_v7, real_v13, fake_v9, exec_v10, run_v16,
+  exitcheck_v16, launch_v16, make_freeze_v16, test_v16;
+- the regenerated freeze, outputs, scratch and manifest.
+
+The external freeze digest is `68fb5654951b88d0a931ee391f99a02acdb5adff5174701dd184548987faff25`. v15's outputs are in
+`work/superseded-3/`.
+
+**Check:**
+1. **The seed.** At the editor entry, after the stock snapshot and before any native setter body can run while MODE
+   is 1:
+   - `0x8b54[1338]`, `[1646]` and `[1648]` take the mirror positions of banks 0, 2 and 4, and an unset position is
+     skipped;
+   - `[163]` and `[240]` take their values at the last AF-ON exit.
+
+   Both aliases are written.
+2. **The restore.** It runs only in `leave`. It records the carry, then restores all five cells to the pre-entry
+   snapshot on both aliases.
+3. **The rest of the hook.** The seed, the carry and the five-cell restore are the only changes from v11.
+4. **The plan.** `p-b-save`'s store comparison with K2 is correct and complete. Is K2 a valid control for B's save?
+   Name any stock difference B's sequence could legitimately make.
+5. **The risk to the accepted sessions.** Does the seed reproduce the v14 cell values at every entry T15c measured?
+   Name anything the run-4 regression would not detect.
+6. **The tests.** The new tests exercise the real v12 module, and the negative cases are real.
+7. **Readiness.** Is v16 ready for a seven-process run (`launch_v16`)?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.

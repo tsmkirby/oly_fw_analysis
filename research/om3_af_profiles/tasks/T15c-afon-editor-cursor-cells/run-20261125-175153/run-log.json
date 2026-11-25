@@ -1,0 +1,637 @@
+﻿{
+    "task":  "T15c-afon-editor-cursor-cells",
+    "batch":  [
+                  "T15c-afon-editor-cursor-cells"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "ceb01aa83dd7c6e262de99f967971f416d839d5d338bed067d7948b4795a1128",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T15c-afon-editor-cursor-cells\\launch-20261125-175153.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T15c-afon-editor-cursor-cells\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-11-25T18:07:44.3864734-05:00",
+    "ended":  "2026-11-25T18:43:36.5535214-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 38.6 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  24141,
+                          "sha256":  "84c642b014eca0ec9073304516cb0c7e821a7b8eb7ddaca8a607c5ca90c0b969",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  16377,
+                          "sha256":  "a41f885bc62da13da9f165a171578cc72cb0c68525bd8216647d3d84ae1feff4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\entry-cells.md",
+                          "bytes":  4635,
+                          "sha256":  "4b2fa9abeb645cb0457337b9a31924f479d6a06c5a3e77fb73f07976499d107a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\readers.md",
+                          "bytes":  5109,
+                          "sha256":  "5f6bd1d78244ad5f1893933fcc7efa2cf7dbc5d66b14504ed42cd0e7fcbc3441",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static.json",
+                          "bytes":  6960,
+                          "sha256":  "94be572d37904058e297251e70af1ff14f6956db7bccb4e217e3337a2c98782f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\value-from.json",
+                          "bytes":  1820,
+                          "sha256":  "c8cb921379dbd2b09552914377b0b6cc6384857969becf68f75a8dbbd610c6eb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-command.txt",
+                          "bytes":  43,
+                          "sha256":  "9917db1618199c45702b632a4477b66fbc8da0549c90b52cf773e83c06e4c155",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stdout.txt",
+                          "bytes":  15756,
+                          "sha256":  "c577e2e5f0c0914bb4206b817fb23286b95dca5a2b9e06a8078c3045934931dc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-command.txt",
+                          "bytes":  47,
+                          "sha256":  "f87da7a1963d679482c0b68ed0b412f149404a6455a862115b5d7692a9ec989c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-stdout.txt",
+                          "bytes":  16066,
+                          "sha256":  "7ac039f76d9effe8c2606c318ae05a01bca5d5d4ae27411acf88c4891c722671",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-command.txt",
+                          "bytes":  46,
+                          "sha256":  "684a1776555c137d7f04e5bbf300b9995d1e891de57537de3aa165bff5b65aa2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stdout.txt",
+                          "bytes":  22206,
+                          "sha256":  "00ebb704abc55a8ee3702d2feb88aeeb8b5c8179cf6261e16339c325ec253923",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-command.txt",
+                          "bytes":  43,
+                          "sha256":  "868d474094ddb302b1046b2405723cf3a4255afd7a471802b86caa83423fcadd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-stdout.txt",
+                          "bytes":  22646,
+                          "sha256":  "b3113c69f4ba3799ae0926d903885d2c5080f6704908633533caed270aae4f09",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\calls.jsonl",
+                          "bytes":  3983,
+                          "sha256":  "75d2baa2035f2bdf4c40871c645310aaae2a9a0217e5c682963c6c7a3c5fed11",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-af-down.png",
+                          "bytes":  13281,
+                          "sha256":  "b662691b2da9aae27e0f88a23425ca0fe3a333cdb85e72ac25ab7bd5a0dbf1fb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-af-up.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-back-shoot.png",
+                          "bytes":  15350,
+                          "sha256":  "0b352310bea2c0b58dd3f30b6ae0399d05acded95ac3d94404d6329197d58629",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-base.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-e-ok.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-e-open.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-e-up.png",
+                          "bytes":  4986,
+                          "sha256":  "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-enter-exif6.png",
+                          "bytes":  13281,
+                          "sha256":  "b662691b2da9aae27e0f88a23425ca0fe3a333cdb85e72ac25ab7bd5a0dbf1fb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-enter-land.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-l-af-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-l-af-up.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-n-ok.png",
+                          "bytes":  16430,
+                          "sha256":  "dfbc31fa183d198e6c96264c11b6bd01a980b511d9608dcf283461ba71e12d11",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-n-open.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-n-s1-down.png",
+                          "bytes":  16430,
+                          "sha256":  "dfbc31fa183d198e6c96264c11b6bd01a980b511d9608dcf283461ba71e12d11",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-n-s1-up.png",
+                          "bytes":  16430,
+                          "sha256":  "dfbc31fa183d198e6c96264c11b6bd01a980b511d9608dcf283461ba71e12d11",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-n-up.png",
+                          "bytes":  4986,
+                          "sha256":  "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-p-af-down.png",
+                          "bytes":  16430,
+                          "sha256":  "4fa68cdfa644bdb0ffadb558b7c0d340cccac12f4ccfa0c80b6ff4f6924adf63",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-p-af-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-p-menu.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-p-up.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pose-after-edit.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pose-exif6.png",
+                          "bytes":  13281,
+                          "sha256":  "02c5a7eac3e923b9d19b0ccf13a526e391841fb6cb6d7c05cef51c98c0cf2c73",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pose-land.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pre-l-s1-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pre-l-s1-up.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pre-p-s1-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pre-p-s1-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pre-s1-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\candidate-pre-s1-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\entries.jsonl",
+                          "bytes":  774,
+                          "sha256":  "5887e73d7a264848ec90ec699cc19616d3eb2e0f5aed85d7865d0d65eca5c7f0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\hits.jsonl",
+                          "bytes":  4099,
+                          "sha256":  "2596ddc4fa05f1dbd87f359a30ca6de13eb63421ed30fa1cde5b134aaf902bd7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\ops.jsonl",
+                          "bytes":  18005,
+                          "sha256":  "6d7936da6b2325513566fbd8d5a1b69eaa381ebcd9d3092a414c85692a3fc797",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\session-candidate.jsonl",
+                          "bytes":  7692,
+                          "sha256":  "c603207ad08bfdba816665d591d7c398a57f52d94e29c1fd77a783f552d630d3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-candidate\\summary.json",
+                          "bytes":  1988,
+                          "sha256":  "e9080b586ec830b9684846b63794d7a98d22b94d892d021391f251e84d6cfebc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\calls.jsonl",
+                          "bytes":  3799,
+                          "sha256":  "19ab728676fed2f479a6f4431d41c177335838b5c737b7271cd6cf9dd12cff85",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\entries.jsonl",
+                          "bytes":  1139,
+                          "sha256":  "8c78212a14e9443024d0673f2ac2bba30ba0b596324bd680ff3fbbd316fd5387",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\hits.jsonl",
+                          "bytes":  4539,
+                          "sha256":  "63a6ab98ea9461a5ccde518de1672957d55430544f2da06124210db68eee9ee2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\ops.jsonl",
+                          "bytes":  45590,
+                          "sha256":  "d361aa4221cb21168688b44be077d3dd6ea27f11a191b5f35ce9642f463963d9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-af-down.png",
+                          "bytes":  13281,
+                          "sha256":  "b662691b2da9aae27e0f88a23425ca0fe3a333cdb85e72ac25ab7bd5a0dbf1fb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-af-up.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-back-shoot.png",
+                          "bytes":  15350,
+                          "sha256":  "0b352310bea2c0b58dd3f30b6ae0399d05acded95ac3d94404d6329197d58629",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-base.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-e-ok.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-e-open.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-e-up.png",
+                          "bytes":  4986,
+                          "sha256":  "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-enter-exif6.png",
+                          "bytes":  13281,
+                          "sha256":  "b662691b2da9aae27e0f88a23425ca0fe3a333cdb85e72ac25ab7bd5a0dbf1fb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-enter-land.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-l-af-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-l-af-up.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-p-af-down.png",
+                          "bytes":  16430,
+                          "sha256":  "4fa68cdfa644bdb0ffadb558b7c0d340cccac12f4ccfa0c80b6ff4f6924adf63",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-p-af-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-p-menu.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-p-up.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pose-exif6.png",
+                          "bytes":  13281,
+                          "sha256":  "02c5a7eac3e923b9d19b0ccf13a526e391841fb6cb6d7c05cef51c98c0cf2c73",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pose-land.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pre-l-s1-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pre-l-s1-up.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pre-p-s1-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pre-p-s1-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pre-s1-down.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\p-a-save-pas-pre-s1-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\session-p-a-save.jsonl",
+                          "bytes":  10600,
+                          "sha256":  "91845ebf6634a56d72796facde68aa0bd8d8552c39084def304f047cfe4e7c61",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-p-a-save\\summary.json",
+                          "bytes":  1987,
+                          "sha256":  "5fc4187df85ff88edcee3fb4fb45dc8248e6ff9482a9765282c603a581d3184c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-zcand\\calls.jsonl",
+                          "bytes":  8763,
+                          "sha256":  "b82927952d969494e4f28b6970aae9a64111a00ceda0106e98bdb52050895ad0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-zcand\\entries.jsonl",
+                          "bytes":  2683,
+                          "sha256":  "002d5c7e221cfa72021054fa9a49a85d8be23043e2dfbdaf6c41159df8561c06",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-zcand\\hits.jsonl",
+                          "bytes":  10404,
+                          "sha256":  "d8c0347bcdb1b9627d2762acdb607bd6e5083b9db2ee2075e5b088d61f8f312d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-zcand\\ops.jsonl",
+                          "bytes":  44374,
+                          "sha256":  "ee12483a518367ed4c25a6e27ba3adef42713ee2043901866ab611ea6641f6a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-zcand\\session-zcand.jsonl",
+                          "bytes":  7398,
+                          "sha256":  "99ea75276f87c025c1ee929af2ba0771923f4c1c603a9b1f524bb1baccf41b98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v14-zcand\\summary.json",
+                          "bytes":  1984,
+                          "sha256":  "3b32ae61d2fe4f4ce3ce279a0014be6359df4bc1b499e30637bcb50d76e49027",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v15-zcand\\calls.jsonl",
+                          "bytes":  8771,
+                          "sha256":  "58f2cb6ad754db1b275cae576c9130d014242347ede3f3042a8a048654cefacc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v15-zcand\\entries.jsonl",
+                          "bytes":  2695,
+                          "sha256":  "24dcd3c5fb9b5b231bf4254336cda13876a67a9d3e7faa0b6260c758ad46089b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v15-zcand\\hits.jsonl",
+                          "bytes":  10405,
+                          "sha256":  "f564093622bb3a620597c1a6247d747bb59423340b1300afbf111d0edffb4d1f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v15-zcand\\ops.jsonl",
+                          "bytes":  44472,
+                          "sha256":  "9924b632700715551c7d49fdea3ca328dbae6e945e3edde3726eaa309b406447",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v15-zcand\\session-zcand.jsonl",
+                          "bytes":  10837,
+                          "sha256":  "8df02f416b3a9899997c8f64f56d91550354577eac4d748ea00f752080338c7c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\obs-v15-zcand\\summary.json",
+                          "bytes":  1984,
+                          "sha256":  "daf82969c31b978a9443838bfc49008f01462295ecf0432b1714a0c935b7c672",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\make-manifest.mjs",
+                          "bytes":  4116,
+                          "sha256":  "db2930dc5be6299bc02c06fe46863d7c3ac0fb4b4304ee19d533dd5d312cd98e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\observe.mjs",
+                          "bytes":  14888,
+                          "sha256":  "dedeff20b2e2c6b12dc94002bd73a5c9c9f6063e691abfd453ae1c7c8d316b52",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\static.mjs",
+                          "bytes":  7476,
+                          "sha256":  "b05397379102a3622cb94df4d2369b05b01e5f5f85eac8d1c505e53421ceed9a",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  141686,
+                  "outputTokens":  54406,
+                  "cacheReadTokens":  2924672,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  27685
+              },
+    "ok":  true
+}
