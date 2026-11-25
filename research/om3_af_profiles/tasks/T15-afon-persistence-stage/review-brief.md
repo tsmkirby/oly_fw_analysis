@@ -35,3 +35,15 @@ Your round-1 review is `audit/previous-review.md`. Read `work/design_v4.md` comp
 - the fixed clock for persistence sessions only.
 
 Verdict: ACCEPT-DESIGN, ACCEPT-DESIGN-WITH-CHANGES (numbered), or REJECT-DESIGN.
+
+## Round 3: design v5
+
+A new design round, opened after the different approach (T15a) and the owner's codec decision. Read `audit/t15-decision-design.md`, `audit/t15a-decision.md`, `audit/t15a-decision-owner.md`, your v4 review `audit/previous-review.md`, and `work/design_v5.md` completely.
+
+For each of the five v4 corrections, say DONE, NOT DONE or WRONG. Then check:
+1. **Codec v3** (§1). The bit budget, the version handling, the raw-field domains, and that the v2 behaviour is preserved.
+2. **The extended field table and the full-mirror relation** (§2, §5.1). In particular: the two named exceptions at `p-a-save`, and the claim that every editor-changed offset T15a found is now encoded.
+3. **The fixtures' provenance** (§3) and the independence of every anchor (§5.2), including B through the zone relations.
+4. **The run-4 authentication chain** (§5.6).
+
+Verdict: ACCEPT-DESIGN, ACCEPT-DESIGN-WITH-CHANGES (numbered), or REJECT-DESIGN.
