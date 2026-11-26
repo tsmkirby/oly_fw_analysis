@@ -158,3 +158,21 @@ The external freeze digest is `68fb5654951b88d0a931ee391f99a02acdb5adff5174701dd
 7. **Readiness.** Is v16 ready for a seven-process run (`launch_v16`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 8: v17, the correction round
+
+Your v16 code review is `audit/previous-review.md`. Under review:
+- the top section of `work/result.md` (v17);
+- the v17 files: afon_hooks_v13, relations_t15_v5, plan_v7, gate_v8, real_v14, fake_v10, exec_v11, run_v17,
+  exitcheck_v17, launch_v17, make_freeze_v17, test_v17;
+- the regenerated freeze, outputs, scratch and manifest.
+
+The external freeze digest is `91e252b2fdfefe557d4b7291e81ccda8777d777bf8587efb13bbda92883a616e`. v16's outputs are in
+`work/superseded-4/`.
+
+For each of your two required corrections, say DONE, NOT DONE or WRONG. In particular, check that the window between
+a raw MODE clear and the next entry keeps the accepted sessions' cell values, and that no other path can replace a
+pending snapshot or leave seeded values in a saved store. Then check that v17 introduces no new defect, and say
+whether v17 is ready for the seven-process run (`launch_v17`).
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
