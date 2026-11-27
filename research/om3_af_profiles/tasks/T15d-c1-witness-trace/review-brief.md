@@ -16,3 +16,12 @@ Check:
 
 Rules: read-only; do not run anything. Verdict in the structure of `templates\review.md`: ACCEPT,
 ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
+
+## Round 2: the correction round
+
+Your round-1 review is `audit/previous-review.md`. Check brief §4: for each of your five required corrections, say
+DONE, NOT DONE or WRONG. In particular:
+- whether the stock session demonstrates A restored after a change to B;
+- whether the round-2 starts are within the two allowed, with externally captured exit statuses.
+
+Verdict: ACCEPT, ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.

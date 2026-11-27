@@ -57,3 +57,37 @@ Read these first:
 ## 3. Out of scope
 
 Changing the hook, the plan or the harness; any acceptance decision; hardware.
+
+## 4. Correction round (2026-11-27, after Sol's review `run-20261127-114118-review`, REJECT)
+
+Read `work\result.md` (your round-1 report) and the review (copied to `audit\previous-review.md`). This is the only
+correction round. You may start **at most two more emulator sessions**. Add them to the same ledger, numbered after
+your round-1 starts.
+
+1. **The stock witness (required; Sol correction 1).** Start one stock session: stock image, no AF-ON hook, no
+   candidate overlay, as in your session 04. Run these steps:
+   1. write the working-copy witness `0x8b54[163]` to a value A through the setter with key `0x8b54` (not the live
+      key), and read it back;
+   2. Assign C1;
+   3. write a different value B into the same cell, and read it back;
+   4. Recall C1;
+   5. read `0x8b54[163]` and the live `0x99a1[0]`.
+
+   Use A and B different from each other and from the stock 2, and inside the setting's domain (for example A = 5,
+   B = 10). Report whether A is restored in the working copy, what the live key holds, and the full call and watch
+   record of steps 3–5.
+2. **The loaded profile (optional, recommended).** One hooked session with a stored AF-ON profile loaded, as in
+   `p-a-open`. It may come from a seed built by your script from the retained `nvram-p-a-save.json`. Run the C1
+   sequence with the working-copy witness. Report the `0x5b82` cells and the 71-byte mirror before Assign, after
+   Assign and after Recall.
+3. **Corrections 2–5.**
+   - Limit the round-1 profile and mirror claims to the sampled fresh, unset state.
+   - Correct the §2 unpacked-resource hash statement.
+   - Base the §6.7 bank stride on the scan spacing.
+   - Distinguish the exit codes your script writes from process exit statuses that are captured externally. Capture
+     the latter for the new starts (for example by recording `$LASTEXITCODE` or `$?` in the shell that started the
+     process).
+   - Apply the claim labels consistently.
+   - Update the result, the PASS and BOUNDARY wording, and the manifest.
+
+Records: as in §2, with the new sessions added. Keep the round-1 outputs.
