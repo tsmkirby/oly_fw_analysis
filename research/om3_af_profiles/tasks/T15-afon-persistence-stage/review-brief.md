@@ -176,3 +176,20 @@ pending snapshot or leave seeded values in a saved store. Then check that v17 in
 whether v17 is ready for the seven-process run (`launch_v17`).
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 9: test-only re-check (owner exception)
+
+Your v17 re-review is `audit/previous-review.md`. The owner allowed one test-only round
+(`audit/t15-decision-owner-testround.md`). Under review:
+- the top section of `work/result.md`;
+- `work/harness/test_v18.mjs`, which is `test_v17` plus one test (diff them);
+- the regenerated freeze, outputs, scratch and manifest.
+
+The production modules are v17's and must be byte-identical to the ones you reviewed. The external freeze digest is
+`54266d1aebcbfb1539b6a5ca660f436ede0687ab73e3a39e64480a5ad0b476e3`. v17's validation records are in
+`work/superseded-5/`.
+
+Say DONE, NOT DONE or WRONG for your required correction 1. Confirm that no production module changed. Then say
+whether v17 with `test_v18` is ready for the seven-process run (`launch_v17`).
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
