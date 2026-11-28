@@ -1,7 +1,7 @@
 # T15: run the AF-ON acceptance harness with the persistence stage (Grok 4.7 High, run-only)
 
 Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
-Brief version: 2026-11-28 (run-only stage). Opus wrote the harness, v20. Sol accepted it (`run-20261128-102712-review`, ACCEPT-CODE).
+Brief version: 2026-11-28 (run-only stage, run 6). Opus wrote the harness, v22. Sol accepted it (round 14; see `ref/tasks/T15-afon-persistence-stage/decision-code-v22.md`).
 **Coordinator authorization:** this brief authorizes exactly the seven emulator processes in §2.
 
 **Context.**
@@ -11,12 +11,16 @@ Brief version: 2026-11-28 (run-only stage). Opus wrote the harness, v20. Sol acc
 - **The regression.** The identity process also compares the nine accepted sessions with the accepted T13d run-4
   identity.
 - **The design.** `ref/tasks/T15-afon-persistence-stage/decision-design-v5.md` and `work/design_v5.md`; the code is
-  described in `work/result-impl-v20.md`. v20 contains the fixes after:
+  described in the top section of `work/result.md` (v22). v22 contains the fixes after:
   - run 1, which stopped at the store comparison (`ref/tasks/T15-afon-persistence-stage/decision-run1.md`);
   - run 2, which stopped in `zcand` (`decision-run2.md`; `ref/tasks/T15c-afon-editor-cursor-cells/decision.md`);
   - run 3, which stopped at the C1 Recall witness (`decision-run3.md`; `ref/tasks/T15d-c1-witness-trace/decision.md`);
-  - run 4, which stopped at the reset entry (`decision-run4.md`).
-- **New in this run.** The reset enters the `Reset/Initialize Settings` page.
+  - run 4, which stopped at the reset entry (`decision-run4.md`);
+  - run 5, which stopped at the reset cells (`decision-run5.md`; `ref/tasks/T15e-reset-5b82-trace/decision.md`,
+    `ref/tasks/T15f-reset-effect-control/decision.md`).
+- **New in this run.** By the owner's decision (`ref/tasks/T15f-reset-effect-control/decision-owner.md`), the reset
+  keeps the AF-ON profile, as the stock reset keeps `0x5b82`. The reset check is `resetKept`, and `p-a-reopen` expects
+  profile A.
 - **Do not read or write** `work/superseded-*`.
 
 ## 0. Rules that override everything below
@@ -50,13 +54,13 @@ A run is valid only if its `exit.json` has `"ok": true`, `"valid": true` and `"m
 ## 2. Commands
 
 ```
-node26 work/harness/launch_v20.mjs identity t15r5-identity --freeze-sha e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a
-node26 work/harness/launch_v20.mjs proof t15r5-proof --freeze-sha e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a --identity t15r5-identity
-node26 work/harness/launch_v20.mjs display-a t15r5-display-a --freeze-sha e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a --identity t15r5-identity
-node26 work/harness/launch_v20.mjs display-b t15r5-display-b --freeze-sha e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a --identity t15r5-identity
-node26 work/harness/launch_v20.mjs display-k2 t15r5-display-k2 --freeze-sha e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a --identity t15r5-identity
-node26 work/harness/launch_v20.mjs display-k1 t15r5-display-k1 --freeze-sha e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a --identity t15r5-identity
-node26 work/harness/launch_v20.mjs persist t15r5-persist --freeze-sha e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a --identity t15r5-identity
+node26 work/harness/launch_v22.mjs identity t15r6-identity --freeze-sha 3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659
+node26 work/harness/launch_v22.mjs proof t15r6-proof --freeze-sha 3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659 --identity t15r6-identity
+node26 work/harness/launch_v22.mjs display-a t15r6-display-a --freeze-sha 3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659 --identity t15r6-identity
+node26 work/harness/launch_v22.mjs display-b t15r6-display-b --freeze-sha 3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659 --identity t15r6-identity
+node26 work/harness/launch_v22.mjs display-k2 t15r6-display-k2 --freeze-sha 3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659 --identity t15r6-identity
+node26 work/harness/launch_v22.mjs display-k1 t15r6-display-k1 --freeze-sha 3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659 --identity t15r6-identity
+node26 work/harness/launch_v22.mjs persist t15r6-persist --freeze-sha 3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659 --identity t15r6-identity
 ```
 
 After each, read `work/out/<tag>.launch/exit.json` (`ok`, `valid`, `mode`, `problems`, `completion`). On a failure,
@@ -78,7 +82,9 @@ report from:
   Label claims `OBSERVED-EMU` or `INFERRED`. Make no claim about stock-camera behaviour or hardware.
 - **`work/evidence-manifest.json`.** Every file under `work/out/<tag>/` and `work/out/<tag>.launch/` for each tag
   you started (path, sha256, bytes), and the commands. Overwrite the existing file. The implementation-stage files
-  are kept as `work/result-impl-v20.md` and `work/evidence-manifest-impl-v20.json`, v19's as
+  are kept as `work/result-impl-v22.md` and `work/evidence-manifest-impl-v22.json`, v21's as `work/result-impl-v21.md`
+  and `work/evidence-manifest-impl-v21.json`, v20's as `work/result-impl-v20.md` and
+  `work/evidence-manifest-impl-v20.json`, v19's as
   `work/result-impl-v19.md` and `work/evidence-manifest-impl-v19.json`, v17's as
   `work/result-impl-v17.md` and `work/evidence-manifest-impl-v17.json`, v15's as
   `work/result-impl-v15.md` and `work/evidence-manifest-impl-v15.json`, and v14's as `work/result-impl.md` and
@@ -91,7 +97,7 @@ report from:
     - `pas-live`;
     - the store comparison (`p-a-save-store-compare`);
     - `pao-load` and `pbo-load`;
-    - `pao-rs-yes` and `pao-rs-back` (reset);
+    - `pao-rs-yes` (`resetKept`), `pao-rs-back`, `pao-rs-af-down`, and `par-load` (reset and reopen);
     - `pco-flip`;
     - `pbs-presave` (B store) and the B store comparison (`p-b-save-store-compare`);
     - the C1 checks (`pao-c1-*`);

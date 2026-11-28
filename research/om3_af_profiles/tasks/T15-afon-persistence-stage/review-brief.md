@@ -299,3 +299,32 @@ The hook and `expect_v3` are unchanged. The external freeze digest is
 5. **Readiness.** Is v21 ready for the seven-process run (`launch_v21`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 14: v22, the corrections to v21
+
+**Read first.**
+- Your previous review `audit/previous-review.md` (`run-20261128-161100-review`).
+- `audit/t15-decision-code-v21.md`.
+- The top section of `work/result.md` (v22).
+
+**Under review.**
+- **The v22 files:**
+  - plan_v11, relations_t15_v8, gate_v12 and real_v19;
+  - fake_v14, exec_v16 and run_v22;
+  - exitcheck_v22, launch_v22, make_freeze_v22 and test_v23.
+- **The regenerated records:** the freeze, outputs, scratch and manifest.
+- **The run-6 brief:** `ref/tasks/T15-afon-persistence-stage/brief.md`. The workspace copy `brief.md` is still the run-5 brief; it is refreshed when Grok is launched.
+
+The external freeze digest is `3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff9a792476f179659`. v21's records are in `work/superseded-10/`.
+
+**Check:**
+1. **Correction 1.**
+   - The witness before `Yes` is taken from `pao-rs-row`.
+   - The snapshots are required to be complete.
+   - `resetEarly` is a real negative case.
+2. **Correction 2.** The brief authorizes exactly the seven `launch_v22` processes, with tags `t15r6-*` and this
+   freeze, and it reports the new reset and reopen checks.
+3. **Nothing else changed** beyond those, and the cascade.
+4. **Readiness.** Is v22 ready for run 6?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
