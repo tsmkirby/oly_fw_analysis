@@ -1,0 +1,560 @@
+// plan_v5 (T15 v15): the hook description names afon_hooks_v11. Otherwise plan_v4.
+// plan_v4 (T15 v14, code review run-20261125-141019-review correction 4): the C1 sequence checks the cells and the full mirror against the pre-Assign
+// baseline immediately after Assign and immediately after Recall. Otherwise plan_v3.
+// T13 plans as data (design_v2 §0, §5), v3 (T15 persistence stage, design v5 and decision-design-v5.md): adds twelve
+// persistence sessions (kind 'persist': two-boot NVRAM seed by nvramFrom, fixed clock, save witness) and the
+// 'persist' plan; the nine accepted sessions and the six accepted plans are unchanged. EMULATOR-ONLY.
+// T13 plans as data (design_v2 §0, §5), v2. EMULATOR-ONLY.
+// v2 (run-results review run-20261120-231437-review correction 1): display sessions prepare first, as the real T9d
+// runs did (lib_valid_t9d prepare, obs_seed_t9d): native setup with the T9d waits (lever 250 ms, focus-1712 150 ms)
+// and no frame sample; then the plants, links and seed (passive frame reads only); then an explicit install
+// operation that adds the recorder and the combined hook (T9d installed its display instrumentation after the
+// pokes and the seed); then prepare and the edges. T8d and zone sessions are unchanged (T12 waits 400/300 ms; they
+// passed on the emulator in run-20261120-225658).
+// The module computes plain objects at import and exports them deep-frozen. validatePlans() rejects any
+// function, getter, symbol, unknown key or wrong type. Execution, completion coverage, identity coverage and the
+// identity seal all derive from these objects; the seal records this file's SHA-256.
+// Payloads, idle times and order are the accepted T12 drive_v12.mjs / display_v5.mjs / setup_v2.mjs values,
+// with bring-up split into five operations and focus-arg kept separate (review correction 5).
+import { table } from './table_v2.mjs';
+import { checkTable } from './check_table_v3.mjs';
+import { EDGES } from '../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs';
+
+export const T8_OVERLAY = 'ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv';
+export const T6_OVERLAY = 'ref/analysis/button-af/readiness/t6-afon-target-size-position/out/overlay-changed-bytes.csv';
+
+export const SETUP = [
+  { setup: 'init-6071181e', idleMs: 0 },
+  { setup: 'init-608fe1b0', idleMs: 0 },
+  { setup: 'init-609df7e4', idleMs: 0 },
+  { setup: 'take-focus-act', idleMs: 0 },
+  { setup: 'take-focus-settle', idleMs: 0 },
+  { setup: 'lever', idleMs: 400 },
+  { setup: 'focus-arg', idleMs: 0 },
+  { setup: 'focus-289', idleMs: 0 },
+  { setup: 'focus-1712', idleMs: 300 },
+];
+
+const ZONE_NAV = [
+  { id: 'z0', nav: ['up'] },
+  { id: 'z1', nav: ['up', 'dial'] },
+  { id: 'z2', nav: ['up', 'dial'] },
+  { id: 'z3', nav: ['up', 'dial'] },
+  { id: 'z4', nav: ['up', 'dial'] },
+  { id: 'z5', nav: ['up', 'dial'] },
+];
+// drive_v12 pairArgs: setter key, index, source cell in the zone K1e S1-down state.
+const PAIRS = [
+  ['99a1', 0x99a1, 0, 'k99a1', 0],
+  ['84d1', 0x84d1, 0, 'k84d1', 0],
+  ['1dd1', 0x1dd1, 0, 'k1dd1', 0],
+  ['1dd1#2', 0x1dd1, 1, 'k1dd1', 1],
+  ['88b2', 0x88b2, 0, 'k88b2', 0],
+  ['5962', 0x5962, 0, 'k88b2', 0],
+  ['9a41', 0x9a41, 0, 'k9a41', 0],
+  ['1df1', 0x1df1, 0, 'k1df1', 0],
+];
+
+function seedMirror(zone, pos, size0, size1, kind) {
+  const m = Array(55).fill(0xff);
+  m[0] = zone; m[1] = zone; m[0x08] = 0; m[0x0a] = pos & 0xff; m[0x0b] = (pos >> 8) & 0xff;
+  m[0x16] = size0; m[0x17] = size1; m[0x20] = kind;
+  // display_v5 also wrote 0x3f into a 55-byte Uint8Array, which drops it; kept identical by omitting it.
+  return m;
+}
+
+function setupOps(prefix) {
+  return SETUP.map((s) => ({ id: prefix + '-' + s.setup, action: 'setup', setup: s.setup, idleMs: s.idleMs }));
+}
+
+// T9d prepare: idle(250) after the lever, idle(150) after the three focus calls.
+export const DISPLAY_SETUP_IDLE = { lever: 250, 'focus-1712': 150 };
+function displaySetupOps(prefix) {
+  return SETUP.map((s) => ({ id: prefix + '-' + s.setup, action: 'setup', setup: s.setup, idleMs: DISPLAY_SETUP_IDLE[s.setup] ?? s.idleMs }));
+}
+
+function bootOps(prefix, poseId) {
+  return [
+    { id: poseId, action: 'pose', poseName: 'landscape', idleMs: 500 },
+    { id: poseId.replace('landscape', 'link-1db1'), action: 'set', setterKey: 0x1db1, index: 0, value: 1, idleMs: 0 },
+    { id: poseId.replace('landscape', 'link-1dc1'), action: 'set', setterKey: 0x1dc1, index: 0, value: 1, idleMs: 0, linkCheck: true },
+  ];
+}
+
+function tableOps(role, hooks) {
+  const ops = [];
+  for (const step of table.steps) {
+    if (!step.who.includes(role)) continue;
+    const base = { table: { step: step.id, role } };
+    if (step.action === 'key') {
+      ops.push({ ...base, id: role + '-' + step.id + '-down', action: 'key', key: step.key, dir: 'down', idleMs: 80, table: { ...base.table, phase: 'down' } });
+      ops.push({ ...base, id: role + '-' + step.id + '-up', action: 'key', key: step.key, dir: 'up', idleMs: 400, table: { ...base.table, phase: 'up' }, shotAfter: step.id });
+    } else if (step.action === 'edge') {
+      const op = { ...base, id: role + '-' + step.id, action: 'key', key: step.key, dir: step.dir, idleMs: step.dir === 'down' ? 80 : 400, table: { ...base.table, phase: step.dir }, shotAfter: step.id };
+      if (hooks) op.refreshBefore = true;
+      ops.push(op);
+    } else if (step.action === 'enter') {
+      ops.push({ ...base, id: role + '-' + step.id, action: 'enter', idleMs: 200, table: { ...base.table, phase: 'enter' }, shotAfter: step.id });
+    } else if (step.action === 'pose') {
+      const op = { ...base, id: role + '-' + step.id, action: 'pose', poseName: step.key, idleMs: 600, table: { ...base.table, phase: 'pose' }, shotAfter: step.id, linkCheck: true };
+      if (hooks) { op.watch = true; op.refreshAfter = true; }
+      ops.push(op);
+    } else if (step.action === 'check') {
+      ops.push({ ...base, id: role + '-' + step.id, action: 'check', idleMs: 0, table: { ...base.table, phase: 'check' }, shotAfter: step.id });
+    } else throw new Error('table action ' + step.action);
+  }
+  return ops;
+}
+
+function t8dSession(role) {
+  const hooks = role === 'candidate';
+  const ops = [...setupOps(role), ...bootOps(role, role + '-pose-landscape')];
+  if (hooks) ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  ops.push(...tableOps(role, hooks));
+  return {
+    id: role, kind: 't8d', role, hooks, overlay: T8_OVERLAY, image: 'candidate', help: true, rowLabel: true,
+    writerCalls: hooks ? 3 : null,
+    explanation: hooks
+      ? 'Candidate. Combined hook, self-armed writer, saved-bank feed, native pose gate. EMULATOR-ONLY. Role: behaviour.'
+      : (role === 'k2' ? 'K2. Combined overlay, no hooks. EMULATOR-ONLY. Role: behaviour.' : 'K1e, the overlay S1 reference. EMULATOR-ONLY. Role: behaviour.'),
+    change: hooks ? 'EMULATOR-ONLY combined AF-ON hook. Role: behaviour.' : 'none',
+    ops,
+  };
+}
+
+function navOps(prefix, names) {
+  const ops = [];
+  for (const name of names) {
+    if (name === 'dial') ops.push({ id: prefix + '-dial', action: 'dial', idleMs: 400, afContext: true });
+    else {
+      ops.push({ id: prefix + '-' + name + '-down', action: 'key', key: name, dir: 'down', idleMs: 80, afContext: true });
+      ops.push({ id: prefix + '-' + name + '-up', action: 'key', key: name, dir: 'up', idleMs: 400, afContext: true });
+    }
+  }
+  return ops;
+}
+
+function okPair(id) {
+  return [
+    { id: id + '-down', action: 'key', key: 'ok', dir: 'down', idleMs: 80, afContext: true },
+    { id: id + '-up', action: 'key', key: 'ok', dir: 'up', idleMs: 400, afContext: true },
+  ];
+}
+
+function zoneK1eSession() {
+  const ops = [...setupOps('zk1e'), ...bootOps('zk1e', 'zone-landscape')];
+  for (const zone of ZONE_NAV) {
+    ops.push(...navOps('zk1e-' + zone.id, zone.nav));
+    ops.push(...okPair('zk1e-zone-' + zone.id));
+    ops.push({ id: 'zk1e-' + zone.id + '-s1-down', action: 'key', key: 's1', dir: 'down', idleMs: 80, afContext: true, zoneRef: { zone: zone.id, which: 'press' } });
+    ops.push({ id: 'zk1e-' + zone.id + '-s1-up', action: 'key', key: 's1', dir: 'up', idleMs: 400, afContext: true, zoneRef: { zone: zone.id, which: 'release' } });
+  }
+  ops.push(...navOps('zk1e-z6', ['up', 'dial']));
+  ops.push(...okPair('zk1e-zone-dismiss-0'));
+  ops.push({ id: 'offer-custom', action: 'set', setterKey: 0x5a11, index: 5, value: 1, idleMs: 0, afContext: true });
+  const seek = (n) => [
+    { id: 'seek-' + n + '-down', action: 'key', key: 'up', dir: 'down', idleMs: 80, afContext: true },
+    { id: 'seek-' + n + '-up', action: 'key', key: 'up', dir: 'up', idleMs: 400, afContext: true },
+    { id: 'seek-' + n + '-dial', action: 'dial', idleMs: 400, afContext: true },
+  ];
+  for (let i = 0; i < 3; i++) { ops.push(...seek(i)); ops.push(...okPair('seek-ok-' + i)); }
+  ops.push(...seek(3));
+  ops.push(...okPair('zk1e-zone-custom'));
+  ops.push({ id: 'custom-s1-down', action: 'key', key: 's1', dir: 'down', idleMs: 80, afContext: true, zoneRef: { zone: 'custom', which: 'press' } });
+  ops.push({ id: 'custom-s1-up', action: 'key', key: 's1', dir: 'up', idleMs: 400, afContext: true, zoneRef: { zone: 'custom', which: 'release' } });
+  return {
+    id: 'zk1e', kind: 'zone', role: 'zk1e', hooks: false, overlay: T8_OVERLAY, image: 'candidate', help: true, rowLabel: true,
+    writerCalls: null,
+    explanation: 'Zone K1e, the overlay S1 reference. EMULATOR-ONLY. Role: behaviour.', change: 'none', ops,
+  };
+}
+
+function pairOps(prefix, zone) {
+  return PAIRS.map(([name, key, index, cell, cellIndex]) => ({
+    id: prefix + name, action: 'set', setterKey: key, index, idleMs: 0, afContext: true,
+    valueFrom: { op: zone === 'custom' ? 'custom-s1-down' : 'zk1e-' + zone + '-s1-down', cell, index: cellIndex },
+  }));
+}
+
+function zoneCandSession() {
+  const ops = [...setupOps('zcand'), ...bootOps('zcand', 'zone-landscape#2')];
+  for (const zone of ZONE_NAV) {
+    ops.push({ id: 'zcand-enter-' + zone.id, action: 'enter', idleMs: 200, afContext: true });
+    ops.push(...navOps('zcand-' + zone.id, zone.nav));
+    ops.push(...okPair('zcand-zone-' + zone.id));
+    ops.push(...pairOps('zcand-' + zone.id + '-set-', zone.id));
+    ops.push({ id: 'zcand-' + zone.id + '-af-down', action: 'key', key: 'afon', dir: 'down', idleMs: 80, afContext: true, refreshBefore: true, zoneRef: { zone: zone.id, which: 'press' } });
+    ops.push({ id: 'zcand-' + zone.id + '-af-up', action: 'key', key: 'afon', dir: 'up', idleMs: 400, afContext: true, zoneRef: { zone: zone.id, which: 'release' } });
+  }
+  ops.push({ id: 'zcand-enter-custom', action: 'enter', idleMs: 200, afContext: true });
+  ops.push(...pairOps('custom-mirror-', 'custom'));
+  ops.push({ id: 'custom-flag-clear', action: 'mode', value: 0, idleMs: 0, afContext: true });
+  ops.push(...pairOps('custom-live-', 'custom'));
+  ops.push({ id: 'zcand-custom-af-down', action: 'key', key: 'afon', dir: 'down', idleMs: 80, afContext: true, refreshBefore: true, zoneRef: { zone: 'custom', which: 'press' } });
+  ops.push({ id: 'zcand-custom-af-up', action: 'key', key: 'afon', dir: 'up', idleMs: 400, afContext: true, zoneRef: { zone: 'custom', which: 'release' } });
+  return {
+    id: 'zcand', kind: 'zone', role: 'zcand', hooks: true, overlay: T8_OVERLAY, image: 'candidate', help: true, rowLabel: true,
+    writerCalls: 7,
+    explanation: 'Zone candidate. Same combined hook. EMULATOR-ONLY. Role: behaviour.',
+    change: 'EMULATOR-ONLY combined AF-ON hook. Role: behaviour.', ops,
+  };
+}
+
+const JOBS = [
+  { job: 'seed-a', seed: seedMirror(2, 529, 3, 3, 3), stock: false },
+  { job: 'seed-b', seed: seedMirror(1, 529, 1, 1, 0), stock: false },
+  { job: 'k2', seed: null, stock: false },
+  { job: 'k1', seed: null, stock: true },
+];
+
+function displaySession({ job, seed, stock }) {
+  const id = 'disp-' + job;
+  const ops = displaySetupOps(id);
+  if (!stock) {
+    for (const [key, index, value] of [[0x84d1, 0, 2], [0x1dd1, 0, 1], [0x1dd1, 1, 1], [0x99a1, 0, 0]]) {
+      ops.push({ id: job + '-set-' + key.toString(16) + '-' + index, action: 'set', setterKey: key, index, value, idleMs: 0, requireFrame: true, relation: 'plant' });
+    }
+    for (const key of [0x1db1, 0x1dc1]) {
+      ops.push({ id: job + '-set-' + key.toString(16), action: 'set', setterKey: key, index: 0, value: 1, idleMs: 0, requireFrame: true, relation: 'hold' });
+    }
+  }
+  if (seed) ops.push({ id: job + '-seed', action: 'mirror', bytes: seed, idleMs: 0, requireFrame: true, relation: 'mirror-seed' });
+  ops.push({ id: job + '-install', action: 'install', idleMs: 0, requireFrame: true, relation: 'hold' });
+  ops.push({ id: job + '-prepare', action: 'prepare', idleMs: 0, requireFrame: true });
+  for (let i = 0; i < EDGES.length; i++) {
+    ops.push({
+      id: job + '-e' + i, action: 'key', key: EDGES[i][0], dir: EDGES[i][1], idleMs: 0, requireFrame: true, afContext: true,
+      settle: 'edge-window', display: { job, edge: i },
+    });
+  }
+  return {
+    id, kind: 'display', role: 'display', job, hooks: !stock, overlay: stock ? null : T6_OVERLAY, image: stock ? 'stock' : 'candidate',
+    help: false, rowLabel: false, writerCalls: null, recorder: true,
+    explanation: stock ? 'K1 stock. No overlay and no combined hook. EMULATOR-ONLY. Role: behaviour.' : 'Display ' + job + '. Combined hook. EMULATOR-ONLY. Role: behaviour.',
+    change: stock ? 'none' : 'EMULATOR-ONLY combined AF-ON hook. Role: behaviour.',
+    ops,
+  };
+}
+
+// ---------------- T15 persistence sessions ----------------
+export const T15_CLOCK = 1764000000;
+export const C1_WITNESS = { key: 0x99a1, index: 0, v1: 5, v2: 10 };
+const pair = (id, key, upIdle = 450, extra = {}) => [
+  { id: id + '-down', action: 'key', key, dir: 'down', idleMs: 80, ...extra },
+  { id: id + '-up', action: 'key', key, dir: 'up', idleMs: upIdle },
+];
+function bootFor(p, hooks) {
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
+  if (hooks) ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  return ops;
+}
+// The T8d candidate's AF-ON editor steps from base through l-af (no normal-edit n-* steps, no pose-after-edit),
+// judged by the same table rows in the session's own record namespace (op.table.ns).
+function candidateTableOps(p, ns) {
+  const out = [];
+  for (const op of tableOps('candidate', true)) {
+    const step = op.table.step;
+    if (step.startsWith('n-') || step === 'pose-after-edit') continue;
+    out.push({ ...op, id: p + '-' + op.id.slice('candidate-'.length), table: { ...op.table, ns }, ...(op.shotAfter ? { shotAfter: p + '-' + op.shotAfter } : {}) });
+  }
+  return out;
+}
+function presses(p, tag, hooks, checks = {}) {
+  return [
+    { id: p + '-' + tag + '-s1-down', action: 'key', key: 's1', dir: 'down', idleMs: 80 },
+    { id: p + '-' + tag + '-s1-up', action: 'key', key: 's1', dir: 'up', idleMs: 400 },
+    { id: p + '-' + tag + '-af-down', action: 'key', key: 'afon', dir: 'down', idleMs: 80, ...(hooks ? { refreshBefore: true } : {}), ...(checks.press ? { persistCheck: checks.press } : {}) },
+    { id: p + '-' + tag + '-af-up', action: 'key', key: 'afon', dir: 'up', idleMs: 400, ...(checks.release !== false && hooks ? { persistCheck: { kind: 'releaseOwn', op: p + '-' + tag + '-s1-down' } } : {}) },
+  ];
+}
+function poseOp(p, tag, poseName, hooks) {
+  return { id: p + '-pose-' + tag, action: 'pose', poseName, idleMs: 600, linkCheck: true, ...(hooks ? { refreshAfter: true } : {}) };
+}
+// T10 menuSave, gated, with checkpoints (design v5 §4). cmp: the K2 control's prefix, or null inside the control.
+function saveOps(p, cmp) {
+  const ops = [...pair(p + '-sv-menu', 'menu')];
+  for (let i = 0; i < 20; i++) ops.push(...pair(p + '-sv-left' + i, 'left'));
+  const at = (n) => (cmp ? { session: 'p-k2-save', op: cmp + '-sv-cp' + n } : {});
+  ops.push({ id: p + '-sv-cp1', action: 'check', idleMs: 0, screenText: true, persistCheck: { kind: 'saveTitle', literal: '2.AF', ...at(1) } });
+  ['down', 'down', 'ok', 'ok', 'menu', 'down', 'ok', 'menu', 'down'].forEach((k, i) => ops.push(...pair(p + '-sv-nav' + i, k)));
+  ops.push({ id: p + '-sv-cp2', action: 'check', idleMs: 0, screenText: true, persistCheck: { kind: 'saveRow', contains: 'AF Target Mode', ...at(2) } });
+  ops.push(...pair(p + '-sv-ok1', 'ok'));
+  ops.push({ id: p + '-sv-cp3', action: 'check', idleMs: 0, screenText: true, persistCheck: { kind: 'saveScreen', ...at(3) } });
+  ops.push(...pair(p + '-sv-right', 'right'), ...pair(p + '-sv-ok2', 'ok'));
+  ops.push({ id: p + '-sv-cp4', action: 'check', idleMs: 0, screenText: true, persistCheck: { kind: 'saveScreen', ...at(4) } });
+  ops.push(...pair(p + '-sv-menu1', 'menu'), ...pair(p + '-sv-menu2', 'menu', 800));
+  ops.push({ id: p + '-sv-done', action: 'check', idleMs: 0, persistCheck: { kind: 'saved', op: p + '-sv-menu-down' } });
+  return ops;
+}
+function c1Ops(p) {
+  const w = C1_WITNESS;
+  return [
+    { id: p + '-c1-v1', action: 'set', setterKey: w.key, index: w.index, value: w.v1, idleMs: 0, persistCheck: { kind: 'slot', key: w.key, index: w.index, value: w.v1 } },
+    { id: p + '-c1-mode', action: 'switch', input: 'still_movie', value: 2, idleMs: 400 },
+    ...pair(p + '-c1-menu', 'menu'),
+    { id: p + '-c1-seek', action: 'seek', key: 'left', pattern: '@A02C@Custom Mode', max: 40, idleMs: 0 },
+    { id: p + '-c1-custom', action: 'walk', pattern: '@A02C@Custom Mode', idleMs: 0 },
+    { id: p + '-c1-c1', action: 'walk', pattern: '^C1$', idleMs: 0 },
+    { id: p + '-c1-assign', action: 'walk', pattern: '^Assign$', idleMs: 0 },
+    { id: p + '-c1-assign-ok', action: 'walk', pattern: '^(Set|Yes)$', optional: true, idleMs: 0, screenText: true, persistCheck: { kind: 'recordScreen' } },
+    { id: p + '-c1-after-assign', action: 'check', idleMs: 0, persistCheck: { kind: 'unchangedSince', op: p + '-c1-v1' } },
+    { id: p + '-c1-v2', action: 'set', setterKey: w.key, index: w.index, value: w.v2, idleMs: 0, persistCheck: { kind: 'slot', key: w.key, index: w.index, value: w.v2 } },
+    { id: p + '-c1-recall', action: 'walk', pattern: '^Recall$', idleMs: 0 },
+    { id: p + '-c1-recall-ok', action: 'walk', pattern: '^(Set|Yes)$', optional: true, idleMs: 0, persistCheck: { kind: 'slot', key: w.key, index: w.index, value: w.v1 } },
+    { id: p + '-c1-after-recall', action: 'check', idleMs: 0, persistCheck: { kind: 'unchangedSince', op: p + '-c1-v1' } },
+    { id: p + '-c1-home', action: 'home', max: 6, idleMs: 0, persistCheck: { kind: 'unchangedSince', op: p + '-c1-v1' } },
+  ];
+}
+function resetOps(p) {
+  return [
+    { id: p + '-rs-home', action: 'home', max: 6, idleMs: 0 },
+    ...pair(p + '-rs-menu', 'menu'),
+    { id: p + '-rs-seek', action: 'seek', key: 'left', pattern: 'Reset/Initialize|Reset/Clock|Initialize Settings', max: 45, idleMs: 0 },
+    { id: p + '-rs-row', action: 'walk', pattern: '^Initialize All Settings$', idleMs: 0 },
+    { id: p + '-rs-yes', action: 'walk', pattern: '^Yes$', idleMs: 800, persistCheck: { kind: 'resetCells' } },
+    { id: p + '-rs-back', action: 'home', max: 6, idleMs: 0, persistCheck: { kind: 'unset' } },
+  ];
+}
+function artOps(p) {
+  const ops = [];
+  const snap = (op) => { ops.push({ ...op, shotAfter: op.id, persistCheck: { kind: 'art' } }); };
+  snap({ id: p + '-art-creative', action: 'switch', input: 'creative_dial', value: 3, idleMs: 700 });
+  for (let i = 0; i < 14; i++) snap({ id: p + '-art-main' + i, action: 'dial', idleMs: 350 });
+  ['ok', 'right', 'right', 'down', 'up', 'left'].forEach((k, i) => {
+    ops.push({ id: p + '-art-k' + i + '-down', action: 'key', key: k, dir: 'down', idleMs: 80 });
+    snap({ id: p + '-art-k' + i + '-up', action: 'key', key: k, dir: 'up', idleMs: 450 });
+  });
+  for (let i = 0; i < 4; i++) snap({ id: p + '-art-sub' + i, action: 'subdial', which: 'sub', idleMs: 300 });
+  ops.push({ id: p + '-art-home', action: 'home', max: 6, idleMs: 0 });
+  ops.push(...pair(p + '-art-menu', 'menu'));
+  ops.push({ id: p + '-art-seek', action: 'seek', key: 'left', pattern: '^Picture Mode/WB$', max: 30, idleMs: 0 });
+  snap({ id: p + '-art-row', action: 'walk', pattern: '^(?!Picture Mode/WB$).*(Art|Picture Mode|Toy|Vintage|Partial)', optional: true, idleMs: 0 });
+  for (let i = 0; i < 8; i++) snap({ id: p + '-art-psub' + i, action: 'subdial', which: 'sub', idleMs: 250 });
+  return ops;
+}
+function persistSession(id, { role, hooks, stock, nvramFrom, ops, explanation, after }) {
+  return {
+    id, kind: 'persist', role, hooks, overlay: stock ? null : T8_OVERLAY, image: stock ? 'stock' : 'candidate',
+    help: !stock, rowLabel: !stock, writerCalls: null, persist: true, clock: T15_CLOCK,
+    ...(nvramFrom ? { nvramFrom } : {}), ...(after ? { after } : {}),
+    explanation: explanation + ' EMULATOR-ONLY. Role: behaviour.',
+    change: hooks ? 'EMULATOR-ONLY combined AF-ON hook with the T15 profile store and load (afon_hooks_v11, codec v3; T15b working-copy restore at the editor exit). Role: behaviour.' : 'none',
+    ops,
+  };
+}
+const K2CMP = 'pk2';
+const load = (p, check) => ({ id: p + '-load', action: 'load', idleMs: 0, persistCheck: check });
+const PERSIST = {
+  'p-k1e-x8': persistSession('p-k1e-x8', {
+    role: 'k1e', hooks: false, explanation: 'T15 K1e EXIF 8 reference: the stock direct editor keys up, down, ok in EXIF 8, then the half-press.',
+    ops: [...bootFor('px8', false), poseOp('px8', 'x8', 'exif8', false), ...pair('px8-x8-open', 'up', 400), ...pair('px8-x8-down', 'down', 400), ...pair('px8-x8-ok', 'ok', 400),
+      { id: 'px8-x8-s1-down', action: 'key', key: 's1', dir: 'down', idleMs: 80 }, { id: 'px8-x8-s1-up', action: 'key', key: 's1', dir: 'up', idleMs: 400 }],
+  }),
+  'p-k2-save': persistSession('p-k2-save', {
+    role: 'k2', hooks: false, explanation: 'T15 K2 store control: the same poses and presses as p-a-save, no edits, then the stock menu save.',
+    ops: [...bootFor(K2CMP, false), ...presses(K2CMP, 'l', false), poseOp(K2CMP, 'x6', 'exif6', false), ...presses(K2CMP, 'x6', false),
+      poseOp(K2CMP, 'l2', 'landscape', false), ...presses(K2CMP, 'l2', false), poseOp(K2CMP, 'x8', 'exif8', false), ...presses(K2CMP, 'x8', false),
+      { id: K2CMP + '-presave', action: 'check', idleMs: 0, persistCheck: { kind: 'record' } }, ...saveOps(K2CMP, null)],
+  }),
+  'p-fresh': persistSession('p-fresh', {
+    role: 'candidate', hooks: true, explanation: 'T15 candidate with no stored profile: load decodes nothing; the AF-ON press is the no-profile reference.',
+    ops: [...bootFor('pfr', true), load('pfr', { kind: 'load', decoded: false }), ...presses('pfr', 'l', true, { press: { kind: 'targetLiteral', literal: 'ALL' } })],
+  }),
+  'p-a-save': persistSession('p-a-save', {
+    role: 'candidate', hooks: true, after: [{ kind: 'storeCompare', with: 'p-k2-save', op: 'pas-presave', control: K2CMP + '-presave' }],
+    explanation: 'T15 profile A: the T8d candidate AF-ON editor steps (landscape and EXIF 6), an EXIF 8 edit, presses, then the stock menu save.',
+    ops: [...bootFor('pas', true), load('pas', { kind: 'load', decoded: false }), ...candidateTableOps('pas', 'p-a-save'),
+      poseOp('pas', 'x8', 'exif8', true), { id: 'pas-enter-x8', action: 'enter', idleMs: 200 },
+      ...pair('pas-x8-open', 'up', 400), ...pair('pas-x8-down', 'down', 400), ...pair('pas-x8-ok', 'ok', 400),
+      ...presses('pas', 'x8', true, { press: { kind: 'targetEquals', session: 'p-k1e-x8', op: 'px8-x8-s1-down', field: 'halfTarget' } }),
+      { id: 'pas-presave', action: 'check', idleMs: 0, persistCheck: { kind: 'profileA', session: 'p-k1e-x8', op: 'px8-x8-ok-up' } },
+      { id: 'pas-live', action: 'check', idleMs: 0, persistCheck: { kind: 'liveEquals', session: 'p-k2-save', op: K2CMP + '-presave' } },
+      ...saveOps('pas', K2CMP)],
+  }),
+  'p-a-open': persistSession('p-a-open', {
+    role: 'candidate', hooks: true, nvramFrom: 'p-a-save', explanation: 'T15 reopen of profile A: load, presses in all three poses, C1, reset, save.',
+    ops: [...bootFor('pao', true), load('pao', { kind: 'reload', session: 'p-a-save', op: 'pas-presave' }),
+      ...presses('pao', 'l', true, { press: { kind: 'targetEquals', session: 'p-a-save', op: 'pas-l-af-down', field: 'target' } }),
+      poseOp('pao', 'x6', 'exif6', true), ...presses('pao', 'x6', true, { press: { kind: 'targetEquals', session: 'p-a-save', op: 'pas-p-af-down', field: 'target' } }),
+      poseOp('pao', 'x8', 'exif8', true), ...presses('pao', 'x8', true, { press: { kind: 'targetEquals', session: 'p-a-save', op: 'pas-x8-af-down', field: 'target', differs: ['pao-l-af-down', 'pao-x6-af-down'] } }),
+      poseOp('pao', 'l2', 'landscape', true), ...c1Ops('pao'),
+      ...presses('pao', 'c1', true, { press: { kind: 'targetEquals', session: 'p-a-save', op: 'pas-l-af-down', field: 'target' } }),
+      ...resetOps('pao'), ...presses('pao', 'rs', true, { press: { kind: 'targetLiteral', literal: 'ALL' } }), ...saveOps('pao', K2CMP)],
+  }),
+  'p-a-reopen': persistSession('p-a-reopen', {
+    role: 'candidate', hooks: true, nvramFrom: 'p-a-open', explanation: 'T15 reopen after the reset: no profile.',
+    ops: [...bootFor('par', true), load('par', { kind: 'load', decoded: false }), ...presses('par', 'l', true, { press: { kind: 'equalsFresh', session: 'p-fresh', op: 'pfr-l-af-down' } })],
+  }),
+  'p-b-save': persistSession('p-b-save', {
+    role: 'candidate', hooks: true, explanation: 'T15 profile B: the full zone-candidate sequence (judged by the zone relations), an editor exit, then the stock menu save.',
+    ops: [...bootFor('pbs', true), load('pbs', { kind: 'load', decoded: false }),
+      ...zoneCandSession().ops.filter((op) => !op.id.startsWith('zcand-init') && !op.id.startsWith('zcand-take') && !op.id.startsWith('zcand-lever') && !op.id.startsWith('zcand-focus') && !op.id.startsWith('zone-landscape') && !op.id.startsWith('zone-link'))
+        .map((op) => ({ ...op, id: 'pbs-' + op.id, ...(op.id === 'custom-flag-clear' ? { persistCheck: { kind: 'mirrorFixture', profile: 'B' } } : {}) })),
+      { id: 'pbs-exit-enter', action: 'enter', idleMs: 200 }, ...pair('pbs-exit-open', 'up', 400), ...pair('pbs-exit-back', 'down', 400), ...pair('pbs-exit-ok', 'ok', 400),
+      { id: 'pbs-presave', action: 'check', idleMs: 0, persistCheck: { kind: 'storedFixture', profile: 'B' } }, ...saveOps('pbs', K2CMP)],
+  }),
+  'p-b-open': persistSession('p-b-open', {
+    role: 'candidate', hooks: true, nvramFrom: 'p-b-save', explanation: 'T15 reopen of profile B.',
+    ops: [...bootFor('pbo', true), load('pbo', { kind: 'reload', session: 'p-b-save', op: 'pbs-presave' }),
+      ...presses('pbo', 'l', true, { press: { kind: 'targetEquals', session: 'p-b-save', op: 'pbs-zcand-custom-af-down', field: 'target' } })],
+  }),
+  'p-corrupt': persistSession('p-corrupt', {
+    role: 'candidate', hooks: true, nvramFrom: 'p-a-save', explanation: 'T15 corruption: one stored bit flipped (test setup), then the stock menu save.',
+    ops: [...bootFor('pco', true), load('pco', { kind: 'load', decoded: true }), { id: 'pco-flip', action: 'flip', idleMs: 0, persistCheck: { kind: 'flipped' } }, ...saveOps('pco', K2CMP)],
+  }),
+  'p-corrupt-open': persistSession('p-corrupt-open', {
+    role: 'candidate', hooks: true, nvramFrom: 'p-corrupt', explanation: 'T15 reopen of the corrupted record: no profile.',
+    ops: [...bootFor('pcx', true), load('pcx', { kind: 'load', decoded: false }), ...presses('pcx', 'l', true, { press: { kind: 'equalsFresh', session: 'p-fresh', op: 'pfr-l-af-down' } })],
+  }),
+  'p-art-k1': persistSession('p-art-k1', {
+    role: 'k1', hooks: false, stock: true, explanation: 'T15 art-filter navigation on stock K1 (T10 artPass).',
+    ops: [...bootFor('pak', false), ...artOps('pak')],
+  }),
+  'p-art': persistSession('p-art', {
+    role: 'candidate', hooks: true, nvramFrom: 'p-a-save', after: [{ kind: 'artCompare', with: 'p-art-k1' }],
+    explanation: 'T15 art-filter navigation with profile A stored (T10 artPass).',
+    ops: [...bootFor('pat', true), load('pat', { kind: 'load', decoded: true }), ...artOps('pat'),
+      { id: 'pat-end', action: 'check', idleMs: 0, persistCheck: { kind: 'decodesTo', session: 'p-a-save', op: 'pas-presave' } }],
+  }),
+};
+export const PERSIST_ORDER = ['p-k1e-x8', 'p-k2-save', 'p-fresh', 'p-a-save', 'p-a-open', 'p-a-reopen', 'p-b-save', 'p-b-open', 'p-corrupt', 'p-corrupt-open', 'p-art-k1', 'p-art'];
+
+const SESSIONS = {
+  k1e: t8dSession('k1e'),
+  k2: t8dSession('k2'),
+  candidate: t8dSession('candidate'),
+  zk1e: zoneK1eSession(),
+  zcand: zoneCandSession(),
+  'disp-seed-a': displaySession(JOBS[0]),
+  'disp-seed-b': displaySession(JOBS[1]),
+  'disp-k2': displaySession(JOBS[2]),
+  'disp-k1': displaySession(JOBS[3]),
+  ...PERSIST,
+};
+
+const PLAN_SESSIONS = {
+  identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER],
+  proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
+  'display-a': ['disp-seed-a'],
+  'display-b': ['disp-seed-b'],
+  'display-k2': ['disp-k2'],
+  'display-k1': ['disp-k1'],
+  persist: ['k1e', 'k2', 'zk1e', ...PERSIST_ORDER],
+};
+
+function deepFreeze(x) {
+  if (x && typeof x === 'object') {
+    for (const v of Object.values(x)) deepFreeze(v);
+    Object.freeze(x);
+  }
+  return x;
+}
+
+export const PLAN = deepFreeze({
+  version: 1,
+  sessions: SESSIONS,
+  plans: PLAN_SESSIONS,
+  pressReference: 'k1e-s1-down-halfTarget',
+});
+
+// ---- validation ----
+const SESSION_KEYS = {
+  id: 'string', kind: 'string', role: 'string', hooks: 'boolean', overlay: 'string|null', image: 'string', help: 'boolean',
+  rowLabel: 'boolean', writerCalls: 'number|null', explanation: 'string', change: 'string', ops: 'array', job: 'string',
+  recorder: 'boolean', persist: 'boolean', clock: 'number', nvramFrom: 'string', after: 'array',
+};
+const OP_KEYS = {
+  id: 'string', action: 'string', key: 'string', dir: 'string', setup: 'string', poseName: 'string', setterKey: 'number',
+  index: 'number', value: 'number', valueFrom: 'object', bytes: 'array', idleMs: 'number', settle: 'string', table: 'object',
+  afContext: 'boolean', watch: 'boolean', refreshBefore: 'boolean', refreshAfter: 'boolean', shotAfter: 'string',
+  linkCheck: 'boolean', display: 'object', zoneRef: 'object', requireFrame: 'boolean', relation: 'string',
+  pattern: 'string', max: 'number', optional: 'boolean', input: 'string', which: 'string', screenText: 'boolean', persistCheck: 'object',
+};
+const NESTED = {
+  valueFrom: { op: 'string', cell: 'string', index: 'number' },
+  table: { step: 'string', role: 'string', phase: 'string', ns: 'string' },
+  persistCheck: { kind: 'string', decoded: 'boolean', session: 'string', op: 'string', field: 'string', literal: 'string', contains: 'string', key: 'number', index: 'number', value: 'number', profile: 'string', differs: 'array' },
+  display: { job: 'string', edge: 'number' },
+  zoneRef: { zone: 'string', which: 'string' },
+};
+const ACTIONS = new Set(['setup', 'key', 'dial', 'pose', 'set', 'mode', 'mirror', 'enter', 'check', 'prepare', 'install', 'load', 'walk', 'home', 'seek', 'switch', 'subdial', 'flip']);
+const AFTER_KEYS = { kind: 'string', with: 'string', op: 'string', control: 'string' };
+const PERSIST_ACTIONS = new Set(['load', 'walk', 'home', 'seek', 'switch', 'subdial', 'flip']);
+const SETUP_NAMES = new Set(SETUP.map((s) => s.setup));
+
+function typeOk(v, want) {
+  return want.split('|').some((t) => (t === 'null' ? v === null : t === 'array' ? Array.isArray(v) : t === 'object' ? (v !== null && typeof v === 'object' && !Array.isArray(v)) : typeof v === t));
+}
+
+function plainKeys(obj, allowed, where, problems) {
+  if (obj === null || typeof obj !== 'object') { problems.push(where + ' is not an object'); return; }
+  if (Object.getPrototypeOf(obj) !== Object.prototype) problems.push(where + ' is not a plain object');
+  if (Object.getOwnPropertySymbols(obj).length) problems.push(where + ' has symbol keys');
+  for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(obj))) {
+    if (d.get || d.set) { problems.push(where + '.' + k + ' is an accessor'); continue; }
+    if (typeof d.value === 'function') { problems.push(where + '.' + k + ' is a function'); continue; }
+    if (!(k in allowed)) { problems.push(where + ' unknown key ' + k); continue; }
+    if (!typeOk(d.value, allowed[k])) problems.push(where + '.' + k + ' type');
+  }
+}
+
+export function validatePlans(plan = PLAN) {
+  const problems = [];
+  const top = { version: 'number', sessions: 'object', plans: 'object', pressReference: 'string' };
+  plainKeys(plan, top, 'plan', problems);
+  const seen = new Set();
+  for (const [sid, s] of Object.entries(plan.sessions || {})) {
+    plainKeys(s, SESSION_KEYS, 'session ' + sid, problems);
+    if (s.id !== sid) problems.push('session id ' + sid);
+    for (const op of s.ops || []) {
+      plainKeys(op, OP_KEYS, 'op ' + (op && op.id), problems);
+      if (!op || typeof op !== 'object') continue;
+      if (seen.has(op.id)) problems.push('duplicate op ' + op.id);
+      seen.add(op.id);
+      if (!ACTIONS.has(op.action)) problems.push('op ' + op.id + ' action ' + op.action);
+      if (op.action === 'setup' && !SETUP_NAMES.has(op.setup)) problems.push('op ' + op.id + ' setup ' + op.setup);
+      if (op.action === 'key' && (!op.key || (op.dir !== 'down' && op.dir !== 'up'))) problems.push('op ' + op.id + ' key');
+      if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
+      if (typeof op.idleMs !== 'number') problems.push('op ' + op.id + ' idleMs');
+      for (const [k, allowed] of Object.entries(NESTED)) if (op[k] !== undefined) plainKeys(op[k], allowed, 'op ' + op.id + '.' + k, problems);
+      if (op.bytes) for (const b of op.bytes) if (!Number.isInteger(b) || b < 0 || b > 255) problems.push('op ' + op.id + ' byte');
+      if (PERSIST_ACTIONS.has(op.action) && !s.persist) problems.push('op ' + op.id + ' persistence action outside a persistence session');
+      if (op.persistCheck !== undefined && !s.persist) problems.push('op ' + op.id + ' persistCheck outside a persistence session');
+    }
+    if (s.persist && (typeof s.clock !== 'number')) problems.push('session ' + sid + ' persistence session without a clock');
+    if (!s.persist && (s.nvramFrom !== undefined || s.clock !== undefined || s.after !== undefined)) problems.push('session ' + sid + ' persistence fields outside a persistence session');
+    for (const a of s.after || []) plainKeys(a, AFTER_KEYS, 'session ' + sid + ' after', problems);
+  }
+  for (const [name, list] of Object.entries(plan.plans || {})) {
+    if (!Array.isArray(list)) { problems.push('plan ' + name); continue; }
+    for (const sid of list) if (!plan.sessions[sid]) problems.push('plan ' + name + ' session ' + sid);
+    // T15: a seed must come from an earlier session of the same plan.
+    list.forEach((sid, i) => {
+      const from = plan.sessions[sid] && plan.sessions[sid].nvramFrom;
+      if (from !== undefined && !list.slice(0, i).includes(from)) problems.push('plan ' + name + ' session ' + sid + ' nvramFrom ' + from + ' is not an earlier session');
+    });
+  }
+  problems.push(...checkTable(table).map((p) => 'table: ' + p));
+  return problems;
+}
+
+export function sessionsOf(planName, plan = PLAN) {
+  const list = plan.plans[planName];
+  if (!list) throw new Error('unknown plan ' + planName);
+  return list.map((sid) => plan.sessions[sid]);
+}
+
+// The exact operation ids a plan executes, in order (the completion check compares with this list).
+export function expectedOps(planName, plan = PLAN) {
+  return sessionsOf(planName, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id));
+}
+
+export const COMMIT_KEYS = Object.freeze(['ok', 'menu', 'afon', 's1']);
+
+// Commit operations of a plan: every key edge whose key is a commit key. Classification is by key only, so an
+// operation cannot opt out (the gate applies the same rule; review correction 6, unmarked classification).
+export function commitOps(planName, plan = PLAN) {
+  return sessionsOf(planName, plan).flatMap((s) => s.ops.filter((op) => op.action === 'key' && COMMIT_KEYS.includes(op.key)).map((op) => s.id + ':' + op.id));
+}
+
+export { table, EDGES };
