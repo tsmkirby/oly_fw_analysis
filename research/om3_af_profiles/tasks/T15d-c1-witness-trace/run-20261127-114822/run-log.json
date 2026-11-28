@@ -1,0 +1,595 @@
+﻿{
+    "task":  "T15d-c1-witness-trace",
+    "batch":  [
+                  "T15d-c1-witness-trace"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "ef6b76da8e05fdfa4341abc965aeae1a0611b4df9fde60992b09812a34c7c0bf",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T15d-c1-witness-trace\\launch-20261127-114822.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T15d-c1-witness-trace\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-11-27T12:06:04.1773604-05:00",
+    "ended":  "2026-11-27T12:27:31.0919651-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 27.6 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  21154,
+                          "sha256":  "8eb286083a4f6ea9ca50a635f829a74bda4e2b4399b9fa994a5b1aeb6c19f03b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  13992,
+                          "sha256":  "8f24281f4c18b17cc9493d7667ab3780d243c5ebc2ca9485bd9185ac970e7228",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\c1-trace.md",
+                          "bytes":  9055,
+                          "sha256":  "fe6fdcd08bb1074c7198a21d9a4c5e67d7ed2745592643130693ad73d8c1e0b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-control.md",
+                          "bytes":  7087,
+                          "sha256":  "dc8fec9db6b300eb8008530ebd54345f48b542e90dc3323a8396176227f86fec",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-command.txt",
+                          "bytes":  36,
+                          "sha256":  "d2ceee865742bf65dc67402547b991e9c37cf958563f29b73731bde55f550875",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-stdout.txt",
+                          "bytes":  572,
+                          "sha256":  "9becc44d86aca6c41ff12e9b593359e0412a297e2e60fc74e1db4c42d02c2a8b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00a-command.txt",
+                          "bytes":  37,
+                          "sha256":  "5b62ab999e35a10ae7eb2acf0102945c0c41ebe4e4e1db80f958f3413b6c05bc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00a-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00a-stderr.txt",
+                          "bytes":  39,
+                          "sha256":  "0a1b262594ecfd60cbeb69e3d40c93f015f396df2ecc5eb70878b52164e4e582",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00a-stdout.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-command.txt",
+                          "bytes":  37,
+                          "sha256":  "5b62ab999e35a10ae7eb2acf0102945c0c41ebe4e4e1db80f958f3413b6c05bc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-stderr.txt",
+                          "bytes":  12,
+                          "sha256":  "a168e244c62fd68907c01bb3323722566d73be7d69126639186e8e7fac61e893",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-stdout.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-command.txt",
+                          "bytes":  39,
+                          "sha256":  "6db0ba2ae1f4c71b810dfe4ba31e9424f6eb6c052a81afb308eea3192b509d7c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-stderr.txt",
+                          "bytes":  20,
+                          "sha256":  "0cc39b17b39e2add69280d8b14d4f86bbe004363284904ec8358ae40d81f35dc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-stdout.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00d-command.txt",
+                          "bytes":  39,
+                          "sha256":  "6db0ba2ae1f4c71b810dfe4ba31e9424f6eb6c052a81afb308eea3192b509d7c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00d-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00d-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00d-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00d-stdout.txt",
+                          "bytes":  636,
+                          "sha256":  "075862996abbe927ee39620ad5ea6838167ed11e9584e067e43cf8769371caf5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-command.txt",
+                          "bytes":  37,
+                          "sha256":  "185e8c1ed6f7e17b14024a0cec55a451048033ae77623deeb5e1fcab998d3ed0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stdout.txt",
+                          "bytes":  10136,
+                          "sha256":  "cfa1ffafae1a4960233574484d2df18529a81e8351cb850d215e740ced23b7ab",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-command.txt",
+                          "bytes":  37,
+                          "sha256":  "185e8c1ed6f7e17b14024a0cec55a451048033ae77623deeb5e1fcab998d3ed0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stdout.txt",
+                          "bytes":  10151,
+                          "sha256":  "f2b8a43ba0d4f030be2b346f0c2b52da76644606a6aeb58147ed883745bf5417",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-command.txt",
+                          "bytes":  36,
+                          "sha256":  "982ace804fef9cd1c8093a32e9fa58ea1b457e79a8ec5cef4d36181e25743a6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-stdout.txt",
+                          "bytes":  6092,
+                          "sha256":  "fc68d7b2cf2bf9093ce4d89fc32c844307edaa002b4e099adf94f350953d3b69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\05-command.txt",
+                          "bytes":  37,
+                          "sha256":  "69f40ad99576cb824799e22d323cca9a775367061f2d83db08db6c230d89bf66",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\05-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\05-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\05-stdout.txt",
+                          "bytes":  10222,
+                          "sha256":  "067eea5bf1a0b14b310035172a4a2a3048aa5ed27d85be63ca40445a41e2df6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\06-command.txt",
+                          "bytes":  47,
+                          "sha256":  "16c4dea545bcd14425f7545665dc3f9cf173bea47f410a58ec2889aa2a994bf1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\06-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\06-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\06-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\06-stdout.txt",
+                          "bytes":  7186,
+                          "sha256":  "2fedd9a5f7cfd8f6e37186e80011aa3ee450b136b094fdbe1f917a1d965d3912",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\07-command.txt",
+                          "bytes":  40,
+                          "sha256":  "fcf38344abfc248da2c6ad4e56d3e3f222ac1985e95dd7338b3523cab0ea78ff",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\07-exit.txt",
+                          "bytes":  3,
+                          "sha256":  "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\07-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\07-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\07-stdout.txt",
+                          "bytes":  11141,
+                          "sha256":  "a5cb77bd02554025a7d6feb16adeb1c501971953bac7ab17374259701eaa73c9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\ledger.md",
+                          "bytes":  878,
+                          "sha256":  "e0b637a59b6a9a80d63719073badeebed37f99e00758a14174ebfc1a300c7263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked\\calls.jsonl",
+                          "bytes":  5674,
+                          "sha256":  "3afa1e2d9c6c6fafbb62421f5d520ce3078303f09a8d80433d7965f976535a08",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked\\hits.jsonl",
+                          "bytes":  7725,
+                          "sha256":  "cc02d7b9c8350d9c2add21dc454514579561c49872818b59f5ba7307204b45b7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked\\ops.jsonl",
+                          "bytes":  13259,
+                          "sha256":  "b7658a55f25a81042bd7da8d5a0df30849d9a32f9f96db54e080875d94c69520",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked\\scans.jsonl",
+                          "bytes":  5792,
+                          "sha256":  "f7a9d9e32ec23e2bbd6c25cd83246500c5e114e3e46b044fed5dfef3e9e34c83",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked\\session.jsonl",
+                          "bytes":  9307,
+                          "sha256":  "54fda4dbdf2cc4ac7a75284484395029c3c705a86a8c404af12d5a4f43703a4c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked\\summary.json",
+                          "bytes":  1771,
+                          "sha256":  "ea64e93fe0017abacfa950e5d145a2676b668d05715ca889bf24f86c2505d0f6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked-unset\\calls.jsonl",
+                          "bytes":  175076,
+                          "sha256":  "efcd66d94cc05844e032cd66845669f19c7f6de41325b747fccc41465b6511ab",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked-unset\\hits.jsonl",
+                          "bytes":  6369,
+                          "sha256":  "6277f1987433435580cc61d80e2c69fbe1f018dc036cbc2e89542da1c3fc81a8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked-unset\\ops.jsonl",
+                          "bytes":  13254,
+                          "sha256":  "e9a09443e549645fd25232866c1e6c28461b630e3f3761b3992c754fa395ac29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked-unset\\scans.jsonl",
+                          "bytes":  10378,
+                          "sha256":  "ae1c36754f6c633f2ccc7d233827a680ec055241e303fc37565225d41dd17122",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked-unset\\session.jsonl",
+                          "bytes":  9307,
+                          "sha256":  "54fda4dbdf2cc4ac7a75284484395029c3c705a86a8c404af12d5a4f43703a4c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\hooked-unset\\summary.json",
+                          "bytes":  1511,
+                          "sha256":  "72da514823def52014e453c54e93ca4aeaa8211b667dd3ea9331168003eb0f4f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loaded\\calls.jsonl",
+                          "bytes":  4705289,
+                          "sha256":  "fdf13a302a27c44b27870e7a74cdd2d2b05a3dea0f332fccb7ccd3ef2c525822",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loaded\\hits.jsonl",
+                          "bytes":  9183,
+                          "sha256":  "fd9d3244a00b548dbc7577a142b507f532a273d64f4c80e17d69fa7ee7cb1d4c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loaded\\ops.jsonl",
+                          "bytes":  33811,
+                          "sha256":  "87b035c8ee0ec1f677d19a06e8a574d4d5b1acd244a91a294e28febae3819c55",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loaded\\points.json",
+                          "bytes":  9637,
+                          "sha256":  "24479f0a18000d581db95ecd4e97912accb2b5954ba1645069fc429697c2657c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loaded\\session.jsonl",
+                          "bytes":  9318,
+                          "sha256":  "aa012a06ca0632d30c11029fd28fe3f73ea1ebf297fe495ae5e0c08611028470",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loaded\\summary.json",
+                          "bytes":  10842,
+                          "sha256":  "95831c5aa3fd39b213c7a18ba936ceb2e64e1502a1f60520ed64d9f847b9e99c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loaded\\witness.jsonl",
+                          "bytes":  13522,
+                          "sha256":  "68a09485c7373d3424e31339b66ada7a0cc7dcb3f9818edf1a3f7baeacf9b7ab",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\locate\\calls.jsonl",
+                          "bytes":  5885,
+                          "sha256":  "bdf66983e189f3a376856cc11319dbd824c3cd69d1f4f4cf9e6de9a4203a49de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\locate\\hits.jsonl",
+                          "bytes":  9427,
+                          "sha256":  "4325c113aa487c4e5d0e407fd093a264ae04d225a1c4e8a4b07c7d46a60bbe9f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\locate\\ops.jsonl",
+                          "bytes":  13259,
+                          "sha256":  "22ebef8ef903c3affa3c786dbaa5068721c3fa9a33534448d8a7f44f1c490686",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\locate\\scans.jsonl",
+                          "bytes":  5789,
+                          "sha256":  "9f76630731e0eded4885f2052bfb6e5e758455a46c45b603a2bf1ae51833f4fa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\locate\\session.jsonl",
+                          "bytes":  9355,
+                          "sha256":  "1f577e2df70eea1b03175a68566d8059e80ee7098dd251c1ee64a42a60f53ae1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\locate\\summary.json",
+                          "bytes":  2153,
+                          "sha256":  "05f9cc71f6d4915d8c17e4be5c4b528135d545f525d9266e871de39abe8792ad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock\\calls.jsonl",
+                          "bytes":  5674,
+                          "sha256":  "885d147e3ad9a6d39d6792dc88ff8119f17aabda2fdaf29f5403162549d0ed10",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock\\hits.jsonl",
+                          "bytes":  7725,
+                          "sha256":  "b5958856778ed0bfeb96473f238b35806166882de20a69f4c3c02fd39133d266",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock\\ops.jsonl",
+                          "bytes":  13259,
+                          "sha256":  "25264f8c04c04a946d884136c813b8fc524c326cd141d3e68b505ff83624bfad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock\\scans.jsonl",
+                          "bytes":  5792,
+                          "sha256":  "dae8378ed4e5c8214a9d00d6fd29fc96e11635f898ef7701189208befd16b086",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock\\session.jsonl",
+                          "bytes":  5247,
+                          "sha256":  "8d62dd3a0e9b403060e57b46e11a2bea45c9034545d17c3423fded9b95f3fbcd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock\\summary.json",
+                          "bytes":  1767,
+                          "sha256":  "cee96e99632f92b04bf6aaf71bf23e3bd1cdcc3e822da0de610d38ae1b99a2d4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-witness\\calls.jsonl",
+                          "bytes":  4675184,
+                          "sha256":  "8a2eb7494089e05a76fd301ec00f6dde614b746a6b7f0a53bf72ef7a36ceec21",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-witness\\hits.jsonl",
+                          "bytes":  8873,
+                          "sha256":  "079ced32a22a7f5e86f5fc90f9afd7887d1bf5d93f27472af24bdbadce2196d9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-witness\\ops.jsonl",
+                          "bytes":  29602,
+                          "sha256":  "d84354a3ee97d93fe6142425ed4aa7d139b3e560f32f6afaa2a279da479061c9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-witness\\points.json",
+                          "bytes":  8032,
+                          "sha256":  "7ccf9dfe7cbb22f0ac00ae19e24c820bc6240d850332ae3e3bb10cc0c992ee7d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-witness\\session.jsonl",
+                          "bytes":  5391,
+                          "sha256":  "4775f4491134a25d43a1de50e4b43fc24c07675aa1096c221d450f021d41c47f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-witness\\summary.json",
+                          "bytes":  8975,
+                          "sha256":  "733c25b85fa75487aed938266ba6e34f51df94a6b19101406383a928d5022e35",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\stock-witness\\witness.jsonl",
+                          "bytes":  12805,
+                          "sha256":  "c06be4d485ef121682d7448327cc9eea3c7b6eeccea2aef192f1461165aead4a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\correct.mjs",
+                          "bytes":  21242,
+                          "sha256":  "267a781e14fd92d28dd49fec296ddca89eb4c543aa212b6935d264e9aa45e6a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\manifest.mjs",
+                          "bytes":  5312,
+                          "sha256":  "5fe7ed738f5b4bf53cd4aec100f314be1686b3a1e3532f881e5649c3dddc79c6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\trace.mjs",
+                          "bytes":  22773,
+                          "sha256":  "ec7e0c4f41cd6c019bb55ad16d674460c2a7becd92be64a3f74eb4e4338ae20b",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  235597,
+                  "outputTokens":  86326,
+                  "cacheReadTokens":  7756032,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  56012
+              },
+    "ok":  true
+}

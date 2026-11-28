@@ -1,5 +1,5 @@
 <#
-Runs the independent review of one task with Codex Sol (gpt-6.1-sol), read-only sandbox,
+Runs the independent review of one task with Codex Sol (gpt-6.2-sol; gpt-6.1-sol before 2026-11-28), read-only sandbox,
 in the task's execution workspace (so it sees work\ and the read-only ref\ junction).
 The research workspace and the whole task workspace are write-denied during the review.
 The Codex host writes the final message to the task root (outside the lock); it is then
@@ -12,7 +12,7 @@ param(
   [string] $TasksRoot = 'C:\Dev\OM3-tasks'
 )
 $ErrorActionPreference = 'Stop'
-$Model = 'gpt-6.1-sol'                  # fixed by design
+$Model = 'gpt-6.2-sol'                  # fixed by design (owner switch 2026-11-28; was gpt-6.1-sol)
 $Codex = (Get-Command codex.exe).Source
 $orc = Join-Path $Root 'orchestration'
 $rec = Join-Path $Root "tasks\$Task"
@@ -73,6 +73,19 @@ $workUnchanged = (($wsFiles -join "`n") -eq ($wsAfter -join "`n"))
 if (Test-Path $review) { Copy-Item $review "$runRec\review.md" }
 Copy-Item "$tr\sol-$stamp.events.jsonl", "$tr\sol-$stamp.err.txt" $runRec -ErrorAction SilentlyContinue
 $usage = @(Get-Content "$tr\sol-$stamp.events.jsonl" -ErrorAction SilentlyContinue | Where-Object { $_ -match '"usage"' } | Select-Object -Last 1)
+# Model check (2026-11-28): the Codex session rollout of this thread records the model actually served. Any model
+# other than $Model, or no rollout, makes the run's model_verified false (no silent fallback to an older model).
+$threadId = $null; $modelsSeen = @(); $rollout = $null
+$started = Get-Content "$tr\sol-$stamp.events.jsonl" -ErrorAction SilentlyContinue | Where-Object { $_ -match '"thread.started"' } | Select-Object -First 1
+if ($started -match '"thread_id":"([0-9a-f-]+)"') { $threadId = $Matches[1] }
+if ($threadId) {
+  $rollout = Get-ChildItem "$env:USERPROFILE\.codex\sessions" -Recurse -File -Filter "*$threadId*.jsonl" -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($rollout) {
+    $modelsSeen = @([regex]::Matches((Get-Content $rollout.FullName -Raw), '"model":"([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    Copy-Item $rollout.FullName "$runRec\codex-rollout.jsonl" -ErrorAction SilentlyContinue
+  }
+}
+$modelVerified = ($modelsSeen.Count -eq 1 -and $modelsSeen[0] -eq $Model)
 [pscustomobject]@{
   task = $Task; agent = 'sol'; model = $Model; command = "$Codex $($cliArgs -join ' ')"
   started = $start.ToString('o'); ended = $end.ToString('o'); timed_out = (-not $done)
@@ -80,5 +93,6 @@ $usage = @(Get-Content "$tr\sol-$stamp.events.jsonl" -ErrorAction SilentlyContin
   lock_output = $lockOut; unlock_output = $unlockOut
   workspace_unchanged = $wsClean; task_work_unchanged = $workUnchanged; review_present = (Test-Path $review)
   usage_event = $(if ($usage) { $usage[0] } else { $null })
+  thread_id = $threadId; models_seen = $modelsSeen; model_verified = $modelVerified
 } | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 "$runRec\run-log.json"
-"sol review $stamp : exit=$(if($p){$p.ExitCode}) timed_out=$(-not $done) lock=$lockOk unlock=$unlockOk workspace_unchanged=$wsClean work_unchanged=$workUnchanged review=$(Test-Path $review) -> $runRec"
+"sol review $stamp : model=$($modelsSeen -join ',') model_verified=$modelVerified exit=$(if($p){$p.ExitCode}) timed_out=$(-not $done) lock=$lockOk unlock=$unlockOk workspace_unchanged=$wsClean work_unchanged=$workUnchanged review=$(Test-Path $review) -> $runRec"

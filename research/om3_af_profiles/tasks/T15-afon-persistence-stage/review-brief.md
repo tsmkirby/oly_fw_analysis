@@ -193,3 +193,30 @@ Say DONE, NOT DONE or WRONG for your required correction 1. Confirm that no prod
 whether v17 with `test_v18` is ready for the seven-process run (`launch_v17`).
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 10: v18, the C1 witness after run 3
+
+**Read first.**
+- `audit/t15-decision-run3.md`: run 3 stopped at `pao-c1-recall-ok`;
+- `audit/t15d-decision.md`: stock C1 saves and restores `0x8b54[163]`, but not the live key, and the change decided;
+- your previous review `audit/previous-review.md`;
+- the top section of `work/result.md` (v18).
+
+**Under review.**
+- the v18 files: plan_v8, gate_v9, relations_t15_v6, real_v15, fake_v11, exec_v12, run_v18, exitcheck_v18,
+  launch_v18, make_freeze_v18, test_v19. The hook is unchanged (`afon_hooks_v13`).
+- the regenerated freeze, outputs, scratch and manifest.
+
+The external freeze digest is `9422171b76d36e2324775211bf0bba1e383724b19228d5cce47118ec8acff0af`. Earlier records are in
+`work/superseded-6/`.
+
+**Check:**
+1. **The witness.** It is the cell T15d showed stock C1 saves and restores. The writes, the capture and the three slot
+   checks use it consistently. Nothing about the C1 relation is weaker than before.
+2. **The capture.** The new capture changes nothing in the accepted sessions' recorded states, the run-4 comparison,
+   or any operation outside the persistence sessions. Can the extra getter call perturb a persistence session?
+3. **The fake.** It models C1 consistently and cannot make a real failure pass.
+4. **The tests.** They exercise the real modules, and the negative cases are real.
+5. **Readiness.** Is v18 ready for the seven-process run (`launch_v18`)?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
