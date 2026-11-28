@@ -1,0 +1,178 @@
+session pao ops 129 hooks true image candidate tab 1909 page 1910
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-163354/work/harness/session_v4.mjs","sha256":"82b2dc8d014d528699a7e3864f35a29a59917833bab6dc99ab76d26d913305e9","bytes":30743}],"resources":[{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"nvram-seed","seedSha256":"69b20cfb3c353feffcb4f870c3377fae273b9e6be6d39f54aa0f364b22a70bea","clock":1764000000}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"save-witness","label":"EMULATOR-ONLY T15 instrumentation: settings-store writes are recorded with store, posted flag and status (T10 installWitness). Role: test-observation."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"explanation","label":"T15 reopen of profile A: load, presses in all three poses, C1, reset, save. EMULATOR-ONLY. Role: behaviour.","change":"EMULATOR-ONLY combined AF-ON hook with the T15 profile store and load (afon_hooks_v13, codec v3; T15b/T15c working-copy seed at the editor entry and stock restore at the exit). Role: behaviour."}
+op 1 pao-init-6071181e
+op 2 pao-init-608fe1b0
+op 3 pao-init-609df7e4
+op 4 pao-take-focus-act
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+op 5 pao-take-focus-settle
+op 6 pao-lever
+op 7 pao-focus-arg
+op 8 pao-focus-289
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+op 9 pao-focus-1712
+op 10 pao-pose-landscape
+op 11 pao-pose-link-1db1
+op 12 pao-pose-link-1dc1
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"afon-load","why":"load-op","cells":[42767,8707,16386,52370,18488,3200,17476,17476,18724,8738,518,7172,3200,3200,14084,162],"decoded":true,"label":"EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour."}
+op 13 pao-load
+op 14 pao-l-s1-down
+op 15 pao-l-s1-up
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[36,1,3,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+op 16 pao-l-af-down
+op 17 pao-l-af-up
+op 18 pao-pose-x6
+op 19 pao-x6-s1-down
+op 20 pao-x6-s1-up
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[153,1,3,0,3,0,3,0,0,0],"bank":4,"entryD0":17104903}
+op 21 pao-x6-af-down
+op 22 pao-x6-af-up
+op 23 pao-pose-x8
+op 24 pao-x8-s1-down
+op 25 pao-x8-s1-up
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[14,2,3,0,3,0,3,0,0,0],"bank":2,"entryD0":17104903}
+op 26 pao-x8-af-down
+op 27 pao-x8-af-up
+op 28 pao-pose-l2
+op 29 pao-c1-v1
+op 30 pao-c1-mode
+op 31 pao-c1-menu-down
+op 32 pao-c1-menu-up
+op 33 pao-c1-seek
+op 34 pao-c1-custom
+op 35 pao-c1-c1
+op 36 pao-c1-assign
+op 37 pao-c1-assign-ok
+op 38 pao-c1-after-assign
+op 39 pao-c1-v2
+op 40 pao-c1-recall
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":1,"value":0}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":1,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":2,"value":2}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":3,"value":0}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":4,"value":2}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":5,"value":0}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":2,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":3,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":4,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":5,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":6,"value":5}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":7,"value":5}
+op 41 pao-c1-recall-ok
+op 42 pao-c1-after-recall
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"nvram-save","kind":"scpu"}
+op 43 pao-c1-home
+op 44 pao-c1-s1-down
+op 45 pao-c1-s1-up
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[36,1,3,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+op 46 pao-c1-af-down
+op 47 pao-c1-af-up
+op 48 pao-rs-home
+op 49 pao-rs-menu-down
+op 50 pao-rs-menu-up
+op 51 pao-rs-seek
+op 52 pao-rs-enter
+op 53 pao-rs-row
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":1,"value":0}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":1,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":2,"value":2}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":3,"value":0}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":4,"value":2}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":5,"value":0}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":2,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":3,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":4,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":22882,"index":5,"value":526}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":6,"value":5}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"pose-copy-restore","label":"EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.","key":39329,"index":7,"value":5}
+op 54 pao-rs-yes
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"nvram-save","kind":"scpu"}
+op 55 pao-rs-back
+op 56 pao-rs-s1-down
+op 57 pao-rs-s1-up
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pao","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[36,1,3,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+op 58 pao-rs-af-down
+op 59 pao-rs-af-up
+screen pao-sv-menu-down 6. tab-column hl Reset/Initialize Settings
+screen pao-sv-menu-up 6. tab-column hl Reset/Initialize Settings
+screen pao-sv-left0-down 5. tab-column hl @A04A@Battery Status
+screen pao-sv-left0-up 5. tab-column hl @A04A@Battery Status
+screen pao-sv-left1-down 4. both hl Airplane Mode
+screen pao-sv-left1-up 4. both hl Airplane Mode
+screen pao-sv-left2-down 3. tab-column hl Touchscreen Settings
+screen pao-sv-left2-up 3. tab-column hl Touchscreen Settings
+screen pao-sv-left3-down 2. both hl Lens Info Settings
+screen pao-sv-left3-up 2. both hl Lens Info Settings
+screen pao-sv-left4-down 1.Card/Folder/File tab-column hl Card Formatting
+screen pao-sv-left4-up 1.Card/Folder/File tab-column hl Card Formatting
+screen pao-sv-left5-down 5.Grid/Other Displays tab-column hl @A02C@Grid Settings
+screen pao-sv-left5-up 5.Grid/Other Displays tab-column hl @A02C@Grid Settings
+screen pao-sv-left6-down 4.Information both hl EVF Style
+screen pao-sv-left6-up 4.Information both hl EVF Style
+screen pao-sv-left7-down 3.Live View both hl @A02C@LV Mode
+screen pao-sv-left7-up 3.Live View both hl @A02C@LV Mode
+screen pao-sv-left8-down 2.Operations both hl LV Close Up Mode
+screen pao-sv-left8-up 2.Operations both hl LV Close Up Mode
+screen pao-sv-left9-down 1.Operations tab-column hl Button Settings
+screen pao-sv-left9-up 1.Operations tab-column hl Button Settings
+screen pao-sv-left10-down 3.Displays both hl @A01C@
+screen pao-sv-left10-up 3.Displays both hl @A01C@
+screen pao-sv-left11-down 2.Operations tab-column hl @A037@@A035@Function
+screen pao-sv-left11-up 2.Operations tab-column hl @A037@@A035@Function
+screen pao-sv-left12-down 1.File tab-column hl @A009@
+screen pao-sv-left12-up 1.File tab-column hl @A009@
+screen pao-sv-left13-down 6.Shooting Assist both hl Center Marker
+screen pao-sv-left13-up 6.Shooting Assist both hl Center Marker
+screen pao-sv-left14-down 5.Sound Recording/Connection tab-column hl Sound Recording Settings
+screen pao-sv-left14-up 5.Sound Recording/Connection tab-column hl Sound Recording Settings
+screen pao-sv-left15-down 4.Image Stabilizer tab-column hl @A027@Image Stabilizer
+screen pao-sv-left15-up 4.Image Stabilizer tab-column hl @A027@Image Stabilizer
+screen pao-sv-left16-down 3.ISO/Noise Reduction tab-column hl @A03E@ISO-A Upper/Default
+screen pao-sv-left16-up 3.ISO/Noise Reduction tab-column hl @A03E@ISO-A Upper/Default
+screen pao-sv-left17-down 2.Picture Mode/WB tab-column hl @A027@Picture Mode
+screen pao-sv-left17-up 2.Picture Mode/WB tab-column hl @A027@Picture Mode
+screen pao-sv-left18-down 1.Basic Settings/Image Quality tab-column hl @A027@Custom Mode
+screen pao-sv-left18-up 1.Basic Settings/Image Quality tab-column hl @A027@Custom Mode
+screen pao-sv-left19-down 7.MF tab-column hl MF Assist
+screen pao-sv-left19-up 7.MF tab-column hl MF Assist
+screen pao-sv-cp1 7.MF tab-column hl MF Assist
+screen pao-sv-nav0-down 7.MF tab-column hl Peaking Settings
+screen pao-sv-nav0-up 7.MF tab-column hl Peaking Settings
+screen pao-sv-nav1-down 7.MF both hl Preset MF distance
+screen pao-sv-nav1-up 7.MF both hl Preset MF distance
+screen pao-sv-nav2-down Preset MF distance tab-column hl null
+screen pao-sv-nav2-up 9 tab-column hl null
+screen pao-sv-nav3-down 7.MF both hl Preset MF distance
+screen pao-sv-nav3-up 7.MF both hl Preset MF distance
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"nvram-save","kind":"scpu"}
+screen pao-sv-nav4-down null shooting hl null
+screen pao-sv-nav4-up null shooting hl null
+screen pao-sv-nav5-down null direct hl null
+screen pao-sv-nav5-up null direct hl null
+screen pao-sv-nav6-down null direct hl null
+screen pao-sv-nav6-up null shooting hl null
+screen pao-sv-nav7-down 7.MF both hl Preset MF distance
+screen pao-sv-nav7-up 7.MF both hl Preset MF distance
+screen pao-sv-nav8-down 7.MF both hl MF Clutch
+screen pao-sv-nav8-up 7.MF both hl MF Clutch
+screen pao-sv-cp2 7.MF both hl MF Clutch
+screen pao-sv-ok1-down 7.MF both hl MF Clutch
+screen pao-sv-ok1-up 7.MF both hl MF Clutch
+screen pao-sv-cp3 7.MF both hl MF Clutch
+screen pao-sv-right-down 7.MF both hl MF Clutch
+screen pao-sv-right-up 7.MF both hl MF Clutch
+screen pao-sv-ok2-down 7.MF both hl MF Clutch
+screen pao-sv-ok2-up 7.MF both hl MF Clutch
+screen pao-sv-cp4 7.MF both hl MF Clutch
+{"hook":"observe","role":"observe","tag":"t15g-pao","step":"done","ok":true}
+{"which":"pao","ok":true,"ms":144218,"failed":null}

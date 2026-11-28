@@ -1,0 +1,119 @@
+session pk2 ops 102 hooks false image candidate tab 1909 page 1910
+{"hook":"observe","role":"observe","tag":"t15g-pk2","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-163354/work/harness/session_v4.mjs","sha256":"82b2dc8d014d528699a7e3864f35a29a59917833bab6dc99ab76d26d913305e9","bytes":30743}],"resources":[{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T15g-save-path-after-reset/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t15g-pk2","step":"nvram-seed","seedSha256":null,"clock":1764000000}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"save-witness","label":"EMULATOR-ONLY T15 instrumentation: settings-store writes are recorded with store, posted flag and status (T10 installWitness). Role: test-observation."}
+{"hook":"observe","role":"observe","tag":"t15g-pk2","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t15g-pk2","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t15g-pk2","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t15g-pk2","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"explanation","label":"T15 K2 store control: the same poses and presses as p-a-save, no edits, then the stock menu save. EMULATOR-ONLY. Role: behaviour.","change":"none"}
+op 1 pk2-init-6071181e
+op 2 pk2-init-608fe1b0
+op 3 pk2-init-609df7e4
+op 4 pk2-take-focus-act
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+op 5 pk2-take-focus-settle
+op 6 pk2-lever
+op 7 pk2-focus-arg
+op 8 pk2-focus-289
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15g-pk2","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+op 9 pk2-focus-1712
+op 10 pk2-pose-landscape
+op 11 pk2-pose-link-1db1
+op 12 pk2-pose-link-1dc1
+op 13 pk2-l-s1-down
+op 14 pk2-l-s1-up
+op 15 pk2-l-af-down
+op 16 pk2-l-af-up
+op 17 pk2-pose-x6
+op 18 pk2-x6-s1-down
+op 19 pk2-x6-s1-up
+op 20 pk2-x6-af-down
+op 21 pk2-x6-af-up
+op 22 pk2-pose-l2
+op 23 pk2-l2-s1-down
+op 24 pk2-l2-s1-up
+op 25 pk2-l2-af-down
+op 26 pk2-l2-af-up
+op 27 pk2-pose-x8
+op 28 pk2-x8-s1-down
+op 29 pk2-x8-s1-up
+op 30 pk2-x8-af-down
+op 31 pk2-x8-af-up
+op 32 pk2-presave
+screen pk2-sv-menu-down 1.Card/Folder/File tab-column hl Card Formatting
+screen pk2-sv-menu-up 1.Card/Folder/File tab-column hl Card Formatting
+screen pk2-sv-left0-down 5.Grid/Other Displays tab-column hl @A02C@Grid Settings
+screen pk2-sv-left0-up 5.Grid/Other Displays tab-column hl @A02C@Grid Settings
+screen pk2-sv-left1-down 4.Information both hl EVF Style
+screen pk2-sv-left1-up 4.Information both hl EVF Style
+screen pk2-sv-left2-down 3.Live View both hl @A02C@LV Mode
+screen pk2-sv-left2-up 3.Live View both hl @A02C@LV Mode
+screen pk2-sv-left3-down 2.Operations both hl LV Close Up Mode
+screen pk2-sv-left3-up 2.Operations both hl LV Close Up Mode
+screen pk2-sv-left4-down 1.Operations tab-column hl Button Settings
+screen pk2-sv-left4-up 1.Operations tab-column hl Button Settings
+screen pk2-sv-left5-down 3.Displays both hl @A01C@
+screen pk2-sv-left5-up 3.Displays both hl @A01C@
+screen pk2-sv-left6-down 2.Operations tab-column hl @A037@@A035@Function
+screen pk2-sv-left6-up 2.Operations tab-column hl @A037@@A035@Function
+screen pk2-sv-left7-down 1.File tab-column hl @A009@
+screen pk2-sv-left7-up 1.File tab-column hl @A009@
+screen pk2-sv-left8-down 6.Shooting Assist both hl Center Marker
+screen pk2-sv-left8-up 6.Shooting Assist both hl Center Marker
+screen pk2-sv-left9-down 5.Sound Recording/Connection tab-column hl Sound Recording Settings
+screen pk2-sv-left9-up 5.Sound Recording/Connection tab-column hl Sound Recording Settings
+screen pk2-sv-left10-down 4.Image Stabilizer tab-column hl @A027@Image Stabilizer
+screen pk2-sv-left10-up 4.Image Stabilizer tab-column hl @A027@Image Stabilizer
+screen pk2-sv-left11-down 3.ISO/Noise Reduction tab-column hl @A03E@ISO-A Upper/Default
+screen pk2-sv-left11-up 3.ISO/Noise Reduction tab-column hl @A03E@ISO-A Upper/Default
+screen pk2-sv-left12-down 2.Picture Mode/WB tab-column hl @A027@Picture Mode
+screen pk2-sv-left12-up 2.Picture Mode/WB tab-column hl @A027@Picture Mode
+screen pk2-sv-left13-down 1.Basic Settings/Image Quality tab-column hl @A027@Custom Mode
+screen pk2-sv-left13-up 1.Basic Settings/Image Quality tab-column hl @A027@Custom Mode
+screen pk2-sv-left14-down 7.MF tab-column hl MF Assist
+screen pk2-sv-left14-up 7.MF tab-column hl MF Assist
+screen pk2-sv-left15-down 6.AF Target Settings & Operations tab-column hl @A02C@AF Target Mode Settings
+screen pk2-sv-left15-up 6.AF Target Settings & Operations tab-column hl @A02C@AF Target Mode Settings
+screen pk2-sv-left16-down 5.Movie AF both hl @A027@AF Mode
+screen pk2-sv-left16-up 5.Movie AF both hl @A027@AF Mode
+screen pk2-sv-left17-down 4.AF both hl @A02C@C-AF Sensitivity
+screen pk2-sv-left17-up 4.AF both hl @A02C@C-AF Sensitivity
+screen pk2-sv-left18-down 3.AF tab-column hl AF Illuminator
+screen pk2-sv-left18-up 3.AF tab-column hl AF Illuminator
+screen pk2-sv-left19-down 2.AF tab-column hl Subject Detection
+screen pk2-sv-left19-up 2.AF tab-column hl Subject Detection
+screen pk2-sv-cp1 2.AF tab-column hl Subject Detection
+screen pk2-sv-nav0-down 2.AF tab-column hl @A065@C-AF Setting
+screen pk2-sv-nav0-up 2.AF tab-column hl @A065@C-AF Setting
+screen pk2-sv-nav1-down 2.AF tab-column hl @A02C@@A065@AF Button
+screen pk2-sv-nav1-up 2.AF tab-column hl @A02C@@A065@AF Button
+screen pk2-sv-nav2-down @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav2-up @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav3-down null tab-column hl null
+screen pk2-sv-nav3-up null tab-column hl null
+screen pk2-sv-nav4-down @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav4-up @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav5-down @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav5-up @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav6-down null tab-column hl null
+screen pk2-sv-nav6-up null tab-column hl null
+screen pk2-sv-nav7-down @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav7-up @A02C@@A065@AF Button tab-column hl @A066@ Priority
+screen pk2-sv-nav8-down @A02C@@A065@AF Button tab-column hl @A040@AF Target Mode
+screen pk2-sv-nav8-up @A02C@@A065@AF Button tab-column hl @A040@AF Target Mode
+screen pk2-sv-cp2 @A02C@@A065@AF Button tab-column hl @A040@AF Target Mode
+screen pk2-sv-ok1-down null tab-column hl null
+screen pk2-sv-ok1-up null tab-column hl null
+screen pk2-sv-cp3 null tab-column hl null
+screen pk2-sv-right-down null tab-column hl null
+screen pk2-sv-right-up null tab-column hl null
+screen pk2-sv-ok2-down @A02C@@A065@AF Button tab-column hl @A040@AF Target Mode
+screen pk2-sv-ok2-up @A02C@@A065@AF Button tab-column hl @A040@AF Target Mode
+screen pk2-sv-cp4 @A02C@@A065@AF Button tab-column hl @A040@AF Target Mode
+{"hook":"observe","role":"observe","tag":"t15g-pk2","step":"done","ok":true}
+{"which":"pk2","ok":true,"ms":50647,"failed":null}
