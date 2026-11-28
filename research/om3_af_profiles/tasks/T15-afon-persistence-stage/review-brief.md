@@ -264,3 +264,38 @@ The hook, the relations and `expect_v3` are unchanged. The external freeze diges
 5. **Readiness.** Is v20 ready for the seven-process run (`launch_v20`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 13: v21, the owner's factory-reset decision
+
+**Read first.**
+- **The owner decision:** `audit/t15f-decision-owner.md`. The reset keeps the AF-ON profile.
+- **The evidence:** `audit/t15f-decision.md` and `audit/t15e-decision.md`. The stock reset takes effect, restoring
+  `0x8b54[163]` and AF Mode, and it leaves `0x5b82`.
+- **Run 5:** `audit/t15-decision-run5.md`.
+- **Your previous review:** `audit/previous-review.md`.
+- **The new result:** the top section of `work/result.md` (v21).
+
+**Under review.**
+- **The v21 files:**
+  - plan_v10, relations_t15_v7, gate_v11 and real_v18;
+  - fake_v13, exec_v15 and run_v21;
+  - exitcheck_v21, launch_v21, make_freeze_v21 and test_v22.
+- **The regenerated records:** the freeze, outputs, scratch and manifest.
+
+The hook and `expect_v3` are unchanged. The external freeze digest is
+`8703dc1351ca7024ae46ef2d26fa350b62cff15746eead79d1ddc8207f66bafd`. Earlier records are in `work/superseded-9/`.
+
+**Check:**
+1. **The decision is implemented, and no more than that.**
+   - `resetKept` and the `pao-rs-back`, `pao-rs-af-down` and `p-a-reopen` checks follow from the owner decision and
+     T15f.
+   - No other relation is weakened.
+2. **`resetKept` is not vacuous.**
+   - The fresh reference and the pre-reset reference are recorded states, not values the code under test writes.
+   - The non-vacuity condition holds on the planned path.
+3. **The fake.** The toy reset is consistent with T15e and T15f. Its faults show that the relation detects a zeroing
+   reset and a no-op reset.
+4. **The tests are real.**
+5. **Readiness.** Is v21 ready for the seven-process run (`launch_v21`)?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
