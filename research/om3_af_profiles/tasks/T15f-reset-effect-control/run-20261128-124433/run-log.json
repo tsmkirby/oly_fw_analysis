@@ -1,0 +1,499 @@
+﻿{
+    "task":  "T15f-reset-effect-control",
+    "batch":  [
+                  "T15f-reset-effect-control"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "6669f234917759177080abcc7101a2f5667809104445e5506b7342efd96b6855",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T15f-reset-effect-control\\launch-20261128-124433.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T15f-reset-effect-control\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-11-28T13:15:40.5321701-05:00",
+    "ended":  "2026-11-28T14:06:27.0965248-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 12 targets in 50 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  19723,
+                          "sha256":  "90210a1a74d9ea633119e8176bdc96c42068480dd230df0d9339b13e82087aa8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  9249,
+                          "sha256":  "5aee923013b3d60ce1847606d29461202a6fc67ec6d1ee4ee43acaaea3865ad7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-yes.log",
+                          "bytes":  5074,
+                          "sha256":  "a911cc16896a98a8955b6b6ec618bf4563ddaf985949638c249f6809bd488e84",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset-effect.md",
+                          "bytes":  10402,
+                          "sha256":  "302dd8042867ee3376c8f6e5c191ab92161400ac7260e650768be5a7abb8d058",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-stderr.txt",
+                          "bytes":  2258,
+                          "sha256":  "6dd255a77e8846edb714f6aa282db0457ec2b70eddc2bfe8ed3bcd431ddc87cd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-stdout.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-command.txt",
+                          "bytes":  47,
+                          "sha256":  "e26f5324f94f03960775670c9864efd1123d1d7c028032035615b2ae26c1c65b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-shell.txt",
+                          "bytes":  72,
+                          "sha256":  "b610d69a5f253591a99e49a245554adb6a7bf1d210063ed047d85dd38990f49c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00c-stdout.txt",
+                          "bytes":  2344,
+                          "sha256":  "8193ce2f4644507c155e92a47d8d045161d13f678ade8380a7c3bea2536d9331",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-command.txt",
+                          "bytes":  46,
+                          "sha256":  "5d8452329425bb4c2271254f787507702eb7c3a673394a6910619298da57dd58",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-shell.txt",
+                          "bytes":  71,
+                          "sha256":  "5086b67c4dc9ae167d411f0bb9d1ea703974d5ab73377d500ea3b009b4a644b8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-started.txt",
+                          "bytes":  15,
+                          "sha256":  "77484b782b146d867a451aace607d2cbb3a02eee085b63a5a0cc86a273c64f7e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stdout.txt",
+                          "bytes":  14128,
+                          "sha256":  "c34319a3b0d10570ec63e6b326ce6759dbf0ab43ac3ce8a8710d66e2cf4c828f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-command.txt",
+                          "bytes":  47,
+                          "sha256":  "e9eccddda575464261c3e71e662a1deea87f6b78e06470acffdf8b00ff402363",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-shell.txt",
+                          "bytes":  72,
+                          "sha256":  "dfd8282789467b42354a337f67834037b77d4c79b30ede77155c872e7072e86a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-started.txt",
+                          "bytes":  15,
+                          "sha256":  "77484b782b146d867a451aace607d2cbb3a02eee085b63a5a0cc86a273c64f7e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-stdout.txt",
+                          "bytes":  11604,
+                          "sha256":  "299bb18176f4c9e5f63c6b4c244f2a70adc5f09fd16f24dfe918343cf1e08b41",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-command.txt",
+                          "bytes":  48,
+                          "sha256":  "d0d41cfd6e9d62503111eefb0b3ce185aba071bdb56b293a870a9fc219bbac1a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-shell.txt",
+                          "bytes":  73,
+                          "sha256":  "73b14dcc933a94be7363cd75f5f2223bea8062d52105770eaa2cd76082db8fba",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-started.txt",
+                          "bytes":  15,
+                          "sha256":  "77484b782b146d867a451aace607d2cbb3a02eee085b63a5a0cc86a273c64f7e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stdout.txt",
+                          "bytes":  13668,
+                          "sha256":  "668cf75ac27e995861c84fe7cd12ff6d81714493e62c57bbf3a8a671c24e16bc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-command.txt",
+                          "bytes":  48,
+                          "sha256":  "eb5f3523b40b9838ea0bbb1d57fa04bbe9fda2e92699f351e2969fcb731b7ae0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-script-exit.txt",
+                          "bytes":  2,
+                          "sha256":  "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-shell.txt",
+                          "bytes":  73,
+                          "sha256":  "713ebb3e953a798b9f364500fd3d4db8f3c678cfb3f7433a5d4214ae2b7b6a43",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-started.txt",
+                          "bytes":  15,
+                          "sha256":  "77484b782b146d867a451aace607d2cbb3a02eee085b63a5a0cc86a273c64f7e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\04-stdout.txt",
+                          "bytes":  11626,
+                          "sha256":  "311ee62412d442a266354979cc1a058041323861f98541cb5e98215b2cb4a042",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\ledger.md",
+                          "bytes":  1942,
+                          "sha256":  "286b43da57d6da680dcbab8298cf12d8c7f748217b7f5c4534d3413aded550ec",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\calls.jsonl",
+                          "bytes":  53278,
+                          "sha256":  "8bda2d025ba909c680ffe8b7bdac5cb157a4f2c0b7fefe9a1e27e2005941d6a6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\checkpoints.jsonl",
+                          "bytes":  14065,
+                          "sha256":  "9d85594c1a17af3f1ae48b12b91a444a79aa1d04c29be969f42e78caac113439",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\hits.jsonl",
+                          "bytes":  1896,
+                          "sha256":  "8ba82107c3e386c4b679d5eebbdc1c194f61e524d8fc8758f7c0464e8b0de089",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\nvram.json",
+                          "bytes":  611828,
+                          "sha256":  "47dd6932fc41d7b50e26ad6fc9f74ee0ab3130b663f602ff7cf5e24ae784434c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\nvram.sha256",
+                          "bytes":  65,
+                          "sha256":  "907c5f34cdf81e05b254503d48bb89b72f006c1897f957c6c154718b22dd7f43",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\ops.jsonl",
+                          "bytes":  3177,
+                          "sha256":  "b6fd2097d80a1a0ec5f31a59b87a25cac68305f10f2b5eb1acc07551cce4447d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\plants.json",
+                          "bytes":  2442,
+                          "sha256":  "c14fd476fc3c8b4da298c672c126384386d98842f7c05a87997fa58fe558f1fe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\session.jsonl",
+                          "bytes":  5512,
+                          "sha256":  "149c1dc1fc395aa8a8f71aacd7f405a3cf61d02a04d1ef19879db142ffb14d31",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\sites.json",
+                          "bytes":  668,
+                          "sha256":  "78ec97bb870e15d1215cad011b248c554dac2b3a827baab2b29a3fa5b44e39f2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\control\\summary.json",
+                          "bytes":  3639,
+                          "sha256":  "207db6697d3cb6ba2b5e87aad0866726ee391103b1d021acb65b384c111264c7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\creboot\\calls.jsonl",
+                          "bytes":  9541,
+                          "sha256":  "04ceac6c399f032b8e4d7fe49937272ef3c60da9f4433ceb4ca7d585d559df1c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\creboot\\checkpoints.jsonl",
+                          "bytes":  9923,
+                          "sha256":  "f17e27b351f90e08c6cecac4a7e5ae9dea89a0f78af029ff68ca9ceab6b6c23c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\creboot\\hits.jsonl",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\creboot\\ops.jsonl",
+                          "bytes":  974,
+                          "sha256":  "d0447a38bb30b06b9e6461376fc770fd9d84e5a039333834bfceb859a101119d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\creboot\\session.jsonl",
+                          "bytes":  4738,
+                          "sha256":  "57509b02324cd4f957c2bd7e26942c4043570b1e0d304b6ed68362f9e4097e03",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\creboot\\sites.json",
+                          "bytes":  668,
+                          "sha256":  "78ec97bb870e15d1215cad011b248c554dac2b3a827baab2b29a3fa5b44e39f2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\creboot\\summary.json",
+                          "bytes":  2680,
+                          "sha256":  "bbf6c5fc0b30f0f8a393a250273f11ccd72312431c37b7fcbf1d80c89185e9de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reboot\\calls.jsonl",
+                          "bytes":  9541,
+                          "sha256":  "5f50a553703fe0d9b6ef9d8808b0910cf5bb4bd944a3bb619b458829d3a0e14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reboot\\checkpoints.jsonl",
+                          "bytes":  9923,
+                          "sha256":  "bc545f7bda5f7d2197c9e9b5ac9c71f1d7a8844ff438b7cbe3ee257a9c94ff77",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reboot\\hits.jsonl",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reboot\\ops.jsonl",
+                          "bytes":  974,
+                          "sha256":  "d0447a38bb30b06b9e6461376fc770fd9d84e5a039333834bfceb859a101119d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reboot\\session.jsonl",
+                          "bytes":  4729,
+                          "sha256":  "1f3ba4af26be3a27c63278577329d6d64d0bdfdda8c64892813d8ddcbd44eb8d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reboot\\sites.json",
+                          "bytes":  668,
+                          "sha256":  "78ec97bb870e15d1215cad011b248c554dac2b3a827baab2b29a3fa5b44e39f2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reboot\\summary.json",
+                          "bytes":  2679,
+                          "sha256":  "01104ea53b4666ca2cf1dfbc26ea050618f03b12dd3c830bb6067a210b0b441a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\calls.jsonl",
+                          "bytes":  160066,
+                          "sha256":  "562806f07e4d405ecde8b878ba2d700d5abafba8dbfa50e241ccb8c6ba098fb4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\checkpoints.jsonl",
+                          "bytes":  26081,
+                          "sha256":  "8880147ad7fbffd5b536a8b740fc3e291b6f3b68da35451812d050ce451206a8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\hits.jsonl",
+                          "bytes":  2506,
+                          "sha256":  "e26ee47c8b3f90e43e42a422d8f51fa65f800ef4833c5fc6ec089071e0bf95f7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\nvram.json",
+                          "bytes":  611828,
+                          "sha256":  "696368461f3b3136cd74133d6ad48d79672f564775e587e7c4c21a94ccf79730",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\nvram.sha256",
+                          "bytes":  65,
+                          "sha256":  "2d6021c9c6bce053e4ba5de5ecb9d63c9c11f12f5eb4cd41dfb60a39c63a8b74",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\ops.jsonl",
+                          "bytes":  3703,
+                          "sha256":  "1f5047820451245fa52c12211b91e671b43a1adb0b1c611464cb2bd9a29d902e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\plants.json",
+                          "bytes":  2442,
+                          "sha256":  "c14fd476fc3c8b4da298c672c126384386d98842f7c05a87997fa58fe558f1fe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\session.jsonl",
+                          "bytes":  5478,
+                          "sha256":  "ab9f271977cd856a076e53a2d7f7ebb5b0cb17d917a03ac490cfa0a1a53b3b61",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\sites.json",
+                          "bytes":  668,
+                          "sha256":  "78ec97bb870e15d1215cad011b248c554dac2b3a827baab2b29a3fa5b44e39f2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reset\\summary.json",
+                          "bytes":  57147,
+                          "sha256":  "a07a0f394424201b9275ffb1bcc6f7993266bf54ef88679e284632f15544a7a5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static\\ghidra-yes.txt",
+                          "bytes":  9202,
+                          "sha256":  "b55177688004fde94e20494c26bb3db5e945b9727375856c99c99bb81f56e358",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static\\yes-handler.md",
+                          "bytes":  5392,
+                          "sha256":  "ed0e139796dde6e79f7843109b2413cf8881b54742f41f141eaa4cbecf5c6ceb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static\\yes-table.json",
+                          "bytes":  1464,
+                          "sha256":  "6f653ebeebe9af83002fd9adc11446f1896132da0cebf9020905a0f44a28c455",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\effect.mjs",
+                          "bytes":  29510,
+                          "sha256":  "de96c06b3e0d580f5153c6e8fd0e6920d9b5c9910219c7893821baf94d30f2f9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\launch.ps1",
+                          "bytes":  3132,
+                          "sha256":  "91c97312f5a81ce58cbc7da3452787823d045bda273bb03d922608b19d10cc0a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\manifest.mjs",
+                          "bytes":  5500,
+                          "sha256":  "771a55a5e8a08d763d0279e2849b98fbdf27dd7be18b3977ce12df52a518a9e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\YesHandler.java",
+                          "bytes":  2827,
+                          "sha256":  "292d36cfb883be4c105e3a2d5d1acf438ecacb82658fc9c688dd2ecb0d2a491f",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  380273,
+                  "outputTokens":  131726,
+                  "cacheReadTokens":  15110528,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  81669
+              },
+    "ok":  true
+}

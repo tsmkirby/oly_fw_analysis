@@ -1,0 +1,47 @@
+# T15f-reset-effect-control review (Codex Sol, read-only)
+
+1. **Verdict:** ACCEPT-WITH-CORRECTIONS
+
+2. **Baseline checked:** `TASK.md`, `review-brief.md`, the 2026-11-28 brief, `work/result.md`, the evidence manifest, and the scripts and records under `work/`. Research checked included T15e’s decision and stock reset trace, T15d’s adopted witness findings, T8c Q2 and `observe_q2b.mjs` lines 180–235, T10’s whole-key reset finding and reset test, the T15 persistence harness, the cited decompilation and Ghidra dump, and `AFON-MENU-RESEARCH.md` § “Bank 7 initialization, validity and fallback.”
+
+3. **Hash verification:** MATCH for all 109 file entries and the separate `brief_sha256` field. The groups below enumerate the verified files. Each filename in a group is a separate MATCH.
+
+   - Inputs, MATCH. `00_0100_50000020.decoded.bin`, `02_0106_458c0020.decoded.bin`.
+   - Workspace sources, MATCH. `brief.md`, `TASK.md`, `templates/result.md`.
+   - T15e sources, MATCH. `decision.md`, `run-20261128-113402/work/result.md`, `run-20261128-113402/work/scripts/trace.mjs`.
+   - T15d, T8c, and T10 sources, MATCH. T15d `decision.md`, T8c `run-20261119-163743/work/result.md` and `work/out/q2.jsonl`, T10 `run-20261119-163743/work/result.md`.
+   - T15 persistence harness sources, MATCH. `plan_v9.mjs`, `real_v17.mjs`, `session_v4.mjs`, `afon_hooks_v13.mjs`, `state_v1.mjs`, `gate_v10.mjs`.
+   - `ref/analysis/decompiled-main/functions/`, MATCH. `618cfda1.c`, `618bb95d.c`, `618bb0b8.c`, `618d7d3f.c`, `604193ca.c`, `60419446.c`, `60063962.c`, `6006398b.c`, `600630a3.c`, `60063116.c`, `60063431.c`, `600634ee.c`.
+   - Other analysis sources, MATCH. `ref/analysis/decompiled-main/all-functions.asm`, `ref/analysis/review/setting-name-candidates.json`.
+   - `work/out/cmd/`, MATCH. `00-script-exit.txt`, `00b-stderr.txt`, `00b-stdout.txt`, and `ledger.md`. For `00c`, all five files with suffixes `command`, `script-exit`, `shell`, `stderr`, and `stdout`. For each of `01`, `02`, `03`, and `04`, all six files with those suffixes plus `started`.
+   - Each of `work/out/reset/`, `control/`, `reboot/`, and `creboot/`, MATCH. `calls.jsonl`, `checkpoints.jsonl`, `hits.jsonl`, `ops.jsonl`, `session.jsonl`, `sites.json`, `summary.json`. Also in each of `reset/` and `control/`, MATCH for `nvram.json`, `nvram.sha256`, and `plants.json`.
+   - Other outputs, MATCH. `work/out/ghidra-yes.log`, `work/out/reset-effect.md`, `work/out/static/ghidra-yes.txt`, `work/out/static/yes-handler.md`, `work/out/static/yes-table.json`, `work/result.md`, `work/scripts/effect.mjs`, `work/scripts/launch.ps1`, `work/scripts/manifest.mjs`, `work/scripts/YesHandler.java`.
+
+4. **Claim-by-claim:**
+
+   1. **CONFIRMED.** Checked the setter readbacks, `plants.json`, and the checkpoints. `0x8b54[163]` went 2 → 5 → 2 and AF Mode `0xc021[0]` went 0 → 2 → 0. The first post-walk sample was at 3.850 ms. The values held at 1,505.304 ms, 5,008.696 ms, and after back. T15d’s adopted finding 5 validates the working-copy witness. The AF Mode menu attempt changed pages, and the fallback setter supplied the verified plant.
+   2. **CONFIRMED.** Compared all 16 `0x5b82` values and all 63 live-slot values across the relevant checkpoints. Cell 0 stayed 5605 after planting. The other cells and all 63 slots retained their sampled values.
+   3. **CONFIRMED.** `reset/hits.jsonl` records six plant stores and the two AF Mode stores during `stk-rs-yes`, including the aliases. The PCs and widths match `FUN_600634ee`. The fixed watches on the working-copy cell and cell 0 recorded no later hits. The summary records zero dropped watch rows.
+   4. **OVERSTATED.** The stdout confirms observer installation, and the summary counters, which are independent of the 500-row detail limit, show zero hits at the listed entries during the instrumented interval. `gate8050()` records the low halfword at checkpoints. The branch at `0x60063962` reads a word, so the reported samples do not establish the branch condition at a hypothetical call.
+   5. **CONFIRMED.** Recomputed the reset document hash, matched it to the reboot seed, and checked `loaded` before focus setup. The three values were 2, 1, and 5605, with the full `0x5b82` pattern intact.
+   6. **CONFIRMED.** Recomputed the control document hash and matched it to the control reboot seed. The pre-focus values were 5, 1, and 5605. The saved M images also contain working-copy values 2 and 5 at offset `0x322b0`, using the established bank base `0x62920700`.
+   7. **CONFIRMED.** Both reboot runs and the fresh run read AF Mode 1 at `loaded` and 0 after setup. **WRONG** in result §8 if “the saved image does not show that write” refers to the document bytes. Decoded M at offset `0x38e1f`, corresponding to `0x6295951f`, contains 0 after reset and 2 in the control. The difference disappears by the first recorded boot read.
+   8. **CONFIRMED** for the property-command branch. The archived disassembly and decompilation support the 14 UI IDs, the delegation through `FUN_604193ca`, and the two direct references to `FUN_6006398b` at `0x60063983` and `0x60063100`. The branch’s mapped keys omit `0x5b82`. Its identification as the tested dialog’s handler is **UNSUPPORTED**.
+   9. **CONFIRMED.** Independently read `FF AF 00 00 85 FE 8C 61` at `0x619955b0` from the pinned main image. The low-table key/index pairs and the high-table halfword `0x8251` match the recorded data.
+   10. **OVERSTATED.** The records show zero entries on the monitored property-reset and type-4 paths and a setter store for AF Mode during the Yes walk. They do not resolve the working-copy change, exclude a post or flag on another path, or establish callback runnability. The Yes+0 task snapshot cannot attribute the store to a task. The same-walk `FUN_6004f3bd` row with D0 `0x89`, D1 `0x11`, and return address `0x6082b81f` ties to the call at `0x6082b818` in `FUN_6082b7d1`. This is a trace lead, with the dialog caller and processing task still unresolved.
+   11. **CONFIRMED.** Option **(b)** follows for the instrumented stock E147 sessions. The Yes path restored both positive controls in the first boot, and the working-copy difference survived reboot against the no-reset control. Cell 0 stayed 5605 and the other 15 cells retained their sampled pattern through back and both reboots.
+
+5. **Contradictions with established findings:** None. T15d adopted finding 5 supports the witness. T15e adopted findings 2–4 support the prior `FUN_6006398b` and `0x5b82` observations. T8c Q2 compared endpoints that started at fresh values. T10’s whole-key reset finding describes what `FUN_6006398b` can do when invoked for `0x5b82`.
+
+6. **Alternative explanations** not excluded by the evidence. A bulk copy or a changed record base could explain the restored `0x8b54[163]` getter value without a hit on the original address. Boot processing could normalize the two different saved AF Mode bytes before the first getter sample. The fixed watch covers cell 0, and the other 15 cells were sampled at checkpoints, so transient changes to those cells remain possible. The no-reset run controls for save and reboot and uses a shorter menu path.
+
+7. **Scope and safety:** The isolation audit reports zero violations and zero allowed workspace changes. The run log records unchanged inputs and workspace. The source and session records show stock firmware, no candidate image construction or overlay application, no AF-ON hook answer changes, and no hardware work or recommendation. The stock sessions used the harness’s existing `0x120b` input-map override and scripted boot setup. The archived Ghidra log and static note precede the first start marker. Four recorded sessions are within the cap of five, each with a matching command, stdout, stderr, and shell record reporting `LASTEXITCODE=0`. The ledger lists all three reported dry imports. `00c` has a shell record. `00` has a script-written exit file, and `00b` has an `EBUSY` stderr record. Their claimed shell exit statuses lack retained shell records. The review was read-only and used existing artifacts.
+
+8. **Required corrections** (numbered, minimal) and **optional improvements**.
+
+   1. Correct §8 and the deferred-effect narrative to record the saved M bytes for AF Mode, 0 after reset and 2 in the control, alongside the common first boot read of 1.
+   2. Present the `0xFFFF` path as a separate property-reset path. Mark the actual dialog handler and processing task unresolved, and replace the post, flag, and runnability claims with the observed zero entry counts. Limit the `0x8050` description to the sampled low halfword and describe the watch as capped with zero drops.
+   3. State that option **(b)** applies to these stock E147 emulator sessions with the existing harness setup, through the measured waits, back, and seeded reboot. Give finding 11 its evidence label.
+   4. Record the dry-import transcript limitations directly in the ledger. Add the cited T15e `out/reset-trace.md` to the evidence manifest.
+
+   **Optional improvements.** Use the observed `0x89` call site as the starting point for a follow-up static trace. If a later run is authorized, sample the current task at the store and reread the `0x8b54` record base after Yes.

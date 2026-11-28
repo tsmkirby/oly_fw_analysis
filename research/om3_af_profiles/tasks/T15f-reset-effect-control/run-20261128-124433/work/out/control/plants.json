@@ -1,0 +1,68 @@
+{
+  "method": "setter-fallback",
+  "freshWork": 2,
+  "plant8": 5,
+  "readback8": 5,
+  "workAfterMenu": 5,
+  "freshFocus": 0,
+  "focus": 2,
+  "cell0": 5605,
+  "afSteps": [
+    {
+      "step": "seek",
+      "screen": {
+        "highlight": "@A02C@AF Mode",
+        "texts": [
+          "1.",
+          "AF",
+          "@A02C@AF Mode",
+          "@A02C@AF+MF",
+          "Starry Sky AF Setting",
+          "@A02C@AF by half-pressing @A052@",
+          "@A049@ in MF mode",
+          "Release Priority",
+          "S-AF",
+          "Off",
+          "No"
+        ],
+        "error": null,
+        "where": "menu"
+      },
+      "focus": 0
+    },
+    {
+      "step": "right",
+      "focus": 0,
+      "screen": {
+        "highlight": "Subject Detection",
+        "texts": [
+          "2.",
+          "AF",
+          "Subject Detection",
+          "@A065@C-AF Setting",
+          "@A02C@@A065@AF Button",
+          "Eye Detection Frame",
+          "Off",
+          "On"
+        ],
+        "error": null,
+        "where": "menu"
+      }
+    },
+    {
+      "step": "enter-error",
+      "error": "af-enter Error: walk: no row matches @A02C@AF Mode\n    at Object.walk (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-103646/work/harness/real_v17.mjs:329:65)\n    at dispatch (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-103646/work/harness/gate_v10.mjs:101:35)\n    at Object.perform (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-103646/work/harness/gate_v10.mjs:67:16)\n    at perform (file:///C:/Dev/OM3-tasks/T15f-reset-effect-control/ws/work/scripts/effect.mjs:526:40)\n    at file:///C:/Dev/OM3-tasks/T15f-reset-effect-control/ws/work/scripts/effect.mjs:580:19\n    at async driveSession (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-103646/work/harness/real_v17.mjs:460:3)\n    at async drive (file:///C:/Dev/OM3-tasks/T15f-reset-effect-control/ws/work/scripts/effect.mjs:520:7)\n    at async runZone (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-103646/work/harness/session_v4.mjs:570:5)\n    at async file:///C:/Dev/OM3-tasks/T15f-reset-effect-control/ws/work/scripts/effect.mjs:492:12"
+    },
+    {
+      "step": "setter",
+      "fallback": 2,
+      "focus": 2
+    }
+  ],
+  "named": "AF Mode",
+  "menuText": "@A02C@AF Mode",
+  "settingName": "MODE_FOCUS",
+  "uiId": 25,
+  "key": 49185,
+  "index": 0
+}
