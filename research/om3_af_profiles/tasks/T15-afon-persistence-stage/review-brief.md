@@ -237,3 +237,30 @@ For each of your two required corrections, say DONE, NOT DONE or WRONG. Then:
 - say whether v19 is ready for the seven-process run (`launch_v19`).
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 12: v20, the reset entry after run 4
+
+**Read first.**
+- `audit/t15-decision-run4.md`: run 4 stopped at `pao-rs-row`; the cause is the missing entry into the
+  `Reset/Initialize Settings` page;
+- T8c's accepted reset path: `ref/tasks/T8c-afon-bank-and-init-reconcile/run-20261119-163743/work/scripts/observe_q2b.mjs`
+  lines 190–230, and `decision.md`;
+- your previous review `audit/previous-review.md`;
+- the top section of `work/result.md` (v20).
+
+**Under review.**
+- the v20 files: plan_v9, gate_v10, real_v17, fake_v12, exec_v14, run_v20, exitcheck_v20, launch_v20,
+  make_freeze_v20, test_v21;
+- the regenerated freeze, outputs, scratch and manifest.
+
+The hook, the relations and `expect_v3` are unchanged. The external freeze digest is
+`e969f4f190293c1555efc3ba263ba1621f1bbf66e4e88b099e2bbd6b5c1e226a`. Earlier records are in `work/superseded-8/`.
+
+**Check:**
+1. **The cause.** The run-4 cause follows from the run record, the plan and T8c's path.
+2. **The new step.** It enters the page the way T8c did, and its pattern selects the right row.
+3. **The fake.** Its nested page is consistent, and it cannot hide a real menu-path defect it is meant to model.
+4. **The tests.** They are real, including the without-entry negative.
+5. **Readiness.** Is v20 ready for the seven-process run (`launch_v20`)?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
