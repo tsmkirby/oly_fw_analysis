@@ -1,0 +1,787 @@
+{
+  "node": "v26.12.1",
+  "scratch": "work/test-scratch/m-final",
+  "fingerprints": {
+    "afon_hooks_v10.mjs": "dcc7fd13ffe093a27d32a24d9215c9af9093e30d308b2ead42403e3f2963dd2e",
+    "afon_hooks_v7.mjs": "488e6973767a246b24130173edf16fa4082dafb2ce00dcf8622150db8dc1fcd0",
+    "afon_hooks_v8.mjs": "939016ab4040160ae6351b2ebbcb15816d3eb73bbcd4b6d2f9d598078bc6033f",
+    "afon_hooks_v9.mjs": "f38ce7fc4a388c9fd02fdc130be72c07bcbf04d7c89ed77d1f19f3df98133e1e",
+    "check_table_v3.mjs": "37255a2b42c52c2f4cc99782d0e1cf186e0d9cd84735224f76d0be1b6c3df1d9",
+    "codec_v3.mjs": "c5c4f7f58f7fb0a5670a7f1101d0b9ed9078468319e6c5de74acf419f11df457",
+    "codec_v3.test.mjs": "225aefd0c5428489f977a38722c31dfec1e1a702536e720d96646536365df1d1",
+    "common_v1.mjs": "327df4f05eebaa6142bc508627359a74b1ce320379c1fdad3f1d3466f00cd529",
+    "exec_v1.mjs": "8aed0b0030344e69b6d9b523e12da656683a33354b1eb0f9f1a4b43be2e683b2",
+    "exec_v2.mjs": "222c91178c7311fa4f3540ac5b1a855b3cc4aead460283d671d0197c42532ca6",
+    "exec_v3.mjs": "9519990ad2d1224c194dfd4593626014f4320faf946040a328f55f267b78735e",
+    "exec_v4.mjs": "61f39db6cecacf5e28bb2603e4d4a10a0bfd7abaa107c20901753b68014e7d53",
+    "exec_v5.mjs": "c6b19396f4aa6c464ba36dc27b6d38845b36c84a8c850ec197671c59d53cf5e7",
+    "exec_v6.mjs": "da83866dbaa408e64e4a605e2681061080e9bef7889e13286dff3a1f13ee88f5",
+    "exec_v7.mjs": "5f47cd8c44c7ad75afb8b5b724b505ccc01812812c98c7416ac2784f68ce2ca6",
+    "exec_v8.mjs": "5d2ea10efa6337707c02edd819b1377737a494039c0879fb54f8e9d26eae4443",
+    "exitcheck_v1.mjs": "3056d02b93b41c43900071649b6ea57e1096688ba3e1485387b95b177e33c5a2",
+    "exitcheck_v10.mjs": "eb50219c269bb8905d1bb36d042304bc53e3999717c58c1763a09f407630cbb2",
+    "exitcheck_v11.mjs": "5393301596375d06e14b2df04b391d80c3c1800f8ebcb6642422c1006af6957b",
+    "exitcheck_v12.mjs": "61e4abf72c60ce0f54f820acfba1bdca1cb3f7be9c4de8617da41fab1cb6d36f",
+    "exitcheck_v13.mjs": "5a92d6cdbd4e669d72931d129bada9b28a6f28dc17bf13d60626ff0a64f9a142",
+    "exitcheck_v14.mjs": "afb4a033ade32c5b91220f41b4258479f0d78a47e120658d45b7e076bba5d519",
+    "exitcheck_v2.mjs": "d8c0b3ddb022727b8b9140ec775155444f96f38ad822af8694ec118e0e485c1a",
+    "exitcheck_v3.mjs": "0bc09adee6cf9d573f597ed87f42ea7717c07daedcada9687ee1b19f162ff51f",
+    "exitcheck_v4.mjs": "f291bae22107be73f267a886bfc0f3eb312eb583c51c7b61127e51118bde68a0",
+    "exitcheck_v6.mjs": "3e54d816819ff0a0e50079f8e393e6fff53816aae5f18eaf22a79f1041aa4867",
+    "exitcheck_v7.mjs": "e4cf3e66fc9c9a86640b133bcf1c994dd256369bc32c18645ede6a22b10c00c8",
+    "exitcheck_v8.mjs": "5870bee88b973d6adef62095d86d094b23ba7dac86480375208cc03d45adc00b",
+    "exitcheck_v9.mjs": "3a11fcc494f9752e70671cf7615e1cbf828e8b0ce5b0266eb09ccf613cdc6ac8",
+    "expect_v1.mjs": "3a85eaef31d9f8e0d040d0c0cdc48fd008bb02d7fa1ddecb8c1a5526ba818f2f",
+    "expect_v2.mjs": "98ac27559ad06591d06141912ef67dee4a723786517293a6191056443eeb8fe6",
+    "fake_v1.mjs": "7e00070e3b6ecff1cf733df85467bca972abc31bcb32b3370bebe11c3bae5712",
+    "fake_v2.mjs": "d3b1355e06c30b8083b6a3254b6a11dd9c7b23e548e007d96aaf4d976e64001d",
+    "fake_v3.mjs": "6063987f5ca6c8e89c36d59febfe5efd36855c2ebc7e603f40b7f3c1a8dab3d2",
+    "fake_v4.mjs": "a32c98c6acbe896e8de791c31715e13b769fe93cd19e9993ddd54994d776e58d",
+    "fake_v5.mjs": "7b00f50a522217290d78094513e222a9cb0952b092b314ebb320f36e07723e99",
+    "fake_v6.mjs": "92e36261b2e9adb0935119a82a3a11a6c527513aaf4e6739e4053556833e2639",
+    "fake_v7.mjs": "526e4391e713c05a68944b1a622a0357930cd67547e80cba64c04671286047f3",
+    "fixture_t11_v1.mjs": "2058762f6c7c155a152588bdb4b106dab665198bf2e13f8af20e0ccf94c7ea8e",
+    "fixture_t11_v2.mjs": "31acec4f108ab3cc77311238d8ec80afcf471237997e59688a2643758a9a7c14",
+    "fixtures/profile_a.json": "b0f1e9ff05aeebcf69e3f43f580dd37f2a3023f437c6f6066e81af8347c9ea23",
+    "fixtures/profile_b.json": "db4a64b11810dafb340be39481cd5c2708c66ba855a647387d9b5ecb7f26c531",
+    "fixtures/references.json": "aac495cb37741c69b14d15061d4c07f2409a8d72c040931813a876359d6cd882",
+    "fixtures/references_v2.json": "850763d7814b527c7d611b18c2ac663300d8e6bbce2c84efeec36b5f4613da18",
+    "freeze_v1.mjs": "2620520114ca7b26b668dfcf4ddf9c9a7013e5f9c7c09ee5f338365adc75e6f4",
+    "gate_v1.mjs": "53a5cbbe65f15e687eaaca5878a7a0ff71aee84842f14e0cc165e4ef859bf0b2",
+    "gate_v2.mjs": "8d9087107005b666298861e4680613e963a7437efa9ef834df3fc53abd88b94a",
+    "gate_v3.mjs": "458189c14d0cf3b6f5f5ffe68ed12b5fa118d6e42509640afd1399ae64e7e536",
+    "gate_v4.mjs": "16cb72461334bee7209c8e29abe4b8c79bb2d0108258959ec7823ac9ae3b7cd0",
+    "gate_v5.mjs": "290492f53a89ae132697900ffd5a5e30557517e4862d7e0032e17e04fae1b9ed",
+    "inventory_v1.mjs": "d9ce1e41a43c5c8789689bee1c6340a73ef5e328eefcffd930466d1ebaf7c0e8",
+    "inventory_v2.mjs": "e3d751e09d761cf354eff416317743e2aa8658613101b9c231179f518aa23738",
+    "inventory_v3.mjs": "c2fae3fa3e510985b10c21211d71be950dd53e6b7b4794e7afbfb4b851d7fef2",
+    "launch_v1.mjs": "19ba5e49b33ca496ef769253e32ef584213d15e48e36509fb28b2faee67e1d5e",
+    "launch_v10.mjs": "f0fb896338ebb9bb8cb5f74b78231b18cdc69165bb2b0b012dada78742ef6ba1",
+    "launch_v11.mjs": "7c0ed075e66be57dafc94315c95c6ba7bc57c07b4e1ff95ff545d50042d1cd23",
+    "launch_v12.mjs": "f3823e6041fe01de459fdf5b89b681d582a00f2a198fd3a0cdf285502a051c70",
+    "launch_v13.mjs": "4d89787091b81061924dc659e41536c8c72572812863018a40dc5cf3c5eebac0",
+    "launch_v14.mjs": "cb4cd059d0d217f86262134832ccd37de75615877f5428dc4f47f0649cab55f9",
+    "launch_v2.mjs": "bf5a60938d5866288cccbee424a2fd88a6abbced88166c27d71e435a6093dd00",
+    "launch_v3.mjs": "4c345f0d33a39f0961d69b7d9700ddf4a3a85ab7b2f2cf285f18956693ece0f9",
+    "launch_v4.mjs": "c0a9bde40eab05ed97c485ba18ffebfa9fb8a4aa50af05628b3a99d554e642e3",
+    "launch_v6.mjs": "0ac3de2b43db1b639d21d883b0787cae6a2dcdad0b10824511c5485d31b64f68",
+    "launch_v7.mjs": "b2784fc724d4999b2b93dda5a9b1e51e4986641edda4a630e3e72dda383cdbd1",
+    "launch_v8.mjs": "802596f9f2ff09e81b7dfb4940f40cf0c8c7131871795636c8588abd64b44b11",
+    "launch_v9.mjs": "1a9142c6ab2db91b21973df0c840c3e3c3dbb95e4172155fa3731537acd98459",
+    "make_fixtures_v13.mjs": "3b0c98431b4883dd01d48d54b95bb164cd71c889c72bf3dece25dbce62b40f77",
+    "make_freeze_v1.mjs": "81c4ececa3cf4882827b7518c45b16ae9b9a27f8c7ae4c5a9bd3d4a14da8c3fe",
+    "make_freeze_v10.mjs": "cd14596c2f305bc0aa180a6b9b855605849be409c1fdc00830955912ddcc3a8f",
+    "make_freeze_v11.mjs": "16633bccb352196bae29d75d3c969a23cda181858aaa213cb5a6e9a990c93c2b",
+    "make_freeze_v12.mjs": "a94602aa76226e86a1e9526d82acf285002cbaca521ee8a1c2e5419da22e7278",
+    "make_freeze_v13.mjs": "038e187c6b60e4f0c6f3c80e56d76285da71928fdcfcded51b48bd85d22ddd96",
+    "make_freeze_v14.mjs": "2f896073b983a66142e20f8ef8eeb23696f6959769f2d452475a5252a80ac6da",
+    "make_freeze_v2.mjs": "f0d32578370ea1873e8d14de6b396f8cbefd4b69ae02a5dc1be17c3ed1482537",
+    "make_freeze_v3.mjs": "04433c20dc7345f0c2cfc0c9768f1c496e075f517d5d34499e0088287417c06f",
+    "make_freeze_v4.mjs": "0c74d924448d12ce04f0517974c3be6a5d36ce99e1df8b6e3d2692b99f2bc6e7",
+    "make_freeze_v6.mjs": "c8c396cc0c3b56861da2ba5eedbee673aad5a2472e4494ceedcbd02102756aa0",
+    "make_freeze_v7.mjs": "0aec8110cfabe7d5173ce9b8d1efd0b6ca4a097a91f1642086a34449380a00e6",
+    "make_freeze_v8.mjs": "d939d6582977e9d4c4ef45d2cfcc7b498c85fd5b4275e82ed4526dbc7037c53e",
+    "make_freeze_v9.mjs": "f0b1a6fae706479d79411aef08fd6c4672154a21c87c704cb78025cb96cd77bd",
+    "plan_v1.mjs": "dd7ec94607f097883ae44e4dcbc6c4c74cca49308bb8b493af7b51b3ff4d9a7e",
+    "plan_v2.mjs": "6c92c876200f20f1836f16c47c0e81742c55d7e8b1bbff71f940bbf1057d7d9f",
+    "plan_v3.mjs": "83a845a12680d27ec788eec417da3d369b374898dc65b17ed477ed392dd5f350",
+    "plan_v4.mjs": "289c5c35003351f6471ae049e833ce8f02a958023668be1a4c146ce466e75a27",
+    "predicates_v3.mjs": "c6a11a0d03a8a355beb021cd2578d9be304498695c118250a1464f22de8a046f",
+    "probe_v1.mjs": "5948b03441f343888c54938c7af084ae48e1e75a03df2c495ae70d7c6abdda87",
+    "probe_v2.mjs": "78d865308f856908cede5a18f5f2abf5d4806c8bf3fb30e6a950db546ab71e81",
+    "probe_v3.mjs": "67b53196a930207b3f205af22fc7584e475d4750e7e293216a7cc6e0470637f5",
+    "real_v1.mjs": "13ed4f23a99b596d30b6c6c96e6e0756d56e38cea7db060d8edf4fbf3a320b1c",
+    "real_v10.mjs": "deb61c7009c31f989cbc44e6a30d555fa5dd6cf5693fd495265fba5ac530d539",
+    "real_v11.mjs": "214728abaa9b97330343970d60e7a7953236503c787e536122846f4214d546ee",
+    "real_v2.mjs": "6c47d56883927e00f3c7667ee6fc9f2574fa4b10183187beecc7a9df9409a43d",
+    "real_v3.mjs": "0f87be2eedf9a5d0f09d251dfc96d599e399b845a155bd0eeeddc9adddc9154e",
+    "real_v4.mjs": "dc776fd6b431aa03f4b1fd3d7d361be9c3707bde50f2ed2241d9dbd3b45d0ff4",
+    "real_v5.mjs": "b9c06ef4d15abca8d927cd8e2a62b0d69b55f11cf7adaaab80337356e49842e0",
+    "real_v6.mjs": "195119ae625fa91797cef5524ae10fa06f0643eda9fa2c46620c3b6b3a72143a",
+    "real_v7.mjs": "bf1d65ea833c987af7033be1240ccbe7e0be1eb12c90fa02593d2091af08e984",
+    "real_v8.mjs": "8c0215e98ea032ebc81d60892e50b45ee3c47638d03783500971886b0a9b3945",
+    "real_v9.mjs": "bed06eeea1bd49c8d47104b5c26e685c38e43e52a57ff9d13a984d50d4f3fe48",
+    "refresh_v4.mjs": "01e4714d9f3067f1972e113ffc693bdb8a5dc847800b80604eed827bc1e75f48",
+    "refresh_v5.mjs": "d014c2605ad1297425c8578309d92ce4dae39224717405c1107c86e16d432d8e",
+    "relations_t15_v1.mjs": "48114cfbefc4724f82f99ee054328a468757cc15963b59ce29894ec2e57cf679",
+    "relations_t15_v2.mjs": "ac37d48a50b769ee29a2855b3f54ea839882ad92fa7ad37c9abadf1bef0675ff",
+    "relations_v1.mjs": "b08f64079b7c603e4db3e7c1e68f50ba76c8894cb44e4ebfbd6d7ae11994015f",
+    "relations_v2.mjs": "7c8e5fb9e09821ec8cbccedd181186f93980b3c45099482bb31e924f905c122b",
+    "relations_v3.mjs": "8c17f8eadd67d26dad391b6f0df02f47c6c4c8cd5ccc076377dc704d584930e7",
+    "relations_v4.mjs": "502d19116e708d75d24c7f361396eab54295c1464f644b8e9d1232409043d5b6",
+    "run4_v1.mjs": "895757352bbfc8cd6a002c36fdcbe00e0be3dde03071415e0b36548121a832dd",
+    "run_v1.mjs": "320390a6d4e301f2a3c5da665f608e17f14ee68f22d2bd2d9e20250cda0a614f",
+    "run_v10.mjs": "9b28ec4f6cb4bef4d721865fd73cf69bb07fbeba93ec0679e2bfe46dfa7aedfb",
+    "run_v11.mjs": "77d163ae839d79ca8ba735e50ade71ed2ae87fe03ee6391555d3ecc838c9335d",
+    "run_v12.mjs": "bd10e1a9547a3c55211aaaca47c5d1f0482b8b8f39884731dab34c36d2676278",
+    "run_v13.mjs": "e743dddaf3b75ffaf2dfd36202b192929e0b965cdec534adb8f75c32dabcd412",
+    "run_v14.mjs": "727994b8b54f1866228debce0de65d48b9a5bd85ac2203f4b78a224d2796f3a7",
+    "run_v2.mjs": "327a76fb79fe8201166a7f5bc786f53c55f828319ec67e7af962819848ff0d5a",
+    "run_v3.mjs": "f288389482705544bdc3405f40829a0d7bdc0040c002d4a6ac3727f791ea3114",
+    "run_v4.mjs": "519a115dea8e08d2a42d11fd6c2ca729da3020c1b187645b2383833d3fb706f2",
+    "run_v6.mjs": "f241b687a434a3fa19d27163d0e2978adcf31ce117d37f6fbdfd8081cc4a8e8f",
+    "run_v7.mjs": "a37c73131da00967b930b63c86f81b979cbe4f324c9ceba4ffe5c82ca10fcbfc",
+    "run_v8.mjs": "01cd88bde1b562e912782330c218ee2b0dfd37e03ae8963af806443b25514728",
+    "run_v9.mjs": "500e3d1588ee3f97930612324ae86bfc145b46b5fccb9eedcf6c63e35480c4f4",
+    "seal_v1.mjs": "2d51beb9fef3b7c78ced872a4212a56cf990af44c995443caf525f633de66d8e",
+    "session_v1.diff": "d286bc1db5ff74bb9b694f4f76a9900a2f99a78441c2ea0c784d1184a96bbcc8",
+    "session_v1.mjs": "6aaa9e4300bc4f343c9269d6a7b47fc4c48c957030c6975bc487717ed88314dd",
+    "session_v2.diff": "d5762f28d7167bbd400b973734539de0410f4a60b68c362166bf4a4e8f13843b",
+    "session_v2.mjs": "13efef80fcf3bfe1b280d8834ccd7a70a49d63668e4f02864a8b140a6c1a83ca",
+    "session_v3.mjs": "1b868b135b7a1b40f287b612fae872862c2bbafd1662f8cc6a2e03ce7b0bf105",
+    "session_v4.mjs": "82b2dc8d014d528699a7e3864f35a29a59917833bab6dc99ab76d26d913305e9",
+    "state_v1.mjs": "8b5752adcf905e53af86d92e640135e3e9a83ed50bf3743f9e74a6f1c3da0677",
+    "table_v2.mjs": "1dbdfa871ec90c27010d5361c188b7d63db0d24c700ac57c74942dbce1bb5f20",
+    "test_v1.mjs": "8451f439ecaf9918be0b9cedc405d27388d2f548fd251eb61f3813a07733b2e1",
+    "test_v10.mjs": "6ae653f20eed632cde67facb64f3cbc70ecee21ef99d8f48bd3f5bb68b98066b",
+    "test_v11.mjs": "b1f80eafdec926b86347cec73f554ff7893d51527e907ad730de421b9b432490",
+    "test_v12.mjs": "ff679f3aa801d732cefbd57ac644cdcbcfa4232dd7dbfb99e3e3d41c0920960c",
+    "test_v13.mjs": "1a3e400b761d652f02993da3ab6825e16b1496c40a889800996f24bc3afca4b0",
+    "test_v14.mjs": "6c02256e237b4b55bbbfb7be1b13664dc68348947e8977d5cba7381c415213bb",
+    "test_v2.mjs": "a6f52be23382c3a57f8d39f777cee5c53ec95f120d0f754b5133b15fa2966afa",
+    "test_v3.mjs": "eb05648b3731c42d660f543d34ab72fce7367917ef8fac22edc79ae65f52b740",
+    "test_v4.mjs": "22cdc0cf6669357da88ef64ba3120a68fbf50b02b55d3042704e980b16620cbd",
+    "test_v6.mjs": "51ba01c27c3e1b68acc0010dfb6745a76be0aece61f53e452770cb86b84606b0",
+    "test_v7.mjs": "0826845d60cf255cdedd20d9752c38796b91c21a0dd293df5ac03486c7513a18",
+    "test_v8.mjs": "0f7816a1e392c45939e1a499112716f82f1533cbb2c58dca1503dc5a81fe2381",
+    "test_v9.mjs": "e2461288b969f975ad2ef9d03f811e174ee501ecec2a915cab6ca27044c1ae34"
+  },
+  "fixtureInputs": [
+    {
+      "path": "ref/analysis/button-af/readiness/t11-afon-acceptance-harness/out/identity-t11-v10.jsonl",
+      "sha256": "135e1266baa0e671ff32aa02cfda6d55060f0a0b1c53dc126102a1b1174eaf67"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t11-afon-acceptance-harness/out/identity-t11-v10.json",
+      "sha256": "1865a575c63ee414f387a16d2db586653f6324e967f1a790c87e6a23a48dc24d"
+    }
+  ],
+  "passed": 78,
+  "failed": 0,
+  "results": [
+    {
+      "name": "relations on the retained T11 identity-v10 emulator records",
+      "pass": true,
+      "ms": 3,
+      "info": {
+        "evaluated": 80,
+        "relations": 532
+      }
+    },
+    {
+      "name": "T11 records: a wrong AF-ON press byte fails the named press reference",
+      "pass": true,
+      "ms": 2,
+      "info": {
+        "failed": [
+          "candidate-af-down:target"
+        ]
+      }
+    },
+    {
+      "name": "correction 1: pose-after-edit compares all live cells with K2 and keeps the candidate mirror on its own source",
+      "pass": true,
+      "ms": 4,
+      "info": {
+        "relations": 7
+      }
+    },
+    {
+      "name": "the AF-ON press reference is named in one place",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "plan validator accepts the plans and rejects functions, getters, symbols and unknown keys",
+      "pass": true,
+      "ms": 40,
+      "info": {
+        "identity": 1310,
+        "commits": 378
+      }
+    },
+    {
+      "name": "correction 5: bring-up is five operations and focus-arg stays separate, in setup_v2 order",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "six plans end to end on the fake through the common implementation",
+      "pass": true,
+      "ms": 353,
+      "info": {
+        "identity": 1310,
+        "proof": 324,
+        "display-a": 30,
+        "display-b": 30,
+        "display-k2": 29,
+        "display-k1": 23
+      }
+    },
+    {
+      "name": "identity pass: faults fail on behaviour relations alone",
+      "pass": true,
+      "ms": 57,
+      "info": {
+        "press": "candidate:candidate-af-down relation target [ref:k1e:ke-s1-down:halfTarget [k1e-s1-down-ha",
+        "readBank": "candidate:candidate-af-down relation readBank [literal:0 (T8c Q1 saved index)] {\"got\":3,\"w",
+        "poseLeak": "candidate:candidate-pose-exif6 relation poseWatch [installed hook watch record: no live st",
+        "writer": "candidate writer calls",
+        "subject": "k1e:k1e-init-6071181e relation subject [literal:0 (0x1e71[0])] {\"got\":1,\"want\":0}"
+      }
+    },
+    {
+      "name": "proof: wrong value, changed unexpected field, absent field and identity title each fail",
+      "pass": true,
+      "ms": 41,
+      "info": {
+        "wrong": "candidate:candidate-af-down target differs from the sealed identity row | relation target ",
+        "drift": "disp-seed-a:seed-a-e0 frame differs from the sealed identity row | frame changed where the",
+        "absent": "k2:k2-k2-af-down after field edge absent | edge differs from the sealed identity row | edg",
+        "title": "k1e:k1e-e-ok-down identity title",
+        "link": "k1e:k1e-pose-exif6 relation links [literal:[1,1] (0x1db1, 0x1dc1 read back)] {\"got\":[0,1]}"
+      }
+    },
+    {
+      "name": "preservation rule: a field the identity pass preserved must not change",
+      "pass": true,
+      "ms": 1,
+      "info": null
+    },
+    {
+      "name": "static missing row: identity coverage refuses before any session (zero deliveries)",
+      "pass": true,
+      "ms": 77,
+      "info": {
+        "msg": "identity coverage refused before any session: candidate:candidate-af-down, state"
+      }
+    },
+    {
+      "name": "dynamic missing row: the gate refuses a commit with zero deliveries; unmarked commit keys are classified",
+      "pass": true,
+      "ms": 1,
+      "info": null
+    },
+    {
+      "name": "identity is read after the input and its settle",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "correction 6: raw delivery wrappers refuse outside the gate",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "deleting an identity-bearing operation removes it from execution and coverage together",
+      "pass": true,
+      "ms": 1,
+      "info": null
+    },
+    {
+      "name": "custom zone is reached and judged",
+      "pass": true,
+      "ms": 3,
+      "info": null
+    },
+    {
+      "name": "pose instrumentation toggles change no refusal (accepted predicates_v3)",
+      "pass": true,
+      "ms": 1,
+      "info": {
+        "cases": 48
+      }
+    },
+    {
+      "name": "recorder: return-hook completion, substitution, categories, orphan, null, unclosed, in-window sampling",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "correction 4: tag validation and output containment",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "exit checks: missing, truncated, reordered and tampered inventory; missing or short completion",
+      "pass": true,
+      "ms": 5,
+      "info": null
+    },
+    {
+      "name": "reused modules are byte-identical to the accepted T12 copies",
+      "pass": true,
+      "ms": 1,
+      "info": {
+        "state_v1.mjs": "8b5752adcf90",
+        "predicates_v3.mjs": "c6a11a0d03a8",
+        "table_v2.mjs": "1dbdfa871ec9",
+        "check_table_v3.mjs": "37255a2b42c5"
+      }
+    },
+    {
+      "name": "real-path modules load without starting the emulator; delivery names cover the design list",
+      "pass": true,
+      "ms": 3,
+      "info": null
+    },
+    {
+      "name": "session_v2.diff is the retained diff of session_v2.mjs against zone_session_k1.mjs",
+      "pass": true,
+      "ms": 1,
+      "info": {
+        "removed": 27,
+        "added": 51,
+        "protectedLines": 53
+      }
+    },
+    {
+      "name": "scratch workspace: copy, junction, minimal freeze through six capture runs",
+      "pass": true,
+      "ms": 3786,
+      "info": {
+        "files": 147,
+        "sha256": "4e255b19c0c62d22"
+      }
+    },
+    {
+      "name": "fake runs through the launcher: identity then five reproductions, ok but never valid",
+      "pass": true,
+      "ms": 3265,
+      "info": {
+        "identity": 1310,
+        "proof": 324,
+        "display-a": 30,
+        "display-b": 30,
+        "display-k2": 29,
+        "display-k1": 23
+      }
+    },
+    {
+      "name": "refused: wrong freeze digest writes a failing exit record",
+      "pass": true,
+      "ms": 113,
+      "info": null
+    },
+    {
+      "name": "refused: an existing tag; its evidence is preserved",
+      "pass": true,
+      "ms": 35,
+      "info": null
+    },
+    {
+      "name": "refused: unlisted file in a frozen directory, changed file, link inside a frozen directory",
+      "pass": true,
+      "ms": 646,
+      "info": null
+    },
+    {
+      "name": "refused: missing identity, identity of another mode, capture identity for a fake proof",
+      "pass": true,
+      "ms": 919,
+      "info": null
+    },
+    {
+      "name": "refused: runtime not the frozen one",
+      "pass": true,
+      "ms": 211,
+      "info": null
+    },
+    {
+      "name": "grants: files inside frozen directories are covered by the directory grant only",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "drift at exit: a frozen file changed after verification is reported",
+      "pass": true,
+      "ms": 200,
+      "info": null
+    },
+    {
+      "name": "child refuses an unrestricted start, wrong flags, NODE_OPTIONS and a missing nonce",
+      "pass": true,
+      "ms": 131,
+      "info": {
+        "unrestricted": 3,
+        "flags": 3,
+        "nodeOptions": 3,
+        "nonce": 3
+      }
+    },
+    {
+      "name": "abnormal child exit writes a failing exit record",
+      "pass": true,
+      "ms": 386,
+      "info": {
+        "problems": [
+          "child exit 1",
+          "inventory truncated: no end record",
+          "inventory lacks the load of exec_v8.mjs"
+        ]
+      }
+    },
+    {
+      "name": "code review 2: every fs and fs/promises function on the pinned runtime is classified",
+      "pass": true,
+      "ms": 0,
+      "info": {
+        "fs": 93,
+        "promises": 32
+      }
+    },
+    {
+      "name": "code review 2: every content, metadata and listing interface records its own target; refused ones are refused",
+      "pass": true,
+      "ms": 114,
+      "info": {
+        "permitted": 47,
+        "refused": 19,
+        "entries": 73,
+        "evidence": "work/test-scratch/m-final/probe-out"
+      }
+    },
+    {
+      "name": "code review 2: launcher runs record the nonce and the freeze as consumed inputs",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "run review 1: display sessions prepare without instrumentation, T9d waits, install before prepare",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "run review 1: construction installs only the pose path for T8d/zone and nothing display-specific before install",
+      "pass": true,
+      "ms": 1,
+      "info": {
+        "k1e": "0000",
+        "k2": "0000",
+        "candidate": "1010",
+        "zk1e": "0000",
+        "zcand": "1010",
+        "disp-seed-a": "0011",
+        "disp-seed-b": "0011",
+        "disp-k2": "0011",
+        "disp-k1": "0001",
+        "p-k1e-x8": "0000",
+        "p-k2-save": "0000",
+        "p-fresh": "1010",
+        "p-a-save": "1010",
+        "p-a-open": "1010",
+        "p-a-reopen": "1010",
+        "p-b-save": "1010",
+        "p-b-open": "1010",
+        "p-corrupt": "1010",
+        "p-corrupt-open": "1010",
+        "p-art-k1": "0000",
+        "p-art": "1010"
+      }
+    },
+    {
+      "name": "T13d: the passive sample composes on the device only, restores the diagnostic totals, and never executes",
+      "pass": true,
+      "ms": 14,
+      "info": {
+        "composed": 4
+      }
+    },
+    {
+      "name": "T13d: an invalid composite stops a gate frame and fails the recorder; PAL_UNWRITTEN alone is valid",
+      "pass": true,
+      "ms": 7,
+      "info": null
+    },
+    {
+      "name": "T13d: getter entries are classified by MDR at entry; sentinel entries are answered but not recorded or return-hooked",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "T13d: firmware getters during an assertion read are still recorded (no global suppression)",
+      "pass": true,
+      "ms": 0,
+      "info": null
+    },
+    {
+      "name": "T13d: the sampler code calls no executing API (source check of real_v7)",
+      "pass": true,
+      "ms": 1,
+      "info": null
+    },
+    {
+      "name": "code review v6 corrections 1-2: the accepted hook and recorder in a controlled lab: registration flags, sentinel answers, firmware returns, assertion reads, a stamped window",
+      "pass": true,
+      "ms": 62,
+      "info": {
+        "windows": 1,
+        "outside": 2,
+        "harness": {
+          "hook": 6,
+          "recorder": 0
+        }
+      }
+    },
+    {
+      "name": "T13d run fix: every settle shot lands within the bound, and the loop stops within one frame of it",
+      "pass": true,
+      "ms": 196,
+      "info": {
+        "0": "550.0",
+        "49": "599.0",
+        "16.7": "566.7",
+        "33.3": "583.3"
+      }
+    },
+    {
+      "name": "T13d v9: a shot that returns later than predicted keeps its actual time, is logged, and a late one fails the deadline",
+      "pass": true,
+      "ms": 75,
+      "info": {
+        "withinLast": "555.05",
+        "lateLast": "610.05"
+      }
+    },
+    {
+      "name": "T13d v11: seed-a owner-2 edges expect the writer record on takeover and the reconcile record while AF-ON stays owner",
+      "pass": true,
+      "ms": 1,
+      "info": {
+        "takeover": [
+          2,
+          5,
+          8
+        ],
+        "held": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "T13d v11 (code review run-20261121-170144-review correction 1): a real-mode inventory with a fake adapter load is rejected",
+      "pass": true,
+      "ms": 0,
+      "info": true
+    },
+    {
+      "name": "T13h (v12): a library stub finishing through the shared HLE object is not recorded as a getter call; getter answers are",
+      "pass": true,
+      "ms": 13,
+      "info": {
+        "v12": 2,
+        "v11": 3,
+        "v11problems": [
+          "null-outside"
+        ]
+      }
+    },
+    {
+      "name": "T13h (v12, owner decision): during the edges a getter call outside a window is kept under frame; nulls and orphans still fail",
+      "pass": true,
+      "ms": 1,
+      "info": true
+    },
+    {
+      "name": "T13h (v12): the parent refresh check accepts frame rows with returns and fails nulls and orphans",
+      "pass": true,
+      "ms": 6,
+      "info": true
+    },
+    {
+      "name": "T13h (v12): afon_hooks_v9 and refresh_v5 differ from the accepted T12 copies only as their headers state",
+      "pass": true,
+      "ms": 0,
+      "info": true
+    },
+    {
+      "name": "T13h (v12): real mode requires the v12 hook, recorder and adapter and forbids the v11 ones",
+      "pass": true,
+      "ms": 0,
+      "info": true
+    },
+    {
+      "name": "T15: codec v3 unit tests pass (codec_v3.test.mjs, ported from T10b)",
+      "pass": true,
+      "ms": 524,
+      "info": {
+        "round_trips": 5536,
+        "rejected": 198648
+      }
+    },
+    {
+      "name": "T15: afon_hooks_v10 differs from afon_hooks_v9 only in its T15 blocks",
+      "pass": true,
+      "ms": 1,
+      "info": true
+    },
+    {
+      "name": "T15: the fixtures come from the accepted run-4 identity and mirrorOf/profileOf reproduce them byte for byte",
+      "pass": true,
+      "ms": 13,
+      "info": {
+        "a": {
+          "landscape": 292,
+          "exif6": 409,
+          "exif8": 526
+        },
+        "b": 7
+      }
+    },
+    {
+      "name": "T15: the store runs only after an editor exit, in the settle wrapper, and writes encode(profileOf(mirror)) with named cells kept",
+      "pass": true,
+      "ms": 2,
+      "info": {
+        "stores": 1
+      }
+    },
+    {
+      "name": "T15: store failures are closed: setter fault, named-cell change, out-of-domain mirror, call inside a callback",
+      "pass": true,
+      "ms": 1,
+      "info": true
+    },
+    {
+      "name": "T15: a changed stored record reloads after the settle; a mirror seed without a cell change does not; a reload with an owed writer fails",
+      "pass": true,
+      "ms": 1,
+      "info": true
+    },
+    {
+      "name": "T15: persistence relations fail on wrong values (profileA, storedFixture, reload, differs, slot, saved, saveTitle, store comparison, art)",
+      "pass": true,
+      "ms": 1,
+      "info": true
+    },
+    {
+      "name": "T15: the plan validator refuses a forward or missing nvramFrom and persistence fields outside a persistence session",
+      "pass": true,
+      "ms": 14,
+      "info": {
+        "persistOps": 1021,
+        "identityOps": 1310
+      }
+    },
+    {
+      "name": "T15: the parent checks require the v13 modules, forbid the v12 ones, and check the NVRAM documents and the run-4 regression",
+      "pass": true,
+      "ms": 2,
+      "info": true
+    },
+    {
+      "name": "T15: the run-4 inputs are authenticated against the pinned manifest; a tampered input is refused",
+      "pass": true,
+      "ms": 39,
+      "info": true
+    },
+    {
+      "name": "T15: the run-4 comparator passes on equal records and fails on a changed observation or a missing row",
+      "pass": true,
+      "ms": 2,
+      "info": true
+    },
+    {
+      "name": "T15 v14 correction 1: every persistence AF-ON edge is judged for edge health; wrong status, disabled and missing fail",
+      "pass": true,
+      "ms": 0,
+      "info": {
+        "bAfonEdges": 14
+      }
+    },
+    {
+      "name": "T15 v14 correction 3: the save witness requires the shooting screen at the end",
+      "pass": true,
+      "ms": 1,
+      "info": true
+    },
+    {
+      "name": "T15 v14 correction 4: C1 preservation is checked right after Assign and right after Recall; an Assign change restored by Recall fails",
+      "pass": true,
+      "ms": 0,
+      "info": true
+    },
+    {
+      "name": "T15 v14 correction 5: an omitted B prerequisite fails the fixture relation",
+      "pass": true,
+      "ms": 0,
+      "info": true
+    },
+    {
+      "name": "T15 v14 correction 5: the session NVRAM host folds M, E, SCPU words, SCPU memory and the clock, chains, and keeps teardown saves",
+      "pass": true,
+      "ms": 1,
+      "info": true
+    },
+    {
+      "name": "T15 v14 correction 2: the run-4 comparison includes the settle late-return rows; missing, extra and changed rows fail",
+      "pass": true,
+      "ms": 7,
+      "info": true
+    },
+    {
+      "name": "T15 v14: references_v2 authenticates the session JSONL files with the other run-4 inputs",
+      "pass": true,
+      "ms": 19,
+      "info": {
+        "checked": 16
+      }
+    },
+    {
+      "name": "run review 1: prepare before install fails in both adapters",
+      "pass": true,
+      "ms": 1,
+      "info": null
+    },
+    {
+      "name": "code review 3: refresh records are persisted, listed and complete; incomplete ones are refused",
+      "pass": true,
+      "ms": 13,
+      "info": {
+        "windows": 97,
+        "calls": 97,
+        "samples": 97
+      }
+    },
+    {
+      "name": "code review 4: a redraw after the deadline fails; every sample is within the bound",
+      "pass": true,
+      "ms": 49,
+      "info": {
+        "late": "disp-seed-a:seed-a-e2 relation frame [ref:T9d:ref-k1e-a] {\"got\":{\"boxe",
+        "over": "disp-seed-a:seed-a-e0 relation deadline [display_v5 bound (ref boundMs"
+      }
+    },
+    {
+      "name": "code review 5: display plant, hold and seed operations hold the frame again",
+      "pass": true,
+      "ms": 44,
+      "info": {
+        "msg": "disp-seed-a:seed-a-set-84d1-0 relation frame [preserve] {\"got\":{\"boxes\":[{\"x\":41"
+      }
+    },
+    {
+      "name": "code review 6: a redirected work/out is refused before anything is written",
+      "pass": true,
+      "ms": 53,
+      "info": null
+    },
+    {
+      "name": "code review v2 correction 2: an existing tag with a redirected _refusals writes nothing through the redirect",
+      "pass": true,
+      "ms": 48,
+      "info": null
+    }
+  ]
+}
