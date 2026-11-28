@@ -1,0 +1,33 @@
+session stock ops 20 hooks false image stock
+watches-installed
+layer setter observe reset observe
+op 1 pak-init-6071181e
+op 2 pak-init-608fe1b0
+op 3 pak-init-609df7e4
+op 4 pak-take-focus-act
+op 5 pak-take-focus-settle
+op 6 pak-lever
+op 7 pak-focus-arg
+op 8 pak-focus-289
+op 9 pak-focus-1712
+op 10 pak-pose-landscape
+checkpoint after-pak-pose-landscape cells 0,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0
+op 11 pak-pose-link-1db1
+op 12 pak-pose-link-1dc1
+op 13 stk-plant
+checkpoint after-stk-plant cells 5605,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0
+op 14 stk-rs-home
+op 15 stk-rs-menu-down
+op 16 stk-rs-menu-up
+op 17 stk-rs-seek
+op 18 stk-rs-enter
+op 19 stk-rs-row
+op 20 stk-rs-yes
+yes-at 27878556080
+checkpoint yes+0 cells 5605,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0
+checkpoint yes+800 cells 5605,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0
+checkpoint yes+1500 cells 5605,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0
+checkpoint yes+5000 cells 5605,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0
+op back stk-rs-back
+checkpoint after-stk-rs-back cells 5605,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0
+{"which":"stock","ok":true,"ms":50744,"calls":4,"hits":2}
