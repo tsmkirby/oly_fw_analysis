@@ -220,3 +220,20 @@ The external freeze digest is `9422171b76d36e2324775211bf0bba1e383724b19228d5cce
 5. **Readiness.** Is v18 ready for the seven-process run (`launch_v18`)?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 11: v19, the correction round
+
+Your v18 review is `audit/previous-review.md`. Under review:
+- the top section of `work/result.md` (v19);
+- the v19 files: real_v16, expect_v3, exec_v13, run_v19, exitcheck_v19, launch_v19, make_freeze_v19, test_v20;
+- the regenerated freeze, outputs, scratch and manifest.
+
+The hook (`afon_hooks_v13`) and the plan (`plan_v8`) are unchanged. The external freeze digest is
+`9d7de0f61dac1494389f3351b1b7549b74be7c157d389f824dc080ed9bb709b6`. v18's records are in `work/superseded-7/`.
+
+For each of your two required corrections, say DONE, NOT DONE or WRONG. Then:
+- check that v19 introduces no new defect;
+- check that `readGetterWord` is the same call as the hook's `readGetter` apart from the mask;
+- say whether v19 is ready for the seven-process run (`launch_v19`).
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
