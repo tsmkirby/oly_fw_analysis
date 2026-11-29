@@ -8,7 +8,7 @@ Last updated: 2026-11-17 (Phase 1 preparation).
 
 ## 1. Continuation point
 
-- **Now:** T15 run 11 COMPLETE (v28): all seven processes valid; identity 1,132 ops / 3,223 relations, 0 failed; run4-regression passed (436 rows); art comparison equal to K1 with the BOUNDARY recorded (namedChanged false); proof, four display plans and persist all reproduce. In Sol run review (round 21). Open items: whether stock type-3 cursor editors write only their own named cell (BOUNDARY, before any hardware use); 0x5871 outside the profile (C2–C4); 0x1dd1/0x1e01 reads outside refresh windows; optional stock-camera frame comparison.
+- **Now:** T15 run 11 COMPLETE (v28): all seven processes valid; identity 1,132 ops / 3,223 relations, 0 failed; run4-regression passed (436 rows); art comparison equal to K1 with the BOUNDARY recorded (namedChanged false); proof, four display plans and persist all reproduce. Sol run review (round 21): ACCEPT-WITH-CORRECTIONS, run valid, no rerun; one report-only Grok correction round is running (add the observed persistence values from the sealed identity and NVRAM documents). Open items: whether stock type-3 cursor editors write only their own named cell (BOUNDARY, before any hardware use); 0x5871 outside the profile (C2–C4); 0x1dd1/0x1e01 reads outside refresh windows; optional stock-camera frame comparison.
 - **Previous step:** escalation resolved by the owner: Opus writes the harness, Grok only runs it, Sol reviews both.
 - **Previous step:** T8d and T9d round 1 (both REJECT).
   - **T8d.** After the same edit, the stock half-press writer records size bytes 3/3 for the zone T6 calls
@@ -594,6 +594,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-11-29 | T15 v28 implemented (relations_t15_v10: art-boundary result and named-array requirement; exec_v22; cascade run_v28, exitcheck_v28, launch_v28, make_freeze_v28, test_v29); 137/137 tests; freeze 35040149…e93c; run-11 brief rebound; sent to Sol code review (round 20). | Opus | T15 run-20261129-112053-opus-impl17 |
 | 2026-11-29 | T15 v28 ACCEPT-CODE (`run-20261129-112457-review`, gpt-6.2-sol, model verified): run-10 diagnosis, relations_t15_v10, exec_v22, cascade, tests, safety statement and brief confirmed; two screen-label corrections to decision-run10 recorded in the decision. Run 11 approved: seven launch_v28 processes, tags t15r11-*, freeze 35040149…e93c. | Sol / Opus | T15 decision-code-v28.md |
 | 2026-11-29 | T15 run 11 COMPLETE (`run-20261129-113702`, Grok, v28): seven processes ok and valid; identity 1,132 ops / 3,223 relations, 0 failed; run4-regression passed (436 rows); art BOUNDARY recorded (namedChanged false); six reproductions passed. Sent to Sol run review (round 21). | Grok / Opus | T15 decision-run11.md |
+| 2026-11-29 | T15 run 11 run review (`run-20261129-132122-review`, gpt-6.2-sol, model verified): ACCEPT-WITH-CORRECTIONS. Every hash, count, seal and parent check confirmed; run 11 valid, no rerun. Correction 1: the report must give the observed persistence values (brief §3) from the existing evidence. Report-only Grok correction round started. | Sol / Opus | T15 brief §4 |
 
 ## 12. Session resumption checklist (Opus)
 

@@ -124,3 +124,35 @@ report from:
     - `pbs-presave` (B store), `pbs-live` and `pbs-restored`, and the B store comparison (`p-b-save-store-compare`);
     - the C1 checks (`pao-c1-*`);
     - `p-art-session-checks` with its `boundaries` (`namedChanged` and `values`, verbatim), and `run4-regression`.
+
+## 4. Correction round (Opus, after Sol's run review `run-20261129-132122-review`: ACCEPT-WITH-CORRECTIONS)
+
+Run 11 is valid and is **not** rerun. Your run-11 outputs are still under `work/out/t15r11-*`.
+- **This round overrides §0's "exactly seven processes" and §2.** Start **no** harness process, launcher or emulator,
+  and no tag. Sections 0's other rules still hold: you write only `work/result.md` and
+  `work/evidence-manifest.json`, and you create no helper file.
+- **Allowed commands:** read-only inline `node26 -e` commands, to read JSON and compute hashes and byte differences.
+
+**The correction.** Complete `work/result.md` §3's "Also in `work/result.md`" list with the **observed values**, not
+only relation-source names. Take them from the run-11 evidence:
+- the sealed identity `work/out/t15r11-identity/identity.json` (the full recorded before/after states per operation);
+- the session hooks `work/out/t15r11-identity/session-<id>.jsonl`;
+- the NVRAM documents `work/out/t15r11-identity/nvram-<session>.json`.
+
+For each item, cite the file and the row or key:
+1. `pas-presave`: profile A' (the 71-byte mirror or the profile fields the state holds) and the 16 `0x5b82` cells.
+2. `pas-live` and `pbs-live`: the live slot values and `sizeRecord`, next to K2's `pk2-presave` values.
+3. `pao-load`, `pbo-load` and `par-load`: the loaded cells and mirror, next to the saved ones they are compared with.
+4. The reset: `pao-rs-row`, `pao-rs-yes` and `pao-rs-back`, with the `0x8b54[163]` witness values, the cells and
+   the mirror.
+5. The corruption: `pco-flip` (the cell words before and after the flip) and the `pcx` reopen (`decoded` and the
+   fallback press).
+6. Profile B: `pbs-presave`, the eight `pbs-live-back-*` restored values, and `pbs-restored`.
+7. **The store comparisons.** Report `p-a-save-store-compare` and `p-b-save-store-compare` as part of their session
+   checks (both passed). Then compute, from `nvram-p-a-save.json` and `nvram-p-b-save.json` against
+   `nvram-p-k2-save.json`, which `E` and `M` byte offsets differ, with their values. Label these as computed by you
+   (`INFERRED`, with the command), not as harness output.
+8. The C1 witness values (`pao-c1-*`: `0x8b54[163]` 5, 10, 5) and the cells and mirror they keep.
+
+Then rehash every changed file in `work/evidence-manifest.json`, and add each command you ran to its command list
+and to §12 of the report. Change nothing else in the report's findings; add the values as new findings or tables.
