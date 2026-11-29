@@ -574,3 +574,22 @@ The external freeze digest is `35040149ebb0c8676830b8a03b5b8c6a0dbd59282797b3e53
 6. **Readiness.** Can T15 close on this run?
 
 Verdict: ACCEPT, ACCEPT-WITH-CHANGES (numbered), or REJECT.
+
+## Round 22: the run-11 report correction (report only)
+
+**Read first.** Your previous review `audit/previous-review.md` (`run-20261129-132122-review`, round 21,
+ACCEPT-WITH-CORRECTIONS) and `brief.md` §4, the correction round.
+
+Under review: `work/result.md` findings 28–35 and §12's commands, and `work/evidence-manifest.json`. The run-11
+outputs under `work/out/t15r11-*` are unchanged from round 21.
+
+**Check:**
+1. **No process ran.** Only `work/result.md` and `work/evidence-manifest.json` changed. No harness, launcher, emulator
+   or tag was started, and no helper file was created.
+2. **Items 1–8 of §4 are covered**, each with the observed values and a citation (file, and row, key or line).
+3. **The values are correct** against `identity.json`, the `session-*.jsonl` hooks and the `nvram-*.json` documents.
+   This includes the computed `E`/`M` byte differences of A and B against K2, which must be labelled `INFERRED`.
+4. **Nothing else changed** in the earlier findings, and the manifest hashes match the files.
+5. **Readiness.** Can T15 close on run 11 with this report?
+
+Verdict: ACCEPT, ACCEPT-WITH-CHANGES (numbered), or REJECT.

@@ -1,0 +1,1582 @@
+// T15 unit and boundary tests, v13 (persistence stage: codec v3, afon_hooks_v10, session_v3, real_v10, gate_v4, plan_v3,
+// exec_v7, expect_v2, relations_t15_v1, fake_v6, run_v13, exitcheck_v13, launch_v13, make_freeze_v13, run4_v1; the v12
+// tests are kept with the module names moved to v13).
+// T13d unit and boundary tests, v12 (v12: afon_hooks_v9 local getter finish, refresh_v5 'frame' category, real_v9,
+// exec_v6; T13h decision, owner decision "Record, don't fail"; the controlled lab's HLE object is shared, as in OM-Emu).
+// From v11 (v11: relations_v4 takeover/held owner-2 records, exec_v5, fake_v5, real mode
+// forbids fake loads; owner decision "Behave like stock"; v10 withdrawn). From v9 (v9: real_v7 keeps actual shot times and logs late returns; review
+// run-20261121-085859-review). From v8 (real_v6 settle loop predicts the boundary shot time; T13d run
+// run-20261121-083634). From v7 (v7: real_v5 wrappers forward registration arguments; the accepted hook and
+// recorder run in a controlled lab; code review run-20261121-081725-review). From v6 (real_v4 passive device sample and entry-time getter separation, on the
+// T13c audit). From v4 (v4: run-results review run-20261120-231437-review corrections 1-3). From v3 (code review run-20261120-223058-review corrections 1-2). From v2 (design_v2 §6; design review corrections 1-6; code review
+// run-20261120-221318-review corrections 1-7). Pure Node; never starts the emulator.
+//   node26 work/harness/test_v13.mjs <run-name>        scratch: work/test-scratch/<run-name> (kept under work/)
+// Pure tests run against this harness. Launcher tests copy work/harness into <scratch-dir>/ws, add a 'ref'
+// junction to the research tree, build a minimal freeze there with make_freeze_v13.mjs --minimal, and launch.
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { outPaths, sha256, validateTag } from './common_v1.mjs';
+import { reproduce, rowKey } from './expect_v2.mjs';
+import { checkCompletion, checkEntries, checkRefreshFile, readInventory } from './exitcheck_v13.mjs';
+import { createFakeAdapter, fakeRefs } from './fake_v6.mjs';
+import { evaluateT11, loadT11 } from './fixture_t11_v2.mjs';
+import { readGrants, reverify, verifyFreeze } from './freeze_v1.mjs';
+import { classifyCommit, createGate, guardDelivery } from './gate_v4.mjs';
+import { FS_CLASSES, PROMISES_CLASSES, unclassified } from './inventory_v3.mjs';
+import { createPoseGate } from './predicates_v3.mjs';
+import { installRefresh } from './refresh_v5.mjs';
+import { runPlan } from './exec_v7.mjs';
+import { PLAN, commitOps, expectedOps, validatePlans } from './plan_v3.mjs';
+import { AFON_PRESS_REFERENCE, PRESS_REFERENCES, createJudge, judgeDisplayEdge, displayWant } from './relations_v4.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const WS = path.resolve(HERE, '..', '..');
+const NODE = process.execPath;
+const runName = process.argv[2];
+if (!runName || !/^[a-z0-9][a-z0-9-]{0,40}$/.test(runName)) { console.error('usage: test_v13.mjs <run-name>'); process.exit(2); }
+const SCRATCH = path.join(WS, 'work', 'test-scratch', runName);
+if (fs.existsSync(SCRATCH)) { console.error('scratch directory exists: ' + SCRATCH); process.exit(2); }
+fs.mkdirSync(SCRATCH, { recursive: true });
+
+const results = [];
+// v13: files in subdirectories (fixtures/) are fingerprinted too, by their relative path.
+const FINGERPRINTS = Object.fromEntries(fs.readdirSync(HERE, { recursive: true }).map((f) => f.split(path.sep).join('/')).filter((f) => fs.statSync(path.join(HERE, f)).isFile()).sort().map((f) => [f, sha256(fs.readFileSync(path.join(HERE, f)))]));
+const FIXTURE_INPUTS = ['identity-t11-v10.jsonl', 'identity-t11-v10.json'].map((f) => {
+  const p = path.join(WS, 'ref', 'analysis', 'button-af', 'readiness', 't11-afon-acceptance-harness', 'out', f);
+  return { path: 'ref/analysis/button-af/readiness/t11-afon-acceptance-harness/out/' + f, sha256: sha256(fs.readFileSync(p)) };
+});
+const tests = [];
+const t = (name, fn) => tests.push({ name, fn });
+const assert = (cond, msg) => { if (!cond) throw new Error(msg || 'assertion failed'); };
+const fails = async (fn, re) => {
+  try { await fn(); } catch (e) { if (re && !re.test(String(e.message))) throw new Error('wrong failure: ' + e.message); return String(e.message); }
+  throw new Error('expected a failure' + (re ? ' matching ' + re : ''));
+};
+
+// ---------------- pure tests ----------------
+let fakeIdentity = null;
+const runFake = async (planName, faults, identity, outName) => {
+  const out = path.join(SCRATCH, 'pure', outName || (planName + '-' + Object.keys(faults || {}).join('-')));
+  fs.mkdirSync(out, { recursive: true });
+  return runPlan({ planName, mode: 'fake', planSha: 'plan-sha-test', freezeSha: null, adapter: createFakeAdapter(faults || {}), refs: fakeRefs(), outDir: out, identity });
+};
+
+t('relations on the retained T11 identity-v10 emulator records', () => {
+  const { judge, evaluated } = evaluateT11(loadT11());
+  const bad = judge.out.filter((x) => !x.ok);
+  assert(evaluated === 80, 'evaluated ' + evaluated);
+  assert(judge.out.length > 500, 'relations ' + judge.out.length);
+  assert(bad.length === 0, JSON.stringify(bad.slice(0, 3)));
+  return { evaluated, relations: judge.out.length };
+});
+
+t('T11 records: a wrong AF-ON press byte fails the named press reference', () => {
+  const { judge } = evaluateT11(loadT11(), (id, s) => { if (id === 'candidate-af-down') s.target[0] ^= 1; return s; });
+  const bad = judge.out.filter((x) => !x.ok);
+  assert(bad.some((x) => x.op === 'candidate-af-down' && x.field === 'target' && x.source.includes('[' + AFON_PRESS_REFERENCE + ']')), JSON.stringify(bad));
+  return { failed: bad.map((x) => x.op + ':' + x.field) };
+});
+
+t('correction 1: pose-after-edit compares all live cells with K2 and keeps the candidate mirror on its own source', () => {
+  const t11 = loadT11();
+  const cand = t11.lines.find((l) => l.id === 'candidate-pose-after-edit').actual;
+  const k2 = t11.lines.find((l) => l.id === 'k2-pose-after-edit').actual;
+  assert(cand.seals.mirror !== k2.seals.mirror, 'fixture mirrors differ by role');
+  const ok = evaluateT11(t11).judge.out.filter((x) => x.op === 'candidate-pose-after-edit');
+  assert(ok.every((x) => x.ok) && ok.some((x) => x.field === 'half' && x.source.includes('all-live-cells')), JSON.stringify(ok));
+  assert(ok.some((x) => x.field === 'mirror' && x.source === 'ref:k1e:p-menu:half->mirror'), 'mirror source');
+  const bad = evaluateT11(t11, (id, s) => { if (id === 'candidate-pose-after-edit') s.half.k5962[3] += 1; return s; }).judge.out.filter((x) => !x.ok);
+  assert(bad.some((x) => x.field === 'half'), 'non-bank cell change must fail');
+  return { relations: ok.length };
+});
+
+t('the AF-ON press reference is named in one place', () => {
+  assert(PLAN.pressReference === AFON_PRESS_REFERENCE && PRESS_REFERENCES[AFON_PRESS_REFERENCE], 'reference');
+  const code = fs.readFileSync(path.join(HERE, 'relations_v4.mjs'), 'utf8').split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+  assert((code.match(/'k1e-s1-down-halfTarget'/g) || []).length === 2, 'defined once and selected once');
+  for (const f of ['exec_v7.mjs', 'gate_v4.mjs', 'expect_v2.mjs', 'fake_v6.mjs', 'real_v10.mjs']) {
+    assert(!fs.readFileSync(path.join(HERE, f), 'utf8').includes('k1e-s1-down-halfTarget'), 'reference literal in ' + f);
+  }
+});
+
+t('plan validator accepts the plans and rejects functions, getters, symbols and unknown keys', () => {
+  assert(validatePlans().length === 0, validatePlans().join('; '));
+  const clone = () => structuredClone(PLAN);
+  const p1 = clone(); p1.sessions.k1e.ops[0].run = () => 1;
+  const p2 = clone(); Object.defineProperty(p2.sessions.k2.ops[0], 'idleMs', { get: () => 0, enumerable: true });
+  const p3 = clone(); p3.sessions.zk1e.ops[0][Symbol('x')] = 1;
+  const p4 = clone(); p4.sessions.zcand.ops[0].extra = 1;
+  const p5 = clone(); p5.sessions.k1e.ops.push({ ...p5.sessions.k1e.ops[0] });
+  const r = [p1, p2, p3, p4, p5].map((p) => validatePlans(p));
+  assert(r[0].some((x) => /function/.test(x)), 'function');
+  assert(r[1].some((x) => /accessor/.test(x)), 'getter');
+  assert(r[2].some((x) => /symbol/.test(x)), 'symbol');
+  assert(r[3].some((x) => /unknown key extra/.test(x)), 'unknown key');
+  assert(r[4].some((x) => /duplicate/.test(x)), 'duplicate');
+  return { identity: expectedOps('identity').length, commits: commitOps('identity').length };
+});
+
+t('correction 5: bring-up is five operations and focus-arg stays separate, in setup_v2 order', () => {
+  const ids = PLAN.sessions.k1e.ops.slice(0, 9).map((o) => o.setup);
+  assert(JSON.stringify(ids) === JSON.stringify(['init-6071181e', 'init-608fe1b0', 'init-609df7e4', 'take-focus-act', 'take-focus-settle', 'lever', 'focus-arg', 'focus-289', 'focus-1712']), ids.join(','));
+  for (const s of Object.values(PLAN.sessions)) assert(s.ops.filter((o) => o.setup === 'focus-arg').length === 1, s.id);
+});
+
+t('six plans end to end on the fake through the common implementation', async () => {
+  const id = await runFake('identity', {}, null, 'identity');
+  assert(id.ok && id.executed.length === expectedOps('identity').length, 'identity');
+  fakeIdentity = JSON.parse(fs.readFileSync(path.join(SCRATCH, 'pure', 'identity', 'identity.json'), 'utf8'));
+  const counts = { identity: id.executed.length };
+  for (const p of ['proof', 'display-a', 'display-b', 'display-k2', 'display-k1']) {
+    const c = await runFake(p, {}, fakeIdentity, p);
+    assert(c.ok && c.reproduction.evaluated === expectedOps(p).length, p);
+    counts[p] = c.executed.length;
+  }
+  return counts;
+});
+
+t('identity pass: faults fail on behaviour relations alone', async () => {
+  const msgs = {};
+  msgs.press = await fails(() => runFake('identity', { pressByte: 6 }), /relation target/);
+  msgs.readBank = await fails(() => runFake('identity', { readBank: 3 }), /relation readBank/);
+  msgs.poseLeak = await fails(() => runFake('identity', { poseLeak: 1 }), /poseWatch/);
+  msgs.writer = await fails(() => runFake('identity', { writerExtra: 1 }), /writer calls/);
+  msgs.subject = await fails(() => runFake('identity', { subject: 1 }), /subject/);
+  return Object.fromEntries(Object.entries(msgs).map(([k, v]) => [k, v.slice(0, 90)]));
+});
+
+t('proof: wrong value, changed unexpected field, absent field and identity title each fail', async () => {
+  const m = {};
+  m.wrong = await fails(() => runFake('proof', { pressByte: 4 }, fakeIdentity), /differs from the sealed identity row/);
+  m.drift = await fails(() => runFake('display-a', { frameDrift: 1 }, fakeIdentity), /frame/);
+  m.absent = await fails(() => runFake('proof', { dropField: 'k2-k2-af-down' }, fakeIdentity), /field edge absent/);
+  m.title = await fails(() => runFake('proof', { title: 1 }, fakeIdentity), /identity title/);
+  m.link = await fails(() => runFake('proof', { loseLink: 1 }, fakeIdentity), /links/);
+  return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.slice(0, 90)]));
+});
+
+t('preservation rule: a field the identity pass preserved must not change', () => {
+  const state = (owner) => ({ slots: [], mirror71: [], sizeRecord: [], flag: 0, target: [], halfTarget: [], owner, subject: 0, poseWord: 1, screen: 's', edge: {}, readBank: null, frame: null });
+  const sealed = { before: state(5), after: state(5), ident: null };
+  const r = reproduce(sealed, { before: state(5), after: state(6), commit: false });
+  assert(r.problems.some((p) => /owner changed where the identity pass preserved it/.test(p)), r.problems.join('; '));
+  assert(r.fields.owner === 'sealed+preserve', 'source map');
+});
+
+t('static missing row: identity coverage refuses before any session (zero deliveries)', async () => {
+  const id = structuredClone(fakeIdentity);
+  delete id.rows[rowKey('plan-sha-test', 'candidate', 'candidate-af-down')];
+  let delivered = 0;
+  const adapter = { runSession: async () => { delivered += 1; } };
+  const msg = await fails(() => runPlan({ planName: 'proof', mode: 'fake', planSha: 'plan-sha-test', freezeSha: null, adapter, refs: fakeRefs(), outDir: fs.mkdtempSync(path.join(SCRATCH, 'cov-')), identity: id }), /identity coverage refused/);
+  assert(delivered === 0, 'session started');
+  return { msg: msg.slice(0, 80) };
+});
+
+t('dynamic missing row: the gate refuses a commit with zero deliveries; unmarked commit keys are classified', async () => {
+  const calls = [];
+  const deliver = new Proxy({}, { get: (_t, k) => (...a) => { calls.push([k, ...a]); } });
+  const gate = createGate('s', deliver, {
+    capture: () => ({}), frame: () => null, idle: () => {}, settleWindow: async () => null, identityNow: () => ({}),
+    presence: () => ({ ok: false, problems: ['no row'] }), requireFrame: () => false,
+  });
+  await fails(() => gate.perform({ id: 'x', action: 'key', key: 'ok', dir: 'down', idleMs: 0 }), /refused before delivery/);
+  assert(calls.length === 0 && gate.deliveries() === 0 && gate.refused() === 1, 'delivered');
+  for (const key of ['ok', 'menu', 'afon', 's1']) assert(classifyCommit({ action: 'key', key }), key);
+  for (const op of [{ action: 'key', key: 'up' }, { action: 'dial' }, { action: 'set', key: 'ok' }]) assert(!classifyCommit(op), JSON.stringify(op));
+});
+
+t('identity is read after the input and its settle', async () => {
+  const order = [];
+  const gate = createGate('s', { key: () => order.push('deliver') }, {
+    capture: (_f, _o, when) => { order.push('capture-' + when); return {}; }, frame: () => null, idle: () => order.push('idle'),
+    settleWindow: async () => null, identityNow: () => { order.push('identity'); return {}; }, presence: () => ({ ok: true, problems: [] }), requireFrame: () => false,
+  });
+  await gate.perform({ id: 'x', action: 'key', key: 's1', dir: 'up', idleMs: 400 });
+  assert(JSON.stringify(order) === JSON.stringify(['capture-before', 'deliver', 'idle', 'identity', 'capture-after']), order.join(','));
+});
+
+t('correction 6: raw delivery wrappers refuse outside the gate', async () => {
+  let delivering = false;
+  const obj = { key: () => 'k', dial_input: () => 'd', inject: () => 'i', g4_set: () => 'g', set: () => 's', switch_input: () => 'w' };
+  const raw = guardDelivery(obj, Object.keys(obj), () => delivering, 'session');
+  for (const name of Object.keys(obj)) {
+    await fails(() => obj[name](), new RegExp('raw session.' + name + ' outside the gate'));
+    delivering = true; assert(obj[name]() === raw[name](), name); delivering = false;
+  }
+  let fakeRaw = null;
+  const spec = PLAN.sessions.k1e;
+  await createFakeAdapter().runSession(spec, async ({ observe }) => { fakeRaw = observe.guarded; }, { presence: () => ({ ok: true, problems: [] }), refs: fakeRefs() });
+  await fails(() => fakeRaw.key('ok', 'down'), /outside the gate/);
+});
+
+t('deleting an identity-bearing operation removes it from execution and coverage together', () => {
+  const p = structuredClone(PLAN);
+  const ops = p.sessions.candidate.ops;
+  const at = ops.findIndex((o) => o.id === 'candidate-af-down');
+  ops.splice(at, 1);
+  assert(!expectedOps('proof', p).includes('candidate:candidate-af-down'), 'execution');
+  assert(!commitOps('proof', p).includes('candidate:candidate-af-down'), 'coverage');
+  assert(expectedOps('proof', p).length === expectedOps('proof').length - 1, 'one fewer');
+});
+
+t('custom zone is reached and judged', () => {
+  const log = fs.readFileSync(path.join(SCRATCH, 'pure', 'identity', 'log.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const press = log.find((r) => r.id === 'zcand-custom-af-down');
+  assert(press && press.pass && press.sourceMap.relations.some((x) => x.source === 'ref:zk1e:custom:s1-down:target'), 'custom press');
+  const rel = log.find((r) => r.id === 'zcand-custom-af-up');
+  assert(rel && rel.sourceMap.relations.some((x) => x.source === 'ref:zk1e:custom:s1-up:target'), 'custom release');
+});
+
+t('pose instrumentation toggles change no refusal (accepted predicates_v3)', () => {
+  let n = 0;
+  for (const poseActive of [false, true]) for (const mode of [0, 1]) for (const key of [0x5962, 0x99a1, 0x1dd1]) for (const index of [0, 4]) for (const value of [526, 409]) {
+    const write = { mode, key, index, value, live: 526, mirrored: 409, bank: 0, reset: 526 };
+    const a = createPoseGate(); const b = createPoseGate();
+    if (poseActive) { a.issue(); b.issue(); }
+    b.setWatch(true);
+    assert(a.decide(write) === b.decide(write), JSON.stringify(write));
+    n += 1;
+  }
+  return { cases: n };
+});
+
+t('recorder: return-hook completion, substitution, categories, orphan, null, unclosed, in-window sampling', () => {
+  const mk = () => {
+    const obs = new Map(); const hooks = new Map(); const clock = { t: 0 };
+    const l = { hooks, lab_time: () => clock.t, observe: (a, f) => obs.set(a, f), hook_rt: (a, f) => hooks.set(a, f), passthrough() {} };
+    return { l, obs, hooks, clock, fire: (a, r) => obs.get(a)(l, r), ret: (a, r) => { const f = hooks.get(a); f({}, r); } };
+  };
+  const E = 0x61184dd6; const G = 0x60063380;
+  // Complete window with a getter, in-window sample, a substitution and an assert getter outside.
+  const a = mk();
+  let cat = null;
+  const ra = installRefresh({ l: a.l, native: (x) => x }, { hookGetter: true, category: () => cat, sampleNow: () => ra.sample({ s: 1 }, a.clock.t) });
+  a.clock.t = 10; a.fire(E, { mdr: 0x60001000 });
+  a.fire(G, { d0: 0x88b2, d1: 0, mdr: 0x60002000 }); a.ret(0x60002000, { d0: 526 });
+  ra.noteGetter({ t: 11, key: 0x99a1, index: 0, ret: 2, substituted: true }, null);
+  a.clock.t = 12; a.ret(0x60001000, {});
+  cat = 'assert'; a.fire(G, { d0: 0x1e71, d1: 0, mdr: 0x60003000 }); a.ret(0x60003000, { d0: 0 });
+  assert(ra.problems().length === 0, ra.problems().join(','));
+  assert(ra.windows.length === 1 && ra.windows[0].sampleT === 10 && ra.windows[0].calls.length === 2 && ra.outside.length === 1, 'window');
+  assert(ra.windows[0].calls.some((c) => c.substituted), 'substitution');
+  // Orphan getter (no category), null return, unclosed window.
+  const b = mk();
+  const rb = installRefresh({ l: b.l, native: (x) => x }, { hookGetter: true, category: () => null });
+  b.fire(G, { d0: 1, d1: 0, mdr: 0x60004000 });
+  b.fire(E, { mdr: 0x60005000 });
+  b.fire(G, { d0: 2, d1: 0, mdr: 0x60006000 });
+  b.ret(0x60005000, {});
+  b.fire(E, { mdr: 0x60008000 });
+  const p = rb.problems();
+  assert(p.includes('orphan') && p.includes('null-orphan') && p.includes('unclosed-current') && p.some((x) => /^null r0/.test(x)), p.join(','));
+  // A sample outside the window does not stamp it.
+  const c = mk();
+  const rc = installRefresh({ l: c.l, native: (x) => x }, {});
+  c.clock.t = 5; c.fire(E, { mdr: 0x60007000 }); c.clock.t = 6; c.ret(0x60007000, {});
+  rc.sample({ s: 2 }, 9);
+  assert(rc.problems().includes('unstamped r0'), rc.problems().join(','));
+});
+
+t('correction 4: tag validation and output containment', async () => {
+  for (const bad of ['', 'A', '../x', 'a/b', 'a\\b', 'a.launch', '-a', 'x'.repeat(49), 'a b']) await fails(() => validateTag(bad), /bad tag/);
+  const p = outPaths('C:/w', 'ok-tag-1');
+  assert(p.child !== p.launch && p.launch.endsWith('ok-tag-1.launch'), 'paths');
+});
+
+t('exit checks: missing, truncated, reordered and tampered inventory; missing or short completion', () => {
+  const dir = fs.mkdtempSync(path.join(SCRATCH, 'inv-'));
+  const f = path.join(dir, 'inventory.jsonl');
+  assert(readInventory(f).problems.includes('inventory missing'), 'missing');
+  let chain = sha256('t13-inventory-v3');
+  const lines = [];
+  for (let i = 1; i <= 3; i++) { const line = JSON.stringify({ seq: i, kind: 'load', path: 'C:/x/' + ['run_v13.mjs', 'inventory_v3.mjs', 'exec_v7.mjs'][i - 1], sha256: 'h', bytes: 1 }); chain = sha256(chain + '\n' + line); lines.push(line); }
+  fs.writeFileSync(f, lines.join('\n') + '\n' + JSON.stringify({ seq: 4, kind: 'end', count: 3, chain }) + '\n');
+  assert(readInventory(f).problems.length === 0, readInventory(f).problems.join(','));
+  fs.writeFileSync(f, lines.join('\n') + '\n');
+  assert(readInventory(f).problems.some((x) => /truncated/.test(x)), 'truncated');
+  fs.writeFileSync(f, [lines[0], lines[2], lines[1]].join('\n') + '\n' + JSON.stringify({ seq: 4, kind: 'end', count: 3, chain }) + '\n');
+  assert(readInventory(f).problems.some((x) => /sequence|chain/.test(x)), 'reordered');
+  fs.writeFileSync(f, lines.join('\n').replace('"h"', '"g"') + '\n' + JSON.stringify({ seq: 4, kind: 'end', count: 3, chain }) + '\n');
+  assert(readInventory(f).problems.some((x) => /chain/.test(x)), 'tampered');
+  const want = { plan: 'proof', planSha: 'p', mode: 'fake', expected: ['a', 'b'] };
+  assert(checkCompletion(path.join(dir, 'none.json'), want).problems.includes('completion record missing'), 'missing completion');
+  fs.writeFileSync(path.join(dir, 'c.json'), JSON.stringify({ ok: true, plan: 'proof', planSha: 'p', mode: 'fake', executed: ['a'], relations: { evaluated: 3, failed: 0 }, reproduction: { evaluated: 1 } }));
+  assert(checkCompletion(path.join(dir, 'c.json'), want).problems.some((x) => /exactly the plan operations/.test(x)), 'short completion');
+  const e = checkEntries([{ kind: 'load', path: 'C:/x/run_v13.mjs', sha256: 'h' }], new Map(), ['C:/x'], { mode: 'real' });
+  assert(e.problems.some((x) => /outside the freeze/.test(x)) && e.problems.some((x) => /lacks the load of exec_v7/.test(x)) && e.problems.some((x) => /lacks the load of real_v10/.test(x)), e.problems.join(','));
+  const f2 = checkEntries([{ kind: 'load', path: 'C:/x/real_v10.mjs', sha256: 'h' }], null, ['C:/x'], { mode: 'fake' });
+  assert(f2.problems.some((x) => /mode fake loaded real_v10/.test(x)), 'mode-specific forbidden load');
+  const ext = [{ logical: 'work/out/t.launch/nonce', canonical: 'C:/x/nonce', sha256: 'n', reason: 'nonce' }];
+  assert(checkEntries([], null, ['C:/x'], { extension: ext }).problems.some((x) => /not recorded as consumed \(nonce\)/.test(x)), 'nonce consumption');
+  assert(checkEntries([{ kind: 'preread', path: 'C:/x/nonce', sha256: 'm' }], null, ['C:/x'], { extension: ext }).problems.some((x) => /another hash/.test(x)), 'nonce hash');
+  assert(checkCompletion(path.join(dir, 'c.json'), { ...want, recorderSessions: ['disp-k1'] }).problems.some((x) => /refresh records for/.test(x)), 'recorder session required');
+});
+
+t('reused modules are byte-identical to the accepted T12 copies', () => {
+  const src = path.join(WS, 'ref', 'analysis', 'button-af', 'readiness', 't12-afon-harness-completion', 'harness');
+  const out = {};
+  for (const f of ['state_v1.mjs', 'predicates_v3.mjs', 'table_v2.mjs', 'check_table_v3.mjs']) {
+    const a = sha256(fs.readFileSync(path.join(src, f)));
+    assert(a === sha256(fs.readFileSync(path.join(HERE, f))), f);
+    out[f] = a.slice(0, 12);
+  }
+  return out;
+});
+
+t('real-path modules load without starting the emulator; delivery names cover the design list', async () => {
+  const real = await import('./real_v10.mjs');
+  const session = await import('./session_v2.mjs');
+  assert(typeof real.createRealAdapter === 'function' && typeof session.runZone === 'function', 'exports');
+  for (const n of ['key', 'dial_input', 'inject', 'g4_set', 'set', 'switch_input']) assert(real.DELIVERY_S.includes(n), n);
+  for (const n of ['key', 'press']) assert(real.DELIVERY_CTX.includes(n), n);
+  const f = real.asFrame({ marks: [{ x: 1, y: 2, w: 3, h: 4 }], pixels: 5, n31: 5 });
+  assert(f.boxes.length === 1 && /^[0-9a-f]{64}$/.test(f.sha256), 'asFrame');
+});
+
+t('session_v2.diff is the retained diff of session_v2.mjs against zone_session_k1.mjs', () => {
+  const src = path.join(WS, 'ref', 'analysis', 'button-af', 'readiness', 't5-afon-button-handoff', 'scripts', 'zone_session_k1.mjs');
+  const a = fs.readFileSync(src, 'utf8').replaceAll('\r\n', '\n').split('\n');
+  const b = fs.readFileSync(path.join(HERE, 'session_v2.mjs'), 'utf8').replaceAll('\r\n', '\n').split('\n');
+  const diff = fs.readFileSync(path.join(HERE, 'session_v2.diff'), 'utf8').split('\n');
+  const removed = diff.filter((l) => l.startsWith('-') && !l.startsWith('---')).map((l) => l.slice(1));
+  const added = diff.filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1));
+  for (const l of removed) assert(a.includes(l) && !b.includes(l) || b.filter((x) => x === l).length < a.filter((x) => x === l).length, 'removed line still present: ' + l);
+  for (const l of added) assert(b.includes(l), 'added line absent: ' + l);
+  const keep = a.filter((l) => !removed.includes(l));
+  for (const l of keep) assert(b.includes(l), 'unchanged line lost: ' + l);
+  // The permitted areas are outputs, NVRAM, bring-up and the overlay CSV path. Every hook, observer, overlay,
+  // help-record, face-record and 0x120b line of the original must survive unchanged.
+  const anchors = a.filter((l) => /l\.hook\(|l\.observe\(|UIIN_ENTRIES|apply_uiin_layout|patchedFirmware|helpRecords|byOff\.set|face\.write|HELP_|writeU32\(|l\.sim\.write\(|PLAYER_PARSER|new Player|camapp_/.test(l));
+  for (const l of anchors) assert(!removed.includes(l), 'protected line changed: ' + l.trim());
+  const removedText = removed.join('\n');
+  for (const word of ['fileNvram', 'work/out', 'const inits = [];', 'checkout, outPath, tag, drive }', "from 'node:path'"]) assert(removedText.includes(word), 'expected change missing: ' + word);
+  assert(removed.length <= 30 && added.length <= 70, 'diff size ' + removed.length + '/' + added.length);
+  return { removed: removed.length, added: added.length, protectedLines: anchors.length };
+});
+
+// ---------------- launcher and child tests (scratch workspace) ----------------
+const SWS = path.join(SCRATCH, 'ws');
+const SH = path.join(SWS, 'work', 'harness');
+let FREEZE_SHA = null;
+const launch = (args, opts = {}) => spawnSync(NODE, [path.join(SH, 'launch_v13.mjs'), ...args], { cwd: SWS, encoding: 'utf8', ...opts });
+const exitOf = (tag) => JSON.parse(fs.readFileSync(path.join(SWS, 'work', 'out', tag + '.launch', 'exit.json'), 'utf8'));
+
+t('scratch workspace: copy, junction, minimal freeze through six capture runs', () => {
+  fs.mkdirSync(SH, { recursive: true });
+  for (const f of Object.keys(FINGERPRINTS)) {
+    fs.mkdirSync(path.dirname(path.join(SH, f)), { recursive: true });
+    fs.copyFileSync(path.join(HERE, f), path.join(SH, f));
+    assert(sha256(fs.readFileSync(path.join(SH, f))) === FINGERPRINTS[f], 'copy differs from the tested source: ' + f);
+  }
+  const j = spawnSync('cmd', ['/c', 'mklink', '/J', path.join(SWS, 'ref'), fs.realpathSync.native(path.join(WS, 'ref'))], { encoding: 'utf8' });
+  assert(j.status === 0, 'junction ' + j.stderr);
+  const r = spawnSync(NODE, [path.join(SH, 'make_freeze_v13.mjs'), 'cap', '--minimal'], { cwd: SWS, encoding: 'utf8' });
+  assert(r.status === 0, 'make_freeze ' + r.stderr + r.stdout);
+  const out = JSON.parse(r.stdout.trim().split('\n').pop());
+  FREEZE_SHA = out.sha256;
+  for (const p of ['identity', 'proof', 'display-a', 'display-b', 'display-k2', 'display-k1']) {
+    const e = exitOf('cap-' + p);
+    assert(e.mode === 'capture' && e.ok === false && e.valid === false && e.captureComplete === true, 'capture ' + p);
+  }
+  return { files: out.files, sha256: FREEZE_SHA.slice(0, 16) };
+});
+
+t('fake runs through the launcher: identity then five reproductions, ok but never valid', () => {
+  const out = {};
+  let r = launch(['identity', 'f-identity', '--freeze-sha', FREEZE_SHA, '--fake']);
+  let e = exitOf('f-identity');
+  assert(r.status === 0 && e.ok === true && e.valid === false && e.mode === 'fake', JSON.stringify(e.problems));
+  out.identity = e.completion.executed;
+  for (const p of ['proof', 'display-a', 'display-b', 'display-k2', 'display-k1']) {
+    r = launch([p, 'f-' + p, '--freeze-sha', FREEZE_SHA, '--fake', '--identity', 'f-identity']);
+    e = exitOf('f-' + p);
+    assert(r.status === 0 && e.ok === true && e.valid === false, p + ' ' + JSON.stringify(e.problems));
+    out[p] = e.completion.reproduction.evaluated;
+  }
+  return out;
+});
+
+t('refused: wrong freeze digest writes a failing exit record', () => {
+  const r = launch(['identity', 'bad-digest', '--freeze-sha', '0'.repeat(64), '--fake']);
+  const e = exitOf('bad-digest');
+  assert(r.status === 1 && e.ok === false && e.problems.some((p) => /freeze digest/.test(p)), JSON.stringify(e.problems));
+});
+
+t('refused: an existing tag; its evidence is preserved', () => {
+  const before = fs.readFileSync(path.join(SWS, 'work', 'out', 'f-identity.launch', 'exit.json'));
+  const r = launch(['identity', 'f-identity', '--freeze-sha', FREEZE_SHA, '--fake']);
+  assert(r.status === 2 && /tag exists/.test(r.stderr), r.stderr);
+  assert(Buffer.compare(before, fs.readFileSync(path.join(SWS, 'work', 'out', 'f-identity.launch', 'exit.json'))) === 0, 'exit.json changed');
+  assert(fs.readdirSync(path.join(SWS, 'work', 'out', '_refusals')).some((f) => f.startsWith('f-identity-')), 'refusal record');
+});
+
+t('refused: unlisted file in a frozen directory, changed file, link inside a frozen directory', () => {
+  const extra = path.join(SH, 'planted.mjs');
+  fs.writeFileSync(extra, 'export const x = 1;\n');
+  launch(['identity', 'bad-unlisted', '--freeze-sha', FREEZE_SHA, '--fake']);
+  fs.rmSync(extra);
+  assert(exitOf('bad-unlisted').problems.some((p) => /unlisted file in work\/harness: work\/harness\/planted.mjs/.test(p)), 'unlisted');
+  const target = path.join(SH, 'common_v1.mjs');
+  const saved = fs.readFileSync(target);
+  fs.appendFileSync(target, '// changed\n');
+  launch(['identity', 'bad-changed', '--freeze-sha', FREEZE_SHA, '--fake']);
+  fs.writeFileSync(target, saved);
+  assert(exitOf('bad-changed').problems.some((p) => /sha256 work\/harness\/common_v1.mjs|length work\/harness\/common_v1.mjs/.test(p)), 'changed');
+  const link = path.join(SH, 'linked');
+  spawnSync('cmd', ['/c', 'mklink', '/J', link, path.join(SWS, 'ref')]);
+  launch(['identity', 'bad-link', '--freeze-sha', FREEZE_SHA, '--fake']);
+  fs.rmdirSync(link);
+  assert(exitOf('bad-link').problems.some((p) => /link inside work\/harness/.test(p)), 'link ' + JSON.stringify(exitOf('bad-link').problems));
+});
+
+t('refused: missing identity, identity of another mode, capture identity for a fake proof', () => {
+  launch(['proof', 'bad-noid', '--freeze-sha', FREEZE_SHA, '--fake']);
+  assert(exitOf('bad-noid').problems.some((p) => /needs --identity/.test(p)), 'no identity');
+  launch(['proof', 'bad-capid', '--freeze-sha', FREEZE_SHA, '--fake', '--identity', 'cap-identity']);
+  assert(exitOf('bad-capid').problems.some((p) => /not ok|mode capture != fake/.test(p)), 'capture identity');
+  launch(['proof', 'bad-realid', '--freeze-sha', FREEZE_SHA, '--identity', 'f-identity']);
+  assert(exitOf('bad-realid').problems.some((p) => /identity mode fake != real/.test(p)), 'real proof on fake identity ' + JSON.stringify(exitOf('bad-realid').problems));
+  const idj = path.join(SWS, 'work', 'out', 'f-identity', 'identity.seal.json');
+  const saved = fs.readFileSync(idj);
+  fs.appendFileSync(idj, ' ');
+  launch(['proof', 'bad-seal', '--freeze-sha', FREEZE_SHA, '--fake', '--identity', 'f-identity']);
+  fs.writeFileSync(idj, saved);
+  assert(exitOf('bad-seal').problems.some((p) => /identity output identity.seal.json changed/.test(p)), 'seal');
+});
+
+t('refused: runtime not the frozen one', () => {
+  const f = path.join(SWS, 'work', 'freeze', 'freeze_v1.json');
+  const raw = fs.readFileSync(f);
+  const fr = JSON.parse(raw);
+  const rt = fr.files.find((x) => x.path === fr.runtime.path);
+  rt.sha256 = '0'.repeat(64);
+  const alt = Buffer.from(JSON.stringify(fr, null, 1) + '\n');
+  fs.writeFileSync(f, alt);
+  launch(['identity', 'bad-runtime', '--freeze-sha', sha256(alt), '--fake']);
+  fs.writeFileSync(f, raw);
+  assert(exitOf('bad-runtime').problems.some((p) => /sha256 ref\/tooling|runtime sha256/.test(p)), JSON.stringify(exitOf('bad-runtime').problems));
+});
+
+t('grants: files inside frozen directories are covered by the directory grant only', () => {
+  const facts = new Map();
+  for (let i = 0; i < 1000; i++) facts.set('om-emu/f' + i, { logical: 'om-emu/f' + i, physical: 'C:\\w\\om-emu\\f' + i, canonical: 'C:\\w\\om-emu\\f' + i });
+  facts.set('ref/x.mjs', { logical: 'ref/x.mjs', physical: 'C:\\w\\ref\\x.mjs', canonical: 'C:\\r\\x.mjs' });
+  const g = readGrants({ facts, dirs: [{ logical: 'om-emu', physical: 'C:\\w\\om-emu', canonical: 'C:\\w\\om-emu' }] }, []);
+  assert(g.length === 3 && g.includes('C:\\w\\om-emu\\') && g.includes('C:\\w\\ref\\x.mjs') && g.includes('C:\\r\\x.mjs'), JSON.stringify(g));
+});
+
+t('drift at exit: a frozen file changed after verification is reported', () => {
+  const ws2 = SWS;
+  const fr = JSON.parse(fs.readFileSync(path.join(ws2, 'work', 'freeze', 'freeze_v1.json'), 'utf8'));
+  const check = verifyFreeze(ws2, fr);
+  assert(check.problems.length === 0, check.problems.join(','));
+  const target = path.join(SH, 'seal_v1.mjs');
+  const saved = fs.readFileSync(target);
+  fs.appendFileSync(target, '//x\n');
+  const p = reverify(ws2, fr, check.facts);
+  fs.writeFileSync(target, saved);
+  assert(p.some((x) => /at exit: changed work\/harness\/seal_v1.mjs/.test(x)), p.join(','));
+});
+
+const childFlags = (out, extra = []) => {
+  const reads = [SH + path.sep, path.join(SWS, 'ref') + path.sep, fs.realpathSync.native(path.join(SWS, 'ref')) + path.sep];
+  return ['--permission', ...reads.map((r) => '--allow-fs-read=' + r), ...extra, '--allow-fs-write=' + out + path.sep];
+};
+const childArgs = (out, flags, nonce) => ['--plan', 'identity', '--tag', 'x', '--mode', 'fake', '--out', out, '--nonce', nonce, '--freeze-sha', 'none', '--plan-sha', 'x', '--execargv-sha', createHash('sha256').update(JSON.stringify(flags)).digest('hex'), '--sentinel', path.join(SWS, 'not-granted.txt')];
+const cleanEnv = { SystemRoot: process.env.SystemRoot, PATH: path.dirname(NODE) };
+
+t('child refuses an unrestricted start, wrong flags, NODE_OPTIONS and a missing nonce', () => {
+  const out = fs.mkdtempSync(path.join(SCRATCH, 'child-'));
+  const nonce = path.join(SH, 'nonce-missing.txt');
+  const flags = childFlags(out);
+  const run = (f, env) => spawnSync(NODE, [...f, path.join(SH, 'run_v13.mjs'), ...childArgs(out, f, nonce)], { cwd: SWS, encoding: 'utf8', env });
+  const a = spawnSync(NODE, [path.join(SH, 'run_v13.mjs'), ...childArgs(out, [], nonce)], { cwd: SWS, encoding: 'utf8', env: cleanEnv });
+  assert(a.status === 3 && /not started under --permission/.test(a.stderr), a.stderr);
+  const extra = childFlags(out, ['--allow-addons']);
+  const b = run(extra, cleanEnv);
+  assert(b.status === 3 && /unexpected flag --allow-addons/.test(b.stderr), b.stderr);
+  const c = run(flags, { ...cleanEnv, NODE_OPTIONS: '--max-old-space-size=512' });
+  assert(c.status === 3 && /environment NODE_OPTIONS is set/.test(c.stderr), c.stderr);
+  const d = run(flags, cleanEnv);
+  assert(d.status === 3 && /nonce unreadable/.test(d.stderr), d.stderr);
+  return { unrestricted: a.status, flags: b.status, nodeOptions: c.status, nonce: d.status };
+});
+
+t('abnormal child exit writes a failing exit record', async () => {
+  const tag = 'killed';
+  const child = spawn(NODE, [path.join(SH, 'launch_v13.mjs'), 'identity', tag, '--freeze-sha', FREEZE_SHA, '--fake'], { cwd: SWS, stdio: 'ignore' });
+  const stdout = path.join(SWS, 'work', 'out', tag + '.launch', 'stdout.txt');
+  let pid = null;
+  for (let i = 0; i < 400 && pid == null; i++) {
+    await new Promise((r) => setTimeout(r, 25));
+    try { const line = fs.readFileSync(stdout, 'utf8').split('\n')[0]; if (line) pid = JSON.parse(line).pid; } catch { /* not yet */ }
+  }
+  assert(pid, 'child pid');
+  process.kill(pid);
+  await new Promise((r) => child.on('close', r));
+  const e = exitOf(tag);
+  assert(e.ok === false && e.problems.some((p) => /child exit|completion|inventory truncated/.test(p)), JSON.stringify(e.problems));
+  return { problems: e.problems.slice(0, 3) };
+});
+
+t('code review 2: every fs and fs/promises function on the pinned runtime is classified', () => {
+  const left = unclassified();
+  assert(left.length === 0, 'unclassified: ' + left.join(', '));
+  return { fs: Object.values(FS_CLASSES).flat().length, promises: Object.values(PROMISES_CLASSES).flat().length };
+});
+
+t('code review 2: every content, metadata and listing interface records its own target; refused ones are refused', () => {
+  const pdir = path.join(SCRATCH, 'probe-ok');
+  const ddir = path.join(SCRATCH, 'probe-denied');
+  const out = path.join(SCRATCH, 'probe-out');
+  for (const d of [pdir, ddir, out]) fs.mkdirSync(d, { recursive: true });
+  const content = {};
+  for (let i = 1; i <= 19; i++) {
+    const n = 'c' + String(i).padStart(2, '0') + (i === 10 ? '.cjs' : i === 11 ? '.mjs' : '.txt');
+    const body = i === 10 ? 'module.exports = 10;\n' : i === 11 ? 'export default 11;\n' : 'content ' + i + '\n';
+    fs.writeFileSync(path.join(pdir, n), body);
+    content[n] = sha256(Buffer.from(body));
+  }
+  const meta = [];
+  fs.mkdirSync(path.join(pdir, 'jt'));
+  for (let i = 1; i <= 28; i++) {
+    const id = String(i).padStart(2, '0');
+    if ([9, 10, 11, 12, 13, 28].includes(i)) { fs.mkdirSync(path.join(pdir, 'd' + id)); fs.writeFileSync(path.join(pdir, 'd' + id, 'x.txt'), 'x\n'); meta.push('d' + id); }
+    else if ([18, 20, 21].includes(i)) {
+      const j = spawnSync('cmd', ['/c', 'mklink', '/J', path.join(pdir, 'L' + id), path.join(pdir, 'jt')], { encoding: 'utf8' });
+      assert(j.status === 0, 'junction L' + id);
+      meta.push('L' + id);
+    } else { fs.writeFileSync(path.join(pdir, 'm' + id + '.txt'), 'm\n'); meta.push('m' + id + '.txt'); }
+  }
+  fs.writeFileSync(path.join(pdir, 'pre.txt'), 'pre\n');
+  for (const n of ['b.txt', 'b.mjs', 'b.cjs']) fs.writeFileSync(path.join(ddir, n), 'x\n');
+  // The probe may also read its own output directory (copy destinations are checked there).
+  const flags = ['--permission', '--allow-fs-read=' + pdir + path.sep, '--allow-fs-read=' + SH + path.sep, '--allow-fs-read=' + out + path.sep, '--allow-fs-write=' + out + path.sep];
+  const r = spawnSync(NODE, [...flags, path.join(SH, 'probe_v3.mjs'), pdir, ddir, out], { cwd: SWS, encoding: 'utf8', env: cleanEnv });
+  fs.writeFileSync(path.join(out, 'probe.stdout.txt'), r.stdout);
+  fs.writeFileSync(path.join(out, 'probe.stderr.txt'), r.stderr);
+  fs.writeFileSync(path.join(out, 'probe.cmd.json'), JSON.stringify({ node: NODE, flags, entry: path.join(SH, 'probe_v3.mjs'), args: [pdir, ddir, out], exit: r.status }, null, 2) + '\n');
+  assert(r.status === 0, r.stderr);
+  const res = JSON.parse(r.stdout.trim().split('\n').pop());
+  for (const [k, v] of Object.entries(res.ok)) assert(v === 'ok', 'permitted ' + k + ': ' + v);
+  for (const [k, v] of Object.entries(res.refused)) assert(v !== 'ok', 'refused ' + k + ' was allowed');
+  assert(res.unclassified.length === 0, 'unclassified after install');
+  const inv = readInventory(path.join(out, 'inventory.jsonl'));
+  assert(inv.problems.length === 0, inv.problems.join(','));
+  const at = (name) => inv.entries.filter((e) => e.path && path.basename(e.path) === name);
+  for (const [n, h] of Object.entries(content)) {
+    const es = at(n).filter((e) => ['read', 'open', 'load'].includes(e.kind));
+    assert(es.length && es.every((e) => e.sha256 === h && e.bytes > 0), 'content not recorded with path, length and hash: ' + n);
+  }
+  for (const n of meta) {
+    const es = at(n).filter((e) => e.kind === 'meta');
+    assert(es.length, 'metadata/listing not recorded: ' + n);
+  }
+  const pre = at('pre.txt').find((e) => e.kind === 'preread');
+  assert(pre && pre.sha256 === sha256(Buffer.from('pre\n')), 'preread');
+  for (const api of ['fs.openAsBlob', 'fs.watch', 'fs.watchFile', 'fs.promises.watch', 'fs.cpSync', 'fs.promises.cp', 'fs.globSync', 'fs.glob', 'fs.promises.glob', 'fs.realpath']) assert(inv.entries.some((e) => e.kind === 'refused' && e.api === api), 'refusal recorded: ' + api);
+  assert(inv.entries.some((e) => e.kind === 'forbidden' && e.url === 'node:sqlite'), 'forbidden built-in');
+  assert(inv.entries.some((e) => e.kind === 'unknown-fd' && e.fd === 987), 'unknown descriptor');
+  assert(!inv.entries.some((e) => e.path && e.path.includes('probe-denied')), 'denied path recorded');
+  const allowed = new Map();
+  for (const n of [...Object.keys(content), 'pre.txt']) allowed.set(path.join(pdir, n).replaceAll('\\', '/').toLowerCase(), { sha256: sha256(fs.readFileSync(path.join(pdir, n))) });
+  for (const f of ['probe_v3.mjs', 'inventory_v3.mjs', 'common_v1.mjs']) allowed.set(path.join(SH, f).replaceAll('\\', '/').toLowerCase(), { sha256: sha256(fs.readFileSync(path.join(SH, f))) });
+  const c = checkEntries(inv.entries, allowed, [SCRATCH]);
+  const unexpected = c.problems.filter((p) => !/forbidden|unknown-fd|refused|lacks the load of/.test(p));
+  assert(unexpected.length === 0, unexpected.join(' | '));
+  allowed.delete(path.join(pdir, 'c07.txt').replaceAll('\\', '/').toLowerCase());
+  assert(checkEntries(inv.entries, allowed, [SCRATCH]).problems.some((p) => /outside the freeze.*c07.txt/.test(p)), 'unlisted read detected');
+  return { permitted: Object.keys(res.ok).length, refused: Object.keys(res.refused).length, entries: inv.count, evidence: path.relative(WS, out).replaceAll('\\', '/') };
+});
+
+t('code review 2: launcher runs record the nonce and the freeze as consumed inputs', () => {
+  const inv = readInventory(path.join(SWS, 'work', 'out', 'f-identity', 'inventory.jsonl'));
+  const ext = JSON.parse(fs.readFileSync(path.join(SWS, 'work', 'out', 'f-identity.launch', 'inputs.json'), 'utf8'));
+  for (const reason of ['nonce', 'freeze']) {
+    const e = ext.find((x) => x.reason === reason);
+    assert(e, 'extension lacks ' + reason);
+    assert(inv.entries.some((r) => r.kind === 'preread' && r.path.toLowerCase() === e.canonical.toLowerCase() && r.sha256 === e.sha256), reason + ' not recorded as consumed');
+  }
+  const p = JSON.parse(fs.readFileSync(path.join(SWS, 'work', 'out', 'f-proof.launch', 'inputs.json'), 'utf8'));
+  assert(p.filter((x) => x.reason === 'identity').length === 2, 'identity extension');
+});
+
+// Stub session for real_v3 construction tests: records native calls, frame policies, observers and return hooks.
+function stubSession() {
+  const rec = { labCall: 0, framePolicies: [], observers: new Map(), hookRt: [], getterOpts: [], observerFired: 0 };
+  const s = { key() {}, dial_input() {}, inject() {}, g4_set() {}, set() {}, switch_input() {}, camapp: { pump() {} }, frame: (policy) => { rec.framePolicies.push(policy); return null; }, screen: () => 'shooting' };
+  const l = {
+    lab_time: () => 0,
+    sim: { registers: () => ({}), reset() {}, read: () => [0, 0] },
+    observe: (addr, fn) => { rec.observers.set(addr >>> 0, fn); },
+    hook: () => {},
+    hook_rt: (addr) => { rec.hookRt.push(addr >>> 0); },
+    call: (addr) => {
+      rec.labCall += 1;
+      if (rec.hookOpts) rec.getterOpts.push(typeof rec.hookOpts.onGetter);
+      const obs = rec.observers.get(addr >>> 0);
+      if (obs) obs(l, { d0: 0, d1: 0, mdr: 0xa2100007 });
+      return { d0: 0 };
+    },
+  };
+  const ctx = { s, l, native: (x) => x, key() {}, press() {}, readOwn: () => [], bringUpSteps: {}, emit() {}, idle() {}, screen: () => ({}), shot() {} };
+  return { ctx, rec };
+}
+
+function stubDeps(rec, calls) {
+  return {
+    attachPose: () => { calls.attachPose += 1; return { setPose() {}, deliver() {} }; },
+    installCombined: (_ctx, _m, _n, opts) => { calls.installCombined += 1; rec.hookOpts = opts; return { reads: [], counts: { writer: 0 }, refresh() {}, enter() {}, armWatches() {}, drainWatches: () => [] }; },
+    installRefresh: (ctx, opts) => {
+      calls.installRefresh += 1;
+      rec.refreshOpts = opts;
+      ctx.l.observe(0x60063380, () => { rec.observerFired += 1; });
+      return { windows: [], outside: [], orphans: [], samples: [], problems: () => [], sample() {}, noteGetter() {}, currentId: () => null };
+    },
+    captureState: () => ({}),
+  };
+}
+
+const realEnv = () => ({ refs: { display: { idlePeriodMs: 0, boundMs: 0 } }, outDir: SCRATCH, presence: () => ({ ok: true, problems: [] }), modelMod: {}, menuMod: {}, wordsToRgb: () => [], writePng() {} });
+
+t('run review 1: display sessions prepare without instrumentation, T9d waits, install before prepare', () => {
+  for (const s of Object.values(PLAN.sessions)) {
+    const ids = s.ops.map((o) => o.action);
+    if (s.kind !== 'display') {
+      assert(!ids.includes('install'), s.id + ' install outside display');
+      assert(s.ops.find((o) => o.setup === 'lever').idleMs === 400 && s.ops.find((o) => o.setup === 'focus-1712').idleMs === 300, s.id + ' T12 waits');
+      continue;
+    }
+    const setup = s.ops.filter((o) => o.action === 'setup');
+    assert(setup.length === 9 && setup.every((o) => !o.requireFrame), s.id + ' setup frames');
+    assert(setup.find((o) => o.setup === 'lever').idleMs === 250 && setup.find((o) => o.setup === 'focus-1712').idleMs === 150, s.id + ' T9d waits');
+    const install = ids.indexOf('install');
+    const lastPrep = Math.max(...ids.map((a, i) => (a === 'setup' || a === 'set' || a === 'mirror' ? i : -1)));
+    assert(install === lastPrep + 1 && ids[install + 1] === 'prepare' && ids.filter((a) => a === 'install').length === 1, s.id + ' install position');
+  }
+});
+
+t('run review 1: construction installs only the pose path for T8d/zone and nothing display-specific before install', async () => {
+  const real = await import('./real_v10.mjs');
+  const out = {};
+  for (const spec of Object.values(PLAN.sessions)) {
+    const calls = { attachPose: 0, installCombined: 0, installRefresh: 0 };
+    const { ctx, rec } = stubSession();
+    let atConstruction = null;
+    await real.driveSession(ctx, spec, async ({ gate }) => {
+      atConstruction = { ...calls, labCall: rec.labCall, frames: rec.framePolicies.length };
+      if (spec.kind === 'display') await gate.perform({ id: spec.id + '-install', action: 'install', idleMs: 0 });
+    }, realEnv(), stubDeps(rec, calls));
+    const display = spec.kind === 'display';
+    assert(atConstruction.attachPose === (display ? 0 : 1), spec.id + ' attachPose');
+    assert(atConstruction.installCombined === (display ? 0 : (spec.hooks ? 1 : 0)), spec.id + ' hook at construction');
+    assert(atConstruction.installRefresh === 0 || !display, spec.id + ' recorder at construction');
+    assert(atConstruction.labCall === 0 && atConstruction.frames === 0, spec.id + ' native call or frame during construction');
+    assert(calls.installCombined === (spec.hooks ? 1 : 0) && calls.installRefresh === (spec.recorder ? 1 : 0), spec.id + ' after install');
+    out[spec.id] = [atConstruction.installCombined, atConstruction.installRefresh, calls.installCombined, calls.installRefresh].join('');
+  }
+  return out;
+});
+
+// T13d stubs: a session whose execution APIs throw, a fake VSC device and debugger reads, and a hook registry.
+function execGuardSession(opts = {}) {
+  const rec = { exec: [], dset: [], composed: 0, hooks: new Map(), observers: new Map(), hookRt: [], onGetterCalls: 0, handlerRuns: 0, observerRuns: 0 };
+  const boom = (name) => () => { rec.exec.push(name); throw new Error('executing API called: ' + name); };
+  let errTotal = 5;
+  let noteTotal = 7;
+  const errs = [];
+  const dev = {
+    tables() {},
+    dset(o, v) { rec.dset.push([o, v]); if (o === 8) errTotal = v; if (o === 12) noteTotal = v; },
+  };
+  const vsc = {
+    errors: () => [errTotal, errs.slice(-Math.min(errs.length, 64))],
+    notes: () => [noteTotal, []],
+    header: () => ({ width: 2, height: 1 }),
+    output: () => [0x000080, 0x000080],
+  };
+  const s = { key() {}, dial_input() {}, inject() {}, g4_set() {}, set() {}, switch_input() {}, camapp: { pump() {} }, frame: boom('s.frame'), screen: () => 'shooting', device: 'tft', idle_slice: boom('s.idle_slice') };
+  const l = {
+    lab_time: () => 1000,
+    vsc,
+    sim: { registers: () => ({}), reset() {}, read: () => [0, 0], cpu_store: boom('sim.cpu_store'), m: { devices: { vsc: dev } } },
+    observe: (addr, fn) => { rec.observers.set(addr >>> 0, fn); },
+    hook: (addr, fn) => { rec.hooks.set(addr >>> 0, fn); },
+    hook_rt: (addr) => { rec.hookRt.push(addr >>> 0); },
+    call: boom('l.call'),
+    compose: boom('lab.compose'),
+  };
+  const ctx = { s, l, native: (x) => x, key() {}, press() {}, readOwn: () => [], bringUpSteps: {}, emit() {}, idle() {}, screen: boom('ctx.screen'), shot() {} };
+  const passive = {
+    kind: 1,
+    DEVICE: { tft: { channel: 2 }, evf: { channel: 1 } },
+    D: { ERR_TOTAL: 8, NOTE_TOTAL: 12 },
+    compose: (v, c) => {
+      rec.composed += 1;
+      rec.lastChannel = c;
+      errTotal += opts.newErrors ? opts.newErrors.length : 0;
+      noteTotal += 1;
+      if (opts.newErrors) errs.push(...opts.newErrors.map((name) => ({ name })));
+      return opts.status || 0;
+    },
+    compose2: boom('compose2 (kind 1 expected)'),
+  };
+  return { ctx, rec, passive, totals: () => ({ errTotal, noteTotal }) };
+}
+
+function hookDeps(rec, calls) {
+  return {
+    attachPose: () => { calls.attachPose += 1; return { setPose() {}, deliver() {} }; },
+    // A minimal stand-in with the accepted hook's GETTER structure: onGetter read at call time; return hook when set.
+    installCombined: (ctx, _m, _n, opts) => {
+      calls.installCombined += 1;
+      rec.hookOpts = opts;
+      ctx.l.hook(0x60063380, (h, r) => {
+        rec.handlerRuns += 1;
+        if (opts.onGetter) { rec.onGetterCalls += 1; opts.onGetter({ t: 0, key: r.d0, index: r.d1, back: r.mdr, ret: null }); ctx.l.hook_rt(r.mdr, () => {}, 'obs-get-ret'); }
+      }, 'getter');
+      return { reads: [], counts: { writer: 0 }, refresh() {}, enter() {}, armWatches() {}, drainWatches: () => [] };
+    },
+    installRefresh: (ctx, opts) => {
+      calls.installRefresh += 1;
+      rec.refreshOpts = opts;
+      rec.samples = [];
+      ctx.l.observe(0x60063380, () => { rec.observerRuns += 1; });
+      return { windows: [], outside: [], orphans: [], samples: rec.samples, problems: () => [], sample(sig, t) { rec.samples.push({ sig, t }); }, noteGetter() {}, currentId: () => null };
+    },
+    captureState: () => ({}),
+  };
+}
+
+const passiveEnv = (passive) => ({ refs: { display: { idlePeriodMs: 0, boundMs: 0 } }, outDir: SCRATCH, presence: () => ({ ok: true, problems: [] }), modelMod: {}, menuMod: {}, wordsToRgb: (w) => w.map(() => [0, 0, 0]), writePng() {}, passive });
+
+t('T13d: the passive sample composes on the device only, restores the diagnostic totals, and never executes', async () => {
+  const real = await import('./real_v10.mjs');
+  const spec = PLAN.sessions['disp-seed-a'];
+  const g = execGuardSession();
+  const calls = { attachPose: 0, installCombined: 0, installRefresh: 0 };
+  let out = null;
+  await real.driveSession(g.ctx, spec, async ({ gate }) => {
+    const before = g.totals();
+    await gate.perform({ id: 'seed-a-set-84d1-0', action: 'set', setterKey: 0x84d1, index: 0, value: 2, idleMs: 0, requireFrame: true }, 2).catch((e) => { if (!/l\.call/.test(e.message)) throw e; });
+    await gate.perform({ id: 'seed-a-install', action: 'install', idleMs: 0, requireFrame: true });
+    g.rec.refreshOpts.sampleNow();
+    out = { before, after: g.totals() };
+  }, passiveEnv(g.passive), hookDeps(g.rec, calls));
+  assert(g.rec.composed >= 3, 'composed ' + g.rec.composed);
+  assert(g.rec.lastChannel === 2, 'tft channel');
+  assert(g.rec.exec.filter((x) => x !== 'l.call').length === 0, 'executing APIs: ' + g.rec.exec.join(','));
+  assert(out.after.errTotal === out.before.errTotal && out.after.noteTotal === out.before.noteTotal, 'totals restored ' + JSON.stringify(out));
+  assert(g.rec.samples.length === 1 && g.rec.samples[0].sig && g.rec.samples[0].t === 1000, 'in-window sample stamped');
+  return { composed: g.rec.composed };
+});
+
+t('T13d: an invalid composite stops a gate frame and fails the recorder; PAL_UNWRITTEN alone is valid', async () => {
+  const real = await import('./real_v10.mjs');
+  const spec = PLAN.sessions['disp-seed-a'];
+  const install = { id: 'seed-a-install', action: 'install', idleMs: 0, requireFrame: true };
+  for (const [opts, re] of [[{ status: 3 }, /compose status 3/], [{ newErrors: ['IMG_EDGE'] }, /compose errors IMG_EDGE/]]) {
+    const g = execGuardSession(opts);
+    await fails(() => real.driveSession(g.ctx, spec, async ({ gate }) => { await gate.perform(install); }, passiveEnv(g.passive), hookDeps(g.rec, { attachPose: 0, installCombined: 0, installRefresh: 0 })), re);
+  }
+  const g = execGuardSession({ status: 3 });
+  let problems = null;
+  await real.driveSession(g.ctx, spec, async ({ observe, gate }) => {
+    await gate.perform({ id: 'seed-a-install', action: 'install', idleMs: 0 });
+    g.rec.refreshOpts.sampleNow();
+    problems = observe.refreshProblems().problems;
+  }, passiveEnv(g.passive), hookDeps(g.rec, { attachPose: 0, installCombined: 0, installRefresh: 0 }));
+  assert(problems.some((p) => /invalid in-window samples: 1 \(compose status 3\)/.test(p)), problems.join(','));
+  const ok = execGuardSession({ newErrors: ['PAL_UNWRITTEN'] });
+  await real.driveSession(ok.ctx, spec, async ({ gate }) => { await gate.perform(install); }, passiveEnv(ok.passive), hookDeps(ok.rec, { attachPose: 0, installCombined: 0, installRefresh: 0 }));
+});
+
+t('T13d: getter entries are classified by MDR at entry; sentinel entries are answered but not recorded or return-hooked', async () => {
+  const real = await import('./real_v10.mjs');
+  const spec = PLAN.sessions['disp-seed-a'];
+  const g = execGuardSession();
+  let record = null;
+  await real.driveSession(g.ctx, spec, async ({ gate, observe }) => {
+    await gate.perform({ id: 'seed-a-install', action: 'install', idleMs: 0 });
+    const handler = g.rec.hooks.get(0x60063380);
+    const observer = g.rec.observers.get(0x60063380);
+    handler({}, { d0: 0x1e71, d1: 0, mdr: real.HLE_SENTINEL });
+    observer(g.ctx.l, { d0: 0x1e71, d1: 0, mdr: real.HLE_SENTINEL });
+    assert(g.rec.handlerRuns === 1 && g.rec.onGetterCalls === 0 && g.rec.hookRt.length === 0 && g.rec.observerRuns === 0, 'sentinel entry ' + JSON.stringify({ h: g.rec.handlerRuns, o: g.rec.onGetterCalls, rt: g.rec.hookRt, ob: g.rec.observerRuns }));
+    assert(typeof g.rec.hookOpts.onGetter === 'function', 'onGetter restored after the sentinel entry');
+    handler({}, { d0: 0x88b2, d1: 0, mdr: 0x6041a000 });
+    observer(g.ctx.l, { d0: 0x88b2, d1: 0, mdr: 0x6041a000 });
+    assert(g.rec.onGetterCalls === 1 && g.rec.hookRt.length === 1 && g.rec.hookRt[0] === 0x6041a000 && g.rec.observerRuns === 1, 'firmware entry recorded');
+    g.ctx.l.hook_rt(real.HLE_SENTINEL, () => {}, 'stray');
+    record = observe.refreshRecord();
+  }, passiveEnv(g.passive), hookDeps(g.rec, { attachPose: 0, installCombined: 0, installRefresh: 0 }));
+  assert(record.harnessGetters.hook === 1 && record.harnessGetters.recorder === 1, 'harness getter counts');
+  assert(record.refusedReturns.length === 1 && record.refusedReturns[0].site === '0xa2100007', 'stray sentinel return hook refused');
+});
+
+t('T13d: firmware getters during an assertion read are still recorded (no global suppression)', async () => {
+  const real = await import('./real_v10.mjs');
+  const spec = PLAN.sessions['disp-seed-a'];
+  const g = execGuardSession();
+  g.ctx.l.call = (addr) => {
+    const handler = g.rec.hooks.get(0x60063380);
+    if (handler && (addr >>> 0) === 0x60063380) {
+      handler({}, { d0: 0x1db1, d1: 0, mdr: real.HLE_SENTINEL });
+      handler({}, { d0: 0x99a1, d1: 0, mdr: 0x6041b000 });
+    }
+    return { d0: 1 };
+  };
+  await real.driveSession(g.ctx, spec, async ({ gate, observe }) => {
+    await gate.perform({ id: 'seed-a-install', action: 'install', idleMs: 0 });
+    observe.readGetter(0x1db1, 0);
+  }, passiveEnv(g.passive), hookDeps(g.rec, { attachPose: 0, installCombined: 0, installRefresh: 0 }));
+  assert(g.rec.onGetterCalls === 1 && g.rec.hookRt.length === 1 && g.rec.hookRt[0] === 0x6041b000, 'firmware entry during the read ' + JSON.stringify({ o: g.rec.onGetterCalls, rt: g.rec.hookRt }));
+});
+
+t('T13d: the sampler code calls no executing API (source check of real_v7)', () => {
+  const src = fs.readFileSync(path.join(HERE, 'real_v10.mjs'), 'utf8');
+  const body = src.slice(src.indexOf('const passiveSample = () => {'), src.indexOf('// Gate frames (plant/hold/seed/install/edges before and after)'));
+  assert(body.length > 200, 'sampler body found');
+  for (const bad of ['.frame(', 'l.call', 'cpu_store', 'doorbell', 'deliver', 'idle', 'screen(', '.compose(dev, true', 'run_to_frame']) assert(!body.includes(bad), 'sampler uses ' + bad);
+});
+
+// Controlled lab for the accepted afon_hooks_v9 and refresh_v4 (code review run-20261121-081725-review correction 2):
+// byte memory, a hook registry with OM-Emu's real MenuLab.prototype.observe, and HLE-style getter entries. A direct
+// l.call enters the registered getter handler with MDR = HLE sentinel; the handler either finishes (the hook's
+// answer) or passes through (a stand-in firmware getter answers, and a return hook at a firmware MDR completes).
+async function controlledLab(real) {
+  const menu = await import(pathToFileURL(path.join(WS, 'om-emu', 'emu', 'src', 'lab', 'menu.mjs')).href);
+  const mem = new Map();
+  const read = (a, n) => { const b = Buffer.alloc(n); for (let i = 0; i < n; i++) { const v = mem.get((a + i) >>> 0); b[i] = v === undefined ? 0 : v; } return b; };
+  const write = (a, buf) => { for (let i = 0; i < buf.length; i++) mem.set((a + i) >>> 0, buf[i]); };
+  const clock = { t: 5000 };
+  const fw = { values: { 0x1db1: 1, 0x1dc1: 1, 0x1e71: 0, 0x88b2: 526, 0x5962: 526, 0x99a1: 2 }, nested: null };
+  const rec = { hookRtAll: [], composed: 0 };
+  let errTotal = 0;
+  const dev = { tables() {}, dset(o, v) { if (o === 8) errTotal = v; } };
+  const vsc = { errors: () => [errTotal, []], notes: () => [0, []], header: () => ({ width: 2, height: 1 }), output: () => [0x000080, 0x000080] };
+  const l = {
+    hooks: new Map(),
+    lab_time: () => clock.t,
+    vsc,
+    sim: { read, write, u32: (a) => read(a, 4).readUInt32LE(0), registers: () => ({}), reset() {}, m: { devices: { vsc: dev }, setWatchpoints() {} } },
+    hook(addr, stub, name = null, pass = false) { this.hooks.set(addr >>> 0, [stub, name, pass]); },
+    hook_rt(addr, stub, name, pass = false) { rec.hookRtAll.push(addr >>> 0); this.hooks.set(addr >>> 0, [stub, name, pass]); },
+    wrap(addr, make) { const prev = this.hooks.get(addr >>> 0); this.hooks.set(addr >>> 0, [make(prev ? prev[0] : () => {}), 'wrapped', false]); },
+    observe: menu.MenuLab.prototype.observe,
+    passthrough() {},
+    state: () => 0,
+    call(addr, regs) { return enter(addr, { ...regs, mdr: real.HLE_SENTINEL }); },
+  };
+  // One getter entry. Returns { d0 }.
+  // One HLE object shared by every hook and stub, as in OM-Emu (hle.mjs passes `this` to each stub).
+  const H = { cur: null, finish(_rr, val = {}) { this.cur.result = val.d0 == null ? 0 : val.d0; }, skip_call(rr) { this.cur.result = rr.d0; } };
+  // A library stub (memcpy-like) finishing through the shared object.
+  function stubFinish(r) { const prev = H.cur; H.cur = { result: null }; H.finish(r, { a0: r.a0 }); H.cur = prev; }
+  function enter(addr, r) {
+    const e = l.hooks.get(addr >>> 0);
+    const frame = { result: null };
+    const prev = H.cur;
+    H.cur = frame;
+    if (e) e[0](H, r);
+    H.cur = prev;
+    let result = frame.result;
+    if (result === null) {
+      if (fw.nested && (addr >>> 0) === 0x60063380) { const n = fw.nested; fw.nested = null; enter(0x60063380, n); }
+      result = fw.values[r.d0 & 0xffff] ?? 0;
+      const ret = l.hooks.get(r.mdr >>> 0);
+      if (ret && (r.mdr >>> 0) !== real.HLE_SENTINEL) ret[0]({}, { d0: result });
+    }
+    return { d0: result };
+  }
+  const s = { key() {}, dial_input() {}, inject() {}, g4_set() {}, set() {}, switch_input() {}, settle() {}, camapp: { pump() {} }, device: 'tft',
+    frame: () => { throw new Error('executing API called: s.frame'); }, screen: () => 'shooting' };
+  const ctx = { s, l, native: (x) => x, key() {}, press() {}, readOwn: () => Array(48).fill(0), bringUpSteps: {}, emit() {}, idle() {}, screen: () => ({}), shot() {} };
+  const passive = { kind: 1, DEVICE: { tft: { channel: 2 } }, D: { ERR_TOTAL: 8, NOTE_TOTAL: 12 }, compose: () => { rec.composed += 1; return 0; }, compose2: () => { throw new Error('kind 1'); } };
+  const env = { refs: { display: { idlePeriodMs: 0, boundMs: 0 } }, outDir: SCRATCH, presence: () => ({ ok: true, problems: [] }), modelMod: { fact: (_k, d) => (d === undefined ? null : d) }, menuMod: { STATE_LOG: 0x60aa0000 }, wordsToRgb: (w) => w.map(() => [0, 0, 0]), writePng() {}, passive };
+  return { ctx, l, mem, write, read, fw, rec, enter, stubFinish, clock, env };
+}
+
+t('code review v6 corrections 1-2: the accepted hook and recorder in a controlled lab: registration flags, sentinel answers, firmware returns, assertion reads, a stamped window', async () => {
+  const real = await import('./real_v10.mjs');
+  const spec = PLAN.sessions['disp-seed-a'];
+  const L = await controlledLab(real);
+  const MODE = 0xa031eef7;
+  const EXT = 0xa031eeb0;
+  L.write(MODE, Buffer.from([0]));
+  const out = {};
+  await real.driveSession(L.ctx, spec, async ({ gate, observe }) => {
+    await gate.perform({ id: 'seed-a-install', action: 'install', idleMs: 0, requireFrame: true });
+    // 1. Registration arguments survive the wrappers (MenuLab.observe registers through this.hook with pass).
+    L.ctx.l.observe(0x60aa1111, () => {}, 'obs-check');
+    assert(L.l.hooks.get(0x60aa1111)[2] === true, 'observer pass flag lost through the wrapper');
+    assert(L.l.hooks.get(0x61184dd6) && L.l.hooks.get(0x61184dd6)[2] === true, 'recorder entry observer pass flag');
+    const before = observe.refreshRecord();
+    const outside0 = before.outside.length;
+    // 2a. Sentinel passthrough: the firmware stand-in answers; nothing is recorded or return-hooked.
+    assert(observe.readGetter(0x1db1, 0) === 1, 'sentinel passthrough answer');
+    // 2b. Substituted answer from the mirror while the flag is set.
+    L.write(MODE, Buffer.from([1]));
+    L.write(EXT, Buffer.from([7]));
+    assert(observe.readGetter(0x99a1, 0) === 7, 'substituted mirror answer');
+    L.write(MODE, Buffer.from([0]));
+    // 2c. The hook's internal refresh() link reads are sentinel entries too.
+    observe.hooksRefresh();
+    let r = observe.refreshRecord();
+    assert(r.outside.length === outside0 && !L.rec.hookRtAll.includes(real.HLE_SENTINEL) && r.refusedReturns.length === 0, 'sentinel entries recorded or hooked ' + JSON.stringify({ o: r.outside.length, rt: L.rec.hookRtAll.map((x) => x.toString(16)) }));
+    assert(r.harnessGetters.hook >= 4, 'harness getter count ' + r.harnessGetters.hook);
+    // 2d. A firmware entry is recorded and its return completes the record.
+    L.enter(0x60063380, { d0: 0x88b2, d1: 0, mdr: 0x60b00010 });
+    r = observe.refreshRecord();
+    const fwRec = r.outside[r.outside.length - 1];
+    assert(r.outside.length === outside0 + 1 && fwRec.back === 0x60b00010 && fwRec.ret === 526, 'firmware entry ' + JSON.stringify(fwRec));
+    // 2e. A firmware getter nested in an advancing assertion read is still recorded, with category assert.
+    L.fw.nested = { d0: 0x5962, d1: 0, mdr: 0x60b00020 };
+    observe.readGetter(0x1dc1, 0);
+    r = observe.refreshRecord();
+    const nested = r.outside[r.outside.length - 1];
+    assert(nested.back === 0x60b00020 && nested.category === 'assert' && nested.ret === 526, 'firmware entry during an assertion read ' + JSON.stringify(nested));
+    // 2f. A refresh window opens on the real recorder, takes a passive sample at entry, records a firmware getter
+    //     with its return, and closes on its return hook.
+    const composed0 = L.rec.composed;
+    L.clock.t = 6000;
+    L.l.hooks.get(0x61184dd6)[0]({}, { mdr: 0x60c00000 });
+    L.clock.t = 6100;
+    L.enter(0x60063380, { d0: 0x99a1, d1: 0, mdr: 0x60b00030 });
+    L.clock.t = 6200;
+    L.l.hooks.get(0x60c00000)[0]({}, {});
+    r = observe.refreshRecord();
+    const w = r.windows[r.windows.length - 1];
+    assert(L.rec.composed === composed0 + 1, 'one passive sample at window entry');
+    assert(w && w.sampleT === 6000 && w.sig && w.tEnd === 6200 && !w.unclosed && w.calls.length === 1 && w.calls[0].ret === 2, 'window ' + JSON.stringify(w && { s: w.sampleT, e: w.tEnd, c: w.calls }));
+    out.problems = observe.refreshProblems().problems;
+    out.record = r;
+  }, L.env);
+  assert(out.problems.length === 0, 'recorder problems ' + out.problems.join(','));
+  return { windows: out.record.windows.length, outside: out.record.outside.length, harness: out.record.harnessGetters };
+});
+
+// The settle loop against boundary-advancing shots (T13d run run-20261121-083634: seed-a-e1 sample at 617.26 ms).
+// phaseNs: where the 50 ms boundary grid sits relative to the edge time t0 (t0 is when the settle loop starts).
+async function settleWith(realPath, phaseNs, extraNs = 0) {
+  const real = await import(realPath);
+  const spec = PLAN.sessions['disp-seed-a'];
+  const g = execGuardSession();
+  const P = 50e6;
+  let t = 4723238060;
+  g.ctx.l.lab_time = () => t;
+  g.ctx.idle = (ms) => { t += ms * 1e6; };
+  const t0 = t;
+  g.ctx.s.next_boundary = () => t0 + phaseNs + Math.ceil((t - t0 - phaseNs + 1) / P) * P;
+  g.ctx.s.frame = (policy) => { if (policy !== 'boundary') throw new Error('policy ' + policy); { const nb = g.ctx.s.next_boundary(); t = nb + (typeof extraNs === 'function' ? extraNs(nb - t0) : extraNs); } return [2, 1, [0x80, 0x80]]; };
+  const emitted = [];
+  g.ctx.emit = (_role, row) => { emitted.push(row); };
+  g.ctx.screen = () => ({ texts: [], highlight: null, frame: null }); // identity read after the commit edge (outside any callback)
+  const env = passiveEnv(g.passive);
+  env.refs = { idlePeriodMs: 0, boundMs: 599.60794 }; // driveSession receives the display refs object itself
+  let out = null;
+  await real.driveSession(g.ctx, spec, async ({ gate }) => {
+    await gate.perform({ id: 'seed-a-install', action: 'install', idleMs: 0, requireFrame: true });
+    out = await gate.perform({ id: 'seed-a-e1', action: 'key', key: 's1', dir: 'up', idleMs: 0, requireFrame: true, settle: 'edge-window' });
+  }, env, hookDeps(g.rec, { attachPose: 0, installCombined: 0, installRefresh: 0 }));
+  return { ...out.settle, emitted };
+}
+
+t('T13d run fix: every settle shot lands within the bound, and the loop stops within one frame of it', async () => {
+  const res = {};
+  for (const phase of [0, 16.7e6, 33.3e6, 49e6]) {
+    const st = await settleWith('./real_v10.mjs', phase);
+    const rel = st.times.map((x) => (x - st.t0) / 1e6);
+    assert(st.times.length > 0 && rel.every((x) => x <= 599.60794), 'late sample ' + rel.join(','));
+    assert(599.60794 - rel.at(-1) < 50, 'stopped early: last ' + rel.at(-1));
+    res[phase / 1e6] = rel.at(-1).toFixed(1);
+  }
+  // The v5 loop overshoots under the same mechanism (boundary-advancing shots against a pre-idle guard); this
+  // reproduces the mechanism with the run's first-sample phase, not the retained timing sequence itself.
+  const old = await settleWith('./real_v5.mjs', 0.05e6); // the run: first sample 50.05 ms after t0, last 617.26 ms
+  const late = old.times.filter((x) => x - old.t0 > 599.60794e6);
+  assert(late.length > 0, 'v5 expected to overshoot');
+  return res;
+});
+
+t('T13d v9: a shot that returns later than predicted keeps its actual time, is logged, and a late one fails the deadline', async () => {
+  // Within the bound: +5 ms past every predicted boundary; all actual times kept, every late return logged.
+  const a = await settleWith('./real_v10.mjs', 0.05e6, 5e6);
+  const relA = a.times.map((x) => (x - a.t0) / 1e6);
+  const logged = a.emitted.filter((r) => r.step === 'settle-late-return');
+  assert(logged.length === a.times.length && logged.every((r) => r.overNs === 5e6), 'late returns logged ' + logged.length + '/' + a.times.length);
+  assert(a.times.every((x, i) => x === logged[i].actual), 'actual times kept');
+  // Past the bound: only the final predicted shot (550.05 ms) returns 60 ms late, after t0 + bound; it is kept
+  // and the deadline relation fails on it.
+  const b = await settleWith('./real_v10.mjs', 0.05e6, (rel) => (rel > 540e6 ? 60e6 : 0));
+  assert(b.emitted.filter((r) => r.step === 'settle-late-return').length === 1, 'one late return logged');
+  const relB = b.times.map((x) => (x - b.t0) / 1e6);
+  assert(relB.at(-1) > 599.60794, 'late sample kept, not discarded: ' + relB.join(','));
+  const j = createJudge();
+  const refs = fakeRefs().display;
+  const want = displayWant('seed-a', 1, refs);
+  const st = { subject: 0, owner: want.owner, target: want.target, halfTarget: want.target, frame: want.frame, slots: [{ key: 0x88b2, index: 0, value: 526 }], mirror71: [], flag: 0 };
+  judgeDisplayEdge(j, 'seed-a-e1', 'seed-a', 1, refs, st, st, (s) => s.frame, b);
+  assert(j.out.some((x) => x.field === 'deadline' && !x.ok), 'deadline relation must fail on the late actual time');
+  return { withinLast: relA.at(-1).toFixed(2), lateLast: relB.at(-1).toFixed(2) };
+});
+
+// T13d v11 (owner decision "Behave like stock").
+t('T13d v11: seed-a owner-2 edges expect the writer record on takeover and the reconcile record while AF-ON stays owner', () => {
+  const refs = fakeRefs().display;
+  const WRITER = [17, 2, 3, 0, 3, 0, 3, 0, 0, 0];
+  const RECON = [17, 2, 3, 0, 1, 0, 1, 0, 0, 0];
+  const want = {};
+  for (let i = 0; i < 12; i++) {
+    const w = displayWant('seed-a', i, refs);
+    want[i] = w.owner === 2 ? JSON.stringify(w.target) : null;
+  }
+  for (const i of [2, 5, 8]) assert(want[i] === JSON.stringify(WRITER), 'takeover edge ' + i + ' ' + want[i]);
+  for (const i of [9, 10]) assert(want[i] === JSON.stringify(RECON), 'held edge ' + i + ' ' + want[i]);
+  // seed-b and k2 records agree in both cases.
+  for (const i of [2, 9]) {
+    assert(JSON.stringify(displayWant('seed-b', i, refs).target) === JSON.stringify([17, 2, 0, 0, 1, 0, 1, 0, 0, 0]), 'seed-b ' + i);
+  }
+  // The relation's source names which stock record it is.
+  const j = createJudge();
+  const st = (target) => ({ subject: 0, owner: 2, target, halfTarget: [14, 2, 2, 0, 1, 0, 1, 0, 0, 0], frame: refs.k1eFrame.a });
+  judgeDisplayEdge(j, 'e9', 'seed-a', 9, refs, st(WRITER), st(WRITER), (x) => x.frame, { times: [1], t0: 0, boundNs: 10 });
+  const tg = j.out.find((x) => x.field === 'target');
+  assert(tg && !tg.ok && /held \(stock reconcile record; T9d\)/.test(tg.source || tg.ref || JSON.stringify(tg)), 'e9 with the writer record fails, named ' + JSON.stringify(tg));
+  return { takeover: [2, 5, 8], held: [9, 10] };
+});
+
+t('T13d v11 (code review run-20261121-170144-review correction 1): a real-mode inventory with a fake adapter load is rejected', () => {
+  for (const f of ['fake_v6.mjs', 'fake_v4.mjs', 'fake_v3.mjs']) {
+    const e = checkEntries([{ kind: 'load', path: 'C:/x/' + f, sha256: 'h' }], null, ['C:/x'], { mode: 'real' });
+    assert(e.problems.some((x) => x === 'mode real loaded ' + f), f + ' ' + JSON.stringify(e.problems));
+  }
+  const ok = checkEntries([{ kind: 'load', path: 'C:/x/real_v10.mjs', sha256: 'h' }], null, ['C:/x'], { mode: 'real' });
+  assert(!ok.problems.some((x) => /mode real loaded/.test(x)), 'real adapter load is not forbidden');
+  return true;
+});
+
+
+// T13d v12 (T13h decision; owner decision "Record, don't fail").
+// One scenario on the controlled lab with a shared HLE object: a firmware getter entry, then a library stub finishing
+// through the shared object, then a known-return getter answer (RET_PLUS9). Returns what the recorder holds.
+async function sharedFinishScenario(adapterFile) {
+  const real = await import(adapterFile);
+  const spec = PLAN.sessions['disp-seed-a'];
+  const L = await controlledLab(real);
+  L.write(0xa031eef7, Buffer.from([0]));
+  const out = {};
+  await real.driveSession(L.ctx, spec, async ({ gate, observe }) => {
+    await gate.perform({ id: 'seed-a-install', action: 'install', idleMs: 0, requireFrame: true });
+    L.enter(0x60063380, { d0: 0x88b2, d1: 0, mdr: 0x60b00010 });
+    L.stubFinish({ d0: 0x40, d1: 8, mdr: 0x60b00050, a0: 0x1000 });
+    L.enter(0x60063380, { d0: 0x1234, d1: 0, mdr: 0x60a8f789 });
+    const r = observe.refreshRecord();
+    out.all = [...r.windows.flatMap((w) => w.calls), ...r.outside, ...r.orphans];
+    out.problems = observe.refreshProblems().problems;
+    out.hookRt = L.rec.hookRtAll.slice();
+  }, L.env);
+  return out;
+}
+
+t('T13h (v12): a library stub finishing through the shared HLE object is not recorded as a getter call; getter answers are', async () => {
+  const v12 = await sharedFinishScenario('./real_v10.mjs');
+  assert(!v12.all.some((c) => c.back === 0x60b00050), 'stub finish recorded as a getter ' + JSON.stringify(v12.all));
+  const fw = v12.all.find((c) => c.back === 0x60b00010);
+  assert(fw && fw.ret === 526, 'firmware getter with its return ' + JSON.stringify(fw));
+  const known = v12.all.filter((c) => c.back === 0x60a8f789);
+  assert(known.length === 1 && known[0].ret === 0 && known[0].key === 0x1234, 'known-return answer recorded once ' + JSON.stringify(known));
+  assert(!v12.hookRt.includes(0x60a8f789), 'no return hook for a known-return answer');
+  assert(v12.all.length === 2 && v12.problems.length === 0, 'records ' + v12.all.length + ' problems ' + v12.problems.join(','));
+  // Discrimination: the v11 adapter with the T12 hook records the same stub finish as a getter call with a null return.
+  const v11 = await sharedFinishScenario('./real_v7.mjs');
+  const bad = v11.all.find((c) => c.back === 0x60b00050);
+  assert(bad && bad.ret == null && v11.problems.length > 0, 'v11 hook should record the stub finish ' + JSON.stringify(v11.all));
+  return { v12: v12.all.length, v11: v11.all.length, v11problems: v11.problems };
+});
+
+t('T13h (v12, owner decision): during the edges a getter call outside a window is kept under frame; nulls and orphans still fail', async () => {
+  const real = await import('./real_v10.mjs');
+  const { OUTSIDE } = await import('./refresh_v5.mjs');
+  assert(real.categoryFor('edges', false) === 'frame' && real.categoryFor('edges', true) === 'assert', 'edges');
+  for (const p of ['boot', 'link', 'seed']) assert(real.categoryFor(p, false) === p && OUTSIDE.has(p), p);
+  assert(OUTSIDE.has('frame') && OUTSIDE.size === 7, 'OUTSIDE ' + [...OUTSIDE].join(','));
+  const obs = new Map(); const hooks = new Map(); const clock = { t: 0 };
+  const l = { hooks, lab_time: () => clock.t, observe: (a, f) => obs.set(a, f), hook_rt: (a, f) => hooks.set(a, f), passthrough() {} };
+  let cat = 'frame';
+  const rr = installRefresh({ l, native: (x) => x }, { hookGetter: true, category: () => cat });
+  obs.get(0x60063380)(l, { d0: 0x1e71, d1: 0, mdr: 0x60001000 }); hooks.get(0x60001000)({}, { d0: 0 });
+  assert(rr.outside.length === 1 && rr.outside[0].category === 'frame' && rr.problems().length === 0, 'frame row ' + rr.problems().join(','));
+  obs.get(0x60063380)(l, { d0: 0x1dd1, d1: 0, mdr: 0x60002000 });
+  assert(rr.problems().includes('null-outside'), 'a null return under frame still fails');
+  cat = null;
+  obs.get(0x60063380)(l, { d0: 0x1dd1, d1: 1, mdr: 0x60003000 }); hooks.get(0x60003000)({}, { d0: 3 });
+  assert(rr.problems().includes('orphan'), 'an uncategorised call still fails');
+  return true;
+});
+
+t('T13h (v12): the parent refresh check accepts frame rows with returns and fails nulls and orphans', () => {
+  const dir = fs.mkdtempSync(path.join(SCRATCH, 'rf-'));
+  const mk = (rows, name) => {
+    const counts = { windows: 1, outside: rows.filter((x) => x.kind === 'outside').length, orphans: rows.filter((x) => x.kind === 'orphan').length, samples: 1, calls: 1 };
+    const lines = [
+      { kind: 'window', id: 'r0', tEntry: 1, tEnd: 1, sampleT: 1, sig: 's', unclosed: false, calls: [{ key: 0x1dd1, index: 0, ret: 3 }] },
+      ...rows, { kind: 'sample', t: 1, sig: 's' }, { kind: 'end', ...counts },
+    ].map((x) => JSON.stringify(x));
+    const buf = Buffer.from(lines.join('\n') + '\n');
+    fs.writeFileSync(path.join(dir, name), buf);
+    const rec = { file: name, sha256: sha256(buf), bytes: buf.length, ...counts };
+    return checkRefreshFile(dir, rec, [{ path: name, sha256: rec.sha256, bytes: rec.bytes }]);
+  };
+  const ok = mk([{ kind: 'outside', key: 0x1e71, category: 'frame', ret: 0 }], 'a.jsonl');
+  assert(ok.length === 0, 'frame row with return ' + ok.join(','));
+  const nul = mk([{ kind: 'outside', key: 0x1e71, category: 'frame', ret: null }], 'b.jsonl');
+  assert(nul.includes('outside getter call with a null return'), 'null ' + nul.join(','));
+  const orph = mk([{ kind: 'orphan', key: 0x1e71, category: null, ret: 0 }], 'c.jsonl');
+  assert(orph.some((x) => /orphan getter calls/.test(x)), 'orphan ' + orph.join(','));
+  const undeclared = mk([{ kind: 'outside', key: 0x1e71, category: 'edges', ret: 0 }], 'd.jsonl');
+  assert(undeclared.includes('outside getter call without a declared category'), 'undeclared ' + undeclared.join(','));
+  return true;
+});
+
+t('T13h (v12): afon_hooks_v9 and refresh_v5 differ from the accepted T12 copies only as their headers state', () => {
+  const src = path.join(WS, 'ref', 'analysis', 'button-af', 'readiness', 't12-afon-harness-completion', 'harness');
+  const rd = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+  const H7 = 'afon_hooks_' + 'v7.mjs';
+  const R4 = 'refresh_' + 'v4.mjs';
+  // Hook: drop v9's header note and local fin block, drop v7's shared-finish wrapper, map fin( back to h.finish(.
+  let v9 = rd(path.join(HERE, 'afon_hooks_v9.mjs'));
+  let v7 = rd(path.join(src, H7));
+  const head = v9.indexOf('// v9 (T13d v12'); const headEnd = v9.indexOf('// Accepted parts only');
+  assert(head > 0 && headEnd > head, 'v9 header');
+  v9 = v9.slice(0, head) + v9.slice(headEnd);
+  const f0 = v9.indexOf('    // T13h: record this getter'); const f1 = v9.indexOf('      return h.finish(rr, val);\n    };\n');
+  assert(f0 > 0 && f1 > f0, 'fin block');
+  v9 = v9.slice(0, f0) + v9.slice(f1 + '      return h.finish(rr, val);\n    };\n'.length);
+  assert((v9.match(/fin\(r, /g) || []).length === 9, 'nine local finishes');
+  v9 = v9.split('fin(r, ').join('h.finish(r, ');
+  const w0 = v7.indexOf('    if (!h.t11Noted) {'); const w1 = v7.indexOf('      h.t11Noted = true;\n    }\n');
+  assert(w0 > 0 && w1 > w0, 'v7 wrapper');
+  v7 = v7.slice(0, w0) + v7.slice(w1 + '      h.t11Noted = true;\n    }\n'.length);
+  assert(v9 === v7, 'afon_hooks_v9 differs from T12 v7 beyond the getter finish change');
+  // Recorder: drop v5's header note and map the category set back.
+  let r5 = rd(path.join(HERE, 'refresh_v5.mjs'));
+  const r4 = rd(path.join(src, R4));
+  const n0 = r5.indexOf('// v5 (T13d v12'); const n1 = r5.indexOf('const ENTRY');
+  r5 = r5.slice(0, n0) + r5.slice(n1);
+  r5 = r5.replace(", 'assert', 'frame']);", ", 'assert']);");
+  assert(r5 === r4, 'refresh_v5 differs from T12 v4 beyond the frame category');
+  return true;
+});
+
+t('T13h (v12): real mode requires the v12 hook, recorder and adapter and forbids the v11 ones', () => {
+  for (const f of ['afon_hooks_' + 'v7.mjs', 'real_' + 'v7.mjs', 'refresh_' + 'v4.mjs']) {
+    const e = checkEntries([{ kind: 'load', path: 'C:/x/' + f, sha256: 'h' }], null, ['C:/x'], { mode: 'real' });
+    assert(e.problems.includes('mode real loaded ' + f), f + ' ' + JSON.stringify(e.problems));
+  }
+  const none = checkEntries([], null, ['C:/x'], { mode: 'real' });
+  for (const f of ['real_v10.mjs', 'session_v3.mjs', 'refresh_v5.mjs']) assert(none.problems.includes('inventory lacks the load of ' + f), f); // v13 modules
+  return true;
+});
+
+// ---------------- T15 (persistence stage; design v5 and decision-design-v5.md) ----------------
+const T15H = (f) => pathToFileURL(path.join(HERE, f)).href;
+const FIXA = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'profile_a.json'), 'utf8'));
+const FIXB = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'profile_b.json'), 'utf8'));
+const REFS15 = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'references.json'), 'utf8'));
+
+t('T15: codec v3 unit tests pass (codec_v3.test.mjs, ported from T10b)', () => {
+  const r = spawnSync(NODE, [path.join(HERE, 'codec_v3.test.mjs')], { cwd: WS, encoding: 'utf8' });
+  assert(r.status === 0, 'codec tests exit ' + r.status + ' ' + (r.stderr || '').slice(0, 400));
+  const j = JSON.parse(r.stdout.trim().split('\n').pop());
+  assert(j.ok === true && j.version === 3 && j.used_bytes === 25 && j.spare_bits === 8, JSON.stringify(j));
+  return { round_trips: j.round_trips, rejected: j.rejected };
+});
+
+t('T15: afon_hooks_v10 differs from afon_hooks_v9 only in its T15 blocks', () => {
+  const rd = (f) => fs.readFileSync(path.join(HERE, f), 'utf8').replace(/\r\n/g, '\n');
+  let v10 = rd('afon_hooks_v10.mjs');
+  const v9 = rd('afon_hooks_v9.mjs');
+  const cut = (s, a, b) => { const i = s.indexOf(a); const j = s.indexOf(b, i); assert(i >= 0 && j > i, 'block ' + a.slice(0, 40)); return s.slice(0, i) + s.slice(j); };
+  v10 = cut(v10, '// v10 (T15 persistence', '// v9 (T13d v12');
+  v10 = v10.replace("import { decode, encode } from './codec_v3.mjs';\n", '');
+  v10 = cut(v10, '// T15: profile <-> mirror (design v5 §2).', 'function callSaved(ctx, fn) {');
+  v10 = cut(v10, '  // T15 persistence state and functions (armed only by the load operation).', '  const leave = (why) => {');
+  v10 = v10.replace("    if (persist.armed && why !== 'session-end') persist.storeOwed = true;\n", '');
+  v10 = v10.replace(`    // T15 order: owed store, then the changed-record reload, then the owed writer.
+    if (persist.storeOwed) { persist.storeOwed = false; storeProfile('editor-exit'); }
+    const reloaded = reloadIfChanged();
+    if (owed) {
+      if (reloaded) throw new Error('T15: the stored record changed in a settle that owes the writer');`, `    if (owed) {`);
+  const k = v10.indexOf('    // T15\n    load: () =>');
+  const e = v10.indexOf('  };\n}', k);
+  assert(k > 0 && e > k, 'api block');
+  v10 = v10.slice(0, k) + v10.slice(e);
+  assert(v10 === v9, 'afon_hooks_v10 differs from v9 beyond the T15 blocks');
+  return true;
+});
+
+t('T15: the fixtures come from the accepted run-4 identity and mirrorOf/profileOf reproduce them byte for byte', async () => {
+  const h = await import(T15H('afon_hooks_v10.mjs'));
+  const id = path.join(WS, FIXA.provenance.file);
+  assert(sha256(fs.readFileSync(id)) === FIXA.provenance.sha256 && FIXA.provenance.sha256 === '3d82b5026600fd0443b0bf07b3782ff0db5b01d4076243b8bb6f649d217dc748', 'identity.json pin');
+  const rows = JSON.parse(fs.readFileSync(id, 'utf8')).rows;
+  for (const f of [FIXA, FIXB]) {
+    assert(JSON.stringify(rows[f.provenance.rowKey].after.mirror71) === JSON.stringify(f.mirror71), 'fixture mirror is the identity state ' + f.provenance.rowKey);
+    assert(JSON.stringify(h.profileOf(f.mirror71)) === JSON.stringify(f.profile), 'profileOf');
+    assert(JSON.stringify(h.mirrorOf(f.profile)) === JSON.stringify(f.mirror71), 'mirrorOf');
+  }
+  assert(JSON.stringify(h.mirrorOf(null)) === JSON.stringify(new Array(71).fill(255)), 'unset');
+  return { a: FIXA.profile.position, b: FIXB.profile.kind };
+});
+
+// A controlled lab for afon_hooks_v10's persistence (store, load, reload, guards) on the real hook module.
+async function persistLab(opts = {}) {
+  const hooksMod = await import(T15H('afon_hooks_v10.mjs'));
+  const menu = await import(pathToFileURL(path.join(WS, 'om-emu', 'emu', 'src', 'lab', 'menu.mjs')).href);
+  const mem = new Map();
+  const read = (a, n) => { const b = Buffer.alloc(n); for (let i = 0; i < n; i++) { const v = mem.get((a + i) >>> 0); b[i] = v === undefined ? 0 : v; } return b; };
+  const write = (a, buf) => { for (let i = 0; i < buf.length; i++) mem.set((a + i) >>> 0, buf[i]); };
+  const cells = Array.from({ length: 16 }, (_, i) => ([5, 12, 13].includes(i) ? 0x0c80 : 0));
+  const H = { cur: null, finish(_rr, val = {}) { this.cur.result = val.d0 == null ? 0 : val.d0; }, skip_call(rr) { this.cur.result = rr.d0; } };
+  const calls = { getter: 0, setter: 0 };
+  const l = {
+    hooks: new Map(),
+    lab_time: () => 0,
+    sim: { read, write, u32: (a) => read(a, 4).readUInt32LE(0), registers: () => ({}), reset() {}, m: { setWatchpoints() {} } },
+    hook(addr, stub, name = null, pass = false) { this.hooks.set(addr >>> 0, [stub, name, pass]); },
+    hook_rt(addr, stub, name, pass = false) { this.hooks.set(addr >>> 0, [stub, name, pass]); },
+    wrap(addr, make) { const prev = this.hooks.get(addr >>> 0); this.hooks.set(addr >>> 0, [make(prev ? prev[0] : () => {}), 'wrapped', false]); },
+    observe: menu.MenuLab.prototype.observe,
+    passthrough() {},
+    state: () => 0,
+    call(addr, regs) {
+      const e = this.hooks.get(addr >>> 0);
+      const frame = { result: null };
+      const prev = H.cur; H.cur = frame;
+      if (e) e[0](H, { mdr: 0xa2100007, ...regs });
+      H.cur = prev;
+      if (frame.result !== null) return { d0: frame.result };
+      if ((addr >>> 0) === 0x60063380) { calls.getter += 1; return { d0: (regs.d0 & 0xffff) === 0x5b82 ? cells[regs.d1 & 0xffff] : 0 }; }
+      if ((addr >>> 0) === 0x60063431) {
+        calls.setter += 1;
+        if ((regs.d0 & 0xffff) === 0x5b82 && !opts.setterFault) cells[regs.d1 & 0xffff] = regs.a1 & 0xffff;
+        if (opts.touchNamed) cells[5] ^= 1;
+        return { d0: 0 };
+      }
+      return { d0: 0 };
+    },
+  };
+  const s = { key() {}, dial_input() {}, settle() {}, camapp: { pump() {} } };
+  const ctx = { l, s, native: (x) => x, emit() {}, readOwn: () => Array(48).fill(0), cbDepth: 0 };
+  const STATE_LOG = 0x60aa0000;
+  const hooks = hooksMod.installCombined(ctx, { fact: (_k, d) => (d === undefined ? null : d) }, { STATE_LOG }, {});
+  const MODE = 0xa031eef7;
+  const setMirror = (bytes) => { write(0xa031eeb0, Buffer.from(bytes)); write(0x6031eeb0, Buffer.from(bytes)); };
+  const mirror = () => Array.from(read(0xa031eeb0, 71));
+  // An editor exit: the flag is set and STATE_LOG reports a change out of the direct screen.
+  const exitEditor = () => { write(MODE, Buffer.from([1])); l.hooks.get(STATE_LOG)[0](H, { d0: 0x1234, a0: 0x0405, a1: 0x0001 }); };
+  return { hooksMod, hooks, ctx, cells, calls, setMirror, mirror, exitEditor, settle: () => ctx.s.settle('t'), l, write, read };
+}
+
+t('T15: the store runs only after an editor exit, in the settle wrapper, and writes encode(profileOf(mirror)) with named cells kept', async () => {
+  const { encode } = await import(T15H('codec_v3.mjs'));
+  const L = await persistLab();
+  // Unarmed: an editor exit stores nothing and the settle reads no cell.
+  L.setMirror(FIXA.mirror71);
+  L.exitEditor();
+  const g0 = L.calls.getter;
+  L.settle();
+  assert(L.calls.setter === 0 && L.calls.getter === g0, 'unarmed hook stored or read cells');
+  // Armed by load (no profile in the cells): the unset mirror.
+  const p = L.hooks.load();
+  assert(p === null && JSON.stringify(L.mirror()) === JSON.stringify(new Array(71).fill(255)), 'load null');
+  // An editor exit with profile A's mirror, then the settle: the store.
+  L.setMirror(FIXA.mirror71);
+  L.exitEditor();
+  assert(L.calls.setter === 0, 'store inside the STATE_LOG callback');
+  L.settle();
+  const want = Array.from(encode(FIXA.profile));
+  const got = [];
+  for (const i of [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 14, 15]) got.push(L.cells[i] & 0xff, (L.cells[i] >> 8) & 0xff);
+  assert(JSON.stringify(got) === JSON.stringify(want), 'cells ' + JSON.stringify(got));
+  assert([5, 12, 13].every((i) => L.cells[i] === 0x0c80), 'named cells');
+  assert(L.hooks.persistState().stores === 1 && JSON.stringify(L.hooks.persistState().lastRecord) === JSON.stringify(want), 'state');
+  return { stores: 1 };
+});
+
+t('T15: store failures are closed: setter fault, named-cell change, out-of-domain mirror, call inside a callback', async () => {
+  const fault = await persistLab({ setterFault: true });
+  fault.hooks.load();
+  fault.setMirror(FIXA.mirror71); fault.exitEditor();
+  await fails(() => fault.settle(), /readback mismatch/);
+  const named = await persistLab({ touchNamed: true });
+  named.hooks.load();
+  named.setMirror(FIXA.mirror71); named.exitEditor();
+  await fails(() => named.settle(), /changed named cell/);
+  const domain = await persistLab();
+  domain.hooks.load();
+  const bad = FIXA.mirror71.slice(); bad[0] = 4; // zone 4 is outside the codec domain
+  domain.setMirror(bad); domain.exitEditor();
+  await fails(() => domain.settle(), /zone/);
+  const depth = await persistLab();
+  depth.ctx.cbDepth = 1;
+  await fails(() => depth.hooks.load(), /inside an emulator callback/);
+  return true;
+});
+
+t('T15: a changed stored record reloads after the settle; a mirror seed without a cell change does not; a reload with an owed writer fails', async () => {
+  const L = await persistLab();
+  L.cells.splice(0, 16, ...Array.from({ length: 16 }, () => 0));
+  // Store profile A first.
+  L.hooks.load(); L.setMirror(FIXA.mirror71); L.exitEditor(); L.settle();
+  // A seed of the mirror without a cell change: no reload.
+  const seeded = FIXB.mirror71;
+  L.setMirror(seeded); L.settle();
+  assert(JSON.stringify(L.mirror()) === JSON.stringify(seeded), 'seed was overwritten');
+  // A native reset (cells zero): the next settle loads the unset mirror.
+  for (let i = 0; i < 16; i++) L.cells[i] = 0;
+  L.settle();
+  assert(JSON.stringify(L.mirror()) === JSON.stringify(new Array(71).fill(255)), 'reset not followed');
+  // Owed writer and a changed record in one settle.
+  const W = await persistLab();
+  W.hooks.load(); W.setMirror(FIXA.mirror71); W.exitEditor(); W.settle();
+  const OWNER = 0xa031ed04;
+  W.write(OWNER, Buffer.from([0]));
+  W.l.hooks.get(0x60a8f2be)[0]({}, { d0: 1 });
+  W.l.hooks.get(0x60a8f4c1)[0]({}, {});
+  W.write(OWNER, Buffer.from([2]));
+  W.l.hooks.get(0x60a8f647)[0]({}, {});
+  W.cells[0] ^= 1;
+  await fails(() => W.settle(), /stored record changed in a settle that owes the writer/);
+  return true;
+});
+
+t('T15: persistence relations fail on wrong values (each kind)', async () => {
+  const R = await import(T15H('relations_t15_v1.mjs'));
+  const h = await import(T15H('afon_hooks_v10.mjs'));
+  const { encode } = await import(T15H('codec_v3.mjs'));
+  const cellsFor = (profile) => { const c = Array.from({ length: 16 }, (_, i) => ([5, 12, 13].includes(i) ? 0x0c80 : 0)); const b = encode(profile); let o = 0; for (const i of h.T15_UNNAMED) { c[i] = b[o] | (b[o + 1] << 8); o += 2; } return c; };
+  const st = (over) => ({ mirror71: FIXA.mirror71.slice(), cells5b82: cellsFor(FIXA.profile), persist: { stores: 1, lastRecord: Array.from(encode(FIXA.profile)) }, target: [1], halfTarget: [1], owner: 2, slots: [], sizeRecord: [], saves: [], ...over });
+  const run = (check, before, after, env) => { const j = createJudge(); R.judgePersist(j, 'op', check, before, after, { self: {}, recorded: {}, fixtures: { A: FIXA, B: FIXB }, result: null, ...env }); return j.out; };
+  const bad = (out) => out.some((x) => !x.ok);
+  // profileA: A' anchored to the K1e EXIF 8 edit.
+  const k1e = { half: { k5962: [0, 0, 526, 0, 0, 0], k88b2: [409] } };
+  const good = run({ kind: 'profileA', session: 'k', op: 'x' }, null, st({}), { recorded: { k: { x: k1e } } });
+  assert(!bad(good), 'profileA good ' + JSON.stringify(good.filter((x) => !x.ok)));
+  const wrong = run({ kind: 'profileA', session: 'k', op: 'x' }, null, st({}), { recorded: { k: { x: { half: { k5962: [0, 0, 400, 0, 0, 0], k88b2: [409] } } } } });
+  assert(bad(wrong), 'profileA wrong EXIF 8 position passed');
+  // storedFixture: no store is not vacuous.
+  const bst = st({ mirror71: FIXB.mirror71.slice(), cells5b82: cellsFor(FIXB.profile), persist: { stores: 0, lastRecord: null } });
+  assert(bad(run({ kind: 'storedFixture', profile: 'B' }, null, bst)), 'storedFixture without a store passed');
+  // reload: a changed non-table mirror byte fails.
+  const saved = st({});
+  const changed = st({}); changed.mirror71[0x21] ^= 1;
+  assert(bad(run({ kind: 'reload', session: 's', op: 'o' }, null, changed, { recorded: { s: { o: saved } }, result: { decoded: true } })), 'reload with a changed byte passed');
+  // targetEquals with differs: equal targets fail.
+  assert(bad(run({ kind: 'targetEquals', session: 's', op: 'o', field: 'target', differs: ['l'] }, null, st({}), { recorded: { s: { o: st({}) } }, self: { l: st({}) } })), 'differs passed on equal targets');
+  // C1: a failed second write (readback is not v2).
+  assert(bad(run({ kind: 'slot', key: 0x99a1, index: 0, value: 10 }, null, st({ slots: [{ key: 0x99a1, index: 0, value: 5 }] }))), 'slot readback passed');
+  // save: no fresh posted M fails.
+  assert(bad(run({ kind: 'saved', op: 'm' }, null, st({ saves: [] }), { self: { m: st({ saves: [] }) } })), 'saved without a fresh M passed');
+  assert(bad(run({ kind: 'saveTitle', literal: '2.AF' }, null, st({ texts: ['3.', 'Displays'] }))), 'wrong title passed');
+  // store comparison: extra difference, two matches, empty difference.
+  const mk = (cells, extra) => { const M = Buffer.alloc(256); cells.forEach((v, i) => M.writeUInt16LE(v, 64 + 2 * i)); if (extra) M[200] = 9; return { M: M.toString('base64'), E: Buffer.alloc(8).toString('base64') }; };
+  const k2cells = Array.from({ length: 16 }, (_, i) => ([5, 12, 13].includes(i) ? 0x0c80 : 0));
+  const ca = cellsFor(FIXA.profile);
+  const cmp = (cand, ctl, state) => { const j = createJudge(); R.judgeStoreCompare(j, 'cmp', cand, ctl, state); return j.out; };
+  assert(!bad(cmp(mk(ca), mk(k2cells), { cells5b82: ca })), 'store compare good');
+  assert(bad(cmp(mk(ca, true), mk(k2cells), { cells5b82: ca })), 'extra difference passed');
+  assert(bad(cmp(mk(k2cells), mk(k2cells), { cells5b82: k2cells })), 'empty difference passed');
+  const twice = (() => { const d = mk(ca); const M = Buffer.from(d.M, 'base64'); ca.forEach((v, i) => M.writeUInt16LE(v, 128 + 2 * i)); return { M: M.toString('base64'), E: d.E }; })();
+  assert(bad(cmp(twice, mk(k2cells), { cells5b82: ca })), 'two matches passed');
+  // art: a short trace fails.
+  const tr = [{ named: [1], hash: 'a' }, { named: [2], hash: 'b' }];
+  const aj = createJudge(); R.judgeArt(aj, 'art', tr.slice(0, 1), tr);
+  assert(aj.out.some((x) => !x.ok), 'short art trace passed');
+  return true;
+});
+
+t('T15: the plan validator refuses a forward or missing nvramFrom and persistence fields outside a persistence session', async () => {
+  const P = await import(T15H('plan_v3.mjs'));
+  const clone = JSON.parse(JSON.stringify(P.PLAN));
+  clone.plans.persist = clone.plans.persist.filter((x) => x !== 'p-a-save');
+  assert(P.validatePlans(clone).some((x) => /nvramFrom p-a-save is not an earlier session/.test(x)), 'missing seed accepted');
+  const c2 = JSON.parse(JSON.stringify(P.PLAN));
+  c2.sessions.k1e.nvramFrom = 'k2';
+  assert(P.validatePlans(c2).some((x) => /persistence fields outside a persistence session/.test(x)), 'nvramFrom outside persistence accepted');
+  const c3 = JSON.parse(JSON.stringify(P.PLAN));
+  c3.sessions.k1e.ops[0] = { ...c3.sessions.k1e.ops[0], action: 'flip' };
+  assert(P.validatePlans(c3).some((x) => /persistence action outside a persistence session/.test(x)), 'persistence action outside accepted');
+  return { persistOps: P.expectedOps('persist').length, identityOps: P.expectedOps('identity').length };
+});
+
+t('T15: the parent checks require the v13 modules, forbid the v12 ones, and check the NVRAM documents and the run-4 regression', () => {
+  for (const f of ['real_v9.mjs', 'afon_hooks_v9.mjs', 'session_v2.mjs', 'gate_v3.mjs', 'plan_v2.mjs', 'exec_v6.mjs', 'fake_v6.mjs']) {
+    const e = checkEntries([{ kind: 'load', path: 'C:/x/' + f, sha256: 'h' }], null, ['C:/x'], { mode: 'real' });
+    assert(e.problems.includes('mode real loaded ' + f), f);
+  }
+  const none = checkEntries([], null, ['C:/x'], { mode: 'real' });
+  for (const f of ['real_v10.mjs', 'session_v3.mjs', 'codec_v3.mjs', 'relations_t15_v1.mjs', 'afon_hooks_v10.mjs']) assert(none.problems.includes('inventory lacks the load of ' + f), f);
+  const dir = fs.mkdtempSync(path.join(SCRATCH, 'nv-'));
+  const base = { ok: true, plan: 'identity', planSha: 'p', mode: 'real', executed: ['a'], relations: { evaluated: 1, failed: 0 }, identity: { sha256: 'x' }, recorder: [] };
+  fs.writeFileSync(path.join(dir, 'c.json'), JSON.stringify({ ...base, nvram: [{ session: 'p1', file: 'nvram-p1.json', sha256: 'aa', bytes: 2 }] }));
+  const want = { plan: 'identity', planSha: 'p', mode: 'real', expected: ['a'], persistSessions: ['p1'], run4Required: true };
+  const r1 = checkCompletion(path.join(dir, 'c.json'), want, dir, [{ path: 'nvram-p1.json', sha256: 'bb', bytes: 2 }]);
+  assert(r1.problems.some((x) => /NVRAM document differs/.test(x)) && r1.problems.some((x) => /run-4 regression not run/.test(x)), r1.problems.join(','));
+  const r2 = checkCompletion(path.join(dir, 'c.json'), { ...want, persistSessions: ['p1', 'p2'] }, dir, []);
+  assert(r2.problems.some((x) => /NVRAM documents for/.test(x)), 'missing document session');
+  return true;
+});
+
+t('T15: the run-4 inputs are authenticated against the pinned manifest; a tampered input is refused', async () => {
+  const { authenticateRun4 } = await import(T15H('run4_v1.mjs'));
+  const ok = authenticateRun4(REFS15.run4, WS);
+  assert(ok.checked.length === REFS15.run4.files.length, 'authenticated');
+  const dir = fs.mkdtempSync(path.join(SCRATCH, 'r4-'));
+  const R = REFS15.run4;
+  fs.mkdirSync(path.join(dir, R.dir), { recursive: true });
+  fs.mkdirSync(path.join(dir, path.dirname(R.manifest)), { recursive: true });
+  fs.copyFileSync(path.join(WS, R.base, R.manifest), path.join(dir, R.manifest));
+  for (const f of R.files) fs.copyFileSync(path.join(WS, R.base, R.dir, f), path.join(dir, R.dir, f));
+  const tampered = path.join(dir, R.dir, 'log.jsonl');
+  fs.appendFileSync(tampered, '{}\n');
+  await fails(() => authenticateRun4({ ...R, base: '.' }, dir), /differs from its manifest entry/);
+  await fails(() => authenticateRun4({ ...R, base: '.', manifestSha256: '0'.repeat(64) }, dir), /manifest digest differs/);
+  return true;
+});
+
+t('T15: the run-4 comparator passes on equal records and fails on a changed observation or a missing row', async () => {
+  const { compareRun4 } = await import(T15H('exec_v7.mjs'));
+  const dir = fs.mkdtempSync(path.join(SCRATCH, 'cmp-'));
+  const now = fs.mkdtempSync(path.join(SCRATCH, 'now-'));
+  const row = { before: { a: 1 }, after: { a: 2 }, ident: null };
+  fs.writeFileSync(path.join(dir, 'identity.json'), JSON.stringify({ planSha: 'old', rows: { 'old:s:o': row } }));
+  fs.writeFileSync(path.join(dir, 'log.jsonl'), JSON.stringify({ id: 'o', session: 's', pass: true, problems: [], settle: null, before: {}, after: {}, sourceMap: { fields: 'x', relations: [] } }) + '\n');
+  fs.writeFileSync(path.join(dir, 'refresh-s.jsonl'), 'r\n');
+  fs.writeFileSync(path.join(now, 'refresh-s.jsonl'), 'r\n');
+  const run4 = { dir, sessions: ['s'], refresh: ['s'] };
+  const logNow = [{ id: 'o', session: 's', pass: true, problems: [], settle: null, before: {}, after: {}, sourceMap: { fields: 'y', relations: [] } }];
+  const cmp = (rows, log) => { const j = createJudge(); compareRun4(j, run4, { rows, planSha: 'new', outDir: now, log, opsOf: () => ['o'] }); return j.out.filter((x) => !x.ok); };
+  assert(cmp({ 'new:s:o': row }, logNow).length === 0, 'equal records failed');
+  assert(cmp({ 'new:s:o': { ...row, after: { a: 3 } } }, logNow).length > 0, 'changed observation passed');
+  assert(cmp({}, logNow).length > 0, 'missing row passed');
+  return true;
+});
+
+t('run review 1: prepare before install fails in both adapters', async () => {
+  await fails(() => createFakeAdapter().runSession(PLAN.sessions['disp-k1'], async ({ gate }) => {
+    await gate.perform({ id: 'k1-prepare', action: 'prepare', idleMs: 0 });
+  }, { presence: () => ({ ok: true, problems: [] }), refs: fakeRefs() }), /prepare before install/);
+  const real = await import('./real_v10.mjs');
+  const { ctx, rec } = stubSession();
+  await fails(() => real.driveSession(ctx, PLAN.sessions['disp-k1'], async ({ gate }) => {
+    await gate.perform({ id: 'k1-prepare', action: 'prepare', idleMs: 0 });
+  }, realEnv(), stubDeps(rec, { attachPose: 0, installCombined: 0, installRefresh: 0 })), /prepare before install/);
+});
+
+t('code review 3: refresh records are persisted, listed and complete; incomplete ones are refused', () => {
+  const e = exitOf('f-display-k1');
+  const rec = e.completion.recorder;
+  assert(rec.length === 1 && rec[0].session === 'disp-k1' && rec[0].windows > 0 && rec[0].calls > 0 && rec[0].samples > 0, JSON.stringify(rec));
+  const childDir = path.join(SWS, 'work', 'out', 'f-display-k1');
+  assert(checkRefreshFile(childDir, rec[0], e.outputs).length === 0, 'good record');
+  const dir = fs.mkdtempSync(path.join(SCRATCH, 'refresh-'));
+  const lines = fs.readFileSync(path.join(childDir, rec[0].file), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const w = lines.find((l) => l.kind === 'window');
+  w.calls[0].ret = null;
+  const bad = Buffer.from(lines.map((l) => JSON.stringify(l)).join('\n') + '\n');
+  fs.writeFileSync(path.join(dir, rec[0].file), bad);
+  const outputs = [{ path: rec[0].file, sha256: sha256(bad), bytes: bad.length }];
+  assert(checkRefreshFile(dir, { ...rec[0], sha256: sha256(bad), bytes: bad.length }, outputs).some((p) => /null return/.test(p)), 'null return refused');
+  assert(checkRefreshFile(dir, { ...rec[0], file: 'missing.jsonl' }, outputs).some((p) => /missing/.test(p)), 'missing record refused');
+  const trunc = Buffer.from(lines.slice(0, -1).map((l) => JSON.stringify(l)).join('\n') + '\n');
+  fs.writeFileSync(path.join(dir, 't.jsonl'), trunc);
+  assert(checkRefreshFile(dir, { ...rec[0], file: 't.jsonl', sha256: sha256(trunc), bytes: trunc.length }, [{ path: 't.jsonl', sha256: sha256(trunc), bytes: trunc.length }]).some((p) => /truncated/.test(p)), 'truncated record refused');
+  return { windows: rec[0].windows, calls: rec[0].calls, samples: rec[0].samples };
+});
+
+t('code review 4: a redraw after the deadline fails; every sample is within the bound', async () => {
+  const late = await fails(() => runFake('identity', { lateRedraw: 1 }), /seed-a-e|seed-b-e|k2-e|frame/);
+  const over = await fails(() => runFake('display-a', { sampleLate: 1 }, fakeIdentity), /deadline/);
+  const log = fs.readFileSync(path.join(SCRATCH, 'pure', 'display-a', 'log.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const edges = log.filter((r) => r.settle);
+  assert(edges.length === 12 && edges.every((r) => r.settle.times.length && r.settle.times.every((t) => t - r.settle.t0 <= r.settle.boundNs)), 'samples within bound');
+  const j = createJudge();
+  const refs = fakeRefs().display;
+  const want = displayWant('seed-a', 0, refs);
+  const st = { subject: 0, owner: want.owner, target: want.target, halfTarget: want.target, frame: want.frame, slots: [{ key: 0x88b2, index: 0, value: 526 }], mirror71: [], flag: 0 };
+  judgeDisplayEdge(j, 'x', 'seed-a', 0, refs, st, st, (s) => s.frame, { t0: 0, times: [25e6, 600e6], boundNs: 599.6e6 });
+  assert(j.out.some((x) => x.field === 'deadline' && !x.ok), 'late sample time fails');
+  return { late: late.slice(0, 70), over: over.slice(0, 70) };
+});
+
+t('code review 5: display plant, hold and seed operations hold the frame again', async () => {
+  const msg = await fails(() => runFake('identity', { frameOnSet: 1 }), /relation frame \[preserve\]/);
+  const log = fs.readFileSync(path.join(SCRATCH, 'pure', 'identity', 'log.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  for (const id of ['seed-a-set-84d1-0', 'seed-a-set-1db1', 'seed-a-seed']) {
+    const row = log.find((r) => r.id === id);
+    assert(row && row.sourceMap.relations.some((x) => x.field === 'frame' && x.source === 'preserve'), id);
+  }
+  return { msg: msg.slice(0, 80) };
+});
+
+t('code review 6: a redirected work/out is refused before anything is written', () => {
+  const outDir = path.join(SWS, 'work', 'out');
+  const aside = path.join(SWS, 'work', 'out-aside');
+  const elsewhere = path.join(SCRATCH, 'elsewhere');
+  fs.mkdirSync(elsewhere, { recursive: true });
+  fs.renameSync(outDir, aside);
+  const j = spawnSync('cmd', ['/c', 'mklink', '/J', outDir, elsewhere], { encoding: 'utf8' });
+  let r;
+  try {
+    assert(j.status === 0, 'junction ' + j.stderr);
+    r = launch(['identity', 'redirected', '--freeze-sha', FREEZE_SHA, '--fake']);
+  } finally {
+    try { fs.rmdirSync(outDir); } catch { /* junction absent */ }
+    fs.renameSync(aside, outDir);
+  }
+  assert(r.status === 2 && /work.out is not a plain directory/.test(r.stderr), r.stderr);
+  assert(fs.readdirSync(elsewhere).length === 0, 'wrote through the redirect');
+});
+
+t('code review v2 correction 2: an existing tag with a redirected _refusals writes nothing through the redirect', () => {
+  const ref = path.join(SWS, 'work', 'out', '_refusals');
+  const aside = path.join(SWS, 'work', 'out', '_refusals-aside');
+  const elsewhere = path.join(SCRATCH, 'refusals-elsewhere');
+  fs.mkdirSync(elsewhere, { recursive: true });
+  if (fs.existsSync(ref)) fs.renameSync(ref, aside);
+  const j = spawnSync('cmd', ['/c', 'mklink', '/J', ref, elsewhere], { encoding: 'utf8' });
+  let r;
+  try {
+    assert(j.status === 0, 'junction ' + j.stderr);
+    r = launch(['identity', 'f-identity', '--freeze-sha', FREEZE_SHA, '--fake']);
+  } finally {
+    try { fs.rmdirSync(ref); } catch { /* junction absent */ }
+    if (fs.existsSync(aside)) fs.renameSync(aside, ref);
+  }
+  assert(r.status === 2 && /_refusals is not a plain directory/.test(r.stderr), r.stderr);
+  assert(fs.readdirSync(elsewhere).length === 0, 'wrote through the redirect');
+});
+
+// ---------------- run ----------------
+let failed = 0;
+for (const test of tests) {
+  const t0 = Date.now();
+  try {
+    const info = await test.fn();
+    results.push({ name: test.name, pass: true, ms: Date.now() - t0, info: info || null });
+    console.log('PASS ' + test.name + (info ? ' ' + JSON.stringify(info) : ''));
+  } catch (e) {
+    failed += 1;
+    results.push({ name: test.name, pass: false, ms: Date.now() - t0, error: String(e && e.stack ? e.stack : e) });
+    console.log('FAIL ' + test.name + ': ' + String(e && e.message ? e.message : e));
+  }
+}
+fs.writeFileSync(path.join(SCRATCH, 'test-results.json'), JSON.stringify({ node: process.version, scratch: path.relative(WS, SCRATCH).replaceAll('\\', '/'), fingerprints: FINGERPRINTS, fixtureInputs: FIXTURE_INPUTS, passed: tests.length - failed, failed, results }, null, 2) + '\n');
+console.log(JSON.stringify({ tests: tests.length, passed: tests.length - failed, failed }));
+process.exitCode = failed ? 1 : 0;

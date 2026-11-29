@@ -1,0 +1,106 @@
+PASS relations on the retained T11 identity-v10 emulator records {"evaluated":80,"relations":532}
+PASS T11 records: a wrong AF-ON press byte fails the named press reference {"failed":["candidate-af-down:target"]}
+PASS correction 1: pose-after-edit compares all live cells with K2 and keeps the candidate mirror on its own source {"relations":7}
+PASS the AF-ON press reference is named in one place
+PASS plan validator accepts the plans and rejects functions, getters, symbols and unknown keys {"identity":1311,"commits":378}
+PASS correction 5: bring-up is five operations and focus-arg stays separate, in setup_v2 order
+PASS six plans end to end on the fake through the common implementation {"identity":1311,"proof":324,"display-a":30,"display-b":30,"display-k2":29,"display-k1":23}
+PASS identity pass: faults fail on behaviour relations alone {"press":"candidate:candidate-af-down relation target [ref:k1e:ke-s1-down:halfTarget [k1e-s1-down-ha","readBank":"candidate:candidate-af-down relation readBank [literal:0 (T8c Q1 saved index)] {\"got\":3,\"w","poseLeak":"candidate:candidate-pose-exif6 relation poseWatch [installed hook watch record: no live st","writer":"candidate writer calls","subject":"k1e:k1e-init-6071181e relation subject [literal:0 (0x1e71[0])] {\"got\":1,\"want\":0}"}
+PASS proof: wrong value, changed unexpected field, absent field and identity title each fail {"wrong":"candidate:candidate-af-down target differs from the sealed identity row | relation target ","drift":"disp-seed-a:seed-a-e0 frame differs from the sealed identity row | frame changed where the","absent":"k2:k2-k2-af-down after field edge absent | edge differs from the sealed identity row | edg","title":"k1e:k1e-e-ok-down identity title","link":"k1e:k1e-pose-exif6 relation links [literal:[1,1] (0x1db1, 0x1dc1 read back)] {\"got\":[0,1]}"}
+PASS preservation rule: a field the identity pass preserved must not change
+PASS static missing row: identity coverage refuses before any session (zero deliveries) {"msg":"identity coverage refused before any session: candidate:candidate-af-down, state"}
+PASS dynamic missing row: the gate refuses a commit with zero deliveries; unmarked commit keys are classified
+PASS identity is read after the input and its settle
+PASS correction 6: raw delivery wrappers refuse outside the gate
+PASS deleting an identity-bearing operation removes it from execution and coverage together
+PASS custom zone is reached and judged
+PASS pose instrumentation toggles change no refusal (accepted predicates_v3) {"cases":48}
+PASS recorder: return-hook completion, substitution, categories, orphan, null, unclosed, in-window sampling
+PASS correction 4: tag validation and output containment
+PASS exit checks: missing, truncated, reordered and tampered inventory; missing or short completion
+PASS reused modules are byte-identical to the accepted T12 copies {"state_v1.mjs":"8b5752adcf90","predicates_v3.mjs":"c6a11a0d03a8","table_v2.mjs":"1dbdfa871ec9","check_table_v3.mjs":"37255a2b42c5"}
+PASS real-path modules load without starting the emulator; delivery names cover the design list
+PASS session_v2.diff is the retained diff of session_v2.mjs against zone_session_k1.mjs {"removed":27,"added":51,"protectedLines":53}
+PASS scratch workspace: copy, junction, minimal freeze through six capture runs {"files":224,"sha256":"af769f59ef1752af"}
+PASS fake runs through the launcher: identity then five reproductions, ok but never valid {"identity":1311,"proof":324,"display-a":30,"display-b":30,"display-k2":29,"display-k1":23}
+PASS refused: wrong freeze digest writes a failing exit record
+PASS refused: an existing tag; its evidence is preserved
+PASS refused: unlisted file in a frozen directory, changed file, link inside a frozen directory
+PASS refused: missing identity, identity of another mode, capture identity for a fake proof
+PASS refused: runtime not the frozen one
+PASS grants: files inside frozen directories are covered by the directory grant only
+PASS drift at exit: a frozen file changed after verification is reported
+PASS child refuses an unrestricted start, wrong flags, NODE_OPTIONS and a missing nonce {"unrestricted":3,"flags":3,"nodeOptions":3,"nonce":3}
+PASS abnormal child exit writes a failing exit record {"problems":["child exit 1","inventory truncated: no end record","inventory lacks the load of exec_v15.mjs"]}
+PASS code review 2: every fs and fs/promises function on the pinned runtime is classified {"fs":93,"promises":32}
+PASS code review 2: every content, metadata and listing interface records its own target; refused ones are refused {"permitted":47,"refused":19,"entries":73,"evidence":"work/test-scratch/u-final/probe-out"}
+PASS code review 2: launcher runs record the nonce and the freeze as consumed inputs
+PASS run review 1: display sessions prepare without instrumentation, T9d waits, install before prepare
+PASS run review 1: construction installs only the pose path for T8d/zone and nothing display-specific before install {"k1e":"0000","k2":"0000","candidate":"1010","zk1e":"0000","zcand":"1010","disp-seed-a":"0011","disp-seed-b":"0011","disp-k2":"0011","disp-k1":"0001","p-k1e-x8":"0000","p-k2-save":"0000","p-fresh":"1010","p-a-save":"1010","p-a-open":"1010","p-a-reopen":"1010","p-b-save":"1010","p-b-open":"1010","p-corrupt":"1010","p-corrupt-open":"1010","p-art-k1":"0000","p-art":"1010"}
+PASS T13d: the passive sample composes on the device only, restores the diagnostic totals, and never executes {"composed":4}
+PASS T13d: an invalid composite stops a gate frame and fails the recorder; PAL_UNWRITTEN alone is valid
+PASS T13d: getter entries are classified by MDR at entry; sentinel entries are answered but not recorded or return-hooked
+PASS T13d: firmware getters during an assertion read are still recorded (no global suppression)
+PASS T13d: the sampler code calls no executing API (source check of real_v7)
+PASS code review v6 corrections 1-2: the accepted hook and recorder in a controlled lab: registration flags, sentinel answers, firmware returns, assertion reads, a stamped window {"windows":1,"outside":2,"harness":{"hook":6,"recorder":0}}
+PASS T13d run fix: every settle shot lands within the bound, and the loop stops within one frame of it {"0":"550.0","49":"599.0","16.7":"566.7","33.3":"583.3"}
+PASS T13d v9: a shot that returns later than predicted keeps its actual time, is logged, and a late one fails the deadline {"withinLast":"555.05","lateLast":"610.05"}
+PASS T13d v11: seed-a owner-2 edges expect the writer record on takeover and the reconcile record while AF-ON stays owner {"takeover":[2,5,8],"held":[9,10]}
+PASS T13d v11 (code review run-20261121-170144-review correction 1): a real-mode inventory with a fake adapter load is rejected true
+PASS T13h (v12): a library stub finishing through the shared HLE object is not recorded as a getter call; getter answers are {"v12":2,"v11":3,"v11problems":["null-outside"]}
+PASS T13h (v12, owner decision): during the edges a getter call outside a window is kept under frame; nulls and orphans still fail true
+PASS T13h (v12): the parent refresh check accepts frame rows with returns and fails nulls and orphans true
+PASS T13h (v12): afon_hooks_v9 and refresh_v5 differ from the accepted T12 copies only as their headers state true
+PASS T13h (v12): real mode requires the v12 hook, recorder and adapter and forbids the v11 ones true
+PASS T15: codec v3 unit tests pass (codec_v3.test.mjs, ported from T10b) {"round_trips":5536,"rejected":198648}
+PASS T15: afon_hooks_v10 differs from afon_hooks_v9 only in its T15 blocks true
+PASS T15: the fixtures come from the accepted run-4 identity and mirrorOf/profileOf reproduce them byte for byte {"a":{"landscape":292,"exif6":409,"exif8":526},"b":7}
+PASS T15: the store runs only after an editor exit, in the settle wrapper, and writes encode(profileOf(mirror)) with named cells kept {"stores":1}
+PASS T15: store failures are closed: setter fault, named-cell change, out-of-domain mirror, call inside a callback true
+PASS T15: a changed stored record reloads after the settle; a mirror seed without a cell change does not; a reload with an owed writer fails true
+PASS T15: persistence relations fail on wrong values (profileA, storedFixture, reload, differs, slot, saved, saveTitle, store comparison, art) true
+PASS T15: the plan validator refuses a forward or missing nvramFrom and persistence fields outside a persistence session {"persistOps":1022,"identityOps":1311}
+PASS T15: the parent checks require the v13 modules, forbid the v12 ones, and check the NVRAM documents and the run-4 regression true
+PASS T15: the run-4 inputs are authenticated against the pinned manifest; a tampered input is refused true
+PASS T15: the run-4 comparator passes on equal records and fails on a changed observation or a missing row true
+PASS T15 v14 correction 1: every persistence AF-ON edge is judged for edge health; wrong status, disabled and missing fail {"bAfonEdges":14}
+PASS T15 v14 correction 3: the save witness requires the shooting screen at the end true
+PASS T15 v14 correction 4: C1 preservation is checked right after Assign and right after Recall; an Assign change restored by Recall fails true
+PASS T15 v14 correction 5: an omitted B prerequisite fails the fixture relation true
+PASS T15 v14 correction 5: the session NVRAM host folds M, E, SCPU words, SCPU memory and the clock, chains, and keeps teardown saves true
+PASS T15 v14 correction 2: the run-4 comparison includes the settle late-return rows; missing, extra and changed rows fail true
+PASS T15 v14: references_v2 authenticates the session JSONL files with the other run-4 inputs {"checked":16}
+PASS T15 v15 (T15b): afon_hooks_v11 is afon_hooks_v10 plus the working-copy restore blocks only {"blocks":6}
+PASS T15 v15 (T15b): the editor exit restores 0x8b54[1338], [1646] and [1648] on both aliases to their entry values, and reports other changes {"restored":3}
+PASS T15 v15 (T15b owner decision): the store comparison allows M offset 4 and nothing else beyond 2-3 and the unnamed cells true
+PASS T15 v15: the parent checks require afon_hooks_v11 and relations_t15_v3 and forbid afon_hooks_v10 in real mode true
+PASS T15 v16 (T15c): afon_hooks_v12 is afon_hooks_v11 plus the seed and carry blocks only; one seed call (noteEntry), one restore call (leave) {"blocks":6}
+PASS T15 v16 (T15c): the entry seeds the position cells from the mirror banks and carries the zone cells; every exit restores all five to stock on both aliases {"seeds":3}
+PASS T15 v16 (T15c review correction 5): p-b-save compares its saved store with the K2 control true
+PASS T15 v16: the parent checks require afon_hooks_v12 and relations_t15_v4 and forbid afon_hooks_v11 in real mode true
+PASS T15 v17 (code review run-20261125-185744-review correction 1): afon_hooks_v13 is afon_hooks_v12 plus flushWork only; restoreWork is called from leave and flushWork {"blocks":3}
+PASS T15 v17 (correction 2): B-like sequence on the real v13 module: entry with mirror and carry, raw MODE clear, entry, ordinary exit; both aliases return to the original distinct stock values {"flush":1}
+PASS T15 v17 (correction 2): a leaked working-copy cell fails the store comparison against K2 (M offsets 205488, 205796, 210188) true
+PASS T15 v17: the parent checks require afon_hooks_v13 and relations_t15_v5 and forbid afon_hooks_v12 in real mode true
+PASS T15 v18 (code review run-20261125-190839-review correction 1): armed B sequence on the real v13 module through the deferred store: restore precedes the store, stock survives it on both aliases, the profile cells are stored and the named cells kept {"stores":2,"order":"work-seed,work-restore:leave-direct-1234,afon-store:editor-exit,work-seed,work-restore:mode-clear-before-enter,work-seed,work-restore:leave-direct-1234,afon-store:editor-exit"}
+PASS T15 v18 (T15d): the C1 witness is the working-copy cell 0x8b54[163] (5, then 10), and the C1 slot checks use it true
+PASS T15 v18 (T15d): the slot relation reads 0x8b54 from state.work and fails on a wrong or absent value; other keys still read slots true
+PASS T15 v18 (T15d): real_v15 captures the witness through the firmware getter in the persistence state; fake_v11 C1 saves and restores it true
+PASS T15 v18: the parent checks require the v18 modules and forbid the v17-only real path true
+PASS T15 v19 (code review run-20261128-091539-review correction 1): the witness is captured as the full 32-bit getter word, and a wrong value with the expected low 16 bits fails the relation {"word":65541}
+PASS T15 v19 (correction 2): sealed reproduction includes work; a changed or missing work at an endpoint without a literal check fails true
+PASS T15 v19: the parent checks require exec_v13, expect_v3 and real_v16, and forbid real_v15, exec_v12 and expect_v2 in real mode true
+PASS T15 v20 (decision-run4): resetOps enters Reset/Initialize Settings between the seek and Initialize All Settings {"ops":134}
+PASS T15 v20: on fake_v12 the reset without the page entry fails as on the emulator; with it, Initialize All Settings and Yes are reached {"reached":54}
+PASS T15 v20: the parent checks require the v20 modules and forbid the v19-only real path true
+PASS T15 v21 (owner: reset keeps the profile): the reset checks are resetKept after 1,500 ms and unchangedSince; the presses after it and p-a-reopen expect profile A {"rsPressChecks":1}
+PASS T15 v21: resetKept passes only when the cells and mirror are kept and the witness is back at a different fresh value true
+PASS T15 v21: on fake_v13 the identity plan fails on a zeroing reset (cells) and on a no-op reset (reset) {"zero":"p-a-open:pao-rs-yes relation cells [ref:self:pao-rs-home:cells5b82 (owner: reset keeps the profile)] {\"got\":[0,0,0,0,0,0","noop":"p-a-open:pao-rs-yes relation reset [ref:p-fresh:pfr-load:8b54[163] (the reset ran; T15f)] {\"got\":5,\"want\":2}"}
+PASS T15 v21: the parent checks require the v21 modules and forbid the v20-only real path true
+PASS run review 1: prepare before install fails in both adapters
+PASS code review 3: refresh records are persisted, listed and complete; incomplete ones are refused {"windows":97,"calls":97,"samples":97}
+PASS code review 4: a redraw after the deadline fails; every sample is within the bound {"late":"disp-seed-a:seed-a-e2 relation frame [ref:T9d:ref-k1e-a] {\"got\":{\"boxe","over":"disp-seed-a:seed-a-e0 relation deadline [display_v5 bound (ref boundMs"}
+PASS code review 5: display plant, hold and seed operations hold the frame again {"msg":"disp-seed-a:seed-a-set-84d1-0 relation frame [preserve] {\"got\":{\"boxes\":[{\"x\":41"}
+PASS code review 6: a redirected work/out is refused before anything is written
+PASS code review v2 correction 2: an existing tag with a redirected _refusals writes nothing through the redirect
+{"tests":105,"passed":105,"failed":0}
