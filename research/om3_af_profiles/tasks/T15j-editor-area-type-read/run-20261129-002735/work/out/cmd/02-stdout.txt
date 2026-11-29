@@ -1,0 +1,175 @@
+{"hook":"observe","role":"observe","tag":"t15j-hooked","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/session_v4.mjs","sha256":"82b2dc8d014d528699a7e3864f35a29a59917833bab6dc99ab76d26d913305e9","bytes":30743}],"resources":[{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T15j-editor-area-type-read/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t15j-hooked","step":"nvram-seed","seedSha256":null,"clock":1764000000}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"save-witness","label":"EMULATOR-ONLY T15 instrumentation: settings-store writes are recorded with store, posted flag and status (T10 installWitness). Role: test-observation."}
+{"hook":"observe","role":"observe","tag":"t15j-hooked","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t15j-hooked","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t15j-hooked","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t15j-hooked","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"explanation","label":"T15j hooked p-b-save from a clean session through pbs-exit-enter and Up down. Candidate image, T8 overlay, combined AF-ON hook, pose hooks, session 0x120b override. Passthrough traffic log only. EMULATOR-ONLY. Role: behaviour.","change":"EMULATOR-ONLY combined AF-ON hook with a passthrough traffic log. Role: behaviour."}
+op 1 pbs-init-6071181e screen shooting zone 2 kind 2 pos 526 a90 2 mir 255/65535/255/a255
+op 2 pbs-init-608fe1b0 screen shooting zone 2 kind 2 pos 526 a90 2 mir 255/65535/255/a255
+op 3 pbs-init-609df7e4 screen shooting zone 2 kind 2 pos 526 a90 2 mir 255/65535/255/a255
+op 4 pbs-take-focus-act screen shooting zone 2 kind 2 pos 526 a90 2 mir 255/65535/255/a255
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+op 5 pbs-take-focus-settle screen shooting zone 2 kind 2 pos 526 a90 2 mir 255/65535/255/a255
+op 6 pbs-lever screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+op 7 pbs-focus-arg screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+op 8 pbs-focus-289 screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+op 9 pbs-focus-1712 screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+op 10 pbs-pose-landscape screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+op 11 pbs-pose-link-1db1 screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+op 12 pbs-pose-link-1dc1 screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"afon-load","why":"load-op","cells":[0,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0],"decoded":false,"label":"EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour."}
+op 13 pbs-load screen shooting zone 2 kind 3 pos 526 a90 2 mir 255/65535/255/a255
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":526},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526}],"writes":[true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 14 pbs-zcand-enter-z0 screen shooting zone 2 kind 3 pos 526 a90 2 mir 2/526/3/a2
+op 15 pbs-zcand-z0-up-down screen direct zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 16 pbs-zcand-z0-up-up screen direct zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 17 pbs-zcand-zone-z0-down screen direct zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-restore","why":"leave-direct-900d","restored":[{"index":1338,"from":409,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":2,"to":2},{"index":240,"from":2,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"afon-store","why":"editor-exit","before":[0,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0],"after":[42767,8707,36866,1817,18489,3200,17476,17476,18724,8738,518,12804,3200,3200,37635,132],"label":"EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour."}
+op 18 pbs-zcand-zone-z0-up screen shooting zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 19 pbs-zcand-z0-set-99a1 screen shooting zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 20 pbs-zcand-z0-set-84d1 screen shooting zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 21 pbs-zcand-z0-set-1dd1 screen shooting zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 22 pbs-zcand-z0-set-1dd1#2 screen shooting zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 23 pbs-zcand-z0-set-88b2 screen shooting zone 2 kind 3 pos 526 a90 2 mir 2/409/3/a2
+op 24 pbs-zcand-z0-set-5962 screen shooting zone 2 kind 3 pos 409 a90 2 mir 2/409/3/a2
+op 25 pbs-zcand-z0-set-9a41 screen shooting zone 2 kind 3 pos 409 a90 2 mir 2/409/3/a2
+op 26 pbs-zcand-z0-set-1df1 screen shooting zone 2 kind 3 pos 409 a90 2 mir 2/409/3/a2
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[153,1,3,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+op 27 pbs-zcand-z0-af-down screen shooting zone 2 kind 3 pos 409 a90 2 mir 2/409/3/a2
+op 28 pbs-zcand-z0-af-up screen shooting zone 2 kind 3 pos 409 a90 2 mir 2/409/3/a2
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":409},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526},{"index":163,"carry":true,"from":2,"to":2},{"index":240,"carry":true,"from":2,"to":2}],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 29 pbs-zcand-enter-z1 screen shooting zone 2 kind 3 pos 409 a90 2 mir 2/409/3/a2
+op 30 pbs-zcand-z1-up-down screen direct zone 2 kind 3 pos 409 a90 2 mir 2/292/3/a2
+op 31 pbs-zcand-z1-up-up screen direct zone 2 kind 3 pos 409 a90 2 mir 2/292/3/a2
+op 32 pbs-zcand-z1-dial screen direct zone 2 kind 3 pos 409 a90 2 mir 3/292/6/a3
+op 33 pbs-zcand-zone-z1-down screen direct zone 2 kind 3 pos 409 a90 2 mir 3/292/6/a3
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-restore","why":"leave-direct-900d","restored":[{"index":1338,"from":292,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":3,"to":2},{"index":240,"from":3,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"afon-store","why":"editor-exit","before":[42767,8707,36866,1817,18489,3200,17476,17476,18724,8738,518,12804,3200,3200,37635,132],"after":[42767,8963,16386,1810,34873,3200,17476,17482,18724,8738,524,18438,3200,3200,52738,215],"label":"EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour."}
+op 34 pbs-zcand-zone-z1-up screen shooting zone 2 kind 3 pos 409 a90 2 mir 3/292/6/a3
+op 35 pbs-zcand-z1-set-99a1 screen shooting zone 3 kind 3 pos 409 a90 2 mir 3/292/6/a3
+op 36 pbs-zcand-z1-set-84d1 screen shooting zone 3 kind 6 pos 409 a90 2 mir 3/292/6/a3
+op 37 pbs-zcand-z1-set-1dd1 screen shooting zone 3 kind 6 pos 409 a90 2 mir 3/292/6/a3
+op 38 pbs-zcand-z1-set-1dd1#2 screen shooting zone 3 kind 6 pos 409 a90 2 mir 3/292/6/a3
+op 39 pbs-zcand-z1-set-88b2 screen shooting zone 3 kind 6 pos 409 a90 2 mir 3/292/6/a3
+op 40 pbs-zcand-z1-set-5962 screen shooting zone 3 kind 6 pos 292 a90 2 mir 3/292/6/a3
+op 41 pbs-zcand-z1-set-9a41 screen shooting zone 3 kind 6 pos 292 a90 2 mir 3/292/6/a3
+op 42 pbs-zcand-z1-set-1df1 screen shooting zone 3 kind 6 pos 292 a90 2 mir 3/292/6/a3
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[36,1,6,0,7,0,9,0,1,0],"bank":0,"entryD0":17104903}
+op 43 pbs-zcand-z1-af-down screen shooting zone 3 kind 6 pos 292 a90 2 mir 3/292/6/a3
+op 44 pbs-zcand-z1-af-up screen shooting zone 3 kind 6 pos 292 a90 2 mir 3/292/6/a3
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":292},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526},{"index":163,"carry":true,"from":2,"to":3},{"index":240,"carry":true,"from":2,"to":3}],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 45 pbs-zcand-enter-z2 screen shooting zone 3 kind 6 pos 292 a90 2 mir 3/292/6/a3
+op 46 pbs-zcand-z2-up-down screen direct zone 3 kind 6 pos 292 a90 2 mir 3/175/6/a3
+op 47 pbs-zcand-z2-up-up screen direct zone 3 kind 6 pos 292 a90 2 mir 3/175/6/a3
+op 48 pbs-zcand-z2-dial screen direct zone 3 kind 6 pos 292 a90 2 mir 5/175/3/a5
+op 49 pbs-zcand-zone-z2-down screen direct zone 3 kind 6 pos 292 a90 2 mir 5/175/3/a5
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-restore","why":"leave-direct-900d","restored":[{"index":1338,"from":175,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":5,"to":2},{"index":240,"from":5,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"afon-store","why":"editor-exit","before":[42767,8963,16386,1810,34873,3200,17476,17482,18724,8738,524,18438,3200,3200,52738,215],"after":[42767,9219,61442,1802,34873,3200,17476,17482,18724,8738,518,24074,3200,3200,49409,227],"label":"EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour."}
+op 50 pbs-zcand-zone-z2-up screen shooting zone 3 kind 6 pos 292 a90 2 mir 5/175/3/a5
+op 51 pbs-zcand-z2-set-99a1 screen shooting zone 5 kind 6 pos 292 a90 2 mir 5/175/3/a5
+op 52 pbs-zcand-z2-set-84d1 screen shooting zone 5 kind 3 pos 292 a90 2 mir 5/175/3/a5
+op 53 pbs-zcand-z2-set-1dd1 screen shooting zone 5 kind 3 pos 292 a90 2 mir 5/175/3/a5
+op 54 pbs-zcand-z2-set-1dd1#2 screen shooting zone 5 kind 3 pos 292 a90 2 mir 5/175/3/a5
+op 55 pbs-zcand-z2-set-88b2 screen shooting zone 5 kind 3 pos 292 a90 2 mir 5/175/3/a5
+op 56 pbs-zcand-z2-set-5962 screen shooting zone 5 kind 3 pos 175 a90 2 mir 5/175/3/a5
+op 57 pbs-zcand-z2-set-9a41 screen shooting zone 5 kind 3 pos 175 a90 2 mir 5/175/3/a5
+op 58 pbs-zcand-z2-set-1df1 screen shooting zone 5 kind 3 pos 175 a90 2 mir 5/175/3/a5
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[175,0,3,0,7,0,9,0,1,0],"bank":0,"entryD0":17104903}
+op 59 pbs-zcand-z2-af-down screen shooting zone 5 kind 3 pos 175 a90 2 mir 5/175/3/a5
+op 60 pbs-zcand-z2-af-up screen shooting zone 5 kind 3 pos 175 a90 2 mir 5/175/3/a5
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":175},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526},{"index":163,"carry":true,"from":2,"to":5},{"index":240,"carry":true,"from":2,"to":5}],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 61 pbs-zcand-enter-z3 screen shooting zone 5 kind 3 pos 175 a90 2 mir 5/175/3/a5
+op 62 pbs-zcand-z3-up-down screen direct zone 5 kind 3 pos 175 a90 2 mir 5/58/3/a5
+op 63 pbs-zcand-z3-up-up screen direct zone 5 kind 3 pos 175 a90 2 mir 5/58/3/a5
+op 64 pbs-zcand-z3-dial screen direct zone 5 kind 3 pos 175 a90 2 mir 10/58/3/a10
+op 65 pbs-zcand-zone-z3-down screen direct zone 5 kind 3 pos 175 a90 2 mir 10/58/3/a10
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-restore","why":"leave-direct-900d","restored":[{"index":1338,"from":58,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":10,"to":2},{"index":240,"from":10,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"afon-store","why":"editor-exit","before":[42767,9219,61442,1802,34873,3200,17476,17482,18724,8738,518,24074,3200,3200,49409,227],"after":[42767,9475,40962,1795,51257,3200,17476,17486,18724,8738,518,29716,3200,3200,53504,103],"label":"EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour."}
+op 66 pbs-zcand-zone-z3-up screen shooting zone 5 kind 3 pos 175 a90 2 mir 10/58/3/a10
+op 67 pbs-zcand-z3-set-99a1 screen shooting zone 10 kind 3 pos 175 a90 2 mir 10/58/3/a10
+op 68 pbs-zcand-z3-set-84d1 screen shooting zone 10 kind 3 pos 175 a90 2 mir 10/58/3/a10
+op 69 pbs-zcand-z3-set-1dd1 screen shooting zone 10 kind 3 pos 175 a90 2 mir 10/58/3/a10
+op 70 pbs-zcand-z3-set-1dd1#2 screen shooting zone 10 kind 3 pos 175 a90 2 mir 10/58/3/a10
+op 71 pbs-zcand-z3-set-88b2 screen shooting zone 10 kind 3 pos 175 a90 2 mir 10/58/3/a10
+op 72 pbs-zcand-z3-set-5962 screen shooting zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+op 73 pbs-zcand-z3-set-9a41 screen shooting zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+op 74 pbs-zcand-z3-set-1df1 screen shooting zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[58,0,3,0,11,0,15,0,1,0],"bank":0,"entryD0":17104903}
+op 75 pbs-zcand-z3-af-down screen shooting zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+op 76 pbs-zcand-z3-af-up screen shooting zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":58},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526},{"index":163,"carry":true,"from":2,"to":10},{"index":240,"carry":true,"from":2,"to":10}],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 77 pbs-zcand-enter-z4 screen shooting zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+op 78 pbs-zcand-z4-up-down screen direct zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+op 79 pbs-zcand-z4-up-up screen direct zone 10 kind 3 pos 58 a90 2 mir 10/58/3/a10
+op 80 pbs-zcand-z4-dial screen direct zone 10 kind 3 pos 58 a90 2 mir 0/58/2/a10
+op 81 pbs-zcand-zone-z4-down screen direct zone 10 kind 3 pos 58 a90 2 mir 0/58/2/a10
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-restore","why":"leave-direct-900d","restored":[{"index":1338,"from":58,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":0,"to":2},{"index":240,"from":10,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"afon-store","why":"editor-exit","before":[42767,9475,40962,1795,51257,3200,17476,17486,18724,8738,518,29716,3200,3200,53504,103],"after":[42767,8195,40962,1795,18489,3200,17477,17496,18724,8738,516,29716,3200,3200,44288,123],"label":"EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour."}
+op 82 pbs-zcand-zone-z4-up screen shooting zone 10 kind 3 pos 58 a90 2 mir 0/58/2/a10
+op 83 pbs-zcand-z4-set-99a1 screen shooting zone 0 kind 3 pos 58 a90 2 mir 0/58/2/a10
+op 84 pbs-zcand-z4-set-84d1 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 85 pbs-zcand-z4-set-1dd1 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 86 pbs-zcand-z4-set-1dd1#2 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 87 pbs-zcand-z4-set-88b2 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 88 pbs-zcand-z4-set-5962 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 89 pbs-zcand-z4-set-9a41 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 90 pbs-zcand-z4-set-1df1 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[14,2,2,0,27,0,39,0,0,0],"bank":0,"entryD0":17104903}
+op 91 pbs-zcand-z4-af-down screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 92 pbs-zcand-z4-af-up screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":58},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526},{"index":163,"carry":true,"from":2,"to":0},{"index":240,"carry":true,"from":2,"to":10}],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 93 pbs-zcand-enter-z5 screen shooting zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 94 pbs-zcand-z5-up-down screen direct zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 95 pbs-zcand-z5-up-up screen direct zone 0 kind 2 pos 58 a90 2 mir 0/58/2/a10
+op 96 pbs-zcand-z5-dial screen direct zone 0 kind 2 pos 58 a90 2 mir 1/58/0/a1
+op 97 pbs-zcand-zone-z5-down screen direct zone 0 kind 2 pos 58 a90 2 mir 1/58/0/a1
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-restore","why":"leave-direct-900d","restored":[{"index":1338,"from":58,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":1,"to":2},{"index":240,"from":1,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"afon-store","why":"editor-exit","before":[42767,8195,40962,1795,18489,3200,17477,17496,18724,8738,516,29716,3200,3200,44288,123],"after":[42767,8451,40962,1795,10297,3200,17476,17474,18724,8738,512,29698,3200,3200,38656,87],"label":"EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour."}
+op 98 pbs-zcand-zone-z5-up screen shooting zone 0 kind 2 pos 58 a90 2 mir 1/58/0/a1
+op 99 pbs-zcand-z5-set-99a1 screen shooting zone 1 kind 2 pos 58 a90 2 mir 1/58/0/a1
+op 100 pbs-zcand-z5-set-84d1 screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 101 pbs-zcand-z5-set-1dd1 screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 102 pbs-zcand-z5-set-1dd1#2 screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 103 pbs-zcand-z5-set-88b2 screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 104 pbs-zcand-z5-set-5962 screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 105 pbs-zcand-z5-set-9a41 screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 106 pbs-zcand-z5-set-1df1 screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[58,0,0,0,1,0,1,0,0,0],"bank":0,"entryD0":17104903}
+op 107 pbs-zcand-z5-af-down screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 108 pbs-zcand-z5-af-up screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":58},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526},{"index":163,"carry":true,"from":2,"to":1},{"index":240,"carry":true,"from":2,"to":1}],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 109 pbs-zcand-enter-custom screen shooting zone 1 kind 0 pos 58 a90 2 mir 1/58/0/a1
+op 110 pbs-custom-mirror-99a1 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/0/a1
+op 111 pbs-custom-mirror-84d1 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 112 pbs-custom-mirror-1dd1 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 113 pbs-custom-mirror-1dd1#2 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 114 pbs-custom-mirror-88b2 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 115 pbs-custom-mirror-5962 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 116 pbs-custom-mirror-9a41 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 117 pbs-custom-mirror-1df1 screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 118 pbs-custom-flag-clear screen shooting zone 1 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 119 pbs-custom-live-99a1 screen shooting zone 6 kind 0 pos 58 a90 2 mir 6/58/7/a1
+op 120 pbs-custom-live-84d1 screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+op 121 pbs-custom-live-1dd1 screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+op 122 pbs-custom-live-1dd1#2 screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+op 123 pbs-custom-live-88b2 screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+op 124 pbs-custom-live-5962 screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+op 125 pbs-custom-live-9a41 screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+op 126 pbs-custom-live-1df1 screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[58,0,7,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+op 127 pbs-zcand-custom-af-down screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+op 128 pbs-zcand-custom-af-up screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-restore","why":"mode-clear-before-enter","restored":[{"index":1338,"from":58,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":1,"to":2},{"index":240,"from":1,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15j-hooked","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":58},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526},{"index":163,"carry":true,"from":2,"to":1},{"index":240,"carry":true,"from":2,"to":1}],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+op 129 pbs-exit-enter screen shooting zone 6 kind 7 pos 58 a90 2 mir 6/58/7/a1 calls 1023
+op 130 pbs-exit-open-down screen direct zone 6 kind 7 pos 58 a90 2 mir 1/58/0/a1 calls 3177
+{"hook":"observe","role":"observe","tag":"t15j-hooked","step":"done","ok":true}
+{"which":"hooked","ok":true,"ms":37571,"failed":null,"calls":3177}
