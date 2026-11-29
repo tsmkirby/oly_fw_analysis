@@ -569,6 +569,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-11-28 | T15 v24 ACCEPT-CODE (`run-20261128-191957-review`, gpt-6.2-sol, model verified; no corrections). Run 7 approved: seven launch_v24 processes, tags t15r7-*, freeze 4171fbc5…545c. | Sol / Opus | T15 decision-code-v24.md |
 | 2026-11-28 | T15 run 7 (`run-20261128-193013`) CLOSED-PARTIAL at pbs-presave (894/895 rows passed): the 2.AF seek and all of profile A passed; after the profile B editor exit the stored landscape bank is a single target (zone 1, pos 175, 1×1, kind 0), not fixture B's custom zone. T15h opened. | Grok / Opus | T15 decision-run7.md |
 | 2026-11-28 | T15h ACCEPTED-WITH-CORRECTIONS (`run-20261128-215754-review`, gpt-6.2-sol, model verified; four corrections in the decision, launching-shell transcripts unmet): in the AF-ON editor the Up edge writes zone 1 / kind 0 / 1×1 into the mirror; the trigger is the stale zone carry 0x8b54[163]/[240] from seedWork; the entry-snapshot proposal is rejected. T15i opened. | Grok / Sol / Opus | T15h decision.md |
+| 2026-11-28 | T15i first launch (`run-20261128-221110`) INTERRUPTED: Claude Code stopped it for low system memory before Grok wrote anything (no emulator start); stale lock released by Lock-Research Unlock; relaunched on owner instruction. | Opus | T15i run-20261128-221110/INTERRUPTED.txt |
 
 ## 12. Session resumption checklist (Opus)
 
