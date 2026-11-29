@@ -328,3 +328,39 @@ The external freeze digest is `3956eec4932dd7bbe30fd7f30c81c613003adc2632ca435ff
 4. **Readiness.** Is v22 ready for run 6?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 15: v23, the deterministic menu save path after run 6
+
+**Read first.**
+- `audit/t15-decision-run6.md` and `audit/t15g-decision.md` (why, and the adopted path).
+- Your previous review `audit/previous-review.md` (`run-20261128-162229-review`, v22 ACCEPT-CODE).
+- The top section of `work/result.md` (v23).
+
+**Under review.**
+- **The v23 files:**
+  - navtitle_v1 (new), plan_v12, gate_v13 and real_v20;
+  - fake_v15, exec_v17 and run_v23;
+  - exitcheck_v23, launch_v23, make_freeze_v23 and test_v24.
+- **The regenerated records:** the freeze, outputs, scratch and manifest.
+- **The run-7 brief:** `ref/tasks/T15-afon-persistence-stage/brief.md`. The workspace copy `brief.md` is still the run-6 brief; it is refreshed when Grok is launched.
+
+The external freeze digest is `8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0`. v22's records and the run-6 report are in `work/superseded-11/`.
+
+**Check:**
+1. **The seek.**
+   - `seekTitle` checks the title before each press and after the last.
+   - It throws when the title is not reached.
+   - It keeps the old pair timing and delivers only through the gate.
+   - The real delivery is refused outside a persistence session.
+2. **The plan.**
+   - Every save sequence replaces exactly its 20 Left pairs with one seek.
+   - `cp1`–`cp4` and every other operation are unchanged.
+   - The validator rejects a malformed seek.
+3. **The fake and the parent checks.**
+   - `seekMiss` is a real negative case.
+   - The module sets and forbidden lists are complete for v23.
+4. **The brief** (`ref/tasks/T15-afon-persistence-stage/brief.md`). It authorizes exactly the seven `launch_v23` processes, with tags `t15r7-*` and this freeze.
+5. **Nothing else changed** beyond these and the cascade.
+6. **Readiness.** Is v23 ready for run 7?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
