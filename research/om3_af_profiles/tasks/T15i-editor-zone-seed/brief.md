@@ -15,7 +15,7 @@ Read these first:
     setter and getter routing, and `LAYOUT`;
   - `plan_v13.mjs`: `zoneCandSession`, `p-b-save`, `c1Ops`;
   - `codec_v3.mjs`;
-- `ref\tasks\T15c-*` (why the zone cells are carried) and `ref\tasks\T15f-reset-effect-control\decision-owner.md`
+- `ref\tasks\T15c-afon-editor-cursor-cells\` (why the zone cells are carried) and `ref\tasks\T15f-reset-effect-control\decision-owner.md`
   (`0x8b54[163]`).
 
 **Rules.**
