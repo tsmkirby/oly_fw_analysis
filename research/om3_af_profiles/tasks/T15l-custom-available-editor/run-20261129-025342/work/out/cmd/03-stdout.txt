@@ -1,0 +1,101 @@
+{"hook":"observe","role":"observe","tag":"t15l-control","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/session_v4.mjs","sha256":"82b2dc8d014d528699a7e3864f35a29a59917833bab6dc99ab76d26d913305e9","bytes":30743}],"resources":[{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T15l-custom-available-editor/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15l-control","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15l-control","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t15l-control","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t15l-control","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t15l-control","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t15l-control","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15l-control","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15l-control","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15l-control","step":"explanation","label":"T15l unavailable control. The T15j candidate control: candidate image, T8 overlay, no combined AF-ON hook, pose path because the kind is zone, session 0x120b, and the candidate-image hooks the session records (T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook, help list, row label). The zk1e ops select the custom zone, including offer-custom. Just before the editor Up a labelled trial writes live 0x5a11[5] = 0 through the setter. Then Up, Down and OK with the plan pair timing. A passthrough log covers those editor keys. EMULATOR-ONLY. Role: behaviour.","change":"EMULATOR-ONLY labelled trial write of live 0x5a11[5] = 0 before the editor Up, and a passthrough log on the getter and setter for the editor keys. No combined AF-ON hook. Role: test-observation."}
+op 1 zk1e-init-6071181e screen shooting zone 2 kind 2 dim 27x39 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 2 zk1e-init-608fe1b0 screen shooting zone 2 kind 2 dim 27x39 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 3 zk1e-init-609df7e4 screen shooting zone 2 kind 2 dim 27x39 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 4 zk1e-take-focus-act screen shooting zone 2 kind 2 dim 27x39 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15l-control","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+op 5 zk1e-take-focus-settle screen shooting zone 2 kind 2 dim 27x39 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 6 zk1e-lever screen shooting zone 2 kind 3 dim 3x3 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 7 zk1e-focus-arg screen shooting zone 2 kind 3 dim 3x3 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 8 zk1e-focus-289 screen shooting zone 2 kind 3 dim 3x3 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t15l-control","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+op 9 zk1e-focus-1712 screen shooting zone 2 kind 3 dim 3x3 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 10 zone-landscape screen shooting zone 2 kind 3 dim 3x3 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 11 zone-link-1db1 screen shooting zone 2 kind 3 dim 3x3 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 12 zone-link-1dc1 screen shooting zone 2 kind 3 dim 3x3 pos 526 cur 526 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 13 zk1e-z0-up-down screen direct zone 2 kind 3 dim 3x3 pos 409 cur 409 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 14 zk1e-z0-up-up screen direct zone 2 kind 3 dim 3x3 pos 409 cur 409 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 15 zk1e-zone-z0-down screen direct zone 2 kind 3 dim 3x3 pos 409 cur 409 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 16 zk1e-zone-z0-up screen shooting zone 2 kind 3 dim 3x3 pos 409 cur 409 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 17 zk1e-z0-s1-down screen shooting zone 2 kind 3 dim 3x3 pos 409 cur 409 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 18 zk1e-z0-s1-up screen shooting zone 2 kind 3 dim 3x3 pos 409 cur 409 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 19 zk1e-z1-up-down screen direct zone 2 kind 3 dim 3x3 pos 292 cur 292 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 20 zk1e-z1-up-up screen direct zone 2 kind 3 dim 3x3 pos 292 cur 292 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 21 zk1e-z1-dial screen direct zone 3 kind 6 dim 7x9 pos 292 cur 292 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 22 zk1e-zone-z1-down screen direct zone 3 kind 6 dim 7x9 pos 292 cur 292 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 23 zk1e-zone-z1-up screen shooting zone 3 kind 6 dim 7x9 pos 292 cur 292 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 24 zk1e-z1-s1-down screen shooting zone 3 kind 6 dim 7x9 pos 292 cur 292 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 25 zk1e-z1-s1-up screen shooting zone 3 kind 6 dim 7x9 pos 292 cur 292 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 26 zk1e-z2-up-down screen direct zone 3 kind 6 dim 7x9 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 27 zk1e-z2-up-up screen direct zone 3 kind 6 dim 7x9 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 28 zk1e-z2-dial screen direct zone 5 kind 3 dim 7x9 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 29 zk1e-zone-z2-down screen direct zone 5 kind 3 dim 7x9 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 30 zk1e-zone-z2-up screen shooting zone 5 kind 3 dim 7x9 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 31 zk1e-z2-s1-down screen shooting zone 5 kind 3 dim 7x9 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 32 zk1e-z2-s1-up screen shooting zone 5 kind 3 dim 7x9 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 33 zk1e-z3-up-down screen direct zone 5 kind 3 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 34 zk1e-z3-up-up screen direct zone 5 kind 3 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 35 zk1e-z3-dial screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 36 zk1e-zone-z3-down screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 37 zk1e-zone-z3-up screen shooting zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 38 zk1e-z3-s1-down screen shooting zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 39 zk1e-z3-s1-up screen shooting zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 40 zk1e-z4-up-down screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 41 zk1e-z4-up-up screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 42 zk1e-z4-dial screen direct zone 0 kind 2 dim 27x39 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 43 zk1e-zone-z4-down screen direct zone 0 kind 2 dim 27x39 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 44 zk1e-zone-z4-up screen shooting zone 0 kind 2 dim 27x39 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 45 zk1e-z4-s1-down screen shooting zone 0 kind 2 dim 27x39 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 46 zk1e-z4-s1-up screen shooting zone 0 kind 2 dim 27x39 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 47 zk1e-z5-up-down screen direct zone 0 kind 2 dim 27x39 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 48 zk1e-z5-up-up screen direct zone 0 kind 2 dim 27x39 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 49 zk1e-z5-dial screen direct zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 50 zk1e-zone-z5-down screen direct zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 51 zk1e-zone-z5-up screen shooting zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 52 zk1e-z5-s1-down screen shooting zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 53 zk1e-z5-s1-up screen shooting zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 54 zk1e-z6-up-down screen direct zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 55 zk1e-z6-up-up screen direct zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 56 zk1e-z6-dial screen direct zone 2 kind 3 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 57 zk1e-zone-dismiss-0-down screen direct zone 2 kind 3 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 58 zk1e-zone-dismiss-0-up screen shooting zone 2 kind 3 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0
+op 59 offer-custom screen shooting zone 2 kind 3 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 60 seek-0-down screen direct zone 2 kind 3 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 61 seek-0-up screen direct zone 2 kind 3 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 62 seek-0-dial screen direct zone 3 kind 6 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 63 seek-ok-0-down screen direct zone 3 kind 6 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 64 seek-ok-0-up screen shooting zone 3 kind 6 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 65 seek-1-down screen direct zone 3 kind 6 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 66 seek-1-up screen direct zone 3 kind 6 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 67 seek-1-dial screen direct zone 5 kind 3 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 68 seek-ok-1-down screen direct zone 5 kind 3 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 69 seek-ok-1-up screen shooting zone 5 kind 3 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 70 seek-2-down screen direct zone 5 kind 3 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 71 seek-2-up screen direct zone 5 kind 3 dim 7x9 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 72 seek-2-dial screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 73 seek-ok-2-down screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 74 seek-ok-2-up screen shooting zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 75 seek-3-down screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 76 seek-3-up screen direct zone 10 kind 3 dim 11x15 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 77 seek-3-dial screen direct zone 6 kind 7 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 78 zk1e-zone-custom-down screen direct zone 6 kind 7 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 79 zk1e-zone-custom-up screen shooting zone 6 kind 7 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 80 custom-s1-down screen shooting zone 6 kind 7 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 81 custom-s1-up screen shooting zone 6 kind 7 dim 3x3 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 1
+op 82 edit-up-down screen direct zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0 calls 2128
+op 83 edit-up-up screen direct zone 1 kind 0 dim 1x1 pos 58 cur 58 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0 calls 2207
+op 84 edit-down-down screen direct zone 1 kind 0 dim 1x1 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0 calls 3128
+op 85 edit-down-up screen direct zone 1 kind 0 dim 1x1 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0 calls 3207
+op 86 edit-ok-down screen direct zone 1 kind 0 dim 1x1 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0 calls 3290
+op 87 edit-ok-up screen shooting zone 1 kind 0 dim 1x1 pos 175 cur 175 mir 255/65535/65535/255/255x255 m5 255 c5 255 l5 0 calls 6427
+{"hook":"observe","role":"observe","tag":"t15l-control","step":"done","ok":true}
+{"which":"control","ok":true,"ms":42315,"failed":null,"calls":6427,"divert":0,"divertNull":0}
