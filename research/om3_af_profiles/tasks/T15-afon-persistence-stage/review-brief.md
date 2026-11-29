@@ -510,3 +510,42 @@ The external freeze digest is `2ff87e87fba8e5cb43309a2d64f339e1f634682da85942ba7
 8. **Readiness.** Is v27 ready for run 10?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 20: v28, the art non-vacuity rule is a recorded BOUNDARY (after run 10 and an owner decision)
+
+**Read first.**
+- Your previous code review `audit/previous-review.md` (`run-20261129-093803-review`, round 19, ACCEPT-CODE for v27) and
+  `audit/t15-decision-code-v27.md`.
+- `audit/t15-decision-run10.md` and the owner decision `audit/t15-decision-owner-art.md`. The run-10 records are in
+  `work/superseded-16/`: the report is `result-run10.md`, and `out/t15r10-identity/` holds `log.jsonl` and the art
+  screenshots `p-art-k1-pak-art-*.png`.
+- The top section of `work/result.md` (v28).
+
+**Under review.**
+- **The v28 files:** relations_t15_v10, exec_v22, run_v28, exitcheck_v28, launch_v28, make_freeze_v28 and test_v29.
+- **The regenerated records:** the freeze, outputs, scratch and manifest.
+- **The run-11 brief:** `ref/tasks/T15-afon-persistence-stage/brief.md`. The workspace copy `brief.md` is still the
+  run-10 brief; it is refreshed when Grok is launched.
+
+The external freeze digest is `35040149ebb0c8676830b8a03b5b8c6a0dbd59282797b3e5389169e146f1e93c`.
+
+**Check:**
+1. **The diagnosis.** Is the run-10 stop explained by the plan (`artOps` never reaching a type-3 cursor editor), not
+   by candidate behaviour? The run-10 screenshots show where the navigation went.
+2. **The owner decision is implemented exactly.**
+   - Only the non-vacuity rule changes. It never fails, and its observation (`namedChanged`, `values`) is logged on
+     `p-art-session-checks`.
+   - Every other art relation stays: trace presence, equal length, and equal named cells and frame hash at each step.
+3. **The new named-array requirement.** Is it correct, and does it close the vacuous `null`-equals-`null` case?
+4. **The safety statement** in the result and the owner decision: the record and its CRC use only the unnamed cells,
+   and the store guard covers the named cells. Is it accurate against `codec_v3` and `afon_hooks_v14`? Is the stated
+   BOUNDARY complete?
+5. **`exec_v22`.** It changes only the import and the `boundaries` row field.
+6. **The tests** test what they claim.
+7. **The brief.** It authorizes exactly the seven `launch_v28` processes, with tags `t15r11-*` and this freeze, and it
+   asks for the boundary observation.
+8. **Nothing else changed** beyond these and the cascade. The plan, the gate, the adapters, the hook and the
+   launcher's read grants are unchanged.
+9. **Readiness.** Is v28 ready for run 11?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
