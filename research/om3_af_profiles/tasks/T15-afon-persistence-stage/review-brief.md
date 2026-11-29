@@ -430,3 +430,41 @@ The external freeze digest is `de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b6
 7. **Readiness.** Is v25 ready for run 8?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 18: v26, the profile B live restore after run 8
+
+**Read first.**
+- Your previous code review `audit/previous-review.md` (`run-20261129-064941-review`, round 17, ACCEPT-CODE-WITH-CHANGES for v25) and
+  `audit/t15-decision-code-v25.md`.
+- `audit/t15-decision-run8.md`. It identifies the run-8 failure from the run's NVRAM documents. The run-8 records are
+  in `work/superseded-14/`: the report is `result-run8.md`, and `out/t15r8-identity/` holds `log.jsonl` and
+  `nvram-*.json`.
+- The top section of `work/result.md` (v26).
+
+**Under review.**
+- **The v26 files:** plan_v15 and exec_v20; gate_v16, real_v23 and fake_v18; run_v26, exitcheck_v26, launch_v26,
+  make_freeze_v26 and test_v27.
+- **The regenerated records:** the freeze, outputs, scratch and manifest.
+- **The run-9 brief:** `ref/tasks/T15-afon-persistence-stage/brief.md`. The workspace copy `brief.md` is still the
+  run-8 brief; it is refreshed when Grok is launched.
+
+The external freeze digest is `662990bf9ae90b6c45e6b8891397be8fa1e2d3f2cc27d8aa7f6e32417ed41757`.
+
+**Check:**
+1. **The diagnosis.** From the run-8 records (`nvram-p-k2-save.json`, `nvram-p-b-save.json`, `M` as base64), the
+   seven offsets are the bank-0 live cells named in `decision-run8.md`, set by `pbs-custom-live-*`. Is anything else
+   a more likely cause?
+2. **The plan.** Only `p-b-save` changes, by exactly the ten ops, in the stated positions. Each restore takes its key's
+   own cell from `pk2-presave`. Is K2's `pk2-presave` the right source, or should the session's own pre-sequence
+   state be used? Do `pbs-live` and `pbs-restored` guard what they claim? Can the restore, done in MODE 0 after the
+   editor exit, change the stored profile, the reopen (`p-b-open`), or anything `p-b-open` expects?
+3. **The executor.** The session value source reads only recorded persistence state from an earlier session. Its
+   failure modes throw.
+4. **The validator** rejects bad session sources in every plan.
+5. **The tests** test what they claim.
+6. **The brief.** It authorizes exactly the seven `launch_v26` processes, with tags `t15r9-*` and this freeze.
+7. **Nothing else changed** beyond these and the cascade. In particular `afon_hooks_v14` and `relations_t15_v9`
+   are unchanged, and so are the comparison rule and `storedFixture` B.
+8. **Readiness.** Is v26 ready for run 9?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
