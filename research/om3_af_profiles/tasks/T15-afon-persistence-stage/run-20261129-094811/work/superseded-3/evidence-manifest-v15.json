@@ -1,0 +1,458 @@
+{
+  "task": "T15-afon-persistence-stage",
+  "brief_sha256": "e201f3c09d5682c12eb6d9d545b4dcdaaad072136521ebbb7329d69f87e5faae",
+  "stage": "run-only",
+  "tagsStarted": [
+    "t15r2-identity"
+  ],
+  "stoppedAfter": "t15r2-identity",
+  "stopReason": "shell exit code 1 and work/out/t15r2-identity.launch/exit.json ok is false",
+  "inputs": [
+    {
+      "path": "work/freeze/freeze_v1.json",
+      "sha256": "f5952a7273b840963afc3e53d11b124be0a8045ce001374034df11ed4a630725",
+      "bytes": 94168
+    },
+    {
+      "path": "inputs/00_0100_50000020.decoded.bin",
+      "sha256": "5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59",
+      "bytes": 33554368
+    },
+    {
+      "path": "inputs/02_0106_458c0020.decoded.bin",
+      "sha256": "3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059",
+      "bytes": 143523776
+    }
+  ],
+  "sources": [
+    {
+      "path": "brief.md",
+      "sha256": "e201f3c09d5682c12eb6d9d545b4dcdaaad072136521ebbb7329d69f87e5faae",
+      "bytes": 5989
+    },
+    {
+      "path": "TASK.md",
+      "sha256": "7400c591f1e0eec06c8011fe42ba7472153e306b330a2eeeda39dcb19e687189",
+      "bytes": 2335
+    },
+    {
+      "path": "templates/result.md",
+      "sha256": "18d605fc1f70369c40245130cdd499288bd3ae1a8fe1bdb84575cb58532d0110",
+      "bytes": 1230
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/out/t15r2-identity.launch/cmd.json",
+      "sha256": "49a5f4687bd1b5b725e65a2a59a43b315e034128b418f441e4d2c41172c4653c",
+      "bytes": 11761
+    },
+    {
+      "path": "work/out/t15r2-identity.launch/exit.json",
+      "sha256": "53a3824b9acec36426f5455830a0d24d9ee9914af29cad803d4ba97e9e9c88ad",
+      "bytes": 12517
+    },
+    {
+      "path": "work/out/t15r2-identity.launch/inputs.json",
+      "sha256": "897f9f248db86fbb809576cb055afe2a1242f7ad074093edc387cf6fd885ef0d",
+      "bytes": 565
+    },
+    {
+      "path": "work/out/t15r2-identity.launch/nonce",
+      "sha256": "d187dade70b8b72e579587ba4e3942b0d7f2d3a893fa7cb983613b0666853e93",
+      "bytes": 65
+    },
+    {
+      "path": "work/out/t15r2-identity.launch/stderr.txt",
+      "sha256": "ea9f8099b60663b97bb37d02e554181ce80064c994b3f618a7e2f32f32c2f9e1",
+      "bytes": 1271
+    },
+    {
+      "path": "work/out/t15r2-identity.launch/stdout.txt",
+      "sha256": "61214afc88c4b33f9e2e02c404a3ed7119742f63d21901cbafcdf1669514b5ba",
+      "bytes": 35514
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-af-down.png",
+      "sha256": "b662691b2da9aae27e0f88a23425ca0fe3a333cdb85e72ac25ab7bd5a0dbf1fb",
+      "bytes": 13281
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-af-up.png",
+      "sha256": "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+      "bytes": 12345
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-back-shoot.png",
+      "sha256": "0b352310bea2c0b58dd3f30b6ae0399d05acded95ac3d94404d6329197d58629",
+      "bytes": 15350
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-base.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-e-ok.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-e-open.png",
+      "sha256": "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-e-up.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-enter-exif6.png",
+      "sha256": "b662691b2da9aae27e0f88a23425ca0fe3a333cdb85e72ac25ab7bd5a0dbf1fb",
+      "bytes": 13281
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-enter-land.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-l-af-down.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-l-af-up.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-n-ok.png",
+      "sha256": "dfbc31fa183d198e6c96264c11b6bd01a980b511d9608dcf283461ba71e12d11",
+      "bytes": 16430
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-n-open.png",
+      "sha256": "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-n-s1-down.png",
+      "sha256": "dfbc31fa183d198e6c96264c11b6bd01a980b511d9608dcf283461ba71e12d11",
+      "bytes": 16430
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-n-s1-up.png",
+      "sha256": "dfbc31fa183d198e6c96264c11b6bd01a980b511d9608dcf283461ba71e12d11",
+      "bytes": 16430
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-n-up.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-p-af-down.png",
+      "sha256": "4fa68cdfa644bdb0ffadb558b7c0d340cccac12f4ccfa0c80b6ff4f6924adf63",
+      "bytes": 16430
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-p-af-up.png",
+      "sha256": "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+      "bytes": 15478
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-p-menu.png",
+      "sha256": "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+      "bytes": 14163
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-p-up.png",
+      "sha256": "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pose-after-edit.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pose-exif6.png",
+      "sha256": "02c5a7eac3e923b9d19b0ccf13a526e391841fb6cb6d7c05cef51c98c0cf2c73",
+      "bytes": 13281
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pose-land.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pre-l-s1-down.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pre-l-s1-up.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pre-p-s1-down.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pre-p-s1-up.png",
+      "sha256": "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+      "bytes": 15478
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pre-s1-down.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/candidate-pre-s1-up.png",
+      "sha256": "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+      "bytes": 15478
+    },
+    {
+      "path": "work/out/t15r2-identity/complete.json",
+      "sha256": "8d30fb3578fe74f4018aa894b0f7e3e72a27342c61fea43c2c65ff77864fe83a",
+      "bytes": 1384
+    },
+    {
+      "path": "work/out/t15r2-identity/inventory.jsonl",
+      "sha256": "6ff3cae246643745d4df9166ade8b924f24e7246a8c44331098b654f785aaa60",
+      "bytes": 143997
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-back-shoot.png",
+      "sha256": "1a042cd0bddad0778b0359317fd536690386109c85cac2a9c0bf8436d53168b7",
+      "bytes": 15484
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-base.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-e-ok.png",
+      "sha256": "1f0c631ba86742724541ecde4df7196e336e6dbf50cb2b21b92f24057646848a",
+      "bytes": 15486
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-e-open.png",
+      "sha256": "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-e-up.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-ke-p-s1-down.png",
+      "sha256": "e9b51eaafd83b1a9f03c6d8ca797264a5fcbd02133c6718ef0143a47bd90e6e2",
+      "bytes": 13097
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-ke-p-s1-up.png",
+      "sha256": "ca966d36f51577ca20746ee301e1faec502358eaf926b49c5d7cee279c1ff801",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-ke-s1-down.png",
+      "sha256": "1f0c631ba86742724541ecde4df7196e336e6dbf50cb2b21b92f24057646848a",
+      "bytes": 15486
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-ke-s1-up.png",
+      "sha256": "dfbc31fa183d198e6c96264c11b6bd01a980b511d9608dcf283461ba71e12d11",
+      "bytes": 16430
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-p-menu.png",
+      "sha256": "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+      "bytes": 14163
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-p-up.png",
+      "sha256": "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/k1e-pose-exif6.png",
+      "sha256": "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+      "bytes": 16421
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-base.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-k2-af-down.png",
+      "sha256": "02c5a7eac3e923b9d19b0ccf13a526e391841fb6cb6d7c05cef51c98c0cf2c73",
+      "bytes": 13281
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-k2-af-up.png",
+      "sha256": "02c5a7eac3e923b9d19b0ccf13a526e391841fb6cb6d7c05cef51c98c0cf2c73",
+      "bytes": 13281
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-k2-l-af-down.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-k2-l-af-up.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-k2-p-af-down.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-k2-p-af-up.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-n-ok.png",
+      "sha256": "1f0c631ba86742724541ecde4df7196e336e6dbf50cb2b21b92f24057646848a",
+      "bytes": 15486
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-n-open.png",
+      "sha256": "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-n-s1-down.png",
+      "sha256": "1f0c631ba86742724541ecde4df7196e336e6dbf50cb2b21b92f24057646848a",
+      "bytes": 15486
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-n-s1-up.png",
+      "sha256": "1f0c631ba86742724541ecde4df7196e336e6dbf50cb2b21b92f24057646848a",
+      "bytes": 15486
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-n-up.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pose-after-edit.png",
+      "sha256": "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+      "bytes": 15478
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pose-exif6.png",
+      "sha256": "02c5a7eac3e923b9d19b0ccf13a526e391841fb6cb6d7c05cef51c98c0cf2c73",
+      "bytes": 13281
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pose-land.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pre-l-s1-down.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pre-l-s1-up.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pre-p-s1-down.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pre-p-s1-up.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pre-s1-down.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/t15r2-identity/k2-pre-s1-up.png",
+      "sha256": "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+      "bytes": 13406
+    },
+    {
+      "path": "work/out/t15r2-identity/log.jsonl",
+      "sha256": "42e951346b850106182e247cc2d63d9f8057bbfdbbfb7ef22372301a883ed268",
+      "bytes": 243558
+    },
+    {
+      "path": "work/out/t15r2-identity/session-candidate.jsonl",
+      "sha256": "ec816d34f2c5bbe51142816bd613897f5c2249db21b7f1bfb172f4f4d04efe95",
+      "bytes": 7582
+    },
+    {
+      "path": "work/out/t15r2-identity/session-k1e.jsonl",
+      "sha256": "d5841856852627c9be8eca6d74d750abbeb99664b298da856827ee3cb7c19883",
+      "bytes": 5562
+    },
+    {
+      "path": "work/out/t15r2-identity/session-k2.jsonl",
+      "sha256": "b949b703987525597e19edb0ded843287dff4246b43b39b7b54aab197024b50f",
+      "bytes": 5359
+    },
+    {
+      "path": "work/out/t15r2-identity/session-zcand.jsonl",
+      "sha256": "e765491e40732fe8369ce8a7b6578b8bcbe0a4ecf4f6bf9c41ecd747188f2e26",
+      "bytes": 11452
+    },
+    {
+      "path": "work/out/t15r2-identity/session-zk1e.jsonl",
+      "sha256": "261a1cbf1b59820937c056b8c87f6449e4dcfe2fdd28f821be2b61873b5b2f00",
+      "bytes": 5389
+    }
+  ],
+  "commands": [
+    {
+      "command": "node26 work/harness/launch_v15.mjs identity t15r2-identity --freeze-sha f5952a7273b840963afc3e53d11b124be0a8045ce001374034df11ed4a630725",
+      "cwd": ".",
+      "exitCode": 1,
+      "childExit": 1,
+      "start": "2026-11-25T22:37:00.393Z",
+      "end": "2026-11-25T22:39:48.100Z",
+      "durationMs": 167707,
+      "shellElapsedMs": 168133,
+      "ok": false,
+      "valid": false,
+      "mode": "real",
+      "problems": [
+        "child exit 1",
+        "completion not ok: Error: zcand Error: zcand:zcand-z5-af-down relation target [ref:zk1e:z5:s1-down:target] {\"got\":[14,2,0,0,1,0,1,0,0,0],\"want\":[58,0,0,0,1,0,1,0,0,0]}",
+        "completion plan module differs",
+        "completion does not list exactly the plan operations (0/1310)",
+        "completion relations",
+        "completion has no identity seal",
+        "refresh records for [], plan needs [\"disp-seed-a\",\"disp-seed-b\",\"disp-k2\",\"disp-k1\"]",
+        "NVRAM documents for [], plan needs [\"p-k1e-x8\",\"p-k2-save\",\"p-fresh\",\"p-a-save\",\"p-a-open\",\"p-a-reopen\",\"p-b-save\",\"p-b-open\",\"p-corrupt\",\"p-corrupt-open\",\"p-art-k1\",\"p-art\"]",
+        "run-4 regression not run"
+      ]
+    }
+  ],
+  "tool_versions": {
+    "node": "v26.12.1",
+    "node_path": "C:/Dev/OM3-research/tooling/node-v26.12.1-win-x64/node.exe",
+    "node_sha256": "1c63f1417e2e26d83ca9a9ec1d548524ab1305bc7209d90ebca56257ff0d84ed",
+    "node_bytes": 105319752
+  }
+}
