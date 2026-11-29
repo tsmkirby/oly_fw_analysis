@@ -1,0 +1,210 @@
+{
+  "label": "trial",
+  "trial": "trial-e",
+  "reason": "live 0x5a11[5] = 1 through the setter, as offer-custom does, and mirror 0x5a11[5] = 1 on both aliases, immediately before pbs-exit-enter",
+  "beforeAvail": {
+    "mirror": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "cached": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "liveMem": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "beforePose": {
+    "zone": 6,
+    "kind": 7,
+    "dim": [
+      3,
+      3
+    ],
+    "position": 58,
+    "current": 58,
+    "avail5": 0
+  },
+  "afterAvail": {
+    "mirror": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "cached": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "liveMem": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  "afterPose": {
+    "zone": 6,
+    "kind": 7,
+    "dim": [
+      3,
+      3
+    ],
+    "position": 58,
+    "current": 58,
+    "avail5": 1
+  },
+  "mode": 0,
+  "value": 1,
+  "mirror": {
+    "off": 49,
+    "aliases": [
+      "0xa031eee1",
+      "0x6031eee1"
+    ],
+    "mirror5": 1,
+    "cached5": 1
+  },
+  "zonePair": {
+    "label": "trial",
+    "when": "after seedWork has run at pbs-exit-enter, before Up",
+    "wrote": "0x8b54[163] = 6 and 0x8b54[240] = 6, both aliases",
+    "before": {
+      "work": {
+        "163": {
+          "at": "0x629529b0",
+          "alias": "0xa29529b0",
+          "value": 1,
+          "aliasValue": 1,
+          "same": true
+        },
+        "240": {
+          "at": "0x62952ae4",
+          "alias": "0xa2952ae4",
+          "value": 1,
+          "aliasValue": 1,
+          "same": true
+        },
+        "1338": {
+          "at": "0x62953c0c",
+          "alias": "0xa2953c0c",
+          "value": 58,
+          "aliasValue": 58,
+          "same": true
+        }
+      },
+      "getter": {
+        "163": 1,
+        "240": 1,
+        "1338": 58,
+        "s5871": [
+          3,
+          3
+        ]
+      }
+    },
+    "writes": [
+      {
+        "index": 163,
+        "value": 6,
+        "at": "0x629529b0",
+        "alias": "0xa29529b0",
+        "trial": true
+      },
+      {
+        "index": 240,
+        "value": 6,
+        "at": "0x62952ae4",
+        "alias": "0xa2952ae4",
+        "trial": true
+      }
+    ],
+    "after": {
+      "work": {
+        "163": {
+          "at": "0x629529b0",
+          "alias": "0xa29529b0",
+          "value": 6,
+          "aliasValue": 6,
+          "same": true
+        },
+        "240": {
+          "at": "0x62952ae4",
+          "alias": "0xa2952ae4",
+          "value": 6,
+          "aliasValue": 6,
+          "same": true
+        },
+        "1338": {
+          "at": "0x62953c0c",
+          "alias": "0xa2953c0c",
+          "value": 58,
+          "aliasValue": 58,
+          "same": true
+        }
+      },
+      "getter": {
+        "163": 6,
+        "240": 6,
+        "1338": 58,
+        "s5871": [
+          3,
+          3
+        ]
+      }
+    },
+    "s5871": null
+  }
+}
