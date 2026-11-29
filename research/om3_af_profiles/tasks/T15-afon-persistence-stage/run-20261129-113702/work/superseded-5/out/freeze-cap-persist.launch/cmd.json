@@ -1,0 +1,53 @@
+{
+  "execPath": "C:\\Dev\\OM3-research\\tooling\\node-v26.12.1-win-x64\\node.exe",
+  "flags": [
+    "--permission",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\harness\\",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\om-emu\\",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\ref\\",
+    "--allow-fs-read=C:\\Dev\\OM3-research\\",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-persist.launch\\nonce",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-identity\\identity.json",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-identity\\identity.seal.json",
+    "--allow-fs-write=C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-persist\\"
+  ],
+  "entry": "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\harness\\run_v17.mjs",
+  "childArgs": [
+    "--plan",
+    "persist",
+    "--tag",
+    "freeze-cap-persist",
+    "--mode",
+    "capture",
+    "--out",
+    "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-persist",
+    "--nonce",
+    "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-persist.launch\\nonce",
+    "--freeze-sha",
+    "none",
+    "--plan-sha",
+    "da0c66fddc9becbe53e0aa1c2c625603bece9df779ab0df67497a6e04c77083e",
+    "--execargv-sha",
+    "c97931914993011a53b0fa5b20ecc222d2b577ae1be829a30eec4f0f4c7806f0",
+    "--sentinel",
+    "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\freeze\\sentinel-not-granted.txt",
+    "--identity-json",
+    "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-identity\\identity.json",
+    "--identity-seal",
+    "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\work\\out\\freeze-cap-identity\\identity.seal.json",
+    "--mount-from",
+    "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws\\ref",
+    "--mount-to",
+    "C:\\Dev\\OM3-research"
+  ],
+  "env": {
+    "OM_EMU_MODEL": "E147",
+    "OM_EMU_NVRAM": "off",
+    "SystemRoot": "C:\\WINDOWS",
+    "PATH": "C:\\Dev\\OM3-research\\tooling\\node-v26.12.1-win-x64"
+  },
+  "cwd": "C:\\Dev\\OM3-tasks\\T15-afon-persistence-stage\\ws",
+  "start": "2026-11-26T00:06:05.053Z",
+  "freezeSha": null,
+  "extensionSha": "f2b6fdbb2819262294f14740da5b9d0dca51ef1d25ec89921d9c5611aa507958"
+}

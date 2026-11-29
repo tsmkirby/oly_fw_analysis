@@ -549,3 +549,28 @@ The external freeze digest is `35040149ebb0c8676830b8a03b5b8c6a0dbd59282797b3e53
 9. **Readiness.** Is v28 ready for run 11?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 21: run 11 (v28), the complete run
+
+**Read first.**
+- Your previous code review `audit/previous-review.md` (`run-20261129-112457-review`, round 20, ACCEPT-CODE for v28) and
+  `audit/t15-decision-code-v28.md`.
+- `audit/t15-decision-run11.md` and `audit/t15-decision-owner-art.md`.
+- Grok's report `work/result.md` and its manifest `work/evidence-manifest.json`. The run outputs are under
+  `work/out/t15r11-*/` and `work/out/t15r11-*.launch/`.
+
+The external freeze digest is `35040149ebb0c8676830b8a03b5b8c6a0dbd59282797b3e5389169e146f1e93c`.
+
+**Check:**
+1. **The brief was followed.** Exactly the seven authorized commands ran, in order, each once, with this freeze. No
+   other tag was started and nothing outside `work/out/`, `work/result.md` and `work/evidence-manifest.json` changed.
+2. **Hashes.** The manifest matches the files. Each launcher's `exit.json` outputs match the session directories, the
+   identity seal matches `identity.json`, and the reproductions bind `t15r11-identity`.
+3. **The report is faithful.** Every claim matches the logs, `complete.json` and `exit.json`. In particular: the
+   `run4-regression` row, the twelve session checks, the art boundary values, and the relation counts.
+4. **Validity.** Did the parent checks (inventory, module policy, completion) pass for every process with nothing
+   waived?
+5. **What it establishes.** Is `decision-run11.md`'s summary supported, and are its limits complete?
+6. **Readiness.** Can T15 close on this run?
+
+Verdict: ACCEPT, ACCEPT-WITH-CHANGES (numbered), or REJECT.
