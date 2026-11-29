@@ -1,7 +1,7 @@
 # T15: run the AF-ON acceptance harness with the persistence stage (Grok 4.7 High, run-only)
 
 Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
-Brief version: 2026-11-28 (run-only stage, run 7). Opus wrote the harness, v24. Sol accepted it (round 16; see `ref/tasks/T15-afon-persistence-stage/decision-code-v24.md`).
+Brief version: 2026-11-29 (run-only stage, run 8). Opus wrote the harness, v25. Sol accepted it (round 17; see `ref/tasks/T15-afon-persistence-stage/decision-code-v25.md`).
 **Coordinator authorization:** this brief authorizes exactly the seven emulator processes in §2.
 
 **Context.**
@@ -11,7 +11,7 @@ Brief version: 2026-11-28 (run-only stage, run 7). Opus wrote the harness, v24. 
 - **The regression.** The identity process also compares the nine accepted sessions with the accepted T13d run-4
   identity.
 - **The design.** `ref/tasks/T15-afon-persistence-stage/decision-design-v5.md` and `work/design_v5.md`; the code is
-  described in the top section of `work/result.md` (v24). v24 contains the fixes after:
+  described in the top section of `work/result.md` (v25). v25 contains the fixes after:
   - run 1, which stopped at the store comparison (`ref/tasks/T15-afon-persistence-stage/decision-run1.md`);
   - run 2, which stopped in `zcand` (`decision-run2.md`; `ref/tasks/T15c-afon-editor-cursor-cells/decision.md`);
   - run 3, which stopped at the C1 Recall witness (`decision-run3.md`; `ref/tasks/T15d-c1-witness-trace/decision.md`);
@@ -19,9 +19,13 @@ Brief version: 2026-11-28 (run-only stage, run 7). Opus wrote the harness, v24. 
   - run 5, which stopped at the reset cells (`decision-run5.md`; `ref/tasks/T15e-reset-5b82-trace/decision.md`,
     `ref/tasks/T15f-reset-effect-control/decision.md`);
   - run 6, which stopped at the menu save after the reset (`decision-run6.md`;
-    `ref/tasks/T15g-save-path-after-reset/decision.md`).
-- **New in this run.** Each menu save reaches `2.AF` by a bounded seek on the page title (`seekTitle`, at most 40
-  Left pairs) instead of 20 blind Left pairs, because the menu reopens where it was last closed. As in run 6, by the owner's decision (`ref/tasks/T15f-reset-effect-control/decision-owner.md`), the reset
+    `ref/tasks/T15g-save-path-after-reset/decision.md`);
+  - run 7, which stopped at the profile B store (`decision-run7.md`; T15h–T15n,
+    `ref/tasks/T15n-editor-5871-source/decision.md`).
+- **New in this run.** The hook passes the custom-target availability `0x5a11` through to the live cells, and
+  `p-b-save` gives its editor exit the availability and AF-area step that the stock custom-zone selection leaves
+  (`pbs-custom-offer`, `pbs-custom-step-*`), restoring both before the save (`pbs-custom-unoffer`,
+  `pbs-custom-step-*-back`). Each menu save still reaches `2.AF` by the bounded title seek (`seekTitle`). As in run 7, by the owner's decision (`ref/tasks/T15f-reset-effect-control/decision-owner.md`), the reset
   keeps the AF-ON profile, as the stock reset keeps `0x5b82`. The reset check is `resetKept`, and `p-a-reopen` expects
   profile A.
 - **Do not read or write** `work/superseded-*`.
@@ -42,7 +46,7 @@ Brief version: 2026-11-28 (run-only stage, run 7). Opus wrote the harness, v24. 
 
 ## 1. What the processes do
 
-1. **`identity`.** All 21 sessions, 1,116 operations, all relations, the run-4 regression comparison and the identity
+1. **`identity`.** All 21 sessions, 1,122 operations, all relations, the run-4 regression comparison and the identity
    seal. The sessions are:
    - the five core sessions;
    - the four display sessions;
@@ -57,13 +61,13 @@ A run is valid only if its `exit.json` has `"ok": true`, `"valid": true` and `"m
 ## 2. Commands
 
 ```
-node26 work/harness/launch_v24.mjs identity t15r7-identity --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c
-node26 work/harness/launch_v24.mjs proof t15r7-proof --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
-node26 work/harness/launch_v24.mjs display-a t15r7-display-a --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
-node26 work/harness/launch_v24.mjs display-b t15r7-display-b --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
-node26 work/harness/launch_v24.mjs display-k2 t15r7-display-k2 --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
-node26 work/harness/launch_v24.mjs display-k1 t15r7-display-k1 --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
-node26 work/harness/launch_v24.mjs persist t15r7-persist --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
+node26 work/harness/launch_v25.mjs identity t15r8-identity --freeze-sha de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3
+node26 work/harness/launch_v25.mjs proof t15r8-proof --freeze-sha de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3 --identity t15r8-identity
+node26 work/harness/launch_v25.mjs display-a t15r8-display-a --freeze-sha de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3 --identity t15r8-identity
+node26 work/harness/launch_v25.mjs display-b t15r8-display-b --freeze-sha de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3 --identity t15r8-identity
+node26 work/harness/launch_v25.mjs display-k2 t15r8-display-k2 --freeze-sha de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3 --identity t15r8-identity
+node26 work/harness/launch_v25.mjs display-k1 t15r8-display-k1 --freeze-sha de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3 --identity t15r8-identity
+node26 work/harness/launch_v25.mjs persist t15r8-persist --freeze-sha de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3 --identity t15r8-identity
 ```
 
 After each, read `work/out/<tag>.launch/exit.json` (`ok`, `valid`, `mode`, `problems`, `completion`). On a failure,
@@ -85,7 +89,8 @@ report from:
   Label claims `OBSERVED-EMU` or `INFERRED`. Make no claim about stock-camera behaviour or hardware.
 - **`work/evidence-manifest.json`.** Every file under `work/out/<tag>/` and `work/out/<tag>.launch/` for each tag
   you started (path, sha256, bytes), and the commands. Overwrite the existing file. The implementation-stage files
-  are kept as `work/result-impl-v24.md` and `work/evidence-manifest-impl-v24.json`, v23's as `work/result-impl-v23.md`
+  are kept as `work/result-impl-v25.md` and `work/evidence-manifest-impl-v25.json`, v24's as `work/result-impl-v24.md`
+  and `work/evidence-manifest-impl-v24.json`, v23's as `work/result-impl-v23.md`
   and `work/evidence-manifest-impl-v23.json`, v22's as `work/result-impl-v22.md`
   and `work/evidence-manifest-impl-v22.json`, v21's as `work/result-impl-v21.md`
   and `work/evidence-manifest-impl-v21.json`, v20's as `work/result-impl-v20.md` and
@@ -105,6 +110,7 @@ report from:
     - `pao-rs-yes` (`resetKept`), `pao-rs-back`, `pao-rs-af-down`, and `par-load` (reset and reopen);
     - every `*-sv-seek` row (its `result`: title and presses) and the `*-sv-cp1`–`cp4` rows;
     - `pco-flip`;
+    - `pbs-custom-offer` and `pbs-custom-unoffer` (the availability readbacks);
     - `pbs-presave` (B store) and the B store comparison (`p-b-save-store-compare`);
     - the C1 checks (`pao-c1-*`);
     - `p-art-art-compare`.

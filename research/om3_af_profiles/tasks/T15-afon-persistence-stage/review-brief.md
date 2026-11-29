@@ -393,3 +393,40 @@ The external freeze digest is `4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84
 4. **Readiness.** Is v24 ready for run 7?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 17: v25, the profile B editor exit after run 7
+
+**Read first.**
+- Your previous code review `audit/previous-review.md` (`run-20261128-191957-review`, round 16, ACCEPT-CODE for v24).
+- `audit/t15-decision-run7.md` and the investigation it opened: `audit/t15h-decision.md` … `audit/t15n-decision.md`
+  (T15n's decision states what v25 implements).
+- The top section of `work/result.md` (v25).
+
+**Under review.**
+- **The v25 files:**
+  - afon_hooks_v14 and plan_v14;
+  - gate_v15, relations_t15_v9, real_v22 and fake_v17;
+  - exec_v19 and run_v25;
+  - exitcheck_v25, launch_v25, make_freeze_v25 and test_v26.
+- **The regenerated records:** the freeze, outputs, scratch and manifest.
+- **The run-8 brief:** `ref/tasks/T15-afon-persistence-stage/brief.md`. The workspace copy `brief.md` is still the
+  run-7 brief; it is refreshed when Grok is launched.
+
+The external freeze digest is `de178aa2c87df92d47644d3dbc0c3310b2ea71dff2dace7b63d3b94d24fb95b3`. v24's records and the run-7 report are in `work/superseded-13/`.
+
+**Check:**
+1. **The hook.** `0x5a11` is passed through by the getter (all three routing sites) and the setter in every MODE, and
+   nothing else changes: `LAYOUT`, `FACTORY`, `initMirror`, `mirrorOf`/`profileOf` and every other key's routing.
+   Say whether the untrialled setter part is sound, and whether any accepted session (in particular `zcand`, which the
+   run-4 regression compares row for row) could observe the change.
+2. **The plan.** Only `p-b-save` changes, by exactly the six ops. Their positions, values and `valueFrom` sources match
+   T15n's findings and the stock selection. The restore before the save keeps the store comparison and the reopen
+   unchanged from run 7's design. The literal step values are justified.
+3. **The expectation.** `storedFixture` B stays `encode(fixture B)`. Is that still the right expectation, given T15i/T15j
+   (stock nets 58 → 19 → 58) and T15n trials G/G0?
+4. **The tests** test what they claim, on the real hook module where they say so.
+5. **The brief.** It authorizes exactly the seven `launch_v25` processes, with tags `t15r8-*` and this freeze.
+6. **Nothing else changed** beyond these and the cascade.
+7. **Readiness.** Is v25 ready for run 8?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
