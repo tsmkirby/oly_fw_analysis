@@ -1,0 +1,502 @@
+{
+  "task": "T15n-editor-5871-source",
+  "brief_sha256": "d4fd703dfbf5d83f79f8da558e5f24bc1ae6963e27961bb7bfa936ab5a7a3080",
+  "inputs": [
+    {
+      "path": "inputs/00_0100_50000020.decoded.bin",
+      "sha256": "5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59"
+    },
+    {
+      "path": "inputs/02_0106_458c0020.decoded.bin",
+      "sha256": "3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059"
+    }
+  ],
+  "sources": [
+    {
+      "path": "brief.md",
+      "sha256": "d4fd703dfbf5d83f79f8da558e5f24bc1ae6963e27961bb7bfa936ab5a7a3080"
+    },
+    {
+      "path": "TASK.md",
+      "sha256": "d51ddca614cd4a7fa4530fcbae3f2b8b2f2dac6429c2cb250361009107031d03"
+    },
+    {
+      "path": "templates/result.md",
+      "sha256": "18d605fc1f70369c40245130cdd499288bd3ae1a8fe1bdb84575cb58532d0110"
+    },
+    {
+      "path": "ref/tasks/T15m-custom-editor-move/decision.md",
+      "sha256": "f8ecafb596459ea4f549f8c1afb452606fa45ce2ce63b68349e6da950952388a"
+    },
+    {
+      "path": "ref/tasks/T15m-custom-editor-move/run-20261129-050440-review/review.md",
+      "sha256": "0fa0f880195a9823012398293b6659a7c2448a201c0397002d7c3dcef7de3a25"
+    },
+    {
+      "path": "ref/tasks/T15m-custom-editor-move/run-20261129-040437/work/out/move.md",
+      "sha256": "b2f326e9a239180e854d1822f1b38f535126dfe1cb5bfe5507d84733ee42373f"
+    },
+    {
+      "path": "ref/tasks/T15j-editor-area-type-read/run-20261129-002735/work/out/cand/cells.json",
+      "sha256": "4caf7d28a1f9477e2f22dbfc42687fefd0fdf4d591782458cd46bec3c87d65f7"
+    },
+    {
+      "path": "ref/analysis/review/setting-name-candidates.json",
+      "sha256": "5da4b9d2d6b0c4086d22ff27d4df0362f37ff5473479b86a60245b4bf9486280"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/plan_v13.mjs",
+      "sha256": "5a3c145bb4acdd203cdbd47bb7628243a7b25f7e3d0e24f071ad0af1db686f62"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/afon_hooks_v13.mjs",
+      "sha256": "7b5be162c35045bd0000fb4d68ffbd29d5b85be4ba9990fb59d330d640ec5486"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/codec_v3.mjs",
+      "sha256": "c5c4f7f58f7fb0a5670a7f1101d0b9ed9078468319e6c5de74acf419f11df457"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/real_v21.mjs",
+      "sha256": "c815e163b3cf7217f1fb621d4cd28df77ebb65944c469756d2b248112db6b19f"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/session_v4.mjs",
+      "sha256": "82b2dc8d014d528699a7e3864f35a29a59917833bab6dc99ab76d26d913305e9"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/state_v1.mjs",
+      "sha256": "8b5752adcf905e53af86d92e640135e3e9a83ed50bf3743f9e74a6f1c3da0677"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261128-193013/work/harness/fixtures/profile_b.json",
+      "sha256": "db4a64b11810dafb340be39481cd5c2708c66ba855a647387d9b5ecb7f26c531"
+    },
+    {
+      "path": "om-emu/emu/src/core/cpu.mjs",
+      "sha256": "94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/out/cmd/00-command.txt",
+      "sha256": "2f4555347b0b6cd66159b13d9cfa940d0b2bacaa0b2146a7e09e2ec4a65c91a7",
+      "bytes": 39
+    },
+    {
+      "path": "work/out/cmd/00-script-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "work/out/cmd/00-shell.txt",
+      "sha256": "aca1da2527c7ecb28a38595ec152d901755d8e86f59884d66640c48a2c83fdf5",
+      "bytes": 745
+    },
+    {
+      "path": "work/out/cmd/00-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/00-stdout.txt",
+      "sha256": "00695a8f447630a90c207893be2dace8fa181b1de0d7f229fd9398d7e6438cd8",
+      "bytes": 728
+    },
+    {
+      "path": "work/out/cmd/01-command.txt",
+      "sha256": "8aed4bf9147a0d6b545cc9a099a4d9c6e522afeccab9d66a14cf55c5dfdb7334",
+      "bytes": 43
+    },
+    {
+      "path": "work/out/cmd/01-script-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "work/out/cmd/01-shell.txt",
+      "sha256": "5ee72ebf8c6e5d883dee765e1b40b435e4dbe04fcb69c81a6975809b80a01b35",
+      "bytes": 10601
+    },
+    {
+      "path": "work/out/cmd/01-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/01-stdout.txt",
+      "sha256": "eea543c7768acd5f67619972c019e7c31a7156aa02ce88ef9036611bca76b742",
+      "bytes": 31513
+    },
+    {
+      "path": "work/out/cmd/02-command.txt",
+      "sha256": "f2914c1a39c1ec0c15762846d06d2874a95f9cad8be1fe372d54836f466c5692",
+      "bytes": 44
+    },
+    {
+      "path": "work/out/cmd/02-script-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "work/out/cmd/02-shell.txt",
+      "sha256": "ead2758b08243a5a79dccc91ed6b9daae431501d5efcc8fb127f2a2440887b44",
+      "bytes": 6971
+    },
+    {
+      "path": "work/out/cmd/02-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/02-stdout.txt",
+      "sha256": "afcb39f9c406f6a4f2449ced3a66637eeb0a9d6c6caa71ae50991e9c9b5d1856",
+      "bytes": 12771
+    },
+    {
+      "path": "work/out/cmd/03-command.txt",
+      "sha256": "e171e044296ed343f2d65e5b0ddd5afca874006c2cd668b4da655894e4302e6d",
+      "bytes": 41
+    },
+    {
+      "path": "work/out/cmd/03-script-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "work/out/cmd/03-shell.txt",
+      "sha256": "e82d4b4f8f55986f4faf374c9788e48fd9e9473612bfa661eadc3e0d14898047",
+      "bytes": 11242
+    },
+    {
+      "path": "work/out/cmd/03-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/03-stdout.txt",
+      "sha256": "c251bfa8972809fa1aa33339d667b5bab148ba2f777984ced33a01273f647fb3",
+      "bytes": 33268
+    },
+    {
+      "path": "work/out/cmd/04-command.txt",
+      "sha256": "4bd4081f0f5d52cae661163ed13c8bc4a97fb72f1f94f74f8a6e41ef723371b1",
+      "bytes": 42
+    },
+    {
+      "path": "work/out/cmd/04-script-exit.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "work/out/cmd/04-shell.txt",
+      "sha256": "8edc2876b04b5e162088eb5cf9c8d1c8c70cd9af2467167ef0b5c632610ec019",
+      "bytes": 11228
+    },
+    {
+      "path": "work/out/cmd/04-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/04-stdout.txt",
+      "sha256": "2c01d2f7d8d09a5d943035f5fd0fba9db59851af9dd4adca1f32f6d5d5e4ff23",
+      "bytes": 33324
+    },
+    {
+      "path": "work/out/cmd/decode-window-run.txt",
+      "sha256": "284dc8792bcd5e1a2669a540003ba0040228b10f170ca3bdb5d0cbd6a4d4375f",
+      "bytes": 6816
+    },
+    {
+      "path": "work/out/cmd/ledger.md",
+      "sha256": "a46554c1650f518686b9b97203f0364ebcfe3ea953a1f706e694a40734241e1a",
+      "bytes": 3999
+    },
+    {
+      "path": "work/out/cmd/run-00.cmd",
+      "sha256": "7161ce06f7f3414f028815e4514939f98af2234fbb3c533ced96ee99408eb298",
+      "bytes": 209
+    },
+    {
+      "path": "work/out/cmd/run-01.cmd",
+      "sha256": "86340cfd41dd092e388fa5d23b98de838a9432f8741a81fd699f21bbf12b0c31",
+      "bytes": 213
+    },
+    {
+      "path": "work/out/cmd/run-02.cmd",
+      "sha256": "90d0bf61b03f19fbdae68e8c63fe664948dbfa9c14b1eda2dace3a69ef16789b",
+      "bytes": 214
+    },
+    {
+      "path": "work/out/cmd/run-03.cmd",
+      "sha256": "7e3b3ffdaff45e44e049916b47354d506925c53fda32bcfbe3cb208ca13644a7",
+      "bytes": 211
+    },
+    {
+      "path": "work/out/cmd/run-04.cmd",
+      "sha256": "c66618129596ffbd1de18acda390f79b1053074f5149449ba693722201020e5a",
+      "bytes": 212
+    },
+    {
+      "path": "work/out/decode-windows.txt",
+      "sha256": "aff9c595b4f75b748b0d712ac84ed13f911dd263563ceb9c66ca9524677cc377",
+      "bytes": 3282
+    },
+    {
+      "path": "work/out/pose-align.txt",
+      "sha256": "bde3aff2fb16a0e9af49c6180d974ba23fe66d6dc3d70e49a8b774c53628f70d",
+      "bytes": 4707
+    },
+    {
+      "path": "work/out/pose-callers.txt",
+      "sha256": "0bd193c000b5704629ef7f03151b3740f44cffd579c6e7639921ddc866cd1b7d",
+      "bytes": 204
+    },
+    {
+      "path": "work/out/source.md",
+      "sha256": "26e3c1e6f3a314d19a84868ae92b321795b26a4ac398139730b47e9cfa3b8dc3",
+      "bytes": 14817
+    },
+    {
+      "path": "work/out/static-key.json",
+      "sha256": "fd4ac3027479ad87f0e005739422585d8bbecec9553d4e4bf4bf8d148ecdf463",
+      "bytes": 3079
+    },
+    {
+      "path": "work/out/trial-g/edges.json",
+      "sha256": "73fbbb9bfd6b11ea5054c3aa74833abacf4800400a6107db8b33fe6a6e24a895",
+      "bytes": 45022
+    },
+    {
+      "path": "work/out/trial-g/focus-setters.json",
+      "sha256": "fc8d749761504cf7275852c0499d960331633f15f1ab0f459c41de3a6cacd335",
+      "bytes": 1399
+    },
+    {
+      "path": "work/out/trial-g/progress.txt",
+      "sha256": "0ea65c008469f107c74e78a4e89a2f8f9339bc4a2eecc3bf243cb9fa657dcf0d",
+      "bytes": 12
+    },
+    {
+      "path": "work/out/trial-g/samples.jsonl",
+      "sha256": "709d8fa812cff2d39c766e56f0f25f6082eb13ffad6f4d854d798b20e3b77e4b",
+      "bytes": 254147
+    },
+    {
+      "path": "work/out/trial-g/session.jsonl",
+      "sha256": "eb95fbd54601cda4243949bcd8f89917dd4f3cc9836b0a4251dac7942b460b0f",
+      "bytes": 22043
+    },
+    {
+      "path": "work/out/trial-g/setters.json",
+      "sha256": "1b3244ec078bc285b4272529f5a90d8e5aa862efd087dfcfc1bfbef19d4f9926",
+      "bytes": 471
+    },
+    {
+      "path": "work/out/trial-g/summary.json",
+      "sha256": "8cdd341b474106e22ad731bd01beee877126e735e174944dea374351c7b66660",
+      "bytes": 544
+    },
+    {
+      "path": "work/out/trial-g/traffic.jsonl",
+      "sha256": "39bfd6681ec2f820bcbcdc97fa648b9ba39596025028203d3b45aa0de959fb1a",
+      "bytes": 1358
+    },
+    {
+      "path": "work/out/trial-g/trial-write.json",
+      "sha256": "43b3c3f388ec8df23f8a980c14e166918788a3b8466b80370458bfffedd17100",
+      "bytes": 2711
+    },
+    {
+      "path": "work/out/trial-g0/edges.json",
+      "sha256": "3fb7356d3ba19f26aa8aa9879d388f1d0bd549a3ff0fca998b65be9e8eb5778c",
+      "bytes": 44737
+    },
+    {
+      "path": "work/out/trial-g0/focus-setters.json",
+      "sha256": "29eea09726f2975275ed49b9923a18cff9e0edbd203f4c78e76676182fa4aecd",
+      "bytes": 1399
+    },
+    {
+      "path": "work/out/trial-g0/progress.txt",
+      "sha256": "0ea65c008469f107c74e78a4e89a2f8f9339bc4a2eecc3bf243cb9fa657dcf0d",
+      "bytes": 12
+    },
+    {
+      "path": "work/out/trial-g0/samples.jsonl",
+      "sha256": "0ad5f30656a04079b01d3373b7f3b40500c4ff68499bc76c79a6f3e0c185287d",
+      "bytes": 253986
+    },
+    {
+      "path": "work/out/trial-g0/session.jsonl",
+      "sha256": "c9275d5c64ed3309c3fe997a3d0acc2b663bcb668170519a5df432e0bd7aac40",
+      "bytes": 22113
+    },
+    {
+      "path": "work/out/trial-g0/setters.json",
+      "sha256": "22fd5bdde78bba89c83990f412c04b4ab6b7a52021fa1cb271ce778838a601be",
+      "bytes": 238
+    },
+    {
+      "path": "work/out/trial-g0/summary.json",
+      "sha256": "8b50187b02dcd8b1200ada80284ea937befe00ca7c918a876db1c5faaa461ff4",
+      "bytes": 543
+    },
+    {
+      "path": "work/out/trial-g0/traffic.jsonl",
+      "sha256": "4d4007517e8cf6e79259a0fef1d2e4c5fd46bb4ac7c9d8efec47e231ce34e2e5",
+      "bytes": 1189
+    },
+    {
+      "path": "work/out/trial-g0/trial-write.json",
+      "sha256": "35eefc0f7c922f8396a07107c08ec3097d1722431313c8b15e78ba955af7291a",
+      "bytes": 2671
+    },
+    {
+      "path": "work/out/watch-cand/focus-setters.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/watch-cand/progress.txt",
+      "sha256": "37a247345f59e6f17f039f8c9979862b583e668995b8367f0b2c7ea84d1bda6d",
+      "bytes": 15
+    },
+    {
+      "path": "work/out/watch-cand/samples.jsonl",
+      "sha256": "b1194b3bae252fd68c82a34468e3908fd4eb8ad3c08ca5b70b68e62e4ba39e3b",
+      "bytes": 19635
+    },
+    {
+      "path": "work/out/watch-cand/session.jsonl",
+      "sha256": "437c69705b84320f137e82bee79053a4909206ef6a7c816aaef612c7cf01d902",
+      "bytes": 5817
+    },
+    {
+      "path": "work/out/watch-cand/setters.json",
+      "sha256": "71bca5d41d2fffa0fb7448895fc48f3b3de537f03f098cfe9c5f9fffe8c13b71",
+      "bytes": 461
+    },
+    {
+      "path": "work/out/watch-cand/summary.json",
+      "sha256": "ae6a52c2596483151432baaa84052b89bbb210129b5447ad8d0d0e8056b802a0",
+      "bytes": 546
+    },
+    {
+      "path": "work/out/watch-cand/traffic.jsonl",
+      "sha256": "614444ed1ca2afd1cc2d9cacf624d7137f2c264326e76b4236c84b6d467e19bb",
+      "bytes": 330
+    },
+    {
+      "path": "work/out/watch-pbs/focus-setters.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/watch-pbs/progress.txt",
+      "sha256": "9799cc1dbe8fff96346109e978719c4d317940cc7d5835763498658a2fe217d7",
+      "bytes": 15
+    },
+    {
+      "path": "work/out/watch-pbs/samples.jsonl",
+      "sha256": "654d4c64843949bb3d521235a0a7e4d208ac597acb64d05de59de9e314a2328e",
+      "bytes": 30346
+    },
+    {
+      "path": "work/out/watch-pbs/session.jsonl",
+      "sha256": "850d80a2b6cb85d0db1f594fabd3a85aa2806b6e1d5436d8abbdfb9ab7456834",
+      "bytes": 20929
+    },
+    {
+      "path": "work/out/watch-pbs/setters.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/watch-pbs/summary.json",
+      "sha256": "496ad2fb1cb201f2d35ac3980c700bf4f1459058b52f4cfed6c30a72c49c3bf3",
+      "bytes": 516
+    },
+    {
+      "path": "work/out/watch-pbs/traffic.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/result.md",
+      "sha256": "afec16534db266862e086c542b743906dc49bfc5d3eab69bf87cb5ee86ac944d",
+      "bytes": 9573
+    },
+    {
+      "path": "work/scripts/align-pose.mjs",
+      "sha256": "a58d2cde6ae8fd144f2743d57b66f9b120751ec60d649e858647430b4b110ad8",
+      "bytes": 4103
+    },
+    {
+      "path": "work/scripts/callers.mjs",
+      "sha256": "b30294ce18bb619156aef099e9c30f246ec8627874cd8c6d8d42c5ff44f7f8ba",
+      "bytes": 2776
+    },
+    {
+      "path": "work/scripts/decode-window.mjs",
+      "sha256": "6ccfd0d5e41a81dcf159fece25a3317cb96057eaf436b223f15244841b4a79fb",
+      "bytes": 5302
+    },
+    {
+      "path": "work/scripts/manifest.mjs",
+      "sha256": "38a65d0a5ec6ed2c25c1c6dbc0e2ed0ce4e2f05b5c4f93c4af98d5c1aadd00bb",
+      "bytes": 4779
+    },
+    {
+      "path": "work/scripts/static.mjs",
+      "sha256": "39dc49097004e2e5cbe8da51bbff07ef4630dbbcade28e30fbf1d4390b2afbef",
+      "bytes": 8162
+    },
+    {
+      "path": "work/scripts/trace.mjs",
+      "sha256": "8115078c2b4db3d6bae6a56476f0517aab6def0c2a53caff9d060c3d993e2742",
+      "bytes": 31861
+    }
+  ],
+  "commands": [
+    {
+      "id": "00",
+      "command": "node26 work/scripts/trace.mjs --dry 00",
+      "exit": 0,
+      "counted": false,
+      "note": "Dry import. Does not call runZone. Launched by cmd /c work/out/cmd/run-00.cmd. 00-shell.txt ends with LASTEXITCODE=0."
+    },
+    {
+      "id": "01",
+      "command": "node26 work/scripts/trace.mjs watch-pbs 01",
+      "exit": 0,
+      "counted": true,
+      "note": "Hooked p-b-save passthrough watch through pbs-exit-enter. 36903 ms. Launched by cmd /c work/out/cmd/run-01.cmd."
+    },
+    {
+      "id": "02",
+      "command": "node26 work/scripts/trace.mjs watch-cand 02",
+      "exit": 0,
+      "counted": true,
+      "note": "Candidate zk1e control through edit-open-down, no combined hook. 43128 ms. Launched by cmd /c work/out/cmd/run-02.cmd."
+    },
+    {
+      "id": "03",
+      "command": "node26 work/scripts/trace.mjs trial-g 03",
+      "exit": 0,
+      "counted": true,
+      "note": "Trial G, pair left at seedWork, live 0x5871[0] and [1] = 1, through pbs-presave. 39337 ms. Launched by cmd /c work/out/cmd/run-03.cmd."
+    },
+    {
+      "id": "04",
+      "command": "node26 work/scripts/trace.mjs trial-g0 04",
+      "exit": 0,
+      "counted": true,
+      "note": "Trial G0, pair left at seedWork, only live 0x5871[0] = 1, through pbs-presave. 39449 ms. Launched by cmd /c work/out/cmd/run-04.cmd."
+    }
+  ],
+  "tool_versions": {
+    "node": "v26.12.1"
+  }
+}
