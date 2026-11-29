@@ -1,0 +1,368 @@
+// Real session adapter, v7: OM-Emu through session_v2.mjs (derived from zone_session_k1.mjs). EMULATOR-ONLY.
+// v7 (review run-20261121-085859-review correction 1): the predicted shot time is not trusted as a bound. Each shot
+// keeps its actual return time; a shot that returns later than PlaySession.next_boundary() predicted is logged to the
+// session log ('settle-late-return', predicted and actual); the loop stops once an actual time passes the bound; the
+// strict deadline relation (relations_v2) judges the actual times, so a late return fails the edge visibly rather than
+// being discarded. Invariant evidence for the pinned build: in run run-20261121-083634 all 22 settle shots returned
+// exactly on the frame grid (successive gaps 3, 4 and 5 x 16.68282 ms, and the first sample likewise after t0), i.e.
+// actual = predicted.
+// v6 (T13d run run-20261121-083634 stopped at seed-a-e1 on the deadline relation, a sample at 617.26 ms against the
+// 599.61 ms bound): each settle shot is frame('boundary'), which advances to the next frame boundary after the 25 ms
+// idle, so a guard on lab_time + 25 ms alone lets the last sample land past the bound. The loop now predicts the
+// shot time from PlaySession.next_boundary() after the idle and takes no shot that would land past t0 + bound.
+// v5 (code review run-20261121-081725-review): the display hook and observer wrappers forward every registration
+// argument (MenuLab.observe registers through this.hook(address, fn, name, pass), so the hook wrapper also carries
+// observers' pass flag); the diagnostic totals are restored in a finally block.
+// v4 (T13d, on the T13c audit accepted with corrections, tasks/T13c-display-sample-audit/decision.md):
+// - Passive display sample: the VSC device object (ctx.l.sim.m.devices.vsc): tables(), then compose(v, c) (board
+//   kind 1) or compose2(v, c) (kinds 2 and 3) on the shown device's channel (display.mjs DEVICE), read back with the
+//   debugger reads ctx.l.vsc.header()/errors()/output(). No CPU step, clock advance, event delivery, HLE call or
+//   doorbell. The error and note totals are restored after the sample so later wrapper composites are unaffected;
+//   v.noted suppression persists (T13c finding 19). A sample is valid only if compose returned 0 and recorded no new
+//   error other than PAL_UNWRITTEN; an invalid gate frame throws, an invalid in-window sample fails the recorder.
+//   This replaces v3's frame('now'), which runs the CPU doorbell (T13 run review run-20261120-232617-review).
+// - Getter separation at instrumentation entry (T13c finding 27): a getter entry whose MDR is the HLE.call sentinel
+//   0xa2100007 is a direct harness l.call. The accepted hook's GETTER handler runs for it with onGetter switched off,
+//   so it is neither recorded nor given a return hook; the recorder's getter observer skips it. Every other getter
+//   entry (firmware, including during advancing screen reads) is recorded. No global suppression around reads.
+// v3 (run-results review run-20261120-231437-review corrections 1-2): display instrumentation deferred to the plan's
+// install operation; synthetic return hooks refused in display sessions. T8d and zone sessions are constructed as
+// in v2.
+// v3 kept: display instrumentation deferred to the plan install operation (T9d order); synthetic return hooks refused
+// in display sessions. v3 frame('now') sampling and its assertion-based getter suppression are replaced (above).
+// T8d and zone sessions are constructed as in v2 (they passed on the emulator).
+// v2 (code review run-20261120-221318-review): the pose path (attachPose) is installed only for the T8d and zone roles,
+// as drive_v12; display roles follow display_v5 and get none. Construction dependencies are injectable so a test
+// can check what each role installs without an emulator. Edge windows sample only within the bound and return the
+// sample times. The full refresh record is exposed for persistence.
+// Builds the gate with closure-private delivery functions; the executor receives { gate, observe } only.
+// v9 (T13d v12, T13h decision and owner decision "Record, don't fail"): afon_hooks_v9 and refresh_v5; a getter call
+// outside a refresh window during the edges has the category 'frame' (categoryFor). real_v8 (v10) is withdrawn.
+// The state capture (state_v1.mjs) is a byte-identical copy of the T12 file; afon_hooks_v9 and refresh_v5 differ from
+// the T12 afon_hooks_v7 and refresh_v4 only as their headers state. Payloads follow drive_v12.mjs, display_v5.mjs and setup_v2.mjs; bring-up is five operations.
+import { createHash } from 'node:crypto';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { titleBand } from '../../ref/analysis/button-af/readiness/t3m-afon-editor-state-leak/scripts/accept_lib_v4.mjs';
+import { attachPose } from '../../ref/tasks/T7-orientation-producer/run-20261119-072701/work/scripts/pose.mjs';
+import { boxesOf, greyMarks } from '../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs';
+import { installCombined, readGetter, setKey, writeMirrorBytes, writeMode } from './afon_hooks_v9.mjs';
+import { createGate, guardDelivery } from './gate_v3.mjs';
+
+// HLE.call plants its caller trampoline at A(0xA2100000) and returns at +7; E147 maps that address to itself
+// (T13c finding 21). A getter entry with this return address is a direct l.call from the harness.
+export const HLE_SENTINEL = 0xa2100007;
+import { installRefresh } from './refresh_v5.mjs';
+import { runZone } from './session_v2.mjs';
+import { captureState } from './state_v1.mjs';
+
+export const DELIVERY_S = ['key', 'dial_input', 'inject', 'g4_set', 'set', 'switch_input'];
+export const DELIVERY_CTX = ['key', 'press'];
+
+export function asFrame(spec) {
+  const boxes = spec.boxes || boxesOf(spec.marks || []);
+  const body = { boxes, pixels: spec.pixels, n31: spec.n31 };
+  return { ...body, sha256: createHash('sha256').update(JSON.stringify(body)).digest('hex') };
+}
+
+async function emuModules() {
+  const use = (p) => import(pathToFileURL(resolve('om-emu', 'emu', p)).href);
+  const modelMod = await use('src/fw/model.mjs');
+  const menuMod = await use('src/lab/menu.mjs');
+  const display = await use('src/lab/display.mjs');
+  const png = await use('checks/lib/png.mjs');
+  const vscMod = await use('src/dev/vsc.mjs');
+  const c1 = await use('src/dev/vsccompose.mjs');
+  const c2 = await use('src/dev/vsccompose2.mjs');
+  const board = await use('src/fw/board.mjs');
+  const passive = { compose: c1.compose, compose2: c2.compose2, kind: board.BOARD.vsc.kind, DEVICE: display.DEVICE, D: vscMod.D };
+  return { modelMod, menuMod, wordsToRgb: display.words_to_rgb, writePng: png.write_png, passive };
+}
+
+export function createRealAdapter() {
+  return {
+    name: 'real',
+    async runSession(spec, body, env) {
+      if (process.env.OM_EMU_MODEL !== 'E147' || process.env.OM_EMU_NVRAM !== 'off') throw new Error('env');
+      const { modelMod, menuMod, wordsToRgb, writePng, passive } = await emuModules();
+      if (modelMod.MODEL !== 'E147') throw new Error('model ' + modelMod.MODEL);
+      const outDir = env.outDir;
+      const refs = env.refs.display;
+      const result = await runZone({
+        checkout: 'om-emu',
+        outDir,
+        outPath: join(outDir, 'session-' + spec.id + '.jsonl'),
+        tag: spec.id,
+        candidate: spec.image === 'candidate',
+        help: spec.help,
+        rowLabel: spec.rowLabel,
+        fatalShots: true,
+        overlayCsv: spec.overlay,
+        explanation: spec.explanation,
+        change: spec.change,
+        async drive(ctx) {
+          await driveSession(ctx, spec, body, { ...env, modelMod, menuMod, wordsToRgb, writePng, refs, outDir, passive });
+        },
+      });
+      if (!result.ok) throw new Error(spec.id + ' ' + result.failed);
+    },
+  };
+}
+
+export const CONSTRUCTION = { attachPose, installCombined, installRefresh, captureState };
+
+// Which accepted pieces a role installs: hook only where the plan says (candidate, zcand, display a/b/k2), recorder
+// only for display roles (display_v5), pose path only for T8d and zone roles (drive_v12).
+export function constructionOf(spec) {
+  const display = spec.kind === 'display';
+  return { hook: !!spec.hooks, recorder: !!spec.recorder, pose: !display, deferred: display };
+}
+
+export const FIRMWARE_RANGE = [0x50000000, 0x70000000];
+const GETTER_NATIVE = 0x60063380;
+
+// The declared category of a getter call outside a refresh window (refresh_v5 OUTSIDE). During the edges it is
+// 'frame': the firmware's own calls while the harness advances the emulator (T13c finding 4; T13h).
+export const categoryFor = (phase, asserting) => (asserting ? 'assert' : (phase === 'edges' ? 'frame' : phase));
+
+export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
+  const { modelMod, menuMod, wordsToRgb, writePng, refs, outDir, passive } = env;
+  const display = spec.kind === 'display';
+  const plan = constructionOf(spec);
+  let phase = 'boot';
+  let asserting = false;
+  const outsideCategory = () => categoryFor(phase, asserting);
+  // Passive sample (T13c): direct device composition of the bank latched now. Returns { sig, t, valid, why }.
+  const invalidSamples = [];
+  const passiveSample = () => {
+    const t = ctx.l.lab_time();
+    const vsc = ctx.l.vsc;
+    const dev = ctx.l.sim.m.devices.vsc;
+    const channel = passive.DEVICE[ctx.s.device].channel;
+    const [errBefore] = vsc.errors();
+    const [noteBefore] = vsc.notes();
+    let status;
+    let errAfter;
+    let errRecs;
+    try {
+      dev.tables();
+      status = passive.kind === 1 ? passive.compose(dev, channel) : passive.compose2(dev, channel);
+      [errAfter, errRecs] = vsc.errors();
+    } finally {
+      // Restore the diagnostic totals so the next wrapper composite (frame('boundary')) reports only its own errors.
+      dev.dset(passive.D.ERR_TOTAL, errBefore);
+      dev.dset(passive.D.NOTE_TOTAL, noteBefore);
+    }
+    const fresh = errRecs.slice(Math.max(0, errRecs.length - (errAfter - errBefore))).filter((e) => e.name !== 'PAL_UNWRITTEN');
+    let sig = null;
+    let why = null;
+    if (status !== 0) why = 'compose status ' + status;
+    else if (fresh.length) why = 'compose errors ' + fresh.map((e) => e.name).join(',');
+    else {
+      const h = vsc.header();
+      const marks = greyMarks(wordsToRgb(vsc.output(h.width, h.height)), h.width);
+      sig = asFrame(marks);
+    }
+    return { sig, t, valid: sig !== null, why, channel };
+  };
+  // Gate frames (plant/hold/seed/install/edges before and after): passive; an invalid one stops the run.
+  const sampleFrame = () => {
+    const taken = passiveSample();
+    if (!taken.valid) throw new Error('passive display sample invalid at ' + taken.t + ': ' + taken.why);
+    return taken;
+  };
+  const shoot = (file) => {
+    const fr = ctx.s.frame('boundary');
+    if (!fr) throw new Error('screenshot failed');
+    const rgb = wordsToRgb(fr[2]);
+    if (file) writePng(file, fr[0], fr[1], rgb);
+    return { marks: greyMarks(rgb, fr[0]), t: ctx.l.lab_time() };
+  };
+  const refusedReturns = [];
+  const harnessGetters = { hook: 0, recorder: 0 };
+  const lateReturns = [];
+  const hookOpts = {};
+  let refresh = null;
+  let hooks = null;
+  const installInstrumentation = () => {
+    if (display) {
+      // Getter entries from a direct harness l.call (MDR = HLE sentinel) are invisible to the recorder's getter observer.
+      const observe = ctx.l.observe.bind(ctx.l);
+      ctx.l.observe = (addr, fn, label, ...rest) => observe(addr, (lab, r) => {
+        if ((addr >>> 0) === (ctx.native(GETTER_NATIVE) >>> 0) && (r.mdr >>> 0) === HLE_SENTINEL) { harnessGetters.recorder += 1; return undefined; }
+        return fn(lab, r);
+      }, label, ...rest);
+      // The accepted hook's GETTER handler still answers a direct harness call, but with onGetter off: no record and
+      // no return hook (afon_hooks_v9 reads opts.onGetter at each call, including inside its local fin).
+      const hook = ctx.l.hook.bind(ctx.l);
+      ctx.l.hook = (addr, fn, label, ...rest) => hook(addr, (h, r) => {
+        if ((addr >>> 0) !== (ctx.native(GETTER_NATIVE) >>> 0) || (r.mdr >>> 0) !== HLE_SENTINEL) return fn(h, r);
+        harnessGetters.hook += 1;
+        const saved = hookOpts.onGetter;
+        hookOpts.onGetter = undefined;
+        try { return fn(h, r); } finally { hookOpts.onGetter = saved; }
+      }, label, ...rest);
+      // No return hook at a non-firmware address (HLE.call sentinel, trampolines).
+      const hookRt = ctx.l.hook_rt.bind(ctx.l);
+      ctx.l.hook_rt = (addr, fn, label, ...rest) => {
+        const a = addr >>> 0;
+        if (a < FIRMWARE_RANGE[0] || a >= FIRMWARE_RANGE[1]) { refusedReturns.push({ site: '0x' + a.toString(16), label: label || null, t: ctx.l.lab_time() }); return undefined; }
+        return hookRt(addr, fn, label, ...rest);
+      };
+    }
+    refresh = plan.recorder ? deps.installRefresh(ctx, {
+      hookGetter: !spec.hooks,
+      phase: () => phase,
+      category: outsideCategory,
+      sampleNow: () => {
+        const taken = passiveSample();
+        if (taken.valid) refresh.sample(taken.sig, taken.t);
+        else invalidSamples.push({ t: taken.t, why: taken.why });
+      },
+    }) : null;
+    if (refresh) {
+      hookOpts.onGetter = (rec) => refresh.noteGetter(rec, outsideCategory());
+      hookOpts.refreshId = () => refresh.currentId();
+    }
+    hooks = plan.hook ? deps.installCombined(ctx, modelMod, menuMod, hookOpts) : null;
+  };
+  if (!plan.deferred) installInstrumentation();
+  const poseApi = plan.pose ? deps.attachPose(ctx.l) : null;
+  let gate = null;
+  const isDelivering = () => !!gate && gate.delivering();
+  const rawS = guardDelivery(ctx.s, DELIVERY_S, isDelivering, 'ctx.s');
+  const rawCtx = guardDelivery(ctx, DELIVERY_CTX, isDelivering, 'ctx');
+  const setupBox = { argument: null };
+  let readMark = 0;
+  // Assertion reads set the outside-window category only; separation of harness getters is by entry MDR (above).
+  const assertRead = (fn) => {
+    asserting = true;
+    try { return fn(); } finally { asserting = false; }
+  };
+  const setup = (name) => {
+    if (ctx.bringUpSteps[name]) {
+      const r = ctx.bringUpSteps[name]();
+      if (name === 'take-focus-settle') ctx.emit('behaviour', { step: 'bring-up', label: 'EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup.' });
+      return r;
+    }
+    if (name === 'lever') { rawS.switch_input('lever', 1); ctx.s.camapp.pump(); return null; }
+    if (name === 'focus-arg') {
+      setupBox.argument = ctx.l.call(ctx.native(0x604050e5), { d0: 289, d1: 0 }, null, null, 200000).d0 >>> 0;
+      return setupBox.argument;
+    }
+    if (name === 'focus-289' || name === 'focus-1712') {
+      if (name === 'focus-289' && setupBox.argument == null) throw new Error('focus-289 before focus-arg');
+      const api = modelMod.A(0x50ac4afe);
+      ctx.l.call(api, { d0: name === 'focus-289' ? 289 : 1712, d1: name === 'focus-289' ? setupBox.argument : 0 }, null, null, 200000);
+      if (name === 'focus-1712') ctx.emit('behaviour', { step: 's-af', label: 'EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup.' });
+      return null;
+    }
+    throw new Error('setup ' + name);
+  };
+  const deliver = {
+    key: (k, d) => rawCtx.key(k, d),
+    dial: () => { rawS.dial_input('main', 1); ctx.s.camapp.pump(); },
+    pose: (name) => { if (!poseApi) throw new Error('pose delivery in a role without the pose path'); poseApi.setPose(name); poseApi.deliver(); },
+    set: (key, index, value) => { if (display && phase !== 'edges') phase = 'link'; setKey(ctx, key, index, value); },
+    mode: (v) => writeMode(ctx, v),
+    mirror: (bytes) => { phase = 'seed'; writeMirrorBytes(ctx, bytes); },
+    enter: () => { if (!hooks) throw new Error('enter without the combined hook'); hooks.enter(); },
+    setup: (name) => { if (display) phase = 'boot'; return setup(name); },
+    install: () => {
+      if (!plan.deferred) throw new Error('install in a session whose instrumentation is installed at construction');
+      if (refresh || hooks) throw new Error('install twice');
+      installInstrumentation();
+      return { recorder: !!refresh, hook: !!hooks };
+    },
+    prepare: () => {
+      if (plan.deferred && plan.recorder && !refresh) throw new Error('prepare before install');
+      if (phase === 'boot') phase = 'link';
+      if (hooks) hooks.refresh();
+      ctx.idle(refs.idlePeriodMs);
+      phase = 'edges';
+      const first = shoot(null);
+      if (refresh) refresh.sample(asFrame(first.marks), first.t);
+    },
+  };
+  const capture = (frame, op, when) => {
+    const state = assertRead(() => deps.captureState(ctx, readGetter, frame));
+    const own = ctx.readOwn();
+    state.edge = { status: own[5], enabled: own[6] };
+    let readBank = null;
+    if (when === 'after' && hooks) {
+      const banks = hooks.reads.slice(readMark).filter((row) => row.kind === 'zone' || row.kind === 'pos').map((row) => row.bank);
+      readBank = banks.length && banks.every((b) => b === banks[0]) ? banks[0] : null;
+    }
+    state.readBank = readBank;
+    delete state.seals;
+    return state;
+  };
+  gate = createGate(spec.id, deliver, {
+    capture,
+    frame: () => { const f = sampleFrame(); return f ? f.sig : null; },
+    idle: (ms) => ctx.idle(ms),
+    settleWindow: async (op) => {
+      // display_v5 window, but only samples taken no later than the bound count (correction 4).
+      const t0 = ctx.l.lab_time();
+      const boundNs = refs.boundMs * 1e6;
+      const times = [];
+      let shot = null;
+      const cap = t0 + boundNs;
+      while (ctx.l.lab_time() + 25e6 <= cap) {
+        ctx.idle(25);
+        // frame('boundary') shoots at the next frame boundary (to_boundary); predict it and stop if it is past the bound.
+        const nb = ctx.s.next_boundary();
+        const at = nb !== null && nb > ctx.l.lab_time() ? nb : ctx.l.lab_time();
+        if (at > cap) break;
+        shot = shoot(join(outDir, spec.id + '-' + op.id + '.png'));
+        times.push(shot.t);
+        if (shot.t !== at) {
+          lateReturns.push({ op: op.id, predicted: at, actual: shot.t, overNs: shot.t - at });
+          ctx.emit('observe', { step: 'settle-late-return', op: op.id, predicted: at, actual: shot.t, overNs: shot.t - at, cap });
+        }
+        if (shot.t > cap) {
+          // Kept, not discarded: the deadline relation fails this edge on the actual time.
+          if (refresh) refresh.sample(asFrame(shot.marks), shot.t);
+          break;
+        }
+        if (refresh) refresh.sample(asFrame(shot.marks), shot.t);
+      }
+      return { frame: shot ? asFrame(shot.marks) : null, t0, times, boundNs };
+    },
+    identityNow: () => assertRead(() => {
+      const view = ctx.screen();
+      return { title: view && view.frame ? titleBand(view.frame) : null, highlight: view ? view.highlight : null, screen: ctx.s.screen() };
+    }),
+    presence: env.presence,
+    requireFrame: (op) => !!op.requireFrame,
+  });
+  const observe = {
+    hooksRefresh: () => { if (hooks) hooks.refresh(); },
+    markReads: () => { readMark = hooks ? hooks.reads.length : 0; },
+    armWatches: (id) => { if (hooks) hooks.armWatches(id); },
+    poseWatch: (stepId) => {
+      if (!hooks) return null;
+      const hits = hooks.drainWatches();
+      const stores = hits.filter((hit) => hit.kind === 'store' && hit.id !== 'mirror' && hit.id !== 'mirrora');
+      if (stepId === 'pose-after-edit') {
+        const mirrorPos = ctx.l.sim.read(0xa031eeb0 + 0x0a, 2);
+        const saved = mirrorPos[0] | (mirrorPos[1] << 8);
+        return stores.filter((hit) => hit.value === saved).map((hit) => hit.id + '=' + hit.value);
+      }
+      return stores.map((hit) => hit.id + '@' + hit.pc.toString(16));
+    },
+    readGetter: (key, index) => assertRead(() => readGetter(ctx, key, index)),
+    writerCount: () => (hooks ? hooks.counts.writer : null),
+    refreshProblems: () => {
+      if (!refresh) return { problems: ['no recorder'], windows: 0, calls: 0, outside: 0 };
+      const calls = refresh.windows.reduce((n, w) => n + w.calls.length, 0) + refresh.outside.length;
+      const problems = refresh.problems();
+      if (refusedReturns.length) problems.push('return hook refused at non-firmware sites: ' + refusedReturns.map((x) => x.site).join(','));
+      if (invalidSamples.length) problems.push('invalid in-window samples: ' + invalidSamples.length + ' (' + invalidSamples[0].why + ')');
+      return { problems, windows: refresh.windows.length, calls, outside: refresh.outside.length };
+    },
+    shot: (name) => ctx.shot(name),
+    refreshRecord: () => (refresh ? { windows: refresh.windows, outside: refresh.outside, orphans: refresh.orphans, samples: refresh.samples, refusedReturns, invalidSamples, harnessGetters, lateReturns } : { windows: [], outside: [], orphans: [], samples: [], refusedReturns, invalidSamples, harnessGetters, lateReturns }),
+  };
+  await body({ gate, observe });
+}

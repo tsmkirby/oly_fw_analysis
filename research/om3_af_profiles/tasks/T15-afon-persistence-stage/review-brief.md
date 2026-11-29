@@ -468,3 +468,45 @@ The external freeze digest is `662990bf9ae90b6c45e6b8891397be8fa1e2d3f2cc27d8aa7
 8. **Readiness.** Is v26 ready for run 9?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 19: v27, the child no longer reads its own outputs (after run 9)
+
+**Read first.**
+- Your previous code review `audit/previous-review.md` (`run-20261129-081004-review`, round 18, ACCEPT-CODE for v26) and
+  `audit/t15-decision-code-v26.md`.
+- `audit/t15-decision-run9.md`. The run-9 records are in `work/superseded-15/`: the report is `result-run9.md`, and
+  `out/t15r9-identity/` holds `log.jsonl`, `complete.json` and `session-p-art-k1.jsonl`.
+- The top section of `work/result.md` (v27).
+
+**Under review.**
+- **The v27 files:** session_v5, real_v24, exec_v21, run_v27, exitcheck_v27, launch_v27, make_freeze_v27 and test_v28.
+- **The regenerated records:** the freeze, outputs, scratch and manifest. `n-dev11` is a development run of an earlier
+  `test_v28` text; see the result.
+- **The run-10 brief:** `ref/tasks/T15-afon-persistence-stage/brief.md`. The workspace copy `brief.md` is still the
+  run-9 brief; it is refreshed when Grok is launched.
+
+The external freeze digest is `2ff87e87fba8e5cb43309a2d64f339e1f634682da85942ba73c24e61d0a61b3c`.
+
+**Check:**
+1. **The diagnosis.** The run-9 stop is the art trace's read of the child's own PNG under the permission model, and
+   `compareRun4` would have failed the same way. Is any other path in the child (exec, real, session, run, seal,
+   inventory) reading the child's own outputs?
+2. **`session_v5`.**
+   - The frame hash is deterministic, and it is computed from the bytes the PNG is written from.
+   - `lines()` equals the JSONL file's rows.
+   - Nothing else in the session runner changes.
+3. **`real_v24`.** The rows are handed over before the failure throw. Nothing else changes.
+4. **`exec_v21`.**
+   - `compareRun4` compares the same records as before, from memory, and absent data fails rather than skipping.
+   - The art trace's real-mode guard is right.
+   - No read under the output directory remains.
+   - Is replacing the PNG-file hash by the frame hash an acceptable change to `p-art-art-compare`, given that both
+     sides use it?
+5. **The tests.** They test what they claim, in particular the sandboxed `compareRun4` test. The two existing
+   comparator tests were adapted faithfully.
+6. **The brief.** It authorizes exactly the seven `launch_v27` processes, with tags `t15r10-*` and this freeze.
+7. **Nothing else changed** beyond these and the cascade. In particular the plan, the gate, the fake adapter, the
+   hook, the relations and the launcher's read grants are unchanged.
+8. **Readiness.** Is v27 ready for run 10?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.

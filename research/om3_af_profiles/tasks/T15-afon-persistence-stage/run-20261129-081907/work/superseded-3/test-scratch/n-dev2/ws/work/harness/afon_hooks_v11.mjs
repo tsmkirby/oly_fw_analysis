@@ -1,0 +1,745 @@
+// v11 (T15b, tasks/T15b-afon-editor-store-leak/decision.md): the AF-ON editor writes its positions into the settings working copy 0x8b54 through the native
+// setter while MODE is 1 (indexes 1338, 1646, 1648), and the stock menu save persisted them. The hook snapshots the
+// working copy at the editor entry (noteEntry) and restores those three dwords, both aliases, only in leave. Everything
+// else is the v10 text.
+// Combined AF-ON hook, one labelled change. EMULATOR-ONLY.
+// v10 (T15 persistence, design v5 and tasks/T15-afon-persistence-stage/decision-design-v5.md): the AF-ON profile is
+// stored in the 13 unnamed cells of 0x5b82 with codec v3 when the editor closes and keeps the edit, and loaded from
+// them by the explicit load operation and again after any settle in which the stored record changed. Store and load
+// run only from the settle wrapper or the load operation, never inside an emulator callback (ctx.cbDepth guard).
+// Unarmed (no load operation), the hook behaves exactly as v9. Everything outside the T15 blocks is the v9 text.
+// v9 (T13d v12, T13h decision): instrumentation only, no answer changes. The getter hook records its own
+// known-return answers through a local fin(); v7 replaced h.finish on the shared HLE object, so every later stub
+// finish (memcpy, memset, malloc, free, core-id, setter answers) was recorded as a getter call, mostly with a null
+// return. Everything else is the T12 v7 text.
+// Accepted parts only: T6 reader, T8c saved-index bank(), T3m restores,
+// T8d writer feed and pose gate, T9d display hook on the same bank().
+// bank() and initMirror() are the T8c text, unchanged.
+// The writer arms itself when the native reconcile path sees the owner enter 2
+// after the builder. There is no runner arm flag. The settle wrapper then runs
+// the stock writer 0x609b3c79, so the call is not nested inside the reconcile.
+// While that call runs, 0x88b2[0] comes from the mirror cell of bank()'s saved
+// index (0x5962), not from mirror offset 0x22.
+// The pose copier returns at 0x604193c7. While MODE is not 1, a write of the
+// mirror's saved cell onto a different live half-press cell is refused, whether
+// or not that live cell still holds the reset value, and so is a write into a
+// bank that is not bank(). An unset saved position (0xFFFF) leaves the stock record.
+// Editor writes while MODE is 1 still update the mirror.
+// Pose refusal uses poseActive from the native pose path (issue 0x6006a8ab and publish 0x6007805e).
+// Watchpoints are instrumentation only. They are not an input to the refusal predicate.
+import { FACTORY_HALF, factorySlots } from '../../ref/tasks/T8b-afon-integrated-acceptance-generated/run-20261119-153249/work/scripts/lib_map_c1.mjs';
+import { LIVE as LIVE_ADDR } from './state_v1.mjs';
+import { createPoseGate, shouldArmWriter } from './predicates_v3.mjs';
+import { decode, encode } from './codec_v3.mjs';
+
+const GETTER = 0x60063380;
+const SETTER = 0x60063431;
+const EDITOR_COPY = 0x6119af02;
+const GLOBAL_POS = 0x60379d64;
+const SHADOW_POS = 0x62953c10;
+const SIZE_REC = 0x62954108;
+const SIZE_N = 72;
+const RECORD = 16;
+const SHADOW_N = 4;
+// v11 (T15b): the settings working copy 0x8b54 (2300 dwords) and the indexes the editor writes through the native
+// setter while MODE is 1: 1338 MODE_AF_FRAME_POS, 1646 (EXIF 8), 1648 MODE_AF_FRAME_POS_CW.
+const WORK = 0x62952724;
+const WORK_N = 2300;
+const WORK_LEAK = [1338, 1646, 1648];
+const WORK_SHADOW = 1339;
+const OBJECT_OFF = 0x42;
+const MODE = 0xa031eef7;
+const MODE_CACHED = 0x6031eef7;
+const PROFILE = 0xa031e920;
+const PROFILE_CACHED = 0x6031e920;
+const EXT = 0xa031eeb0;
+const EXT_CACHED = 0x6031eeb0;
+const DIRECT = 0x0405;
+const MENU = 0x0b02;
+const POSE = 0xa32c568c;
+const RET_ZONE = 0x60a8f71c;
+const RET_SIZE = 0x60a8f757;
+const RET_POS = 0x60a8f76e;
+const RET_PLUS9 = 0x60a8f789;
+const CALL_CONV = 0x60a8f71f;
+const BACK_CONV = 0x60a8f726;
+const LAYOUT = {
+  0x99a1: { off: 0x00, n: 8, width: 1 },
+  0x9a41: { off: 0x08, n: 2, width: 1 },
+  0x5962: { off: 0x0a, n: 6, width: 2 },
+  0x1dd1: { off: 0x16, n: 10, width: 1 },
+  0x84d1: { off: 0x20, n: 1, width: 1 },
+  0x88b2: { off: 0x22, n: 1, width: 2 },
+  0x90d1: { off: 0x24, n: 8, width: 1 },
+  0x5a11: { off: 0x2c, n: 11, width: 1 },
+  0x1de1: { off: 0x37, n: 8, width: 1 },
+  0x1df1: { off: 0x3f, n: 8, width: 1 },
+};
+const FACTORY = factorySlots();
+const LIVE = { k5962: { addr: 0x62920bf0, n: 6, w: 2 } };
+
+// T15: profile <-> mirror (design v5 §2). Bank 0 landscape, 4 EXIF 6, 2 EXIF 8 (the saved indices, T8c).
+export const T15_BANK = { landscape: 0, exif6: 4, exif8: 2 };
+export const T15_UNNAMED = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 14, 15];
+export const T15_NAMED = [5, 12, 13];
+const u16at = (m, o) => m[o] | (m[o + 1] << 8);
+export function profileOf(m) {
+  if (!m || m.length !== 71) throw new Error('mirror length');
+  const pos = (bank) => u16at(m, 0x0a + 2 * bank);
+  return {
+    zone: { landscape: m[T15_BANK.landscape], exif6: m[T15_BANK.exif6], exif8: m[T15_BANK.exif8] },
+    size: m[0x08],
+    position: { landscape: pos(T15_BANK.landscape), exif6: pos(T15_BANK.exif6), exif8: pos(T15_BANK.exif8) },
+    dim: Array.from(m.slice(0x16, 0x20)),
+    step: Array.from(m.slice(0x37, 0x3f)),
+    kind: m[0x20],
+    priority: m[0x3f],
+    aux90d1: m[0x24],
+    current: u16at(m, 0x22),
+  };
+}
+// The canonical full mirror: all 0xFF, the FACTORY slots (as initMirror applies them to 0xFF fields), then every
+// profile field. null gives the accepted unset mirror (all 0xFF).
+export function mirrorOf(profile) {
+  const m = new Array(71).fill(0xff);
+  if (!profile) return m;
+  const put16 = (o, v) => { m[o] = v & 0xff; m[o + 1] = (v >> 8) & 0xff; };
+  for (const slot of FACTORY) {
+    const row = LAYOUT[slot.key];
+    if (!row || slot.index >= row.n) continue;
+    const o = row.off + slot.index * row.width;
+    if (row.width === 2) put16(o, slot.value); else m[o] = slot.value & 0xff;
+  }
+  for (const pose of Object.keys(T15_BANK)) {
+    m[T15_BANK[pose]] = profile.zone[pose];
+    put16(0x0a + 2 * T15_BANK[pose], profile.position[pose]);
+  }
+  m[0x08] = profile.size;
+  for (let i = 0; i < 10; i++) m[0x16 + i] = profile.dim[i];
+  for (let i = 0; i < 8; i++) m[0x37 + i] = profile.step[i];
+  m[0x20] = profile.kind;
+  m[0x3f] = profile.priority;
+  m[0x24] = profile.aux90d1;
+  put16(0x22, profile.current);
+  return m;
+}
+export function recordOfCells(cells) {
+  const out = new Uint8Array(26);
+  let o = 0;
+  for (const i of T15_UNNAMED) { out[o] = cells[i] & 0xff; out[o + 1] = (cells[i] >> 8) & 0xff; o += 2; }
+  return out;
+}
+
+function callSaved(ctx, fn) {
+  const saved = ctx.l.sim.registers();
+  try { return fn(); }
+  finally { ctx.l.sim.reset(saved); }
+}
+function readGetter(ctx, key, index) {
+  return callSaved(ctx, () => ctx.l.call(ctx.native(GETTER), { d0: key, d1: index, a0: 0 }, null, null, 200000).d0 & 0xffff);
+}
+function setKey(ctx, key, index, value) {
+  callSaved(ctx, () => ctx.l.call(ctx.native(SETTER), { d0: key, d1: index, a1: value }, null, null, 200000));
+}
+export function bindWriterSetter(gate, ctx) {
+  gate.bindSet((key, index, value) => setKey(ctx, key, index, value));
+}
+export function plantLive(ctx, key, index, value) {
+  const live = LIVE_ADDR[key];
+  if (!live) throw new Error('no live address for ' + key.toString(16));
+  const addr = (live.addr + index * live.w) >>> 0;
+  if (live.w === 2) {
+    const bytes = Buffer.alloc(2);
+    bytes.writeUInt16LE(value & 0xffff, 0);
+    ctx.l.sim.write(addr, bytes);
+  } else ctx.l.sim.write(addr, Buffer.from([value & 0xff]));
+}
+export function writeMode(ctx, value) {
+  const byte = Buffer.from([value & 0xff]);
+  ctx.l.sim.write(0xa031eef7, byte);
+  ctx.l.sim.write(0x6031eef7, byte);
+}
+export function writeMirrorBytes(ctx, bytes) {
+  const buf = Buffer.from(bytes);
+  ctx.l.sim.write(0xa031eeb0, buf);
+  ctx.l.sim.write(0x6031eeb0, buf);
+}
+export { FACTORY_HALF, GETTER, SETTER, MODE, EXT, POSE, LAYOUT, SIZE_REC, SIZE_N, readGetter, setKey };
+export function installCombined(ctx, modelMod, menuMod, opts = {}) {
+  const l = ctx.l;
+  const poseGate = createPoseGate();
+  const POSE_ISSUE = 0x6006a8ab;
+  const POSE_PUBLISH = 0x6007805e;
+  const origSessionKey = ctx.s.key.bind(ctx.s);
+  ctx.s.key = (key, dir) => { poseGate.endPose(); return origSessionKey(key, dir); };
+  const origDial = ctx.s.dial_input.bind(ctx.s);
+  ctx.s.dial_input = (...args) => { poseGate.endPose(); return origDial(...args); };
+  l.observe(ctx.native(POSE_ISSUE), () => { poseGate.issue(); }, 'obs-pose-issue');
+  l.observe(ctx.native(POSE_PUBLISH), () => { poseGate.publish(); }, 'obs-pose-publish');
+  const readByte = (a) => l.sim.read(a, 1)[0];
+  const writeByte = (a, v) => { l.sim.write(a >>> 0, Buffer.from([v & 0xff])); };
+  const readU16 = (a) => { const b = l.sim.read(a, 2); return b[0] | (b[1] << 8); };
+  const writeU16 = (a, v) => { const b = Buffer.alloc(2); b.writeUInt16LE(v & 0xffff, 0); l.sim.write(a >>> 0, b); };
+  const readBytes = (a, n) => Buffer.from(l.sim.read(a, n));
+  const writeBytes = (a, buf) => { try { l.sim.write(a >>> 0, buf); return true; } catch (e) { return String(e && e.message || e); } };
+  const aliasOf = (addr) => {
+    const a = addr >>> 0;
+    if (a >= 0x60000000 && a < 0x80000000) return (a + 0x40000000) >>> 0;
+    if (a >= 0xa0000000 && a < 0xc0000000) return (a - 0x40000000) >>> 0;
+    return null;
+  };
+  const st = { zoneSnap: null, sizeOpen: false, inited: false, globalSnap: null, shadowSnap: null, heldPos: null, sizeSnap: null, workSnap: null };
+  let editorObj = null;
+  let copiesWhileFlag = 0;
+  let armCopy = false;
+  let inConv = false;
+  let inWriterForAfon = false;
+  let owed = false;
+  let ownerAtEntry = 0;
+  let entryD0 = null;
+  let builderThisEntry = false;
+  const pressLog = [];
+  const watchHits = [];
+  const refused = [];
+  let watchArmed = false;
+  const POSE_COPY_RET = 0x604193c7;
+  const link = { area: 0, pos: 0 };
+  const counts = { zone: 0, size: 0, pos: 0, plus9: 0, dim: 0, writer: 0 };
+  const WRITER = 0x609b3c79;
+  const RECON_ENTRY = 0x60a8f2be;
+  const RECON_BUILDER = 0x60a8f4c1;
+  const RECON_RET = 0x60a8f647;
+  const OWNER = 0xa031ed04;
+  const IMAGE_BASE = 0x60021020;
+  const HALF = 0xa33f2ce0;
+  const DIRTY = 0xa33f2cea;
+  const FLAGBE = 0xa33f2cbe;
+  const reads = [];
+  const slotAddr = (key, index) => {
+    const row = LAYOUT[key];
+    if (!row || index >= row.n) return null;
+    return (EXT + row.off + index * row.width) >>> 0;
+  };
+  const initMirror = () => {
+    if (st.inited || readByte(MODE) !== 1) return;
+    st.inited = true;
+    for (const slot of FACTORY) {
+      const addr = slotAddr(slot.key, slot.index);
+      if (addr === null) continue;
+      if (slot.width === 2) { if (readU16(addr) === 0xffff) writeU16(addr, slot.value); }
+      else if (readByte(addr) === 0xff) writeByte(addr, slot.value);
+    }
+  };
+  const noteEntry = () => {
+    if (readByte(MODE) === 1 && st.zoneSnap === null) {
+      st.zoneSnap = readByte(PROFILE);
+      st.globalSnap = readBytes(GLOBAL_POS, RECORD);
+      st.shadowSnap = readBytes(SHADOW_POS, SHADOW_N);
+      st.sizeSnap = readBytes(SIZE_REC, SIZE_N);
+      st.heldPos = readU16(LIVE.k5962.addr + 2);
+      st.workSnap = readBytes(WORK, WORK_N * 4);
+      editorObj = null;
+      copiesWhileFlag = 0;
+      armCopy = false;
+    }
+  };
+  const restoreLeaks = (why) => {
+    const log = { why, editor: editorObj ? (editorObj >>> 0).toString(16) : null };
+    if (st.globalSnap) {
+      log.global = writeBytes(GLOBAL_POS, st.globalSnap);
+      log.globalAlias = writeBytes(aliasOf(GLOBAL_POS), st.globalSnap);
+    }
+    if (st.shadowSnap) {
+      log.shadow = writeBytes(SHADOW_POS, st.shadowSnap);
+      log.shadowAlias = writeBytes(aliasOf(SHADOW_POS), st.shadowSnap);
+    }
+    if (st.sizeSnap) {
+      log.size = writeBytes(SIZE_REC, st.sizeSnap);
+      const sizeAlias = aliasOf(SIZE_REC);
+      if (sizeAlias !== null) log.sizeAlias = writeBytes(sizeAlias, st.sizeSnap);
+    }
+    if (editorObj && st.heldPos !== null) {
+      const at = (editorObj + OBJECT_OFF) >>> 0;
+      const rec = readBytes(at, RECORD);
+      rec.writeUInt16LE(st.heldPos & 0xffff, 0);
+      log.object = writeBytes(at, rec);
+      const al = aliasOf(editorObj);
+      if (al !== null) log.objectAlias = writeBytes((al + OBJECT_OFF) >>> 0, rec);
+    }
+    return log;
+  };
+  // v11 (T15b): at the editor exit only (leave), the WORK_LEAK dwords go back to their values at the editor entry, on
+  // both address aliases. Not called from the editor-copy returns. The row also lists every other working-copy
+  // index that changed while the editor was open (reported, not restored; 1339 is the T3m shadow restore).
+  const restoreWork = (why) => {
+    if (!st.workSnap) return null;
+    const now = readBytes(WORK, WORK_N * 4);
+    const row = { step: 'work-restore', why, restored: [], other: [], writes: [] };
+    for (const i of WORK_LEAK) {
+      const was = st.workSnap.readUInt32LE(i * 4);
+      const got = now.readUInt32LE(i * 4);
+      const cell = st.workSnap.subarray(i * 4, i * 4 + 4);
+      const at = (WORK + i * 4) >>> 0;
+      row.writes.push(writeBytes(at, cell), writeBytes(aliasOf(at), cell));
+      row.restored.push({ index: i, from: got, to: was });
+    }
+    for (let i = 0; i < WORK_N; i++) {
+      if (WORK_LEAK.includes(i)) continue;
+      const was = st.workSnap.readUInt32LE(i * 4);
+      const got = now.readUInt32LE(i * 4);
+      if (was !== got) row.other.push({ index: i, from: was, to: got, shadow: i === WORK_SHADOW });
+    }
+    ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15b: at the editor exit, the working-copy cells 0x8b54[1338], [1646] and [1648] the AF-ON editor wrote through the native setter return to their values at the editor entry (both aliases). Role: behaviour.' });
+    return row;
+  };
+  // T15 persistence state and functions (armed only by the load operation).
+  const persist = { armed: false, lastRecord: null, storeOwed: false, stores: 0, loads: 0, log: [] };
+  const depthGuard = (what) => {
+    if ((ctx.cbDepth || 0) > 0) throw new Error('T15: ' + what + ' inside an emulator callback (depth ' + ctx.cbDepth + ')');
+  };
+  const readCells = () => { depthGuard('getter call'); return Array.from({ length: 16 }, (_, i) => readGetter(ctx, 0x5b82, i)); };
+  const sameList = (a, b) => !!a && !!b && a.length === b.length && a.every((v, i) => v === b[i]);
+  const writeMirror71 = (bytes) => {
+    const buf = Buffer.from(bytes);
+    for (const at of [EXT, EXT_CACHED]) { const ok = writeBytes(at, buf); if (ok !== true) throw new Error('T15 mirror write ' + ok); }
+  };
+  const loadProfile = (why) => {
+    const cells = readCells();
+    const rec = recordOfCells(cells);
+    const profile = decode(rec);
+    writeMirror71(mirrorOf(profile));
+    if (!profile) st.inited = false;
+    persist.lastRecord = Array.from(rec);
+    persist.loads += 1;
+    const row = { step: 'afon-load', why, cells, decoded: !!profile };
+    persist.log.push(row);
+    ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour.' });
+    return profile;
+  };
+  const storeProfile = (why) => {
+    const before = readCells();
+    const profile = profileOf(Array.from(readBytes(EXT, 71)));
+    const bytes = encode(profile);
+    let o = 0;
+    for (const i of T15_UNNAMED) {
+      depthGuard('setter call');
+      setKey(ctx, 0x5b82, i, bytes[o] | (bytes[o + 1] << 8));
+      o += 2;
+    }
+    const after = readCells();
+    if (!sameList(Array.from(recordOfCells(after)), Array.from(bytes))) throw new Error('T15 store readback mismatch');
+    for (const i of T15_NAMED) if (after[i] !== before[i]) throw new Error('T15 store changed named cell ' + i);
+    persist.lastRecord = Array.from(bytes);
+    persist.stores += 1;
+    const row = { step: 'afon-store', why, before, after };
+    persist.log.push(row);
+    ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour.' });
+  };
+  const reloadIfChanged = () => {
+    if (!persist.armed || readByte(MODE) === 1) return false;
+    const rec = Array.from(recordOfCells(readCells()));
+    if (sameList(rec, persist.lastRecord)) return false;
+    loadProfile('record-changed');
+    return true;
+  };
+  const leave = (why) => {
+    if (readByte(MODE) !== 1) return false;
+    const restore = st.zoneSnap === null ? readByte(PROFILE) : st.zoneSnap;
+    writeByte(MODE, 0);
+    writeByte(MODE_CACHED, 0);
+    writeByte(PROFILE, restore);
+    writeByte(PROFILE_CACHED, restore);
+    restoreLeaks('leave-' + why);
+    restoreWork('leave-' + why);
+    st.workSnap = null;
+    armCopy = copiesWhileFlag === 0;
+    st.zoneSnap = null;
+    st.sizeSnap = null;
+    st.sizeOpen = false;
+    st.inited = false;
+    if (persist.armed && why !== 'session-end') persist.storeOwed = true;
+    return true;
+  };
+  const refresh = () => {
+    link.area = readGetter(ctx, 0x1db1, 0);
+    link.pos = readGetter(ctx, 0x1dc1, 0);
+  };
+  const bank = () => {
+    // Stock direct screen, T8c Q1: saved index. Linked pose word 2 -> 4,
+    // pose word 4 -> 2, otherwise 0. Not linked -> 0.
+    if (!(link.area === 1 && link.pos === 1)) return 0;
+    const pose = l.sim.u32(POSE) >>> 0;
+    if (pose === 2) return 4;
+    if (pose === 4) return 2;
+    return 0;
+  };
+  l.observe(ctx.native(CALL_CONV), () => { inConv = true; }, 'obs-builder-converter');
+  l.observe(ctx.native(BACK_CONV), () => { inConv = false; }, 'obs-builder-converter-back');
+  l.hook(ctx.native(GETTER), (h, r) => {
+    // T13h: record this getter's known-return answer here; the shared HLE object is left unchanged.
+    const fin = (rr, val) => {
+      if (opts.onGetter) {
+        let t = 0;
+        try { t = l.lab_time(); } catch { t = 0; }
+        opts.onGetter({
+          t, key: rr.d0 & 0xffff, index: rr.d1 & 0xffff, back: rr.mdr >>> 0,
+          ret: val && val.d0 != null ? (val.d0 & 0xffff) : null,
+          refresh: opts.refreshId ? opts.refreshId() : null,
+        });
+      }
+      return h.finish(rr, val);
+    };
+    if (armCopy && readByte(MODE) !== 1 && ((l.state() & 0xffff) === DIRECT)) armCopy = false;
+    initMirror();
+    noteEntry();
+    const back = r.mdr >>> 0;
+    const key = r.d0 & 0xffff;
+    const index = r.d1 & 0xffff;
+    if (inWriterForAfon) {
+      if (key === 0x1e01) { fin(r, { d0: 0 }); return; }
+      if (key === 0x88b2 && index === 0) {
+        const b = bank();
+        let v = readU16(EXT + 0x0a + b * 2);
+        if (v === 0xffff) v = 0;
+        fin(r, { d0: v & 0xffff });
+        return;
+      }
+      const waddr = slotAddr(key, index);
+      if (waddr !== null) {
+        const ret = LAYOUT[key].width === 2 ? readU16(waddr) : readByte(waddr);
+        fin(r, { d0: ret & 0xffff });
+        return;
+      }
+    }
+    const b = bank();
+    const noteRead = (kind) => {
+      reads.push({ kind, bank: b, pose: l.sim.u32(POSE) >>> 0, key, index });
+    };
+    if (back === RET_ZONE) {
+      counts.zone += 1;
+      noteRead('zone');
+      let v = readByte(EXT + b);
+      if (v === 0xff) v = readByte(PROFILE);
+      fin(r, { d0: v });
+      return;
+    }
+    if (back === RET_SIZE) {
+      counts.size += 1;
+      let v = readByte(EXT + 0x08);
+      if (v === 0xff) v = 0;
+      fin(r, { d0: v });
+      return;
+    }
+    if (back === RET_POS) {
+      counts.pos += 1;
+      noteRead('pos');
+      let v = readU16(EXT + 0x0a + b * 2);
+      if (v === 0xffff) v = 0;
+      fin(r, { d0: v });
+      return;
+    }
+    if (back === RET_PLUS9) { counts.plus9 += 1; fin(r, { d0: 0 }); return; }
+    if (inConv && key === 0x1dd1) {
+      counts.dim += 1;
+      let v = readByte(EXT + 0x16 + (index & 0xff));
+      if (v === 0xff) v = 0;
+      fin(r, { d0: v });
+      return;
+    }
+    const addr = readByte(MODE) === 1 ? slotAddr(key, index) : null;
+    if (addr === null) {
+      if (opts.onGetter) {
+        let t = 0;
+        try { t = l.lab_time(); } catch { t = 0; }
+        const rec = {
+          t, key, index, back, ret: null,
+          refresh: opts.refreshId ? opts.refreshId() : null,
+        };
+        opts.onGetter(rec);
+        const site = back >>> 0;
+        if (site && !l.hooks.has(site)) {
+          try {
+            l.hook_rt(site, (_hh, rr) => {
+              if (rec.ret === null) rec.ret = rr.d0 & 0xffff;
+              l.hooks.delete(site);
+              l.passthrough(rr);
+            }, 'obs-get-ret', true);
+          } catch { /* return site already hooked */ }
+        }
+      }
+      l.passthrough(r);
+      return;
+    }
+    const ret = LAYOUT[key].width === 2 ? readU16(addr) : readByte(addr);
+    fin(r, { d0: ret });
+  }, 'EMULATOR-ONLY profile read. The bank is the saved index the stock editor writes. While the stock writer runs for AF-ON, the same mirror cells answer the writer. Role: behaviour.');
+  l.hook(ctx.native(SETTER), (h, r) => {
+    initMirror();
+    noteEntry();
+    const key = r.d0 & 0xffff;
+    const index = r.d1 & 0xffff;
+    if (watchArmed && (key === 0x5962 || key === 0x99a1 || key === 0x88b2)) {
+      watchHits.push({
+        kind: 'setter', key, index, value: r.a1 >>> 0, mdr: r.mdr >>> 0, mode: readByte(MODE),
+      });
+    }
+    if ((r.mdr >>> 0) === POSE_COPY_RET && readByte(MODE) !== 1 && (key === 0x5962 || key === 0x99a1)) {
+      const wide = LAYOUT[key].width === 2;
+      const mask = wide ? 0xffff : 0xff;
+      const value = (r.a1 >>> 0) & mask;
+      const maddr = slotAddr(key, index);
+      const mirrored = maddr === null ? null : ((wide ? readU16(maddr) : readByte(maddr)) & mask);
+      const liveBase = key === 0x5962 ? 0x62920bf0 : 0x6295946c;
+      const live = (wide ? readU16(liveBase + index * LAYOUT[key].width) : readByte(liveBase + index)) & mask;
+      const reset = key === 0x99a1 ? [2, 0, 2, 0, 2, 0, 5, 5][index] : 526;
+      const refuse = poseGate.decide({
+        mode: readByte(MODE), key, index, value, live, mirrored, bank: bank(), reset,
+      });
+      if (refuse) {
+        refused.push({ key, index, value, mdr: r.mdr >>> 0, live, mirrored, reset });
+        if (watchArmed) watchHits.push({ kind: 'refused', key, index, value, mdr: r.mdr >>> 0, mode: readByte(MODE), live, mirrored });
+        ctx.emit('behaviour', {
+          step: 'pose-copy-restore',
+          label: 'EMULATOR-ONLY. The pose copier return 0x604193c7 must not store the AF-ON position into the live half-press cell. Role: behaviour.',
+          key, index, value,
+        });
+        h.finish(r, { d0: 0 });
+        return;
+      }
+    }
+    const addr = readByte(MODE) === 1 ? slotAddr(key, index) : null;
+    if (addr === null) { l.passthrough(r); return; }
+    if (LAYOUT[key].width === 2) writeU16(addr, r.a1 >>> 0);
+    else writeByte(addr, r.a1 >>> 0);
+    if (key === 0x99a1 && (index === 0 || index === 1)) {
+      writeByte(PROFILE, r.a1 & 0xff);
+      writeByte(PROFILE_CACHED, r.a1 & 0xff);
+    }
+    h.finish(r, { d0: 0 });
+  }, 'EMULATOR-ONLY editor setter routing. Role: behaviour.');
+  const pendingCopy = new Map();
+  l.hook(ctx.native(EDITOR_COPY), (h, r) => {
+    const flag = readByte(MODE) === 1;
+    const armed = flag || armCopy;
+    if (flag) copiesWhileFlag += 1;
+    if (armed && (r.a0 >>> 0) >= 0x60000000) editorObj = r.a0 >>> 0;
+    const mdr = r.mdr >>> 0;
+    if (armed && mdr) {
+      pendingCopy.set(mdr, { flag, arm: armCopy });
+      if (!l.hooks.has(mdr)) {
+        try {
+          l.hook_rt(mdr, (_hh, rr) => {
+            const job = pendingCopy.get(mdr);
+            pendingCopy.delete(mdr);
+            if (job && job.flag) restoreLeaks('copy-while-flag');
+            else if (job && job.arm) { restoreLeaks('copy-after-leave'); armCopy = false; }
+            l.passthrough(rr);
+          }, 'EMULATOR-ONLY exit: editor copy returned');
+        } catch { pendingCopy.delete(mdr); }
+      }
+    }
+    l.passthrough(r);
+  }, 'EMULATOR-ONLY exit: restore editor position copies and the 72-byte record. Role: behaviour.');
+  const [fromReg, toReg] = modelMod.fact('state_log.regs', ['a0', 'a1']);
+  l.wrap(menuMod.STATE_LOG, (prev) => (h, r) => {
+    const event = r.d0 >>> 0;
+    const oldSt = (r[fromReg] >>> 0) & 0xffff;
+    const newSt = (r[toReg] >>> 0) & 0xffff;
+    const result = prev(h, r);
+    if (readByte(MODE) === 1 && oldSt === DIRECT && newSt !== DIRECT) leave('direct-' + (event & 0xffff).toString(16));
+    else if (readByte(MODE) === 1 && oldSt === MENU) {
+      const ev = event & 0xffff;
+      if (ev === 0x900b) st.sizeOpen = true;
+      else if (st.sizeOpen && (ev === 0x900d || ev === 0x900e)) leave('size-' + ev.toString(16));
+    }
+    return result;
+  }, 'EMULATOR-ONLY exit: clear the flag and restore the zone byte. Role: behaviour.');
+  let shutdownEntry = null;
+  try { shutdownEntry = modelMod.fact('power.off')?.shutdown?.entry >>> 0; } catch { shutdownEntry = null; }
+  if (shutdownEntry) l.observe(shutdownEntry, () => { leave('session-end'); }, 'EMULATOR-ONLY exit: session-end shutDown');
+  const enter = () => {
+    if (readByte(MODE) === 1) throw new Error('enter while the flag is set');
+    st.sizeOpen = false;
+    st.zoneSnap = null;
+    st.inited = false;
+    st.globalSnap = null;
+    st.shadowSnap = null;
+    st.sizeSnap = null;
+    st.heldPos = null;
+    st.workSnap = null;
+    editorObj = null;
+    copiesWhileFlag = 0;
+    armCopy = false;
+    writeByte(MODE, 1);
+    writeByte(MODE_CACHED, 1);
+    readGetter(ctx, 0x99a1, 0);
+  };
+  const CONSUMER = 0xa33ca384;
+  const applyWriter = () => {
+    if (inWriterForAfon) throw new Error('writer re-entered');
+    const savedPos = readU16(EXT + 0x0a + bank() * 2);
+    if (savedPos === 0xffff) {
+      counts.skipped = (counts.skipped || 0) + 1;
+      ctx.emit('behaviour', {
+        step: 'writer-skip',
+        label: 'EMULATOR-ONLY. Saved-bank mirror position is unset, so the stock record stays. Role: behaviour.',
+        bank: bank(),
+      });
+      return null;
+    }
+    const saved = readBytes(HALF, 10);
+    const savedDirty = readByte(DIRTY);
+    const savedFlag = readByte(FLAGBE);
+    const flagAl = aliasOf(FLAGBE);
+    writeByte(FLAGBE, 0);
+    if (flagAl !== null) writeByte(flagAl, 0);
+    inWriterForAfon = true;
+    let produced;
+    try {
+      callSaved(ctx, () => l.call(ctx.native(WRITER), { psw: 0 }, null, [0xe0, 0x20], 200000));
+      counts.writer += 1;
+      produced = readBytes(HALF, 10);
+    } finally {
+      inWriterForAfon = false;
+      writeBytes(HALF, saved);
+      const halfAl = aliasOf(HALF);
+      if (halfAl !== null) writeBytes(halfAl, saved);
+      writeByte(DIRTY, savedDirty);
+      const dirtyAl = aliasOf(DIRTY);
+      if (dirtyAl !== null) writeByte(dirtyAl, savedDirty);
+      writeByte(FLAGBE, savedFlag);
+      if (flagAl !== null) writeByte(flagAl, savedFlag);
+    }
+    writeBytes(CONSUMER, produced);
+    const consAl = aliasOf(CONSUMER);
+    if (consAl !== null) writeBytes(consAl, produced);
+    ctx.emit('behaviour', { step: 'writer', label: 'EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.', bytes: Array.from(produced), bank: bank(), entryD0 });
+    return Array.from(produced);
+  };
+  const toDisasm = (pc) => {
+    const p = pc >>> 0;
+    if (p >= 0x50000000 && p < 0x70000000) return (p - 0x50000000 + IMAGE_BASE) >>> 0;
+    return p;
+  };
+  l.observe(ctx.native(RECON_ENTRY), (_lab, r) => {
+    entryD0 = r.d0 >>> 0;
+    builderThisEntry = false;
+    ownerAtEntry = readByte(OWNER);
+  }, 'obs-recon-entry');
+  l.observe(ctx.native(RECON_BUILDER), () => {
+    builderThisEntry = true;
+    pressLog.push({ event: 'builder', entryD0, owner: readByte(OWNER), ownerAtEntry });
+  }, 'obs-recon-builder');
+  l.observe(ctx.native(RECON_RET), () => {
+    const owner = readByte(OWNER);
+    const fire = shouldArmWriter(ownerAtEntry, owner, builderThisEntry);
+    pressLog.push({ event: 'ret', entryD0, owner, ownerAtEntry, builder: builderThisEntry, fire });
+    builderThisEntry = false;
+    if (fire) owed = true;
+  }, 'EMULATOR-ONLY AF-ON press path. Owner entering 2 after the builder arms the stock writer. Role: behaviour.', true);
+  const origSettle = ctx.s.settle.bind(ctx.s);
+  ctx.s.settle = (label) => {
+    const result = origSettle(label);
+    // T15 order: owed store, then the changed-record reload, then the owed writer.
+    if (persist.storeOwed) { persist.storeOwed = false; storeProfile('editor-exit'); }
+    const reloaded = reloadIfChanged();
+    if (owed) {
+      if (reloaded) throw new Error('T15: the stored record changed in a settle that owes the writer');
+      owed = false;
+      applyWriter();
+    }
+    return result;
+  };
+  const armWatches = (why) => {
+    watchHits.length = 0;
+    watchArmed = true;
+    poseGate.setWatch(true);
+    const ranges = [
+      { id: 'k5962', lo: 0x62920bf0, hi: 0x62920bf0 + 12 },
+      { id: 'k5962a', lo: 0xa2920bf0, hi: 0xa2920bf0 + 12 },
+      { id: 'k99a1', lo: 0x6295946c, hi: 0x6295946c + 8 },
+      { id: 'k99a1a', lo: 0xa295946c, hi: 0xa295946c + 8 },
+      { id: 'k88b2', lo: 0x629526c0, hi: 0x629526c0 + 2 },
+      { id: 'k88b2a', lo: 0xa29526c0, hi: 0xa29526c0 + 2 },
+      { id: 'mirror', lo: EXT, hi: EXT + 71 },
+      { id: 'mirrora', lo: 0x6031eeb0, hi: 0x6031eeb0 + 71 },
+    ];
+    l.sim.m.setWatchpoints(ranges.map((r) => ({ id: r.id, lo: r.lo, hi: r.hi, kind: 2, stop: false })), {
+      onLog(rec) {
+        const live = rec.id !== 'mirror' && rec.id !== 'mirrora';
+        const kept = watchHits.filter((h) => (h.id !== 'mirror' && h.id !== 'mirrora') === live).length;
+        if (live && kept >= 200) return;
+        if (!live && kept >= 40) return;
+        let sp = 0;
+        let chain = [];
+        try {
+          const regs = l.sim.m.getRegs();
+          sp = regs[8] >>> 0;
+          chain.push(regs[11] >>> 0);
+          for (let i = 0; i < 8; i++) chain.push(l.sim.u32((sp + i * 4) >>> 0) >>> 0);
+        } catch (e) {
+          chain = [String(e && e.message || e)];
+        }
+        watchHits.push({
+          why, kind: 'store', id: rec.id, addr: rec.addr >>> 0, size: rec.size, value: rec.value >>> 0,
+          pc: rec.pc >>> 0, sp, chain,
+        });
+      },
+    });
+  };
+  const drainWatches = () => {
+    watchArmed = false;
+    poseGate.setWatch(false);
+    try { l.sim.m.setWatchpoints([]); } catch { /* between continues */ }
+    return watchHits.splice(0, watchHits.length);
+  };
+  const CALL = 0x6041935b;
+  const SIZE_CALL = 0x6041a1fb;
+  const disp = { pos: 0, zone: 0, size: 0, pass: 0 };
+  l.hook(ctx.native(CALL), (h, r) => {
+    if (readByte(OWNER) !== 2) { disp.pass += 1; l.passthrough(r); return; }
+    const key = r.d0 & 0xffff;
+    const index = r.d1 & 0xffff;
+    const b = bank();
+    if (key === 0x88b2) {
+      const v = readU16(EXT + 0x0a + b * 2);
+      if (v === 0xffff) { l.passthrough(r); return; }
+      disp.pos += 1;
+      if (opts.onGetter) opts.onGetter({ t: l.lab_time(), key, index, back: r.mdr >>> 0, ret: v & 0xffff, refresh: opts.refreshId ? opts.refreshId() : null, substituted: true });
+      r.d0 = v;
+      h.skip_call(r);
+      return;
+    }
+    if (key === 0x99a1 && index === 0) {
+      const v = readByte(EXT + b);
+      if (v === 0xff) { l.passthrough(r); return; }
+      disp.zone += 1;
+      if (opts.onGetter) opts.onGetter({ t: l.lab_time(), key, index, back: r.mdr >>> 0, ret: v & 0xffff, refresh: opts.refreshId ? opts.refreshId() : null, substituted: true });
+      r.d0 = v;
+      h.skip_call(r);
+      return;
+    }
+    l.passthrough(r);
+  }, 'EMULATOR-ONLY display change: owner 2, call 0x6041935b returns the saved-bank mirror position and zone. Role: behaviour.');
+  l.hook(ctx.native(SIZE_CALL), (h, r) => {
+    if (readByte(OWNER) !== 2) { l.passthrough(r); return; }
+    const key = r.d0 & 0xffff;
+    const index = r.d1 & 0xffff;
+    if (key !== 0x1dd1 || index > 9) { l.passthrough(r); return; }
+    const v = readByte(EXT + 0x16 + index);
+    if (v === 0xff) { l.passthrough(r); return; }
+    disp.size += 1;
+    if (opts.onGetter) opts.onGetter({ t: l.lab_time(), key, index, back: r.mdr >>> 0, ret: v & 0xffff, refresh: opts.refreshId ? opts.refreshId() : null, substituted: true });
+    r.d0 = v;
+    h.skip_call(r);
+  }, 'EMULATOR-ONLY display change: owner 2, call 0x6041a1fb returns the mirror size for key 0x1dd1. Role: behaviour.');
+  return {
+    refresh, counts, enter, readByte, reads, bank, applyWriter, pressLog,
+    armWatches, drainWatches, refused, display: disp, poseGate,
+    // T15
+    load: () => { depthGuard('load'); if (readByte(MODE) === 1) throw new Error('T15 load while the editor is open'); persist.armed = true; return loadProfile('load-op'); },
+    persistState: () => ({ armed: persist.armed, stores: persist.stores, loads: persist.loads, storeOwed: persist.storeOwed, lastRecord: persist.lastRecord ? persist.lastRecord.slice() : null }),
+    persistLog: () => persist.log.slice(),
+  };
+}
+
