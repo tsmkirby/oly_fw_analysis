@@ -364,3 +364,32 @@ The external freeze digest is `8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd5
 6. **Readiness.** Is v23 ready for run 7?
 
 Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.
+
+## Round 16: v24, the correction to v23
+
+**Read first.**
+- Your previous review `audit/previous-review.md` (`run-20261128-190605-review`).
+- `audit/t15-decision-code-v23.md`.
+- The top section of `work/result.md` (v24).
+
+**Under review.**
+- **The v24 files:**
+  - plan_v13, gate_v14, real_v21 and fake_v16;
+  - exec_v18 and run_v24;
+  - exitcheck_v24, launch_v24, make_freeze_v24 and test_v25.
+- **The regenerated records:** the freeze, outputs, scratch and manifest.
+- **The run-7 brief:** `ref/tasks/T15-afon-persistence-stage/brief.md`. The workspace copy `brief.md` is still the
+  run-6 brief; it is refreshed when Grok is launched.
+
+The external freeze digest is `4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c`. v23's records are in `work/superseded-12/`.
+
+**Check:**
+1. **The correction.**
+   - A `seekTitle` is restricted to Left, with a nonempty title, an integer bound 0–40 and finite nonnegative waits,
+     in the validator and in the gate before any capture or delivery.
+   - The negative tests cover an OK seek and the invalid values.
+2. **The brief.** It authorizes exactly the seven `launch_v24` processes, with tags `t15r7-*` and this freeze.
+3. **Nothing else changed** beyond these and the cascade.
+4. **Readiness.** Is v24 ready for run 7?
+
+Verdict: ACCEPT-CODE, ACCEPT-CODE-WITH-CHANGES (numbered), or REJECT-CODE.

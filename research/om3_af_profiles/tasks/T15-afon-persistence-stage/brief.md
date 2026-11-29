@@ -1,7 +1,7 @@
 # T15: run the AF-ON acceptance harness with the persistence stage (Grok 4.7 High, run-only)
 
 Agent: Grok 4.7 High · Coordinator: Opus 5.5 · Reviewer: Codex Sol
-Brief version: 2026-11-28 (run-only stage, run 7). Opus wrote the harness, v23. Sol accepted it (round 15; see `ref/tasks/T15-afon-persistence-stage/decision-code-v23.md`).
+Brief version: 2026-11-28 (run-only stage, run 7). Opus wrote the harness, v24. Sol accepted it (round 16; see `ref/tasks/T15-afon-persistence-stage/decision-code-v24.md`).
 **Coordinator authorization:** this brief authorizes exactly the seven emulator processes in §2.
 
 **Context.**
@@ -11,7 +11,7 @@ Brief version: 2026-11-28 (run-only stage, run 7). Opus wrote the harness, v23. 
 - **The regression.** The identity process also compares the nine accepted sessions with the accepted T13d run-4
   identity.
 - **The design.** `ref/tasks/T15-afon-persistence-stage/decision-design-v5.md` and `work/design_v5.md`; the code is
-  described in the top section of `work/result.md` (v23). v23 contains the fixes after:
+  described in the top section of `work/result.md` (v24). v24 contains the fixes after:
   - run 1, which stopped at the store comparison (`ref/tasks/T15-afon-persistence-stage/decision-run1.md`);
   - run 2, which stopped in `zcand` (`decision-run2.md`; `ref/tasks/T15c-afon-editor-cursor-cells/decision.md`);
   - run 3, which stopped at the C1 Recall witness (`decision-run3.md`; `ref/tasks/T15d-c1-witness-trace/decision.md`);
@@ -57,13 +57,13 @@ A run is valid only if its `exit.json` has `"ok": true`, `"valid": true` and `"m
 ## 2. Commands
 
 ```
-node26 work/harness/launch_v23.mjs identity t15r7-identity --freeze-sha 8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0
-node26 work/harness/launch_v23.mjs proof t15r7-proof --freeze-sha 8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0 --identity t15r7-identity
-node26 work/harness/launch_v23.mjs display-a t15r7-display-a --freeze-sha 8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0 --identity t15r7-identity
-node26 work/harness/launch_v23.mjs display-b t15r7-display-b --freeze-sha 8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0 --identity t15r7-identity
-node26 work/harness/launch_v23.mjs display-k2 t15r7-display-k2 --freeze-sha 8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0 --identity t15r7-identity
-node26 work/harness/launch_v23.mjs display-k1 t15r7-display-k1 --freeze-sha 8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0 --identity t15r7-identity
-node26 work/harness/launch_v23.mjs persist t15r7-persist --freeze-sha 8b5b3e8b131ecffd7fdd07b36ffcc17da202dcbe8caa7ddd51e8c7f8cce8d6e0 --identity t15r7-identity
+node26 work/harness/launch_v24.mjs identity t15r7-identity --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c
+node26 work/harness/launch_v24.mjs proof t15r7-proof --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
+node26 work/harness/launch_v24.mjs display-a t15r7-display-a --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
+node26 work/harness/launch_v24.mjs display-b t15r7-display-b --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
+node26 work/harness/launch_v24.mjs display-k2 t15r7-display-k2 --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
+node26 work/harness/launch_v24.mjs display-k1 t15r7-display-k1 --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
+node26 work/harness/launch_v24.mjs persist t15r7-persist --freeze-sha 4171fbc5ddf7971bceeca582da3e75764765d07555dff8a84dd1c5d32ce7545c --identity t15r7-identity
 ```
 
 After each, read `work/out/<tag>.launch/exit.json` (`ok`, `valid`, `mode`, `problems`, `completion`). On a failure,
@@ -85,7 +85,8 @@ report from:
   Label claims `OBSERVED-EMU` or `INFERRED`. Make no claim about stock-camera behaviour or hardware.
 - **`work/evidence-manifest.json`.** Every file under `work/out/<tag>/` and `work/out/<tag>.launch/` for each tag
   you started (path, sha256, bytes), and the commands. Overwrite the existing file. The implementation-stage files
-  are kept as `work/result-impl-v23.md` and `work/evidence-manifest-impl-v23.json`, v22's as `work/result-impl-v22.md`
+  are kept as `work/result-impl-v24.md` and `work/evidence-manifest-impl-v24.json`, v23's as `work/result-impl-v23.md`
+  and `work/evidence-manifest-impl-v23.json`, v22's as `work/result-impl-v22.md`
   and `work/evidence-manifest-impl-v22.json`, v21's as `work/result-impl-v21.md`
   and `work/evidence-manifest-impl-v21.json`, v20's as `work/result-impl-v20.md` and
   `work/evidence-manifest-impl-v20.json`, v19's as
