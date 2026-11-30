@@ -1,0 +1,46 @@
+# T19 review (Codex Sol, read-only)
+
+1. **Verdict:** ACCEPT-WITH-CORRECTIONS
+
+2. **Baseline checked:** Read `TASK.md`, `review-brief.md`, `brief.md`, `work/result.md`, `work/evidence-manifest.json`, all recorded output and script revisions, and the isolation audit and run log. Checked FEATURE-SPEC item 3, the T10 reader audit, the T2 and T2b ownership and writer findings, the T15e and T15f reset findings, the T16b storage and fallback findings, codec v3, OM-Emu `hle-gaps.md` §§4.8, 4.10 and 4.11, and the cited firmware bytes, decompilation, assembly, call graph and OI.Share records.
+
+3. **Hash verification:** Recomputed SHA-256 for all 64 entries and the separate `brief_sha256` field. All matched. The 12 recorded output byte counts also matched. Paths grouped under a common directory each have the stated status.
+
+   - **MATCH** `brief_sha256`, `brief.md`, `TASK.md`, `templates/result.md`.
+   - **MATCH** `inputs/00_0100_50000020.decoded.bin`, `inputs/02_0106_458c0020.decoded.bin`.
+   - **MATCH** `ref/analysis/button-af/FEATURE-SPEC.md`, `ref/analysis/decoded/01_0101_41ec0020.decoded.bin`, `ref/analysis/observations/advertised-commands.json`, `ref/analysis/observations/oishare-description.xml`.
+   - **MATCH** `ref/tasks/` entries `T10-afon-profile-storage-5b82/decision.md`, `T2-cell-ownership/decision.md`, `T2b-cell-ownership-gaps/decision.md`, `T15e-reset-5b82-trace/decision.md`, `T15f-reset-effect-control/decision.md`, `T16b-cursor-widget-write-set/decision.md`, `T15-afon-persistence-stage/run-20261129-133813/work/harness/codec_v3.mjs`.
+   - **MATCH** `om-emu/docs/hle-gaps.md`.
+   - **MATCH** `ref/analysis/decompiled-main/` entries `calls.tsv`, `functions.tsv`, `all-functions.asm`.
+   - **MATCH** `ref/analysis/decompiled-main/functions/` entries `61828f7e.c`, `618ced68.c`, `618cef44.c`, `618cea76.c`, `618cece4.c`, `619fd013.c`, `619fd347.c`, `619fd6b9.c`, `619fde10.c`, `60068f4c.c`, `60423c82.c`, `603f09d9.c`, `60b88f1a.c`, `60b88f7b.c`, `60b8879a.c`, `6041937f.c`, `604193ca.c`, `60419709.c`, `6041985d.c`, `60419c7d.c`, `60419a80.c`, `6041992d.c`, `603f1b24.c`, `603f2b0e.c`, `603fc5b3.c`, `603fc488.c`, `603fc448.c`, `60405847.c`, `60405850.c`, `60405856.c`, `6040585f.c`, `61a233ed.c`.
+   - **MATCH** `work/result.md`, `work/out/cmd/ledger.md`, `work/out/paths.md`, `work/out/scan-v1.txt`, `work/out/scan-v2.txt`, `work/out/scan-v3.txt`, `work/out/scan-v4.txt`.
+   - **MATCH** `work/scripts/scan_paths_v1.py`, `work/scripts/scan_paths_v2.py`, `work/scripts/scan_paths_v3.py`, `work/scripts/scan_paths_v4.py`, `work/scripts/write_manifest.py`.
+   - Manifest coverage is incomplete. For example, `paths.md` cites `618ca392.c`, `618d07aa.c`, `618cfda1.c` and `61a2346e.c`, which have no individual entries.
+
+4. **Claim-by-claim:**
+
+   1. **OVERSTATED.** `STATIC` supports the three “Save Settings” contexts and the negative phrase and filename searches. A broader English resource search also found no settings-file label. The report does not trace the menu dispatch or settings-related file I/O, so firmware-wide absence remains unresolved.
+   2. **CONFIRMED.** The OI.Share advertisement, CGI table at `0x6194ac8c`, request events `0x41b0065` and `0x41b0066`, and shared transfer descriptor at `0x618cea76` agree with the firmware. `0xf81d780` is the descriptor’s size field. The actual payload length is tracked separately. The downstream link from the events to the shooting commands remains `INFERRED`.
+   3. **WRONG** as a PTP inventory. The internal shooting IDs and their builder/parser routes are supported. The missing wire opcodes are in `all-functions.asm`. `0x9700` registers `0x618ced63` at `0x618ca78d`–`0x618ca79c`, and `0x9703` registers `0x618cef3f` at `0x618ca7ca`–`0x618ca7d9`. These entry prologues fall through into the same request bodies used by the CGI handlers. `0x9702` selects the outgoing data buffer, `0x9707` sets the incoming length, and `0x9708` receives the data. The camera-side implementation is established. OM Workspace’s actual use of it remains unverified.
+   4. **WRONG** as a complete format description. The text format, three Type 2 lists and separate Type 4 key are supported. `0x619fd21a` also emits `5,%s\r\n` at `0x61a06329` for eligible non-`0x100` banks, and `0x619fdb3d` imports it using the name-ID table at `0x6035fae0`. I checked all ten rows. Its IDs are `15335`–`15454`, with no `0x5b82` cursor IDs. `0x619fd347` also reads non-`0x100` bank values via `0x604197b1`. The inspected restore parser advances past Type 4 without applying its payload.
+   5. **CONFIRMED** for the registration and list membership. I reread the 16-word zero-default record and three map records and checked all three export lists directly. IDs 2017, 2031 and 2034 are absent from each list. The immediate-search result is limited to the scan’s literal and classification rules.
+   6. **OVERSTATED.** `STATIC` confirms the mapped per-index writer and the separate writes to `0x8b54` and `0x8b64`. Negative writer reachability applies to the recorded graph and selected callbacks. The scan drops targets absent from `functions.tsv`, including mode-1 target `0x603f9b53` and the last parameter-0 slot at `0x605bc47c`, which points to `0x60401520`. I checked both omitted targets in the raw bytes. Each clears the return register and returns. Those two omissions add no writer, but the graph still does not establish exhaustive indirect or asynchronous coverage.
+   7. **OVERSTATED.** The inspected builder omits the 13 unnamed words. Preservation on restore is an `INFERRED` result bounded by the inspected parser and writers. The named-word explanation also misses import-entry shadow setup. At `0x619fd73a` and `0x619fd741`, `0x60419b27` and `0x60419c0e` initialize and copy the low-ID shadow before the `10000`–`10070` snapshot. The evidence supports possible named-word rewrites through `0x60419c7d`. It does not establish that those values simply come from the pre-import commit shadow.
+   8. **OVERSTATED.** Codec v3 returns null on a detected CRC mismatch, and T16b §“What this settles for the profile” records the previously observed AF-ON fallback to All. Backup-specific profile preservation remains `INFERRED` within the writer coverage above. The design choices are consistent with that inference, and the result takes no choice.
+   9. **OVERSTATED.** OM-Emu’s gap notes support unavailable native PTP and OI.Share delivery. The ledger confirms no trial was recorded. With the card search bounded as in claim 1, the supported conclusion is that no reachable native path was identified.
+
+5. **Contradictions with established findings:** None. The registration and mapped setter agree with T2 §“Established.” The reset finding agrees with T15f item 2, and the fallback agrees with T16b §“What this settles for the profile.” This review leaves T2b’s broader ownership verdict unresolved.
+
+6. **Alternative explanations:** A card operation could use another menu label, generated filename or file format. The PTP and CGI requests could share the same events and buffer while downstream code varies with operating mode. The call graph also leaves open indirect or deferred writes outside the inspected parser and callbacks. None of these possibilities establishes a write to an unnamed word.
+
+7. **Scope and safety:** The isolation audit records zero violations. The current OM-Emu commit matches the pinned commit and its four dirty files match the archived diff. The recorded scripts write under `work/` and contain no emulator launch, harness modification or `h.finish` wrapper. Ghidra was not launched. The ledger records zero emulator starts, zero session opens, zero dry imports and zero failed imports, so the four raw files and exit-file check do not apply. No trial writes, image construction or hardware recommendations were found. This review used read-only inspection and hashing. It did not run the submitted scripts, emulator or Ghidra.
+
+8. **Required corrections** (numbered, minimal) and **optional improvements:**
+
+   1. Add the PTP `0x9700`/`0x9703` registrations and transfer handlers to `result.md` and `paths.md`. Distinguish the verified wire handlers and shared events from the inferred downstream shooting-command link and unverified OM Workspace usage.
+   2. Document Type 5, the non-current Type 2 getter, and the parser’s Type 4 handling. Include the Type 5 table check in the export exclusion evidence.
+   3. Report the card path as unidentified unless menu dispatch and file I/O establish absence. Scope the emulator boundary to the paths identified.
+   4. Fix the callback inventory and shadow-initialization account. Bound the restore and AF-ON safety conclusions to the inspected writers and distinguish them from the established null-decode fallback.
+   5. Add every cited compared source to the manifest, including sources used for these corrections, and refresh the affected output hashes.
+
+   **Optional improvements:** Trace the receiver of event IDs `0x14c` and `0x14d` and document the connection-mode gating for the `0x970x` registrations.
