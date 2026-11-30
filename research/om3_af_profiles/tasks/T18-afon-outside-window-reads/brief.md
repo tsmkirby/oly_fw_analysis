@@ -75,3 +75,34 @@ Read these first:
 
 Changing the hook, the codec, the plan, the harness or the recorder rule; any acceptance decision or design choice;
 hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261130-093403-review`: REJECT)
+
+Read Sol's review `ref/tasks/T18-afon-outside-window-reads/run-20261130-093403-review/review.md` first. Keep run 1's records;
+write new records under `work/out/r2/` and do not overwrite earlier files. The §0 rules still hold, with these changes:
+- **At most five further emulator process starts** in this round, counted as §0 says.
+- **Keep every script revision** used for a recorded start (copy before changing it; name the copy after the start).
+
+Make Sol's required corrections (review §8):
+1. **The controls.** Keep the unpatched K1 display session as the T13d comparator. Add the hook-free run-11 K1e control
+   (`zoneK1eSession`, as T17 r2 start 05) for the availability comparison: stock with C3 selected, then C3 disabled by
+   native OK, then re-enabled, reporting the live zone and S1-down consumer bytes at each step. List its inherited
+   `session_v5.mjs` §H writes, the `0x120b` matrix override and every other direct setup write in
+   `work/out/r2/setup-writes.md`. Label the candidate size edit as native use of the stock menu in the overlay session.
+2. **Per-edge captures.** In both trials (size and availability) capture **AF-ON down** (held), **AF-ON up**, and
+   **S1 down** separately: consumer bytes (decimal) and a screenshot at each edge. Reconcile them with run 1's
+   `19,0,7,0,3,0,3,0,0,0` writer events. Compare down with down against T17 (noting the saved position differs).
+   Keep run 1's post-pair snapshots described under their actual timing.
+3. **Setters.** Record setters with instrumentation that survives the candidate hook's installation and does not change
+   its behaviour (for example by observing at the setter's return or reading the hook's own setter log). Classify each
+   read value against the live and mirror bytes **at that read**, not at press time.
+4. **Static.** Complete the data flow for the wrapper `0x6041a1f9`, the overlay reader and the converter through its
+   dimension stores; correct claim 5's addresses (Sol §4 item 5). Mark the `0x60a8f608` caller as derived from the
+   static call site. State the `0xa33f2cea == 1` guard (T14) for the stock writer call and leave its session-specific
+   cause open.
+5. **Records.** Add the omitted compared-source hashes (T13d run-4 result and raw refresh traces, both T13h decisions,
+   the T17 r2 script, size record and C3 press samples). Record attempt 00's missing exit as an unrecoverable capture
+   gap. Limit the conclusion to the demonstrated consumer writes and snapshots, and list the open availability choices
+   without choosing one.
+
+Update `work/result.md`, `work/out/reads.md` and `work/out/avail.md` in place for the corrected claims, citing r2 records.
