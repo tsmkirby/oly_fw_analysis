@@ -1,0 +1,3397 @@
+﻿{
+    "task":  "T18-afon-outside-window-reads",
+    "batch":  [
+                  "T18-afon-outside-window-reads"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "eb302fabbcb5beb969c1ff4e2f19b205c1be56e1e1d904a1e0a0c2eb3210709b",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T18-afon-outside-window-reads\\launch-20261130-073639.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T18-afon-outside-window-reads\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-11-30T08:49:11.8052461-05:00",
+    "ended":  "2026-11-30T09:26:39.9112531-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 12 targets in 56.8 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  105703,
+                          "sha256":  "3ae3bcb6330cbe83ca060477c707ed32614864da78c89ea656f66577e8b2042f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  10415,
+                          "sha256":  "20cb8796aca3d932abb15a9e9b71e3fd8ee68a7eb9d6cde6b32a7690b40c482a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail.md",
+                          "bytes":  2775,
+                          "sha256":  "357a2287620438ab347a4b22844698149780a103b4468b9a44ae6b8917339121",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\call-scan.md",
+                          "bytes":  3473,
+                          "sha256":  "5c4c653fe316c6d63491f176e9d7fc5859a29bdc71290eb305737b6d73978a05",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\caller2.md",
+                          "bytes":  3966,
+                          "sha256":  "3932978133acbf042c97a7566c4207fdccc2cad0469f8636d90131814a57de40",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-compare.json",
+                          "bytes":  791,
+                          "sha256":  "cfb4267c1f79ae5acacc6dc36aef606f5b8c1c02376780dafa090fe41fe41045",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reads.md",
+                          "bytes":  10044,
+                          "sha256":  "023c5f5f690d24d3e2e376a46f75b563414a90233be34e0aa4218d99245b28f7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\setup-writes.md",
+                          "bytes":  3464,
+                          "sha256":  "b76173efc4e91bbdb4d7c72d1deb3bf8e1061fda58ad54f1659db8e7a48dab04",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static-bytes.md",
+                          "bytes":  825,
+                          "sha256":  "ac678a71f80c5272a8358a1590bbb8c53c99ce00d75d557ff783cc680c8fded6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\avail.json",
+                          "bytes":  13255,
+                          "sha256":  "66ebfea484084dc25512bf44aac0acfadcae8943d0b5cbde33920ae4ee0d45c4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\counts.json",
+                          "bytes":  274,
+                          "sha256":  "394e580e97f53f1972ddd368c0076d5e0d40faea1b6e2ec5a87f76c7f28458d4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\nvram.json",
+                          "bytes":  349677,
+                          "sha256":  "02f1014656c7d5292595aff10fc584f2eea5932547694aa3aa87d01d2da3e08d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\reads.json",
+                          "bytes":  450272,
+                          "sha256":  "9a9a2bdc3b6bdd41da0270bcf796ee48361e6025521719cff28f9d66f152a8d9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\session.jsonl",
+                          "bytes":  7779,
+                          "sha256":  "a23d75335225659a0b84292d2eb78f96b4393fb991fcb21fd48355d712016bea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\setters.json",
+                          "bytes":  3,
+                          "sha256":  "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\summary.json",
+                          "bytes":  498,
+                          "sha256":  "247e7a8e28e2af5d477196645c90420c94824f8f27450c39ef7fc7ae0697ab59",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-010-zone-landscape.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-015-live-0-up.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-016-live-dial-0.png",
+                          "bytes":  7525,
+                          "sha256":  "6fc028586a9ba3622542ec054fdf5ddb1a88e1eb18240a1baf4cd870138b4720",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-018-live-1-up.png",
+                          "bytes":  5818,
+                          "sha256":  "43f92535e1e26254b2610e4cb1afa6d33131ddabe07f21eb06c96c66f83e3aed",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-019-live-dial-1.png",
+                          "bytes":  7539,
+                          "sha256":  "f2bc5b9207e1261b91e53eda6a7942734fe5c40edbbc6a6fa96cd1809a7c9b95",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-021-live-2-up.png",
+                          "bytes":  5723,
+                          "sha256":  "6486bdb73bb89cceee2d5e5bbbe3aa614f563b3167ce48c91df7656c92be7ff1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-022-live-dial-2.png",
+                          "bytes":  7719,
+                          "sha256":  "b109debbae4ede5b824cb1af0a2f9503b8c8b5ad858b19c6c5c9e552128a95a3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-024-live-3-up.png",
+                          "bytes":  5644,
+                          "sha256":  "77e39d1cd611ad75496808907c13665b54ad058e6cc58e01978d46bbe3fdabdd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-025-live-dial-3.png",
+                          "bytes":  5986,
+                          "sha256":  "5d42e85a28cc049c9dc96ab2b214eb960f31f0787ca467c200de04a9b21b16d2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-027-live-4-up.png",
+                          "bytes":  4749,
+                          "sha256":  "0d14e05e077f4be9bf5b5f41774d46559ba3cb7743a3690d30c927d3cd1dabad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-028-live-dial-4.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-030-live-5-up.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-031-live-dial-5.png",
+                          "bytes":  8341,
+                          "sha256":  "2c61ddaec9dde6633987a368e6e63d319b2b152224e16f3781761af85e485e17",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-033-av-menu-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-035-av-left-0-up.png",
+                          "bytes":  18944,
+                          "sha256":  "dcaca24e6d0790189ef076631128a252731ed9e1feda703516d226e07e753560",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-037-av-left-1-up.png",
+                          "bytes":  16636,
+                          "sha256":  "c6a699de5d1857525e7a00e94d53936e4c067cb0c05654ec518bb6ba2aef0970",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-039-av-left-2-up.png",
+                          "bytes":  17134,
+                          "sha256":  "cbac7ce631f21d8211ee968b33d6e5137ec2dea5bb36fa2c88d6877104f17124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-041-av-left-3-up.png",
+                          "bytes":  15461,
+                          "sha256":  "85cff2f79ef134552e12b123687f29ed7d7e124bec54b00b1ee384e3caf9ebe0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-043-av-left-4-up.png",
+                          "bytes":  13107,
+                          "sha256":  "1b63c462c0f711f6eb84bcd1009b10d3df572164c7318189f732f058a9fa4644",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-045-av-left-5-up.png",
+                          "bytes":  12782,
+                          "sha256":  "80db5b503ccf3eecf9149fd3baaf62bfe48c92f9538e9a01a3d1aff67c83418a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-047-av-left-6-up.png",
+                          "bytes":  18139,
+                          "sha256":  "29d07d70dc92f25cf30dec0c0c26f6b105c3f64437c064b7f6fc836c22667b79",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-049-av-left-7-up.png",
+                          "bytes":  8869,
+                          "sha256":  "318f49f1de68251aff8bb558924aa7d7663258a7fc31da4897147b884ed3f77c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-051-av-left-8-up.png",
+                          "bytes":  15931,
+                          "sha256":  "fb44be426d751d77e45cf33927fc46b96bb50e1b38958489cc9fc02414659e6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-053-av-left-9-up.png",
+                          "bytes":  15320,
+                          "sha256":  "46358a19276604963631e8ea04de0336f3420c5dc6f436159598144f2a74cf4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-055-av-left-10-up.png",
+                          "bytes":  11513,
+                          "sha256":  "b258d5a935d701fadc164dcc0ebc84e2b6e9fd0b37f0afb2d24bbaef2a18cbfa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-057-av-left-11-up.png",
+                          "bytes":  14923,
+                          "sha256":  "2fa322003891566e5a88a86cb62a7448e067ff1b12f748c715a6ceeadac7dac7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-059-av-left-12-up.png",
+                          "bytes":  16383,
+                          "sha256":  "26958b4832108564c475fa0163c82c762a0ff77f560b8142a4ab4268d66dbd38",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-061-av-left-13-up.png",
+                          "bytes":  22020,
+                          "sha256":  "3436dd3d7db5e60bc892f6fe30db98d614f9dbed77ee20fd82187ed3ad8188a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-063-av-left-14-up.png",
+                          "bytes":  15655,
+                          "sha256":  "f5d92ea55199e18af55dab08f21ba941dc4fdb2ce4430069a624c1f7c6ba7877",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-065-av-left-15-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-067-av-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-069-av-c1-0-up.png",
+                          "bytes":  19846,
+                          "sha256":  "76ceb270feec395f178a5d6c254b77a42e1afc795fd2f2e34ebeaa2b75b4e362",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-071-av-c1-1-up.png",
+                          "bytes":  20088,
+                          "sha256":  "673a4aeb5621ff2a1970de052e959f30139242711fea21eb7ce1ebf314dcf829",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-073-av-c1-2-up.png",
+                          "bytes":  20124,
+                          "sha256":  "5d60c290984fdc6f01e6016585dc4a1595dde593aa835029b239f24d6366fa40",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-075-av-c1-3-up.png",
+                          "bytes":  20345,
+                          "sha256":  "a7dd7b26612f5ff029ed10b992404c8295a460b5b15c2b858838738fcb2d3399",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-077-av-c1-4-up.png",
+                          "bytes":  19854,
+                          "sha256":  "a22f7097a58ecbdb5e5af6834615639bbf4c9f9883c463dd81e3281e54fb8a48",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-079-av-c2-up.png",
+                          "bytes":  19867,
+                          "sha256":  "accacc35f1d2000a9f29876ddb6672c5cf333de3ad99e957b9529b5cdc987d98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-081-av-c3-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-083-av-right-up.png",
+                          "bytes":  15316,
+                          "sha256":  "c623748e91eff6592785bdbc1d9a460063621dafe55b577871f455194206d558",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-085-av-right-back-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-087-av-ok-up.png",
+                          "bytes":  16324,
+                          "sha256":  "6ac4be32ec0a7ea0e281ccec6efe562ac7bc3b9b278cbbc5c5883ec8d8c01676",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-088-av-home.png",
+                          "bytes":  15398,
+                          "sha256":  "82814bfc7c32905388e8beb129c842b97fc8590e13ec22127a315cf8cbf0b84d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-090-off-af-up.png",
+                          "bytes":  12258,
+                          "sha256":  "23dda44848b7a2b76b9676294956cc543270268277cf4cde5a384e089e88ba47",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-092-off-rel-up.png",
+                          "bytes":  12258,
+                          "sha256":  "23dda44848b7a2b76b9676294956cc543270268277cf4cde5a384e089e88ba47",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-094-off-s1-up.png",
+                          "bytes":  12383,
+                          "sha256":  "79e2ea14a8c06811c46b9328d787371f27881b3bad2f416973fd8e836d64cfe6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-096-re-menu-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-098-re-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-100-re-c1-0-up.png",
+                          "bytes":  19846,
+                          "sha256":  "76ceb270feec395f178a5d6c254b77a42e1afc795fd2f2e34ebeaa2b75b4e362",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-102-re-c1-1-up.png",
+                          "bytes":  20088,
+                          "sha256":  "673a4aeb5621ff2a1970de052e959f30139242711fea21eb7ce1ebf314dcf829",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-104-re-c1-2-up.png",
+                          "bytes":  20124,
+                          "sha256":  "5d60c290984fdc6f01e6016585dc4a1595dde593aa835029b239f24d6366fa40",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-106-re-c1-3-up.png",
+                          "bytes":  20345,
+                          "sha256":  "a7dd7b26612f5ff029ed10b992404c8295a460b5b15c2b858838738fcb2d3399",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-108-re-c1-4-up.png",
+                          "bytes":  19854,
+                          "sha256":  "a22f7097a58ecbdb5e5af6834615639bbf4c9f9883c463dd81e3281e54fb8a48",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-110-re-c2-up.png",
+                          "bytes":  19867,
+                          "sha256":  "accacc35f1d2000a9f29876ddb6672c5cf333de3ad99e957b9529b5cdc987d98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-112-re-c3-up.png",
+                          "bytes":  16324,
+                          "sha256":  "6ac4be32ec0a7ea0e281ccec6efe562ac7bc3b9b278cbbc5c5883ec8d8c01676",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-114-re-right-up.png",
+                          "bytes":  15316,
+                          "sha256":  "c623748e91eff6592785bdbc1d9a460063621dafe55b577871f455194206d558",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-116-re-right-back-up.png",
+                          "bytes":  16324,
+                          "sha256":  "6ac4be32ec0a7ea0e281ccec6efe562ac7bc3b9b278cbbc5c5883ec8d8c01676",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-118-re-ok-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-119-re-home.png",
+                          "bytes":  16341,
+                          "sha256":  "58166b5e40afad4337af3b3130bb54f8de0ed7c8a92f3b9c3bcb3e0ed494d4b7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-121-on-af-up.png",
+                          "bytes":  16341,
+                          "sha256":  "58166b5e40afad4337af3b3130bb54f8de0ed7c8a92f3b9c3bcb3e0ed494d4b7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\avail\\t18-avail-123-on-rel-up.png",
+                          "bytes":  16341,
+                          "sha256":  "58166b5e40afad4337af3b3130bb54f8de0ed7c8a92f3b9c3bcb3e0ed494d4b7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-command.txt",
+                          "bytes":  38,
+                          "sha256":  "7369265d422bab176cd6d6a06177d19ac6a9c9338057a1ba261e1732c50cb0bc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00-stdout.txt",
+                          "bytes":  234,
+                          "sha256":  "c1efaad169bcfd83a297a3608adb86b941e5e815c1d80214eb32230da641a124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-command.txt",
+                          "bytes":  39,
+                          "sha256":  "363acbddcdc7d274f14cf8836fbe0fe565f3bd08378b1221a05bb9bae37c826d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-exit.txt",
+                          "bytes":  16,
+                          "sha256":  "c38ca72dce1e80a042bd129d1633c10cd482d0078cfa1562639152facdcf062b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\00b-stdout.txt",
+                          "bytes":  234,
+                          "sha256":  "c1efaad169bcfd83a297a3608adb86b941e5e815c1d80214eb32230da641a124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-command.txt",
+                          "bytes":  37,
+                          "sha256":  "603580a7519d8326f8e5c4aef4b4e0dcb7e3a6ab4f8590b56e1cdc28490750c1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-exit.txt",
+                          "bytes":  16,
+                          "sha256":  "c38ca72dce1e80a042bd129d1633c10cd482d0078cfa1562639152facdcf062b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\01-stdout.txt",
+                          "bytes":  42732,
+                          "sha256":  "f8ef6da26bcebdd6bf76d28d650f5a8abdddbb74692b3ef893fb4cc4bb5b358a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-command.txt",
+                          "bytes":  38,
+                          "sha256":  "af4e4fc380519142cf01f04f41b774080cc09cb1a3104926b9ce5c95e8e7466a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-exit.txt",
+                          "bytes":  16,
+                          "sha256":  "1e5d7ce1f8202909204facb5a992f16910d65edb39f74e77ff9d68a7642a923e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\02-stdout.txt",
+                          "bytes":  21618,
+                          "sha256":  "95f507dcf3d0184bd5b4dd042f6f311397c2fb62aab2ee5d8e4feebdc7a0080b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-command.txt",
+                          "bytes":  45,
+                          "sha256":  "504eb5e5baa3776310f8267c92d1a3107d8af63be87253790a58b66ba6c2f2cc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-exit.txt",
+                          "bytes":  16,
+                          "sha256":  "c38ca72dce1e80a042bd129d1633c10cd482d0078cfa1562639152facdcf062b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stderr.txt",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\03-stdout.txt",
+                          "bytes":  28551,
+                          "sha256":  "1fc015306cb9096dd4326366f6fbf6e599d87c703283ca7cf455e4a84f489bce",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\ledger.md",
+                          "bytes":  1385,
+                          "sha256":  "4ae8bbac09a265072dfcb0bd77cb7ff5a334fd3972dcb42dae39ff212f4267d3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\run-00.cmd",
+                          "bytes":  320,
+                          "sha256":  "324f0a59234cd376dcf7ad56f3ae97269eaa875556840eb8ac5d7d420a4803b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\run-00b.cmd",
+                          "bytes":  278,
+                          "sha256":  "3eab964f0cfc590794a2a8208e7346e3b210d97eb9846aada27f91420e99ee94",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\run-01.cmd",
+                          "bytes":  270,
+                          "sha256":  "285d71838a9d709b3477f95551fa19f627c14768ee0201a85230076f409fac6d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\run-02.cmd",
+                          "bytes":  272,
+                          "sha256":  "6fc582cb1de8b54ae4a04d9aacd4de93cbb5402e034042cad067f103884e77f3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\run-03.cmd",
+                          "bytes":  286,
+                          "sha256":  "7abd67fb826894900b5ad235b189ac3857e5854db0730c73be1e2c2f20786098",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\session-opens.log",
+                          "bytes":  83,
+                          "sha256":  "7b292bb6db793ec4a3f8dc6c65743828c56ed7581a85c88a93a426615383a593",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\starts.log",
+                          "bytes":  50,
+                          "sha256":  "8d7cdef314bffa241b32b743f179cf28d871fba3825134dd1ef5c53d4e612db3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\counts.json",
+                          "bytes":  530,
+                          "sha256":  "1e99121eb1a32a3a805906d5dccbd9f9cb031a855601bb63b0ba38c625a5beb9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e0.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e1.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e10.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e11.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e2.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e3.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e4.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e5.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e6.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e7.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e8.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\disp-k1-k1-e9.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\nvram.json",
+                          "bytes":  611826,
+                          "sha256":  "8290aee9c3b2fd71e371d7df87728399a4d06c1a44299f3131b97a2dc65c79d4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\reads.json",
+                          "bytes":  29014,
+                          "sha256":  "1cfbd564c7d69cd6376cf6a304095305e0e878f618262e1aa689015021049c81",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\refresh-meta.json",
+                          "bytes":  258,
+                          "sha256":  "89ae89fd780b49720774a5bb84f386206508464ec3044f6390f3b5079d9bee9f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\session.jsonl",
+                          "bytes":  8094,
+                          "sha256":  "2efa8e3a54ef844bc60716ea5e5db4f167136a7675ec3487498f19497d0301e1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\setters.json",
+                          "bytes":  4432,
+                          "sha256":  "55763d0b09b8bdd9c13e219761dfd07e3f8602cbc8574f7621a44277edbc13a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k1\\summary.json",
+                          "bytes":  789,
+                          "sha256":  "07ceabf27bc29817357ce73f4be03cdb608c51f1df60562561b17fc98caf2e42",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\counts.json",
+                          "bytes":  2214,
+                          "sha256":  "ef09e7b6c1469de1ec8cc2e7199f60a4df12006dab3515f30545ed52c81af1b1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e0.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e1.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e10.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e11.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e2.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e3.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e4.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e5.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e6.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e7.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e8.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\disp-k2-k2-e9.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\nvram.json",
+                          "bytes":  611826,
+                          "sha256":  "8290aee9c3b2fd71e371d7df87728399a4d06c1a44299f3131b97a2dc65c79d4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\reads.json",
+                          "bytes":  80235,
+                          "sha256":  "7e261e3fb20a8a53eaa654c6329a396574aa0b96ea4ac437b62bedc16900a671",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\refresh-meta.json",
+                          "bytes":  257,
+                          "sha256":  "635026624949d7afa3f94d4012bc8b009a6c8de67f5e92175b39fbfab71ddfa7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\session.jsonl",
+                          "bytes":  9468,
+                          "sha256":  "da50bf9b8ac7de68ba39ba7b5ec2a7dbbed0ce3ee12e65c44c388400e7901d99",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\setters.json",
+                          "bytes":  5238,
+                          "sha256":  "ac016f6ce2bb9fd5b3aecf35e3469f4766304d49d68abfe765db2fa79d6538fb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-k2\\summary.json",
+                          "bytes":  2653,
+                          "sha256":  "cf3daad805ab81fd913e9860b45db7c3e3e6b2d86c90464a78e6439360a3c28c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\counts.json",
+                          "bytes":  2421,
+                          "sha256":  "ef6503dbbb347f467083b32ab82585b9560a065b9c2a63006c9898b3705cdb6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e0.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e1.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e10.png",
+                          "bytes":  13402,
+                          "sha256":  "f04dc825c77083abfb0096c18d2ffcda2ba04b477f3af8e2eee6e8052f376157",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e11.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e2.png",
+                          "bytes":  12342,
+                          "sha256":  "437084d55c1f90bed3034e681777a4ac8c40f8e2ba6ebd145f58fb22bffb2fac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e3.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e4.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e5.png",
+                          "bytes":  12465,
+                          "sha256":  "c3d3c00bfd28a2b95aca5997a0d4962bbc8165b4321d59a2122c5be085fc1e25",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e6.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e7.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e8.png",
+                          "bytes":  13402,
+                          "sha256":  "f04dc825c77083abfb0096c18d2ffcda2ba04b477f3af8e2eee6e8052f376157",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\disp-seed-a-seed-a-e9.png",
+                          "bytes":  13402,
+                          "sha256":  "f04dc825c77083abfb0096c18d2ffcda2ba04b477f3af8e2eee6e8052f376157",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\nvram.json",
+                          "bytes":  611826,
+                          "sha256":  "8290aee9c3b2fd71e371d7df87728399a4d06c1a44299f3131b97a2dc65c79d4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\reads.json",
+                          "bytes":  95292,
+                          "sha256":  "7e375d1cfe78c11334a6cb8553210d599638475b00b240b97d7f8fbd2be9089e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\refresh-meta.json",
+                          "bytes":  257,
+                          "sha256":  "d21c185efde91a3e5000dab3dc813b1a5225d89be649770da2b6c461eeb83f08",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\session.jsonl",
+                          "bytes":  10093,
+                          "sha256":  "0c09f7351ec70c9af01fe5156681bd4a8920082805052dd021619cf74180665d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\setters.json",
+                          "bytes":  5390,
+                          "sha256":  "dae5f359e292ba9a8770d8a95d436e5bbcf3fdcc42d72a9174bc457ca3955184",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-a\\summary.json",
+                          "bytes":  2880,
+                          "sha256":  "354cc2a28e76553f9c270b3820da3d5d1c77c68ffebe98144f132c2fab6f63b9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\counts.json",
+                          "bytes":  2385,
+                          "sha256":  "71b9e74a6ef21d598640b29bdd20ebdb95b67de360fc699d5eb6892a0aa02478",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e0.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e1.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e10.png",
+                          "bytes":  13171,
+                          "sha256":  "017c61eb85463caa858a314629b8dbcbe6357bd293842ae2e2aa21b282d17446",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e11.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e2.png",
+                          "bytes":  12113,
+                          "sha256":  "32430394f418e2bf7f0b5140fdde11cca958bd5c49a40970686018a914c3c5e1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e3.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e4.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e5.png",
+                          "bytes":  12239,
+                          "sha256":  "5513c70292058bf07648a3eb239433330d57c06e0e595be8f15157c9e6492c43",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e6.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e7.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e8.png",
+                          "bytes":  13171,
+                          "sha256":  "017c61eb85463caa858a314629b8dbcbe6357bd293842ae2e2aa21b282d17446",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\disp-seed-b-seed-b-e9.png",
+                          "bytes":  13171,
+                          "sha256":  "017c61eb85463caa858a314629b8dbcbe6357bd293842ae2e2aa21b282d17446",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\nvram.json",
+                          "bytes":  611826,
+                          "sha256":  "8290aee9c3b2fd71e371d7df87728399a4d06c1a44299f3131b97a2dc65c79d4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\reads.json",
+                          "bytes":  95292,
+                          "sha256":  "8478f4ee012ad0bd8b79a1e8e794c3541b747f9e326f0cc7c9e0145012c33679",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\refresh-meta.json",
+                          "bytes":  257,
+                          "sha256":  "57806f64f3a233b8c2b135317ac13b9cfc8dee83c1a12f91b2b8a0b1e60867b8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\session.jsonl",
+                          "bytes":  10093,
+                          "sha256":  "7b607055ecbef7fb7877e490075b27f77b5e7ab1be77f39567da7635a7af7332",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\setters.json",
+                          "bytes":  5390,
+                          "sha256":  "0d598351171e6baa5b1a7243a2d820ca45783c5e3c2ee86af44e0232e630a8c5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\disp-seed-b\\summary.json",
+                          "bytes":  2840,
+                          "sha256":  "f8108141fe96bdfc650cf773c8791de38cff0a7ea4c7b32c3c580a3e74893842",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\counts.json",
+                          "bytes":  272,
+                          "sha256":  "d9b64ed27a7346c4364369e035ea68db79123907d1ea76d6bebe9638e8087ed8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\nvram.json",
+                          "bytes":  611828,
+                          "sha256":  "668892580edbee1ee3c4a61ce1ed01bcc87bc711f0cf61f71cda4e140c7fce73",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\reads.json",
+                          "bytes":  347957,
+                          "sha256":  "14fbf995dc070f454f672cb5a5e3120cb2a57525525bf12b121cbdb4c8c3e365",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\saved-profile.json",
+                          "bytes":  1717,
+                          "sha256":  "c0bc2a32717d495436b3dbe4f0b5245cbe4c5c78b06a3d5bb65e0938e41981d9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\session.jsonl",
+                          "bytes":  8623,
+                          "sha256":  "4418785694d619dc68bead2f33cd4b92c042c646416f4a3b11cbe94e25e11ce5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\setters.json",
+                          "bytes":  3,
+                          "sha256":  "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\summary.json",
+                          "bytes":  731,
+                          "sha256":  "aaa4d5b7e3e79dafa22f30d539dc6aefa5d4c336875056ba05255c0dc8d8b867",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-010-zone-landscape.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-014-menu-open-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-016-menu-left-0-up.png",
+                          "bytes":  18944,
+                          "sha256":  "dcaca24e6d0790189ef076631128a252731ed9e1feda703516d226e07e753560",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-018-menu-left-1-up.png",
+                          "bytes":  16636,
+                          "sha256":  "c6a699de5d1857525e7a00e94d53936e4c067cb0c05654ec518bb6ba2aef0970",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-020-menu-left-2-up.png",
+                          "bytes":  17134,
+                          "sha256":  "cbac7ce631f21d8211ee968b33d6e5137ec2dea5bb36fa2c88d6877104f17124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-022-menu-left-3-up.png",
+                          "bytes":  15461,
+                          "sha256":  "85cff2f79ef134552e12b123687f29ed7d7e124bec54b00b1ee384e3caf9ebe0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-024-menu-left-4-up.png",
+                          "bytes":  13107,
+                          "sha256":  "1b63c462c0f711f6eb84bcd1009b10d3df572164c7318189f732f058a9fa4644",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-026-menu-left-5-up.png",
+                          "bytes":  12782,
+                          "sha256":  "80db5b503ccf3eecf9149fd3baaf62bfe48c92f9538e9a01a3d1aff67c83418a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-028-menu-left-6-up.png",
+                          "bytes":  18139,
+                          "sha256":  "29d07d70dc92f25cf30dec0c0c26f6b105c3f64437c064b7f6fc836c22667b79",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-030-menu-left-7-up.png",
+                          "bytes":  8869,
+                          "sha256":  "318f49f1de68251aff8bb558924aa7d7663258a7fc31da4897147b884ed3f77c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-032-menu-left-8-up.png",
+                          "bytes":  15931,
+                          "sha256":  "fb44be426d751d77e45cf33927fc46b96bb50e1b38958489cc9fc02414659e6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-034-menu-left-9-up.png",
+                          "bytes":  15320,
+                          "sha256":  "46358a19276604963631e8ea04de0336f3420c5dc6f436159598144f2a74cf4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-036-menu-left-10-up.png",
+                          "bytes":  11513,
+                          "sha256":  "b258d5a935d701fadc164dcc0ebc84e2b6e9fd0b37f0afb2d24bbaef2a18cbfa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-038-menu-left-11-up.png",
+                          "bytes":  14923,
+                          "sha256":  "2fa322003891566e5a88a86cb62a7448e067ff1b12f748c715a6ceeadac7dac7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-040-menu-left-12-up.png",
+                          "bytes":  16383,
+                          "sha256":  "26958b4832108564c475fa0163c82c762a0ff77f560b8142a4ab4268d66dbd38",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-042-menu-left-13-up.png",
+                          "bytes":  22020,
+                          "sha256":  "3436dd3d7db5e60bc892f6fe30db98d614f9dbed77ee20fd82187ed3ad8188a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-044-menu-left-14-up.png",
+                          "bytes":  15655,
+                          "sha256":  "f5d92ea55199e18af55dab08f21ba941dc4fdb2ce4430069a624c1f7c6ba7877",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-046-menu-left-15-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-048-menu-enter-up.png",
+                          "bytes":  18598,
+                          "sha256":  "1e298a1e8b7ba7874eb715d9610fa2a93e91eb08d0d2d0044260938b460862a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-050-en-C1-0-up.png",
+                          "bytes":  19528,
+                          "sha256":  "f784fc67fa3ee1bc0e7b751407fa7b5ca4d139f4ddfad0dd192e0fe3ff904a7d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-052-en-C1-1-up.png",
+                          "bytes":  19794,
+                          "sha256":  "5a72b37625bf3475f7a2bfc7f0676013ea4eab91ce54bd50093ad4564e94e188",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-054-en-C1-2-up.png",
+                          "bytes":  19825,
+                          "sha256":  "a82d26d2a5d7d5517a14ac07cd591df02b211e7c2fd829e9d9b4ad38a65f8cdb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-056-en-C1-3-up.png",
+                          "bytes":  20051,
+                          "sha256":  "80bd982d4a7cee436e92aab728af3fdc5008d37c3c48f1f55e48306ca28d2aec",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-058-en-C1-4-up.png",
+                          "bytes":  19558,
+                          "sha256":  "fbd7cba4ad303f180e706abe6888a027cceee64a69144b760add9d731e59506a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-060-en-C1-ok-up.png",
+                          "bytes":  19705,
+                          "sha256":  "240f35e797afc3bd1c2a20aaa00b7f5a851378ee2c84f3e9564e2e29bfd206ff",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-062-en-C2-0-up.png",
+                          "bytes":  19740,
+                          "sha256":  "32ca1d280a8f81bcf10827589573aba23809420f78b842b8418de1140565bda1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-064-en-C2-ok-up.png",
+                          "bytes":  19867,
+                          "sha256":  "accacc35f1d2000a9f29876ddb6672c5cf333de3ad99e957b9529b5cdc987d98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-066-en-C3-0-up.png",
+                          "bytes":  14506,
+                          "sha256":  "2b2d19716c42c2d92679c1ca22f6caffc5acfb4a034fd5cb872aa755537f33eb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-068-en-C3-ok-up.png",
+                          "bytes":  14636,
+                          "sha256":  "afd165044d9ea5ed8faec5f9b95225783d766bd9d8043103b733b46e8c7da074",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-070-en-C4-0-up.png",
+                          "bytes":  14609,
+                          "sha256":  "658146f79d681f30f564a336f1579ff363e8a7cb9da993513a1da503bc163250",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-072-en-C4-ok-up.png",
+                          "bytes":  14762,
+                          "sha256":  "27519560b7e92cb2124a5462f84572aac1fc9bd71c6d3254e6ace21b72b3b99e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-073-home.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-075-enter-0.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-077-sel-0-up.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-079-sel-1-up.png",
+                          "bytes":  4986,
+                          "sha256":  "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-080-sel-dial-1.png",
+                          "bytes":  7525,
+                          "sha256":  "c11383a2a70ce43b48b176f05d25de06c1bf233b259babc47d48fe0ca287be52",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-082-sel-2-up.png",
+                          "bytes":  5818,
+                          "sha256":  "4ede247fe370e3ee3e6ed9113cfd4ef3103d55ee47e405aca9bfbe17a5975460",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-083-sel-dial-2.png",
+                          "bytes":  7357,
+                          "sha256":  "0d20e24c3d72f010e823a5528d763a89860611cb1512e4bccffbc0ce946f4b3f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-085-sel-3-up.png",
+                          "bytes":  5339,
+                          "sha256":  "45eb27a401f6effa96e145d67cbdca449559a4e1da2dbc8e3466091adfc6f4d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-086-sel-dial-3.png",
+                          "bytes":  7201,
+                          "sha256":  "a1ca69f92cf58c2128d715577b40915ce04a663cae38cac7edc8fac7cbcc35e9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-088-sel-4-up.png",
+                          "bytes":  7201,
+                          "sha256":  "a1ca69f92cf58c2128d715577b40915ce04a663cae38cac7edc8fac7cbcc35e9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-089-sel-dial-4.png",
+                          "bytes":  5986,
+                          "sha256":  "5d42e85a28cc049c9dc96ab2b214eb960f31f0787ca467c200de04a9b21b16d2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-091-sel-5-up.png",
+                          "bytes":  4749,
+                          "sha256":  "0d14e05e077f4be9bf5b5f41774d46559ba3cb7743a3690d30c927d3cd1dabad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-092-sel-dial-5.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-094-sel-6-up.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-095-sel-dial-6.png",
+                          "bytes":  6007,
+                          "sha256":  "e5d926865818441bfbbe1249da9e6b4ead2ab0fc947dce645aacb31d3d8db391",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-097-c3-ok-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-099-c3-confirm-up.png",
+                          "bytes":  20508,
+                          "sha256":  "cf85b551701e0c1bd8e169a2c7e87f9ddec84921c41522a5ef83658e8932d210",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-101-c3-save-menu-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-102-c3-save-seek.png",
+                          "bytes":  13155,
+                          "sha256":  "36c90ea2e5286d10da6471788be6b16514f18000301844857f4450fde3f8ad91",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-104-c3-save-nav-0-up.png",
+                          "bytes":  13214,
+                          "sha256":  "a55731cd5649322de917b11c90daab7c38020e3ef4cf3ec1320344f30bfcbcc4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-106-c3-save-nav-1-up.png",
+                          "bytes":  13243,
+                          "sha256":  "8243424b6d851082ee7486a92aca5de26a7756d177a0debc1c2ed461ce778a70",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-108-c3-save-nav-2-up.png",
+                          "bytes":  11241,
+                          "sha256":  "0348f40d7d6ea86f7b2cd357479346408bd1abd5e3b6d559f08311fba77d214f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-110-c3-save-nav-3-up.png",
+                          "bytes":  15551,
+                          "sha256":  "b2b69826bcf5ce521ee62af194056ce3fe97b74728969a8b13dad0fedbe4c457",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-112-c3-save-nav-4-up.png",
+                          "bytes":  11241,
+                          "sha256":  "0348f40d7d6ea86f7b2cd357479346408bd1abd5e3b6d559f08311fba77d214f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-114-c3-save-nav-5-up.png",
+                          "bytes":  11234,
+                          "sha256":  "baf31dfa6ac1c29c65ff4346ce9738c2863615a4091b3ac7a29f28cb7f69534d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-116-c3-save-nav-6-up.png",
+                          "bytes":  16206,
+                          "sha256":  "b7bf9fbc7f5d32fd59ed8812492207a1f0a9c496a6621a2536c0dfb092791717",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-118-c3-save-nav-7-up.png",
+                          "bytes":  11234,
+                          "sha256":  "baf31dfa6ac1c29c65ff4346ce9738c2863615a4091b3ac7a29f28cb7f69534d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-120-c3-save-nav-8-up.png",
+                          "bytes":  11221,
+                          "sha256":  "ad8c5a381161a2572b32cbeee49ef1cf27d4efec8a066ed6c4a8d6b77806b2d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-122-c3-save-nav-9-up.png",
+                          "bytes":  12640,
+                          "sha256":  "44448279d6ef4a09df1887df0813b762a67d9fdac99b4106e6bb3f2db1225718",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-124-c3-save-nav-10-up.png",
+                          "bytes":  12877,
+                          "sha256":  "890dfa2216bc67928874f9b817bf25beae5917c2eaa0242c8cc1ee64a6e22da5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-126-c3-save-nav-11-up.png",
+                          "bytes":  11355,
+                          "sha256":  "8df7e30264ab67e2924324f77072d8c0bbe0133804a80c258659471f78da30a4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-128-c3-save-nav-12-up.png",
+                          "bytes":  13243,
+                          "sha256":  "8243424b6d851082ee7486a92aca5de26a7756d177a0debc1c2ed461ce778a70",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-130-c3-save-nav-13-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-132-sz-menu-up.png",
+                          "bytes":  13243,
+                          "sha256":  "8243424b6d851082ee7486a92aca5de26a7756d177a0debc1c2ed461ce778a70",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-134-sz-left-0-up.png",
+                          "bytes":  16715,
+                          "sha256":  "392625047e79814fcaa43c6713e0b6e45e081fc9ad5aa3ddc4a688949f495dfd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-136-sz-left-1-up.png",
+                          "bytes":  13860,
+                          "sha256":  "a7c8b2921c995868a0f772b36c356ce10ddb3df778ffeb25642ee260c1f49f5c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-138-sz-left-2-up.png",
+                          "bytes":  18776,
+                          "sha256":  "217bb8b78867d52db2261b2f42a033378f24de6838493ab736d4fa0f2f0c7d42",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-140-sz-left-3-up.png",
+                          "bytes":  17845,
+                          "sha256":  "214765a36fadaa43415748d019ea4f63af5079f3a20dcc3e2798b603b68d2b84",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-142-sz-left-4-up.png",
+                          "bytes":  18021,
+                          "sha256":  "ff72793d24380f4654959547b4a35d2cbe7ce3fe7b4c714672789e3a7e65fe28",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-144-sz-left-5-up.png",
+                          "bytes":  18520,
+                          "sha256":  "571ecd82182d9e9d68a05d83becd90a287af0ad4166e99285471f7291dc12e18",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-146-sz-left-6-up.png",
+                          "bytes":  17574,
+                          "sha256":  "4f399a928291e2b68c2b671fbd8538a31ddb0d1649df21c3bcc6de654eeb0ea9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-148-sz-left-7-up.png",
+                          "bytes":  18717,
+                          "sha256":  "19a6918996bc1bc1d7a76cdafa0365d5be87404270d66048a29d792242a492a8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-150-sz-left-8-up.png",
+                          "bytes":  11519,
+                          "sha256":  "2b5ec5aa2e4bfa3fc695955732ce84cbafdb37480a399bd8be800a673787e9e6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-152-sz-left-9-up.png",
+                          "bytes":  23662,
+                          "sha256":  "32a1b68a7bcc0f7e34477278fd37db73180943f465c2b0056cadc1a5a92e4b3c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-154-sz-left-10-up.png",
+                          "bytes":  20601,
+                          "sha256":  "d370b427baa05141b1151979801cd8199c301ac663471fb89016bebc258c488a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-156-sz-left-11-up.png",
+                          "bytes":  18058,
+                          "sha256":  "72f38dd8704e97a61cdd6f222bf36681ac5f20b9ae622bc5c70de3762f394a66",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-158-sz-left-12-up.png",
+                          "bytes":  18154,
+                          "sha256":  "b61afaa215a9da95ba7d37fc41bfb45ead374fc4a1f2ae526d6972da093e2685",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-160-sz-left-13-up.png",
+                          "bytes":  18734,
+                          "sha256":  "5df0e826e5564c5e860efe5f9a3f80b8bd8a5871d8a903c22bb240d98452e7ef",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-162-sz-left-14-up.png",
+                          "bytes":  17428,
+                          "sha256":  "b9bbbc46bf08dd4a8775121dde8006936567522f7f28c85a381252f8c5f4651a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-164-sz-left-15-up.png",
+                          "bytes":  15410,
+                          "sha256":  "f79b6c322dc7ca91d7444f50d8ca3505f8cbfc528476448904b38bb74d2d1a2f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-166-sz-left-16-up.png",
+                          "bytes":  19986,
+                          "sha256":  "b36e2ba2713f8898f433d25e81247bf104b22ba31621223de1c303b0d1b169fb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-168-sz-left-17-up.png",
+                          "bytes":  12996,
+                          "sha256":  "4ff69befcb2eb5344a6c5e297f2b868fac9b6a93603db0b3d490f0423c2dcc24",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-170-sz-left-18-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-172-sz-left-19-up.png",
+                          "bytes":  18944,
+                          "sha256":  "dcaca24e6d0790189ef076631128a252731ed9e1feda703516d226e07e753560",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-174-sz-left-20-up.png",
+                          "bytes":  16636,
+                          "sha256":  "c6a699de5d1857525e7a00e94d53936e4c067cb0c05654ec518bb6ba2aef0970",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-176-sz-left-21-up.png",
+                          "bytes":  17134,
+                          "sha256":  "cbac7ce631f21d8211ee968b33d6e5137ec2dea5bb36fa2c88d6877104f17124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-178-sz-left-22-up.png",
+                          "bytes":  15461,
+                          "sha256":  "85cff2f79ef134552e12b123687f29ed7d7e124bec54b00b1ee384e3caf9ebe0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-180-sz-left-23-up.png",
+                          "bytes":  13107,
+                          "sha256":  "1b63c462c0f711f6eb84bcd1009b10d3df572164c7318189f732f058a9fa4644",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-182-sz-left-24-up.png",
+                          "bytes":  12782,
+                          "sha256":  "80db5b503ccf3eecf9149fd3baaf62bfe48c92f9538e9a01a3d1aff67c83418a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-184-sz-left-25-up.png",
+                          "bytes":  18139,
+                          "sha256":  "29d07d70dc92f25cf30dec0c0c26f6b105c3f64437c064b7f6fc836c22667b79",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-186-sz-left-26-up.png",
+                          "bytes":  8869,
+                          "sha256":  "318f49f1de68251aff8bb558924aa7d7663258a7fc31da4897147b884ed3f77c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-188-sz-left-27-up.png",
+                          "bytes":  15931,
+                          "sha256":  "fb44be426d751d77e45cf33927fc46b96bb50e1b38958489cc9fc02414659e6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-190-sz-left-28-up.png",
+                          "bytes":  15320,
+                          "sha256":  "46358a19276604963631e8ea04de0336f3420c5dc6f436159598144f2a74cf4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-192-sz-left-29-up.png",
+                          "bytes":  11513,
+                          "sha256":  "b258d5a935d701fadc164dcc0ebc84e2b6e9fd0b37f0afb2d24bbaef2a18cbfa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-194-sz-left-30-up.png",
+                          "bytes":  14923,
+                          "sha256":  "2fa322003891566e5a88a86cb62a7448e067ff1b12f748c715a6ceeadac7dac7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-196-sz-left-31-up.png",
+                          "bytes":  16383,
+                          "sha256":  "26958b4832108564c475fa0163c82c762a0ff77f560b8142a4ab4268d66dbd38",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-198-sz-left-32-up.png",
+                          "bytes":  22020,
+                          "sha256":  "3436dd3d7db5e60bc892f6fe30db98d614f9dbed77ee20fd82187ed3ad8188a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-200-sz-left-33-up.png",
+                          "bytes":  15655,
+                          "sha256":  "f5d92ea55199e18af55dab08f21ba941dc4fdb2ce4430069a624c1f7c6ba7877",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-202-sz-left-34-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect\\t18-effect-204-sz-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\counts.json",
+                          "bytes":  271,
+                          "sha256":  "8168bc3b64918983ce02a2ba6612112d1c50697b0304dff929202eb4eda42edf",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\nvram.json",
+                          "bytes":  611828,
+                          "sha256":  "bd386ac1159d8484bb87e15ac10c6e49e7a948240a9fe06386f12e809cd4e598",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\press.json",
+                          "bytes":  113075,
+                          "sha256":  "5f2c2513af71ba2b6630a39760bb79e0d00b82ddad8dfa54c286a06f0a0ef0e7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\reads.json",
+                          "bytes":  152726,
+                          "sha256":  "802e1534463bfbaf221b0ad01f81d222d43955a347e149d80131c6f8bf8c0856",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\saved-profile.json",
+                          "bytes":  1103,
+                          "sha256":  "6a98f475b78e06123e4bc4ad0003daa518e121b5d98ece934db06f321fc69c2d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\session.jsonl",
+                          "bytes":  6820,
+                          "sha256":  "2da91f289297f3cdf88608ac60bc4d8426b75ac1c7ecaf0aeafccab1dc8e51cc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\setters.json",
+                          "bytes":  3,
+                          "sha256":  "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\size.json",
+                          "bytes":  1437,
+                          "sha256":  "a63ecef78c6e959e3092845986c6f3127e24529c2d3f524eeb7695ff7d048b9d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\summary.json",
+                          "bytes":  498,
+                          "sha256":  "20afc5f4ad0779fac9bdb77bd3871dd970bfa9db3aef549911ed60e3663cc351",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-010-zone-landscape.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-014-home.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-015-before-size-home.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-017-sz-menu-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-051-sz-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-067-sz-right-up.png",
+                          "bytes":  13487,
+                          "sha256":  "14508d52e467582e1020bf58339180ea11cf1cfd184025ae292874afd0ee5347",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-068-sz-dial-0.png",
+                          "bytes":  13515,
+                          "sha256":  "0d8fb4f800980b589cb10febf3c527942b969030c87e67d2749d5fa03e171b10",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-069-sz-dial-1.png",
+                          "bytes":  13476,
+                          "sha256":  "34f1a87ca988b41cdb2e05f676d89d7229d33528d36b5fd027ce952c25337266",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-070-sz-dial-2.png",
+                          "bytes":  13649,
+                          "sha256":  "7809382625274722e96bd87929e8f119b64f56dd4373b8b327ea13e286e640a9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-071-sz-dial-3.png",
+                          "bytes":  13570,
+                          "sha256":  "2ce381d93ac5f652fecf5a9ae3afd2f0c07c31e1c0b6a827d186ce862e6f1a55",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-072-sz-dial-4.png",
+                          "bytes":  13857,
+                          "sha256":  "44168779d02e77419f438e287a01412b050693868f19469f6d3b3bf229de611d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-073-sz-dial-5.png",
+                          "bytes":  14003,
+                          "sha256":  "81e945318dbc485d4a1107c8c15a46cb60ce5e381d0864c677bb99aa27291cfc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-074-sz-dial-6.png",
+                          "bytes":  14173,
+                          "sha256":  "b4dc238ec36ef72315e79892dab3c618a5b697e5e34ba355dc19001a22632a0c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-075-sz-dial-7.png",
+                          "bytes":  14172,
+                          "sha256":  "b34e6e75508358e549fc31370e282f0e44982d6bd87f9297f4c435b0d97db68a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-076-sz-sub-0.png",
+                          "bytes":  14089,
+                          "sha256":  "7677489339b5f37284f501112c0568bebf78458c9b88344012adde6e2d21a0dc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-077-sz-sub-1.png",
+                          "bytes":  12844,
+                          "sha256":  "518a5ebefb38e5c3723d70203f8cf336faa4a7f014dfdd7cd931fe9430a65dea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-078-sz-sub-2.png",
+                          "bytes":  14500,
+                          "sha256":  "14ca80a0fdcd1dee449f4350948642b41ad43b8269f8c5eeb5bcebd14befc871",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-079-sz-sub-3.png",
+                          "bytes":  15767,
+                          "sha256":  "253950244e5dc63136be84bae21363da655b2b496517dc5bb5b58493d290cce6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-080-sz-sub-4.png",
+                          "bytes":  15343,
+                          "sha256":  "b0efeb68d14cfc13b5228a1cbeb2beaa61c9a29980a2949b7b85fbcd82942949",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-081-sz-sub-5.png",
+                          "bytes":  15316,
+                          "sha256":  "c623748e91eff6592785bdbc1d9a460063621dafe55b577871f455194206d558",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-083-sz-ok-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-084-after-size-home.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-086-af-up.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-088-af-rel-up.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effect-b\\t18-effect-b-090-s1-up.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-010-zone-landscape.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-015-live-0-up.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-016-live-dial-0.png",
+                          "bytes":  7525,
+                          "sha256":  "6fc028586a9ba3622542ec054fdf5ddb1a88e1eb18240a1baf4cd870138b4720",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-018-live-1-up.png",
+                          "bytes":  5818,
+                          "sha256":  "43f92535e1e26254b2610e4cb1afa6d33131ddabe07f21eb06c96c66f83e3aed",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-019-live-dial-1.png",
+                          "bytes":  7539,
+                          "sha256":  "f2bc5b9207e1261b91e53eda6a7942734fe5c40edbbc6a6fa96cd1809a7c9b95",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-021-live-2-up.png",
+                          "bytes":  5723,
+                          "sha256":  "6486bdb73bb89cceee2d5e5bbbe3aa614f563b3167ce48c91df7656c92be7ff1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-022-live-dial-2.png",
+                          "bytes":  7719,
+                          "sha256":  "b109debbae4ede5b824cb1af0a2f9503b8c8b5ad858b19c6c5c9e552128a95a3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-024-live-3-up.png",
+                          "bytes":  5644,
+                          "sha256":  "77e39d1cd611ad75496808907c13665b54ad058e6cc58e01978d46bbe3fdabdd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-025-live-dial-3.png",
+                          "bytes":  5986,
+                          "sha256":  "5d42e85a28cc049c9dc96ab2b214eb960f31f0787ca467c200de04a9b21b16d2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-027-live-4-up.png",
+                          "bytes":  4749,
+                          "sha256":  "0d14e05e077f4be9bf5b5f41774d46559ba3cb7743a3690d30c927d3cd1dabad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-028-live-dial-4.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-030-live-5-up.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-031-live-dial-5.png",
+                          "bytes":  8341,
+                          "sha256":  "2c61ddaec9dde6633987a368e6e63d319b2b152224e16f3781761af85e485e17",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-033-av-menu-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-035-av-left-0-up.png",
+                          "bytes":  18944,
+                          "sha256":  "dcaca24e6d0790189ef076631128a252731ed9e1feda703516d226e07e753560",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-037-av-left-1-up.png",
+                          "bytes":  16636,
+                          "sha256":  "c6a699de5d1857525e7a00e94d53936e4c067cb0c05654ec518bb6ba2aef0970",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-039-av-left-2-up.png",
+                          "bytes":  17134,
+                          "sha256":  "cbac7ce631f21d8211ee968b33d6e5137ec2dea5bb36fa2c88d6877104f17124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-041-av-left-3-up.png",
+                          "bytes":  15461,
+                          "sha256":  "85cff2f79ef134552e12b123687f29ed7d7e124bec54b00b1ee384e3caf9ebe0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-043-av-left-4-up.png",
+                          "bytes":  13107,
+                          "sha256":  "1b63c462c0f711f6eb84bcd1009b10d3df572164c7318189f732f058a9fa4644",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-045-av-left-5-up.png",
+                          "bytes":  12782,
+                          "sha256":  "80db5b503ccf3eecf9149fd3baaf62bfe48c92f9538e9a01a3d1aff67c83418a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-047-av-left-6-up.png",
+                          "bytes":  18139,
+                          "sha256":  "29d07d70dc92f25cf30dec0c0c26f6b105c3f64437c064b7f6fc836c22667b79",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-049-av-left-7-up.png",
+                          "bytes":  8869,
+                          "sha256":  "318f49f1de68251aff8bb558924aa7d7663258a7fc31da4897147b884ed3f77c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-051-av-left-8-up.png",
+                          "bytes":  15931,
+                          "sha256":  "fb44be426d751d77e45cf33927fc46b96bb50e1b38958489cc9fc02414659e6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-053-av-left-9-up.png",
+                          "bytes":  15320,
+                          "sha256":  "46358a19276604963631e8ea04de0336f3420c5dc6f436159598144f2a74cf4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-055-av-left-10-up.png",
+                          "bytes":  11513,
+                          "sha256":  "b258d5a935d701fadc164dcc0ebc84e2b6e9fd0b37f0afb2d24bbaef2a18cbfa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-057-av-left-11-up.png",
+                          "bytes":  14923,
+                          "sha256":  "2fa322003891566e5a88a86cb62a7448e067ff1b12f748c715a6ceeadac7dac7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-059-av-left-12-up.png",
+                          "bytes":  16383,
+                          "sha256":  "26958b4832108564c475fa0163c82c762a0ff77f560b8142a4ab4268d66dbd38",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-061-av-left-13-up.png",
+                          "bytes":  22020,
+                          "sha256":  "3436dd3d7db5e60bc892f6fe30db98d614f9dbed77ee20fd82187ed3ad8188a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-063-av-left-14-up.png",
+                          "bytes":  15655,
+                          "sha256":  "f5d92ea55199e18af55dab08f21ba941dc4fdb2ce4430069a624c1f7c6ba7877",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-065-av-left-15-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-067-av-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-069-av-c1-0-up.png",
+                          "bytes":  19846,
+                          "sha256":  "76ceb270feec395f178a5d6c254b77a42e1afc795fd2f2e34ebeaa2b75b4e362",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-071-av-c1-1-up.png",
+                          "bytes":  20088,
+                          "sha256":  "673a4aeb5621ff2a1970de052e959f30139242711fea21eb7ce1ebf314dcf829",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-073-av-c1-2-up.png",
+                          "bytes":  20124,
+                          "sha256":  "5d60c290984fdc6f01e6016585dc4a1595dde593aa835029b239f24d6366fa40",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-075-av-c1-3-up.png",
+                          "bytes":  20345,
+                          "sha256":  "a7dd7b26612f5ff029ed10b992404c8295a460b5b15c2b858838738fcb2d3399",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-077-av-c1-4-up.png",
+                          "bytes":  19854,
+                          "sha256":  "a22f7097a58ecbdb5e5af6834615639bbf4c9f9883c463dd81e3281e54fb8a48",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-079-av-c2-up.png",
+                          "bytes":  19867,
+                          "sha256":  "accacc35f1d2000a9f29876ddb6672c5cf333de3ad99e957b9529b5cdc987d98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-081-av-c3-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-083-av-right-up.png",
+                          "bytes":  15316,
+                          "sha256":  "c623748e91eff6592785bdbc1d9a460063621dafe55b577871f455194206d558",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-085-av-right-back-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-087-av-ok-up.png",
+                          "bytes":  16324,
+                          "sha256":  "6ac4be32ec0a7ea0e281ccec6efe562ac7bc3b9b278cbbc5c5883ec8d8c01676",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-088-av-home.png",
+                          "bytes":  15398,
+                          "sha256":  "82814bfc7c32905388e8beb129c842b97fc8590e13ec22127a315cf8cbf0b84d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-090-off-af-up.png",
+                          "bytes":  12258,
+                          "sha256":  "23dda44848b7a2b76b9676294956cc543270268277cf4cde5a384e089e88ba47",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-092-off-rel-up.png",
+                          "bytes":  12258,
+                          "sha256":  "23dda44848b7a2b76b9676294956cc543270268277cf4cde5a384e089e88ba47",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-094-off-s1-up.png",
+                          "bytes":  12383,
+                          "sha256":  "79e2ea14a8c06811c46b9328d787371f27881b3bad2f416973fd8e836d64cfe6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-096-re-menu-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-098-re-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-100-re-c1-0-up.png",
+                          "bytes":  19846,
+                          "sha256":  "76ceb270feec395f178a5d6c254b77a42e1afc795fd2f2e34ebeaa2b75b4e362",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-102-re-c1-1-up.png",
+                          "bytes":  20088,
+                          "sha256":  "673a4aeb5621ff2a1970de052e959f30139242711fea21eb7ce1ebf314dcf829",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-104-re-c1-2-up.png",
+                          "bytes":  20124,
+                          "sha256":  "5d60c290984fdc6f01e6016585dc4a1595dde593aa835029b239f24d6366fa40",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-106-re-c1-3-up.png",
+                          "bytes":  20345,
+                          "sha256":  "a7dd7b26612f5ff029ed10b992404c8295a460b5b15c2b858838738fcb2d3399",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-108-re-c1-4-up.png",
+                          "bytes":  19854,
+                          "sha256":  "a22f7097a58ecbdb5e5af6834615639bbf4c9f9883c463dd81e3281e54fb8a48",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-110-re-c2-up.png",
+                          "bytes":  19867,
+                          "sha256":  "accacc35f1d2000a9f29876ddb6672c5cf333de3ad99e957b9529b5cdc987d98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-112-re-c3-up.png",
+                          "bytes":  16324,
+                          "sha256":  "6ac4be32ec0a7ea0e281ccec6efe562ac7bc3b9b278cbbc5c5883ec8d8c01676",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-114-re-right-up.png",
+                          "bytes":  15316,
+                          "sha256":  "c623748e91eff6592785bdbc1d9a460063621dafe55b577871f455194206d558",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-116-re-right-back-up.png",
+                          "bytes":  16324,
+                          "sha256":  "6ac4be32ec0a7ea0e281ccec6efe562ac7bc3b9b278cbbc5c5883ec8d8c01676",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-118-re-ok-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-119-re-home.png",
+                          "bytes":  16341,
+                          "sha256":  "58166b5e40afad4337af3b3130bb54f8de0ed7c8a92f3b9c3bcb3e0ed494d4b7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-121-on-af-up.png",
+                          "bytes":  16341,
+                          "sha256":  "58166b5e40afad4337af3b3130bb54f8de0ed7c8a92f3b9c3bcb3e0ed494d4b7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\avail-t18-avail-123-on-rel-up.png",
+                          "bytes":  16341,
+                          "sha256":  "58166b5e40afad4337af3b3130bb54f8de0ed7c8a92f3b9c3bcb3e0ed494d4b7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e0.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e1.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e10.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e11.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e2.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e3.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e4.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e5.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e6.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e7.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e8.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k1-k1-e9.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e0.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e1.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e10.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e11.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e2.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e3.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e4.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e5.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e6.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e7.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e8.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-k2-k2-e9.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e0.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e1.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e10.png",
+                          "bytes":  13402,
+                          "sha256":  "f04dc825c77083abfb0096c18d2ffcda2ba04b477f3af8e2eee6e8052f376157",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e11.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e2.png",
+                          "bytes":  12342,
+                          "sha256":  "437084d55c1f90bed3034e681777a4ac8c40f8e2ba6ebd145f58fb22bffb2fac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e3.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e4.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e5.png",
+                          "bytes":  12465,
+                          "sha256":  "c3d3c00bfd28a2b95aca5997a0d4962bbc8165b4321d59a2122c5be085fc1e25",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e6.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e7.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e8.png",
+                          "bytes":  13402,
+                          "sha256":  "f04dc825c77083abfb0096c18d2ffcda2ba04b477f3af8e2eee6e8052f376157",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-a-seed-a-e9.png",
+                          "bytes":  13402,
+                          "sha256":  "f04dc825c77083abfb0096c18d2ffcda2ba04b477f3af8e2eee6e8052f376157",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e0.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e1.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e10.png",
+                          "bytes":  13171,
+                          "sha256":  "017c61eb85463caa858a314629b8dbcbe6357bd293842ae2e2aa21b282d17446",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e11.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e2.png",
+                          "bytes":  12113,
+                          "sha256":  "32430394f418e2bf7f0b5140fdde11cca958bd5c49a40970686018a914c3c5e1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e3.png",
+                          "bytes":  12049,
+                          "sha256":  "5e373343b88a2479ffa22764129f91a2f1c28974bc38070c892b6bae3a0b1fe1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e4.png",
+                          "bytes":  12177,
+                          "sha256":  "a56c73bf53c11b6baab5d29d512e02e9c9203904197a902e33d712236d40e356",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e5.png",
+                          "bytes":  12239,
+                          "sha256":  "5513c70292058bf07648a3eb239433330d57c06e0e595be8f15157c9e6492c43",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e6.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e7.png",
+                          "bytes":  13109,
+                          "sha256":  "fecc3079475b7850f4ef3b7d353c8eb096c072da6f483c3ec7e7deae76142f50",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e8.png",
+                          "bytes":  13171,
+                          "sha256":  "017c61eb85463caa858a314629b8dbcbe6357bd293842ae2e2aa21b282d17446",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\disp-seed-b-seed-b-e9.png",
+                          "bytes":  13171,
+                          "sha256":  "017c61eb85463caa858a314629b8dbcbe6357bd293842ae2e2aa21b282d17446",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-010-zone-landscape.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-014-home.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-015-before-size-home.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-017-sz-menu-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-051-sz-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-067-sz-right-up.png",
+                          "bytes":  13487,
+                          "sha256":  "14508d52e467582e1020bf58339180ea11cf1cfd184025ae292874afd0ee5347",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-068-sz-dial-0.png",
+                          "bytes":  13515,
+                          "sha256":  "0d8fb4f800980b589cb10febf3c527942b969030c87e67d2749d5fa03e171b10",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-069-sz-dial-1.png",
+                          "bytes":  13476,
+                          "sha256":  "34f1a87ca988b41cdb2e05f676d89d7229d33528d36b5fd027ce952c25337266",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-070-sz-dial-2.png",
+                          "bytes":  13649,
+                          "sha256":  "7809382625274722e96bd87929e8f119b64f56dd4373b8b327ea13e286e640a9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-071-sz-dial-3.png",
+                          "bytes":  13570,
+                          "sha256":  "2ce381d93ac5f652fecf5a9ae3afd2f0c07c31e1c0b6a827d186ce862e6f1a55",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-072-sz-dial-4.png",
+                          "bytes":  13857,
+                          "sha256":  "44168779d02e77419f438e287a01412b050693868f19469f6d3b3bf229de611d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-073-sz-dial-5.png",
+                          "bytes":  14003,
+                          "sha256":  "81e945318dbc485d4a1107c8c15a46cb60ce5e381d0864c677bb99aa27291cfc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-074-sz-dial-6.png",
+                          "bytes":  14173,
+                          "sha256":  "b4dc238ec36ef72315e79892dab3c618a5b697e5e34ba355dc19001a22632a0c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-075-sz-dial-7.png",
+                          "bytes":  14172,
+                          "sha256":  "b34e6e75508358e549fc31370e282f0e44982d6bd87f9297f4c435b0d97db68a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-076-sz-sub-0.png",
+                          "bytes":  14089,
+                          "sha256":  "7677489339b5f37284f501112c0568bebf78458c9b88344012adde6e2d21a0dc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-077-sz-sub-1.png",
+                          "bytes":  12844,
+                          "sha256":  "518a5ebefb38e5c3723d70203f8cf336faa4a7f014dfdd7cd931fe9430a65dea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-078-sz-sub-2.png",
+                          "bytes":  14500,
+                          "sha256":  "14ca80a0fdcd1dee449f4350948642b41ad43b8269f8c5eeb5bcebd14befc871",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-079-sz-sub-3.png",
+                          "bytes":  15767,
+                          "sha256":  "253950244e5dc63136be84bae21363da655b2b496517dc5bb5b58493d290cce6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-080-sz-sub-4.png",
+                          "bytes":  15343,
+                          "sha256":  "b0efeb68d14cfc13b5228a1cbeb2beaa61c9a29980a2949b7b85fbcd82942949",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-081-sz-sub-5.png",
+                          "bytes":  15316,
+                          "sha256":  "c623748e91eff6592785bdbc1d9a460063621dafe55b577871f455194206d558",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-083-sz-ok-up.png",
+                          "bytes":  16453,
+                          "sha256":  "cebd4334db2e9c21048d61d8be54ed627a8f5cfba255e3a867af40ac14d20263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-084-after-size-home.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-086-af-up.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-088-af-rel-up.png",
+                          "bytes":  12345,
+                          "sha256":  "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-b-t18-effect-b-090-s1-up.png",
+                          "bytes":  12469,
+                          "sha256":  "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-010-zone-landscape.png",
+                          "bytes":  13406,
+                          "sha256":  "9f9f70d370fa55efdb72ecc21b80760c393d659be2b64873c1f5c0ac9c0effa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-014-menu-open-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-016-menu-left-0-up.png",
+                          "bytes":  18944,
+                          "sha256":  "dcaca24e6d0790189ef076631128a252731ed9e1feda703516d226e07e753560",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-018-menu-left-1-up.png",
+                          "bytes":  16636,
+                          "sha256":  "c6a699de5d1857525e7a00e94d53936e4c067cb0c05654ec518bb6ba2aef0970",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-020-menu-left-2-up.png",
+                          "bytes":  17134,
+                          "sha256":  "cbac7ce631f21d8211ee968b33d6e5137ec2dea5bb36fa2c88d6877104f17124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-022-menu-left-3-up.png",
+                          "bytes":  15461,
+                          "sha256":  "85cff2f79ef134552e12b123687f29ed7d7e124bec54b00b1ee384e3caf9ebe0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-024-menu-left-4-up.png",
+                          "bytes":  13107,
+                          "sha256":  "1b63c462c0f711f6eb84bcd1009b10d3df572164c7318189f732f058a9fa4644",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-026-menu-left-5-up.png",
+                          "bytes":  12782,
+                          "sha256":  "80db5b503ccf3eecf9149fd3baaf62bfe48c92f9538e9a01a3d1aff67c83418a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-028-menu-left-6-up.png",
+                          "bytes":  18139,
+                          "sha256":  "29d07d70dc92f25cf30dec0c0c26f6b105c3f64437c064b7f6fc836c22667b79",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-030-menu-left-7-up.png",
+                          "bytes":  8869,
+                          "sha256":  "318f49f1de68251aff8bb558924aa7d7663258a7fc31da4897147b884ed3f77c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-032-menu-left-8-up.png",
+                          "bytes":  15931,
+                          "sha256":  "fb44be426d751d77e45cf33927fc46b96bb50e1b38958489cc9fc02414659e6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-034-menu-left-9-up.png",
+                          "bytes":  15320,
+                          "sha256":  "46358a19276604963631e8ea04de0336f3420c5dc6f436159598144f2a74cf4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-036-menu-left-10-up.png",
+                          "bytes":  11513,
+                          "sha256":  "b258d5a935d701fadc164dcc0ebc84e2b6e9fd0b37f0afb2d24bbaef2a18cbfa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-038-menu-left-11-up.png",
+                          "bytes":  14923,
+                          "sha256":  "2fa322003891566e5a88a86cb62a7448e067ff1b12f748c715a6ceeadac7dac7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-040-menu-left-12-up.png",
+                          "bytes":  16383,
+                          "sha256":  "26958b4832108564c475fa0163c82c762a0ff77f560b8142a4ab4268d66dbd38",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-042-menu-left-13-up.png",
+                          "bytes":  22020,
+                          "sha256":  "3436dd3d7db5e60bc892f6fe30db98d614f9dbed77ee20fd82187ed3ad8188a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-044-menu-left-14-up.png",
+                          "bytes":  15655,
+                          "sha256":  "f5d92ea55199e18af55dab08f21ba941dc4fdb2ce4430069a624c1f7c6ba7877",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-046-menu-left-15-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-048-menu-enter-up.png",
+                          "bytes":  18598,
+                          "sha256":  "1e298a1e8b7ba7874eb715d9610fa2a93e91eb08d0d2d0044260938b460862a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-050-en-C1-0-up.png",
+                          "bytes":  19528,
+                          "sha256":  "f784fc67fa3ee1bc0e7b751407fa7b5ca4d139f4ddfad0dd192e0fe3ff904a7d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-052-en-C1-1-up.png",
+                          "bytes":  19794,
+                          "sha256":  "5a72b37625bf3475f7a2bfc7f0676013ea4eab91ce54bd50093ad4564e94e188",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-054-en-C1-2-up.png",
+                          "bytes":  19825,
+                          "sha256":  "a82d26d2a5d7d5517a14ac07cd591df02b211e7c2fd829e9d9b4ad38a65f8cdb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-056-en-C1-3-up.png",
+                          "bytes":  20051,
+                          "sha256":  "80bd982d4a7cee436e92aab728af3fdc5008d37c3c48f1f55e48306ca28d2aec",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-058-en-C1-4-up.png",
+                          "bytes":  19558,
+                          "sha256":  "fbd7cba4ad303f180e706abe6888a027cceee64a69144b760add9d731e59506a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-060-en-C1-ok-up.png",
+                          "bytes":  19705,
+                          "sha256":  "240f35e797afc3bd1c2a20aaa00b7f5a851378ee2c84f3e9564e2e29bfd206ff",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-062-en-C2-0-up.png",
+                          "bytes":  19740,
+                          "sha256":  "32ca1d280a8f81bcf10827589573aba23809420f78b842b8418de1140565bda1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-064-en-C2-ok-up.png",
+                          "bytes":  19867,
+                          "sha256":  "accacc35f1d2000a9f29876ddb6672c5cf333de3ad99e957b9529b5cdc987d98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-066-en-C3-0-up.png",
+                          "bytes":  14506,
+                          "sha256":  "2b2d19716c42c2d92679c1ca22f6caffc5acfb4a034fd5cb872aa755537f33eb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-068-en-C3-ok-up.png",
+                          "bytes":  14636,
+                          "sha256":  "afd165044d9ea5ed8faec5f9b95225783d766bd9d8043103b733b46e8c7da074",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-070-en-C4-0-up.png",
+                          "bytes":  14609,
+                          "sha256":  "658146f79d681f30f564a336f1579ff363e8a7cb9da993513a1da503bc163250",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-072-en-C4-ok-up.png",
+                          "bytes":  14762,
+                          "sha256":  "27519560b7e92cb2124a5462f84572aac1fc9bd71c6d3254e6ace21b72b3b99e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-073-home.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-075-enter-0.png",
+                          "bytes":  16421,
+                          "sha256":  "bf4c0924a4adccaca1727a314e576e9f12956e21da825d246fa5d41f53de3e75",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-077-sel-0-up.png",
+                          "bytes":  4986,
+                          "sha256":  "703c942b0cac9e409760ecc29b77493894c26ff1dd91c2b2474d9761c7d0d263",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-079-sel-1-up.png",
+                          "bytes":  4986,
+                          "sha256":  "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-080-sel-dial-1.png",
+                          "bytes":  7525,
+                          "sha256":  "c11383a2a70ce43b48b176f05d25de06c1bf233b259babc47d48fe0ca287be52",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-082-sel-2-up.png",
+                          "bytes":  5818,
+                          "sha256":  "4ede247fe370e3ee3e6ed9113cfd4ef3103d55ee47e405aca9bfbe17a5975460",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-083-sel-dial-2.png",
+                          "bytes":  7357,
+                          "sha256":  "0d20e24c3d72f010e823a5528d763a89860611cb1512e4bccffbc0ce946f4b3f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-085-sel-3-up.png",
+                          "bytes":  5339,
+                          "sha256":  "45eb27a401f6effa96e145d67cbdca449559a4e1da2dbc8e3466091adfc6f4d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-086-sel-dial-3.png",
+                          "bytes":  7201,
+                          "sha256":  "a1ca69f92cf58c2128d715577b40915ce04a663cae38cac7edc8fac7cbcc35e9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-088-sel-4-up.png",
+                          "bytes":  7201,
+                          "sha256":  "a1ca69f92cf58c2128d715577b40915ce04a663cae38cac7edc8fac7cbcc35e9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-089-sel-dial-4.png",
+                          "bytes":  5986,
+                          "sha256":  "5d42e85a28cc049c9dc96ab2b214eb960f31f0787ca467c200de04a9b21b16d2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-091-sel-5-up.png",
+                          "bytes":  4749,
+                          "sha256":  "0d14e05e077f4be9bf5b5f41774d46559ba3cb7743a3690d30c927d3cd1dabad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-092-sel-dial-5.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-094-sel-6-up.png",
+                          "bytes":  5962,
+                          "sha256":  "c2e07f4273a931ffe8fd355abdd7310c9ef4c6c537578ea541d00d8487fc15ac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-095-sel-dial-6.png",
+                          "bytes":  6007,
+                          "sha256":  "e5d926865818441bfbbe1249da9e6b4ead2ab0fc947dce645aacb31d3d8db391",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-097-c3-ok-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-099-c3-confirm-up.png",
+                          "bytes":  20508,
+                          "sha256":  "cf85b551701e0c1bd8e169a2c7e87f9ddec84921c41522a5ef83658e8932d210",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-101-c3-save-menu-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-102-c3-save-seek.png",
+                          "bytes":  13155,
+                          "sha256":  "36c90ea2e5286d10da6471788be6b16514f18000301844857f4450fde3f8ad91",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-104-c3-save-nav-0-up.png",
+                          "bytes":  13214,
+                          "sha256":  "a55731cd5649322de917b11c90daab7c38020e3ef4cf3ec1320344f30bfcbcc4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-106-c3-save-nav-1-up.png",
+                          "bytes":  13243,
+                          "sha256":  "8243424b6d851082ee7486a92aca5de26a7756d177a0debc1c2ed461ce778a70",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-108-c3-save-nav-2-up.png",
+                          "bytes":  11241,
+                          "sha256":  "0348f40d7d6ea86f7b2cd357479346408bd1abd5e3b6d559f08311fba77d214f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-110-c3-save-nav-3-up.png",
+                          "bytes":  15551,
+                          "sha256":  "b2b69826bcf5ce521ee62af194056ce3fe97b74728969a8b13dad0fedbe4c457",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-112-c3-save-nav-4-up.png",
+                          "bytes":  11241,
+                          "sha256":  "0348f40d7d6ea86f7b2cd357479346408bd1abd5e3b6d559f08311fba77d214f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-114-c3-save-nav-5-up.png",
+                          "bytes":  11234,
+                          "sha256":  "baf31dfa6ac1c29c65ff4346ce9738c2863615a4091b3ac7a29f28cb7f69534d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-116-c3-save-nav-6-up.png",
+                          "bytes":  16206,
+                          "sha256":  "b7bf9fbc7f5d32fd59ed8812492207a1f0a9c496a6621a2536c0dfb092791717",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-118-c3-save-nav-7-up.png",
+                          "bytes":  11234,
+                          "sha256":  "baf31dfa6ac1c29c65ff4346ce9738c2863615a4091b3ac7a29f28cb7f69534d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-120-c3-save-nav-8-up.png",
+                          "bytes":  11221,
+                          "sha256":  "ad8c5a381161a2572b32cbeee49ef1cf27d4efec8a066ed6c4a8d6b77806b2d6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-122-c3-save-nav-9-up.png",
+                          "bytes":  12640,
+                          "sha256":  "44448279d6ef4a09df1887df0813b762a67d9fdac99b4106e6bb3f2db1225718",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-124-c3-save-nav-10-up.png",
+                          "bytes":  12877,
+                          "sha256":  "890dfa2216bc67928874f9b817bf25beae5917c2eaa0242c8cc1ee64a6e22da5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-126-c3-save-nav-11-up.png",
+                          "bytes":  11355,
+                          "sha256":  "8df7e30264ab67e2924324f77072d8c0bbe0133804a80c258659471f78da30a4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-128-c3-save-nav-12-up.png",
+                          "bytes":  13243,
+                          "sha256":  "8243424b6d851082ee7486a92aca5de26a7756d177a0debc1c2ed461ce778a70",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-130-c3-save-nav-13-up.png",
+                          "bytes":  15478,
+                          "sha256":  "f29e503e88ac6c42974ab698b750d348a2b2e5cd50ed3d1cc5bc46f2cf9bfd69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-132-sz-menu-up.png",
+                          "bytes":  13243,
+                          "sha256":  "8243424b6d851082ee7486a92aca5de26a7756d177a0debc1c2ed461ce778a70",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-134-sz-left-0-up.png",
+                          "bytes":  16715,
+                          "sha256":  "392625047e79814fcaa43c6713e0b6e45e081fc9ad5aa3ddc4a688949f495dfd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-136-sz-left-1-up.png",
+                          "bytes":  13860,
+                          "sha256":  "a7c8b2921c995868a0f772b36c356ce10ddb3df778ffeb25642ee260c1f49f5c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-138-sz-left-2-up.png",
+                          "bytes":  18776,
+                          "sha256":  "217bb8b78867d52db2261b2f42a033378f24de6838493ab736d4fa0f2f0c7d42",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-140-sz-left-3-up.png",
+                          "bytes":  17845,
+                          "sha256":  "214765a36fadaa43415748d019ea4f63af5079f3a20dcc3e2798b603b68d2b84",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-142-sz-left-4-up.png",
+                          "bytes":  18021,
+                          "sha256":  "ff72793d24380f4654959547b4a35d2cbe7ce3fe7b4c714672789e3a7e65fe28",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-144-sz-left-5-up.png",
+                          "bytes":  18520,
+                          "sha256":  "571ecd82182d9e9d68a05d83becd90a287af0ad4166e99285471f7291dc12e18",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-146-sz-left-6-up.png",
+                          "bytes":  17574,
+                          "sha256":  "4f399a928291e2b68c2b671fbd8538a31ddb0d1649df21c3bcc6de654eeb0ea9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-148-sz-left-7-up.png",
+                          "bytes":  18717,
+                          "sha256":  "19a6918996bc1bc1d7a76cdafa0365d5be87404270d66048a29d792242a492a8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-150-sz-left-8-up.png",
+                          "bytes":  11519,
+                          "sha256":  "2b5ec5aa2e4bfa3fc695955732ce84cbafdb37480a399bd8be800a673787e9e6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-152-sz-left-9-up.png",
+                          "bytes":  23662,
+                          "sha256":  "32a1b68a7bcc0f7e34477278fd37db73180943f465c2b0056cadc1a5a92e4b3c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-154-sz-left-10-up.png",
+                          "bytes":  20601,
+                          "sha256":  "d370b427baa05141b1151979801cd8199c301ac663471fb89016bebc258c488a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-156-sz-left-11-up.png",
+                          "bytes":  18058,
+                          "sha256":  "72f38dd8704e97a61cdd6f222bf36681ac5f20b9ae622bc5c70de3762f394a66",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-158-sz-left-12-up.png",
+                          "bytes":  18154,
+                          "sha256":  "b61afaa215a9da95ba7d37fc41bfb45ead374fc4a1f2ae526d6972da093e2685",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-160-sz-left-13-up.png",
+                          "bytes":  18734,
+                          "sha256":  "5df0e826e5564c5e860efe5f9a3f80b8bd8a5871d8a903c22bb240d98452e7ef",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-162-sz-left-14-up.png",
+                          "bytes":  17428,
+                          "sha256":  "b9bbbc46bf08dd4a8775121dde8006936567522f7f28c85a381252f8c5f4651a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-164-sz-left-15-up.png",
+                          "bytes":  15410,
+                          "sha256":  "f79b6c322dc7ca91d7444f50d8ca3505f8cbfc528476448904b38bb74d2d1a2f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-166-sz-left-16-up.png",
+                          "bytes":  19986,
+                          "sha256":  "b36e2ba2713f8898f433d25e81247bf104b22ba31621223de1c303b0d1b169fb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-168-sz-left-17-up.png",
+                          "bytes":  12996,
+                          "sha256":  "4ff69befcb2eb5344a6c5e297f2b868fac9b6a93603db0b3d490f0423c2dcc24",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-170-sz-left-18-up.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-172-sz-left-19-up.png",
+                          "bytes":  18944,
+                          "sha256":  "dcaca24e6d0790189ef076631128a252731ed9e1feda703516d226e07e753560",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-174-sz-left-20-up.png",
+                          "bytes":  16636,
+                          "sha256":  "c6a699de5d1857525e7a00e94d53936e4c067cb0c05654ec518bb6ba2aef0970",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-176-sz-left-21-up.png",
+                          "bytes":  17134,
+                          "sha256":  "cbac7ce631f21d8211ee968b33d6e5137ec2dea5bb36fa2c88d6877104f17124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-178-sz-left-22-up.png",
+                          "bytes":  15461,
+                          "sha256":  "85cff2f79ef134552e12b123687f29ed7d7e124bec54b00b1ee384e3caf9ebe0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-180-sz-left-23-up.png",
+                          "bytes":  13107,
+                          "sha256":  "1b63c462c0f711f6eb84bcd1009b10d3df572164c7318189f732f058a9fa4644",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-182-sz-left-24-up.png",
+                          "bytes":  12782,
+                          "sha256":  "80db5b503ccf3eecf9149fd3baaf62bfe48c92f9538e9a01a3d1aff67c83418a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-184-sz-left-25-up.png",
+                          "bytes":  18139,
+                          "sha256":  "29d07d70dc92f25cf30dec0c0c26f6b105c3f64437c064b7f6fc836c22667b79",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-186-sz-left-26-up.png",
+                          "bytes":  8869,
+                          "sha256":  "318f49f1de68251aff8bb558924aa7d7663258a7fc31da4897147b884ed3f77c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-188-sz-left-27-up.png",
+                          "bytes":  15931,
+                          "sha256":  "fb44be426d751d77e45cf33927fc46b96bb50e1b38958489cc9fc02414659e6e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-190-sz-left-28-up.png",
+                          "bytes":  15320,
+                          "sha256":  "46358a19276604963631e8ea04de0336f3420c5dc6f436159598144f2a74cf4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-192-sz-left-29-up.png",
+                          "bytes":  11513,
+                          "sha256":  "b258d5a935d701fadc164dcc0ebc84e2b6e9fd0b37f0afb2d24bbaef2a18cbfa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-194-sz-left-30-up.png",
+                          "bytes":  14923,
+                          "sha256":  "2fa322003891566e5a88a86cb62a7448e067ff1b12f748c715a6ceeadac7dac7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-196-sz-left-31-up.png",
+                          "bytes":  16383,
+                          "sha256":  "26958b4832108564c475fa0163c82c762a0ff77f560b8142a4ab4268d66dbd38",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-198-sz-left-32-up.png",
+                          "bytes":  22020,
+                          "sha256":  "3436dd3d7db5e60bc892f6fe30db98d614f9dbed77ee20fd82187ed3ad8188a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-200-sz-left-33-up.png",
+                          "bytes":  15655,
+                          "sha256":  "f5d92ea55199e18af55dab08f21ba941dc4fdb2ce4430069a624c1f7c6ba7877",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-202-sz-left-34-up.png",
+                          "bytes":  19547,
+                          "sha256":  "e8ac865af9f59a330ecbba1e9aada16968d56055d969d6eb162d097d0471b14d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effect-t18-effect-204-sz-enter-up.png",
+                          "bytes":  18814,
+                          "sha256":  "072bb90f210f39af7841a435fb8884942438ea65896c61fb89535e712ba2b60a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\caller2.mjs",
+                          "bytes":  2290,
+                          "sha256":  "3c0be13c66f262e12488cdc5bc91f922c9a3b99d3f5d5b7b724fe4a14ba13dcd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\callscan.mjs",
+                          "bytes":  2508,
+                          "sha256":  "ea8dcf63065ed83651e8c8bb638ed1759e6a4818fb021a0b7e57e23fb0bf2137",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\hash-manifest.mjs",
+                          "bytes":  3963,
+                          "sha256":  "7b5eb7ff6dc04e8f6570dd8dc581343416aa10b10116e6ec51f39212523e9da3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\summ.mjs",
+                          "bytes":  2179,
+                          "sha256":  "e92fb6d2ea936e1cb3195894eec06bdc0431ef21a4a7518539ab6e10fbcdeafc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\summ2.mjs",
+                          "bytes":  1169,
+                          "sha256":  "04ef212b1b68a2b7486a5471e60953b816099c755791ba976b940e66497a7ed5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t18.mjs",
+                          "bytes":  42504,
+                          "sha256":  "baf5e5dcd43bb3685ce613583a84fbbdea150a1be745e1c3c83470929cb41910",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  175247,
+                  "outputTokens":  72067,
+                  "cacheReadTokens":  10891008,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  33680
+              },
+    "ok":  true
+}
