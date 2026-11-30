@@ -77,3 +77,31 @@ Read these first:
 
 Changing the hook, the plan or the harness; any acceptance decision; hardware; keys other than `0x5b82`, except to
 report another key written by the editor code.
+
+## 4. Correction round (Opus, after Sol's review `run-20261129-223508-review`: REJECT, report corrections only)
+
+The run stands and is **not** rerun. Start **no** emulator process, Ghidra or new probe. Allowed: read-only inline
+`node26 -e` or `python -I -c` commands over the existing `work/out` records and the cited sources. You may edit only
+`work/result.md`, `work/out/editors.md`, `work/out/cmd/ledger.md` and `work/evidence-manifest.json`.
+
+Make Sol's four required corrections (`ref/tasks/T16-art-cursor-editor-writes/run-20261129-223508-review/review.md` §8):
+1. **The static map is partial.** Use only the brief's labels (`OBSERVED-EMU`, `STATIC`, `INFERRED`; no `DATA` or
+   `HYPOTHESIS`). Separate the verified resource, mapping and widget bytes from what is unresolved: the handler
+   dispatch, the value encoding and range, the inputs, and the entry preconditions.
+2. **The routes and writes, as observed.** Report the selector and Add Effects routes and the Partial Color compositor
+   failure (`PLANC_UNOBSERVED`). Leave editor entry, and the cause of any firmware-side refusal, unresolved. Scope the
+   write result to the hooked function entries and the sampled words, and name what was not hooked (`0x600634ee`,
+   reached also by the replay `0x600630a3`) and that no storage-range write trace was taken. Leave move, confirm,
+   cancel, reset, other-key effects and editor-write persistence open.
+3. **The seeded trial, as run.** Describe the actual route (`navigate()`, `main-27`, `idx-27-up` showing Add Effects;
+   the run-04 Partial Color Up and SCP route was not repeated with the seed) and the decode checkpoints. Remove the
+   nonexistent `same` field. Qualify "clean start" to the recorded fresh words. Correct the safety statement: the codec
+   and CRC exclude the three named words, so a write to a named word alone cannot change the profile; the risk is a write
+   that reaches the unnamed words.
+4. **The records.** List the earlier dry import as a separate, uncaptured attempt. Say how the shell files were
+   assembled and note their encoding defect. Add the omitted compared sources to the manifest (for example
+   `ref/analysis/decompiled-main/functions.tsv` and OM-Emu `play.mjs`). Replace "Deviations: none" with the actual
+   capture and screenshot gaps and the unresolved static and dynamic work. Keep every recommended next action
+   emulator-only and name the emulator configuration it needs.
+
+Then rehash every changed file in the manifest and add each command you ran to its command list and to the report.
