@@ -1,0 +1,421 @@
+T18 r2 imports ok layout-1dd1 yes
+T18 r2 process-start 2 of 5 kind all
+T18 r2 session-open 05-size
+{"hook":"observe","role":"observe","tag":"t18-r2-05-size","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-size","step":"nvram-seed","seedSha256":"668892580edbee1ee3c4a61ce1ed01bcc87bc711f0cf61f71cda4e140c7fce73","clock":1764000000}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"save-witness","label":"EMULATOR-ONLY T15 instrumentation: settings-store writes are recorded with store, posted flag and status (T10 installWitness). Role: test-observation."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"explanation","label":"T18 r2 candidate. Built as zoneK1eSession plus afon_hooks_v14 unchanged. Seeded from the run-1 C3 profile save. EMULATOR-ONLY. Role: behaviour.","change":"EMULATOR-ONLY combined AF-ON hook afon_hooks_v14, unchanged. Role: behaviour."}
+T18 r2 step 05-size zk1e-init-6071181e live 2 target 0,0,0,0,0,0,0,0,0,0
+T18 r2 step 05-size zk1e-init-608fe1b0 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zk1e-init-609df7e4 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zk1e-take-focus-act live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+T18 r2 step 05-size zk1e-take-focus-settle live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zk1e-lever live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zk1e-focus-arg live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zk1e-focus-289 live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+T18 r2 step 05-size zk1e-focus-1712 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zone-landscape live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zone-link-1db1 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size zone-link-1dc1 live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"afon-load","why":"load-op","cells":[42767,10243,12290,1793,18489,3200,17476,17476,18724,8738,14,9744,3200,3200,19456,118],"decoded":true,"label":"EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour."}
+T18 r2 step 05-size load live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size home live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size stored zone 8
+T18 r2 step 05-size sz-menu-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-menu-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-0-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-0-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-1-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-1-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-2-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-2-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-3-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-3-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-4-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-4-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-5-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-5-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-6-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-6-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-7-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-7-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-8-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-8-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-9-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-9-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-10-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-10-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-11-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-11-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-12-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-12-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-13-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-13-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-14-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-14-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-15-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-left-15-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-enter-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-enter-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-0-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-0-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-1-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-1-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-2-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-2-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-3-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-3-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-4-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-4-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-5-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-5-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-6-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-down-6-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-right-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-right-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-dial-0 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 0 3,3
+T18 r2 step 05-size sz-dial-1 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 1 3,3
+T18 r2 step 05-size sz-dial-2 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 2 3,3
+T18 r2 step 05-size sz-dial-3 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 3 3,3
+T18 r2 step 05-size sz-dial-4 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 4 3,3
+T18 r2 step 05-size sz-dial-5 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 5 3,3
+T18 r2 step 05-size sz-dial-6 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 6 3,3
+T18 r2 step 05-size sz-dial-7 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-dial 7 3,3
+T18 r2 step 05-size sz-sub-0 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-sub 0 3,3
+T18 r2 step 05-size sz-sub-1 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-sub 1 3,3
+T18 r2 step 05-size sz-sub-2 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-sub 2 3,3
+T18 r2 step 05-size sz-sub-3 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-sub 3 3,3
+T18 r2 step 05-size sz-sub-4 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-sub 4 3,3
+T18 r2 step 05-size sz-sub-5 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-sub 5 3,3
+T18 r2 step 05-size sz-ok-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-size sz-ok-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 size-after 27,19 changed true recordSame true
+{"hook":"observe","role":"observe","tag":"t18-r2-05-size","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-size","step":"nvram-save","kind":"scpu"}
+T18 r2 step 05-size after-size-home live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-size","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[19,0,7,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+T18 r2 step 05-size af-down live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-size af-up live 2 target 14,2,3,0,3,0,3,0,0,0
+T18 r2 step 05-size s1-down live 2 target 14,2,3,0,3,0,3,0,0,0
+T18 r2 step 05-size s1-up live 2 target 14,2,3,0,3,0,3,0,0,0
+{"hook":"observe","role":"observe","tag":"t18-r2-05-size","step":"done","ok":true}
+T18 r2 summary 05-size {"ok":true,"ms":31702,"setters":79,"writers":1}
+T18 r2 session-open 05-avail
+{"hook":"observe","role":"observe","tag":"t18-r2-05-avail","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-avail","step":"nvram-seed","seedSha256":"668892580edbee1ee3c4a61ce1ed01bcc87bc711f0cf61f71cda4e140c7fce73","clock":1764000000}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"save-witness","label":"EMULATOR-ONLY T15 instrumentation: settings-store writes are recorded with store, posted flag and status (T10 installWitness). Role: test-observation."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"explanation","label":"T18 r2 candidate. Built as zoneK1eSession plus afon_hooks_v14 unchanged. Seeded from the run-1 C3 profile save. EMULATOR-ONLY. Role: behaviour.","change":"EMULATOR-ONLY combined AF-ON hook afon_hooks_v14, unchanged. Role: behaviour."}
+T18 r2 step 05-avail zk1e-init-6071181e live 2 target 0,0,0,0,0,0,0,0,0,0
+T18 r2 step 05-avail zk1e-init-608fe1b0 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zk1e-init-609df7e4 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zk1e-take-focus-act live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+T18 r2 step 05-avail zk1e-take-focus-settle live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zk1e-lever live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zk1e-focus-arg live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zk1e-focus-289 live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+T18 r2 step 05-avail zk1e-focus-1712 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zone-landscape live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zone-link-1db1 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail zone-link-1dc1 live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"afon-load","why":"load-op","cells":[42767,10243,12290,1793,18489,3200,17476,17476,18724,8738,14,9744,3200,3200,19456,118],"decoded":true,"label":"EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour."}
+T18 r2 step 05-avail load live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail home live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-0-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-0-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-dial-0 live 3 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 3
+T18 r2 step 05-avail live-1-down live 3 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-1-up live 3 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-dial-1 live 5 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 5
+T18 r2 step 05-avail live-2-down live 5 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-2-up live 5 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-dial-2 live 10 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 10
+T18 r2 step 05-avail live-3-down live 10 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-3-up live 10 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-dial-3 live 6 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 6
+T18 r2 step 05-avail live-4-down live 6 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-4-up live 6 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-dial-4 live 7 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 7
+T18 r2 step 05-avail live-5-down live 7 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-5-up live 7 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-avail live-dial-5 live 8 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 8
+T18 r2 step 05-avail s1-on-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail s1-on-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-menu-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-menu-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-0-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-0-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-1-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-1-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-2-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-2-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-3-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-3-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-4-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-4-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-5-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-5-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-6-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-6-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-7-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-7-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-8-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-8-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-9-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-9-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-10-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-10-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-11-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-11-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-12-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-12-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-13-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-13-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-14-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-14-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-15-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-left-15-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-enter-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-enter-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-0-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-0-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-1-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-1-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-2-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-2-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-3-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-3-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-4-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c1-4-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c2-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c2-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c3-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-c3-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-right-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-right-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 poke av right bit7 1 -> 1 page false live 8
+T18 r2 step 05-avail av-right-back-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-right-back-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-ok-down live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail av-ok-up live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 poke av ok bit7 1 -> 0 page true live 2
+{"hook":"observe","role":"observe","tag":"t18-r2-05-avail","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-avail","step":"nvram-save","kind":"scpu"}
+T18 r2 step 05-avail av-home live 2 target 19,0,7,0,3,0,3,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[19,0,7,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+T18 r2 step 05-avail off-af-down live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail off-af-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail off-s1-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail off-s1-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-menu-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-menu-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-enter-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-enter-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-0-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-0-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-1-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-1-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-2-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-2-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-3-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-3-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-4-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c1-4-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c2-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c2-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c3-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-c3-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-right-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-right-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 poke re right bit7 0 -> 0 page true live 2
+T18 r2 step 05-avail re-ok-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail re-ok-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 poke re ok bit7 0 -> 0 page true live 2
+{"hook":"observe","role":"observe","tag":"t18-r2-05-avail","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-avail","step":"nvram-save","kind":"scpu"}
+T18 r2 step 05-avail re-home live 2 target 58,0,3,0,3,0,3,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-avail","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[19,0,7,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+T18 r2 step 05-avail on-af-down live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-avail on-af-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail on-s1-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-avail on-s1-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 avail done off true on false zone-after 2
+{"hook":"observe","role":"observe","tag":"t18-r2-05-avail","step":"done","ok":true}
+T18 r2 summary 05-avail {"ok":true,"ms":51511,"setters":185,"writers":2}
+T18 r2 session-open 05-stock
+{"hook":"observe","role":"observe","tag":"t18-r2-05-stock","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T18-afon-outside-window-reads/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-stock","step":"nvram-seed","seedSha256":"668892580edbee1ee3c4a61ce1ed01bcc87bc711f0cf61f71cda4e140c7fce73","clock":1764000000}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"save-witness","label":"EMULATOR-ONLY T15 instrumentation: settings-store writes are recorded with store, posted flag and status (T10 installWitness). Role: test-observation."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"explanation","label":"T18 r2 hook-free K1e control, built as zoneK1eSession. Candidate image, T8 overlay, help, row label, pose path, session 0x120b, inherited session_v5 §H writes. afon_hooks_v14 is not installed. EMULATOR-ONLY. Role: test-observation.","change":"EMULATOR-ONLY passthrough observation of setter 0x60063431. No combined AF-ON hook. Role: test-observation."}
+T18 r2 step 05-stock zk1e-init-6071181e live 2 target 0,0,0,0,0,0,0,0,0,0
+T18 r2 step 05-stock zk1e-init-608fe1b0 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zk1e-init-609df7e4 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zk1e-take-focus-act live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+T18 r2 step 05-stock zk1e-take-focus-settle live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zk1e-lever live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zk1e-focus-arg live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zk1e-focus-289 live 2 target 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t18-r2-05-stock","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+T18 r2 step 05-stock zk1e-focus-1712 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zone-landscape live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zone-link-1db1 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock zone-link-1dc1 live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock home live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-0-down live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-0-up live 2 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-dial-0 live 3 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 3
+T18 r2 step 05-stock live-1-down live 3 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-1-up live 3 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-dial-1 live 5 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 5
+T18 r2 step 05-stock live-2-down live 5 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-2-up live 5 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-dial-2 live 10 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 10
+T18 r2 step 05-stock live-3-down live 10 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-3-up live 10 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-dial-3 live 6 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 6
+T18 r2 step 05-stock live-4-down live 6 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-4-up live 6 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-dial-4 live 7 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 7
+T18 r2 step 05-stock live-5-down live 7 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-5-up live 7 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 step 05-stock live-dial-5 live 8 target 14,2,2,0,27,0,39,0,0,0
+T18 r2 live 8
+T18 r2 step 05-stock s1-on-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock s1-on-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-menu-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-menu-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-0-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-0-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-1-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-1-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-2-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-2-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-3-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-3-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-4-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-4-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-5-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-5-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-6-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-6-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-7-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-7-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-8-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-8-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-9-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-9-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-10-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-10-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-11-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-11-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-12-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-12-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-13-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-13-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-14-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-14-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-15-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-left-15-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-enter-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-enter-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-0-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-0-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-1-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-1-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-2-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-2-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-3-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-3-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-4-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c1-4-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c2-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c2-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c3-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-c3-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-right-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-right-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 poke av right bit7 1 -> 1 page false live 8
+T18 r2 step 05-stock av-right-back-down live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-right-back-up live 8 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-ok-down live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock av-ok-up live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 poke av ok bit7 1 -> 0 page true live 2
+{"hook":"observe","role":"observe","tag":"t18-r2-05-stock","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-stock","step":"nvram-save","kind":"scpu"}
+T18 r2 step 05-stock av-home live 2 target 19,0,7,0,3,0,3,0,0,0
+T18 r2 step 05-stock off-s1-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock off-s1-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-menu-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-menu-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-enter-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-enter-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-0-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-0-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-1-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-1-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-2-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-2-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-3-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-3-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-4-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c1-4-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c2-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c2-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c3-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-c3-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-right-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-right-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 poke re right bit7 0 -> 0 page true live 2
+T18 r2 step 05-stock re-ok-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock re-ok-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 poke re ok bit7 0 -> 0 page true live 2
+{"hook":"observe","role":"observe","tag":"t18-r2-05-stock","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t18-r2-05-stock","step":"nvram-save","kind":"scpu"}
+T18 r2 step 05-stock re-home live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock on-s1-down live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 step 05-stock on-s1-up live 2 target 58,0,3,0,3,0,3,0,0,0
+T18 r2 avail done off true on false zone-after 2
+{"hook":"observe","role":"observe","tag":"t18-r2-05-stock","step":"done","ok":true}
+T18 r2 summary 05-stock {"ok":true,"ms":55542,"setters":185,"writers":0}
+T18 r2 done ok
