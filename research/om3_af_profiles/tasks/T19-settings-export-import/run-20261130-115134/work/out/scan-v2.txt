@@ -1,0 +1,111 @@
+## format strings
+  61a06307 312c25732c253034782c25732c25732c25730d0a
+  61a06330 322c25732c25730d0a
+  61a0633a 342c25730d0a
+  61a06341 342c0d0a
+  6194adf0 <?xml version="1.0"?><response><result>%s</result></response>
+  6194ae9c <response><result>%s</result></response>
+## bank bit table 61a062b0, 15 words
+  [00] 00000001
+  [01] 00000002
+  [02] 00000004
+  [03] 00000008
+  [04] 00000200
+  [05] 00000400
+  [06] 00000800
+  [07] 00001000
+  [08] 00002000
+  [09] 00004000
+  [10] 00000010
+  [11] 00000020
+  [12] 00000040
+  [13] 00000080
+  [14] 00000100
+## wifi mode table 60385c14, 11 x {mask, value}
+  [00] mask 00000001 value 00000100
+  [01] mask 00000002 value 00000001
+  [02] mask 00000004 value 00000002
+  [03] mask 00000008 value 00000004
+  [04] mask 00000010 value 00000008
+  [05] mask 00000020 value 00000200
+  [06] mask 00000040 value 00000400
+  [07] mask 00000080 value 00000800
+  [08] mask 00000100 value 00001000
+  [09] mask 00000200 value 00002000
+  [10] mask 00000400 value 00004000
+## kind table 60385c6c, 3
+  [0] 00000001 00000001
+  [1] 00000002 00000002
+  [2] 00000004 00000004
+## restore action table 60385c84, 2
+  [0] 00000001 00000001
+  [1] 00000002 00000002
+## myset name words at 6194acf4
+  6194acf4 myset1
+  6194acfb myset2
+  6194ad02 myset3
+  6194ad09 myset4
+  6194ad10 myset5
+  6194ad17 moviemyset1
+  6194ad23 moviemyset2
+  6194ad2f moviemyset3
+  6194ad3b moviemyset4
+  6194ad47 moviemyset5
+  6194ad53 diff
+  6194ad58 factory
+  6194ad60 generalerror
+  6194ad6d busy
+  6194ad72 success
+  6194ad7a fail
+## UI map hits for key 0x5b82
+  map 0-2255 id 2017 index 5 at 606274e0 bytes 5b82 0005
+  map 0-2255 id 2031 index 12 at 60627518 bytes 5b82 000c
+  map 0-2255 id 2034 index 13 at 60627524 bytes 5b82 000d
+  hit count 3
+## export id lists vs named 5b82 ids
+  still 605ff36c n=0x5e3 len 1507 contains []
+    5b82 ids in list []
+  movie 605fff32 n=0x477 len 1143 contains []
+    5b82 ids in list []
+  mask100 619fe410 n=0x702 len 1794 contains []
+    5b82 ids in list []
+## special table 605d9130 first u16 of 0x161 records stride 20
+  5b82 named ids present []
+  sample [266, 477, 316, 426, 10, 861, 1366, 1367, 1368, 1369, 1370, 1371]
+## code pointer sites
+  60b88f1a -> 60e57950
+  60b88f7b -> 60e57954
+  60af935e -> 
+  60af93a3 -> 
+  60423c82 -> 
+  60423ea8 -> 
+  619fd013 -> 
+  619fd6b9 -> 
+  61828f7e -> 61939520, 61939530, 61939540, 61939550, 61939560, 61939570, 61939580, 61939590, 619395a0, 619395b0, 619395c0, 619395d0
+  618ced68 -> 
+  618cef44 -> 
+## immediate 0x41b0065 / 0x41b0066 / 0x201bb sites
+  41b0065 n=2 60e685d0, 618cee32
+  41b0066 n=2 60e685c8, 618cefc0
+  201bb n=3 60b88f22, 60b88f41, 60b88f6b
+  b0037 n=10 60423c8f, 60423ca2, 60423d30, 60423d68, 60423d8c, 60423de0, 60423e0e, 60423e4d, 60423e6f, 6042403e
+## direct-call reach (indirect calls omitted)
+  61828f7e visited 167 hits {}
+  618ced68 visited 241 hits {}
+  618cef44 visited 241 hits {}
+  61829009 visited 303 hits {}
+  61829440 visited 301 hits {}
+  60423c82 visited 362 hits {1637863443: 'export builder'}
+  60423ea8 visited 496 hits {1637865145: 'import parser', 1614910335: 'mapped setter', 1611019313: 'indexed setter', 1611019502: 'indexed store'}
+  60af935e visited 386 hits {1637863443: 'export builder'}
+  60af93a3 visited 500 hits {1637865145: 'import parser', 1614910335: 'mapped setter', 1611019313: 'indexed setter', 1611019502: 'indexed store'}
+  60b88f1a visited 510 hits {1637863443: 'export builder'}
+  60b88f7b visited 644 hits {1637865145: 'import parser', 1614910335: 'mapped setter', 1611019313: 'indexed setter', 1611019502: 'indexed store'}
+  603f09d9 visited 217 hits {1637863443: 'export builder'}
+  603f0a7c visited 366 hits {1637865145: 'import parser', 1614910335: 'mapped setter', 1611019313: 'indexed setter', 1611019502: 'indexed store'}
+  619fd6b9 visited 365 hits {1614910335: 'mapped setter', 1611019313: 'indexed setter', 1611019502: 'indexed store'}
+  619fd013 visited 216 hits {}
+## pointer-table scan for whole-key / span / replay / mapped setter
+  605bc000+4000 hits []
+  605d9000+2000 hits []
+  605bb000+2000 hits []
