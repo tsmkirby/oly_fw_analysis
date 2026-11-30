@@ -1,0 +1,159 @@
+static-widget-v1
+main bytes 33554368
+
+## registration 0x5b82
+table 0x60095584 records 452 end 0x600b8f50
+table 0x600b8f54 records 544 end 0x600bb5e0
+table 0x600bb5ec records 128 end 0x600bda6c
+table 0x600bda78 records 204 end 0x600e4b54
+record 0x600e5874 table 0x600e4bec count 16 width 2 header 825b1000 payload 0000000000000000000000000000000000000000000000000000000000000000
+  words [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+table 0x600e4bec records 1215 end 0x6011fe20
+records 1
+lookup index 0x2dc0 slotA 0xa32b46cc (+4 0xa32b46d0) slotB 0xa32ac6cc (+4 0xa32ac6d0)
+gate word DAT_a32a9908
+
+## bytes 03 80 with a preceding opcode that encodes imm 0x8003
+3-byte mov/imm hits 34
+  0x601e478d mov imm16,A1 in FUN_601e4726 0x601e4726
+  0x6020df8d mov simm16,D0 in FUN_6020de87 0x6020de87
+  0x603d4692 mov simm16,D0 in FUN_603d45c0 0x603d45c0
+  0x60482fb0 mov imm16,A2 in FUN_60482d15 0x60482d15
+  0x605d9ab8 mov imm16,A3 in no-function 
+  0x605d9acc mov simm16,D1 in no-function 
+  0x6061d4fc mov imm16,A0 in no-function 
+  0x6061d510 mov imm16,A1 in no-function 
+  0x6061d524 mov imm16,A2 in no-function 
+  0x6061d538 mov imm16,A3 in no-function 
+  0x6061d59c mov simm16,D0 in no-function 
+  0x6061d5b0 mov simm16,D1 in no-function 
+  0x6061d5c4 mov simm16,D2 in no-function 
+  0x6061d5d8 mov simm16,D3 in no-function 
+  0x606a26ba mov simm16,D0 in no-function 
+  0x606a2ada mov simm16,D0 in no-function 
+  0x60984a27 mov simm16,D1 in FUN_609847e3 0x609847e3
+  0x609e3d47 mov imm16,A1 in no-function 
+  0x60aed69e mov imm16,A2 in FUN_60aed676 0x60aed676
+  0x60d7c0b5 mov imm16,A0 in no-function 
+  0x60d7e386 mov imm16,A0 in FUN_60d7e15b 0x60d7e15b
+  0x60d98902 mov simm16,D2 in no-function 
+  0x61040ec8 mov simm16,D3 in FUN_61040c3b 0x61040c3b
+  0x61170e32 mov simm16,D0 in FUN_61170e0d 0x61170e0d
+  0x611922e8 mov imm16,A0 in FUN_611922db 0x611922db
+  0x61701098 mov imm16,A0 in FUN_6170106b 0x6170106b
+  0x617010a2 mov simm16,D0 in FUN_6170106b 0x6170106b
+  0x617010bc mov imm16,A0 in FUN_6170106b 0x6170106b
+  0x617010c6 mov simm16,D0 in FUN_6170106b 0x6170106b
+  0x617010d6 mov imm16,A0 in FUN_6170106b 0x6170106b
+  0x61771d0a mov simm16,D0 in FUN_61771c04 0x61771c04
+  0x6182c5c8 mov imm16,A1 in FUN_6182c568 0x6182c568
+  0x618cbc73 mov simm16,D2 in no-function 
+  0x61920a91 mov simm16,D0 in FUN_61920a35 0x61920a35
+
+## multi-byte cmp/mov patterns
+  0x60bf36c6 cmp 0x8003,A0 in FUN_60bf368e 0x60bf368e
+  count cmp 0x8003,A0 1
+  0x610fec71 cmp 0x8003,A3 in FUN_610fec2a 0x610fec2a
+  count cmp 0x8003,A3 1
+  0x603c146a mov 0x8003,D0 (simm32) in FUN_603c1126 0x603c1126
+  0x603c1483 mov 0x8003,D0 (simm32) in FUN_603c1126 0x603c1126
+  0x603c15a6 mov 0x8003,D0 (simm32) in FUN_603c1126 0x603c1126
+  0x603c15bf mov 0x8003,D0 (simm32) in FUN_603c1126 0x603c1126
+  0x6044ba7b mov 0x8003,D0 (simm32) in FUN_6044ba22 0x6044ba22
+  0x6070a258 mov 0x8003,D0 (simm32) in FUN_6070a231 0x6070a231
+  0x6070a3ae mov 0x8003,D0 (simm32) in no-function 
+  0x610da49f mov 0x8003,D0 (simm32) in no-function 
+  0x610fead6 mov 0x8003,D0 (simm32) in no-function 
+  0x610fec9b mov 0x8003,D0 (simm32) in FUN_610fec2a 0x610fec2a
+  0x6179ab4e mov 0x8003,D0 (simm32) in FUN_6179aa0d 0x6179aa0d
+  0x6179ad0d mov 0x8003,D0 (simm32) in FUN_6179ac34 0x6179ac34
+  0x617b8dd8 mov 0x8003,D0 (simm32) in no-function 
+  0x617b92e3 mov 0x8003,D0 (simm32) in no-function 
+  0x618444d1 mov 0x8003,D0 (simm32) in no-function 
+  0x618d0492 mov 0x8003,D0 (simm32) in FUN_618d0457 0x618d0457
+  count mov 0x8003,D0 (simm32) 16
+  0x603d2b53 cmp 0x8003,D0 (simm32) in no-function 
+  0x60d148ef cmp 0x8003,D0 (simm32) in no-function 
+  0x610cea06 cmp 0x8003,D0 (simm32) in FUN_610ce9f4 0x610ce9f4
+  0x611a0c57 cmp 0x8003,D0 (simm32) in no-function 
+  0x611a356c cmp 0x8003,D0 (simm32) in no-function 
+  0x611acfbc cmp 0x8003,D0 (simm32) in FUN_611aceb9 0x611aceb9
+  0x611b601a cmp 0x8003,D0 (simm32) in FUN_611b5f16 0x611b5f16
+  0x611b6791 cmp 0x8003,D0 (simm32) in no-function 
+  0x611bb1c2 cmp 0x8003,D0 (simm32) in no-function 
+  0x61230aa5 cmp 0x8003,D0 (simm32) in no-function 
+  0x6124657c cmp 0x8003,D0 (simm32) in no-function 
+  0x612921b4 cmp 0x8003,D0 (simm32) in no-function 
+  0x61298e85 cmp 0x8003,D0 (simm32) in FUN_61298e4c 0x61298e4c
+  0x618d9e74 cmp 0x8003,D0 (simm32) in FUN_618d9d65 0x618d9d65
+  0x618d9ebb cmp 0x8003,D0 (simm32) in FUN_618d9d65 0x618d9d65
+  count cmp 0x8003,D0 (simm32) 15
+  0x617b89a7 mov 0x8003,D1 (simm32) in no-function 
+  count mov 0x8003,D1 (simm32) 1
+  0x6179a3b5 cmp 0x8003,D1 (simm32) in FUN_6179a3b2 0x6179a3b2
+  count cmp 0x8003,D1 (simm32) 1
+  0x60545420 mov 0x8003,D2 (simm32) in FUN_605452e4 0x605452e4
+  count mov 0x8003,D2 (simm32) 1
+  0x6048d690 cmp 0x8003,D2 (simm32) in no-function 
+  0x61297d77 cmp 0x8003,D2 (simm32) in no-function 
+  0x617b8036 cmp 0x8003,D2 (simm32) in no-function 
+  0x618cfb0d cmp 0x8003,D2 (simm32) in FUN_618cfa3b 0x618cfa3b
+  count cmp 0x8003,D2 (simm32) 4
+  0x602f84d8 mov 0x8003,D3 (simm32) in FUN_602f84ad 0x602f84ad
+  count mov 0x8003,D3 (simm32) 1
+  0x611a0cdb cmp 0x8003,D3 (simm32) in no-function 
+  0x611a35f0 cmp 0x8003,D3 (simm32) in no-function 
+  0x611b609e cmp 0x8003,D3 (simm32) in no-function 
+  0x61843996 cmp 0x8003,D3 (simm32) in no-function 
+  count cmp 0x8003,D3 (simm32) 4
+
+## three bindings, menudata.widget layout
+2017 0x6144147c cls 0x8003 id 2017 rects 0x61440e12 h8 0x50009 h12 0x61440b8c h16 2 text_id 0
+  style colour 0x0 s4 15 s8 15 halign 1 valign 1 margins [0, 0, 0, 0] edge 0 font 1
+  kind 2 nstates 1 states 0x61440cf0 lut 0x61440d00
+  bytes +28 0f0000000f000000 (s4,s8)
+2031 0x61440780 cls 0x8003 id 2031 rects 0x614402e8 h8 0x50009 h12 0x6144006c h16 1 text_id 0
+  style colour 0x0 s4 15 s8 15 halign 1 valign 1 margins [0, 0, 0, 0] edge 0 font 1
+  kind 2 nstates 2 states 0x614401d0 lut 0x614401f0
+  bytes +28 0f0000000f000000 (s4,s8)
+2034 0x61444104 cls 0x8003 id 2034 rects 0x61443f1a h8 0x50009 h12 0x61443cdc h16 2 text_id 0
+  style colour 0x0 s4 15 s8 15 halign 1 valign 1 margins [0, 0, 0, 0] edge 0 font 1
+  kind 2 nstates 1 states 0x61443db8 lut 0x61443dc8
+  bytes +28 0f0000000f000000 (s4,s8)
+
+## dword xrefs into 0x60376f00..0x60377900
+  0x60376f38 from 1 0x6116da10
+  0x60376ff8 from 1 0x6116e7b0
+  0x60377064 from 1 0x6116f098
+targets with an outside xref 3
+
+## direct callers (calls.tsv, capped 400 sites)
+mapped-set 0x6041937f sites 4 functions 2
+  funcs 0x60419368 0x60419c7d
+mapped-set-guard 0x60419368 sites 203 functions 99
+  funcs 0x603f0182 0x603f1599 0x603f1f61 0x603f1f9d 0x603f2224 0x603f3451 0x603fe05d 0x603fe092 0x603ff233 0x604011d0 0x604047d9 0x60404986 0x60404dab 0x60408f55 0x6040ba24 0x60af3bf8 0x60af973c 0x60afea46 0x60b1933e 0x60b2ca8c 0x60b2cab1 0x60b2d8d1 0x60b2ff19 0x60b329a4 0x60b32a35 0x60b994c4 0x60b9d89f 0x60b9da07 0x60b9daa8 0x60b9dfdc 0x60b9e5d2 0x60b9eafc 0x60b9fed7 0x60ba0138 0x60ba0d37 0x60ba12fb 0x60ba23c5 0x60bad8b8 0x60bb2b97 0x60bb4e43 0x60bb5db4 0x60bb6cc0 0x60bb6e52 0x60bb6ffd 0x60bbcc68 0x60bbccdd 0x60bc6c6d 0x60bf452c 0x60bf4e0a 0x60bf6b31 0x60bf9882 0x60bf9966 0x60bfc173 0x60bfc5bc 0x60bfe60f 0x60bfe725 0x60bfe82d 0x60bff24e 0x60bff499 0x60bff512
+indexed-set 0x60063431 sites 250 functions 75
+commit 0x600634ee sites 2 functions 2
+  funcs 0x600630a3 0x60063431
+replay 0x600630a3 sites 0 functions 0
+  funcs 
+fill-type1 0x600634d9 sites 0 functions 0
+  funcs 
+fill-type2 0x60063668 sites 0 functions 0
+  funcs 
+fill-type4 0x6006397b sites 0 functions 0
+  funcs 
+whole-default 0x604193ca sites 23 functions 1
+  funcs 0x618cfda1
+whole-wrap 0x60063962 sites 26 functions 14
+whole-copy 0x6006398b sites 2 functions 2
+  funcs 0x600630a3 0x60063962
+span 0x60063567 sites 31 functions 4
+  funcs 0x60196b06 0x6182411a 0x6183cc7d 0x61930f66
+span2 0x60063684 sites 2 functions 2
+  funcs 0x600630a3 0x60063567
+lookup 0x600624d3 sites 10 functions 10
+getter 0x60063380 sites 400 functions 345
+
+## pas-presave
+row key c8042ed6ace880e9fa051292e1233b52e5696b44afb10acbef41f35d1d701816:p-a-save:pas-pr
