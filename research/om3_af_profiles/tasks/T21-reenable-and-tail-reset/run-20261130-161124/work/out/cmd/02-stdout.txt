@@ -1,0 +1,296 @@
+T21 reenable imports ok saveWitness false
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-seed","seedSha256":null,"clock":1764000000}
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"explanation","label":"T21 candidate. zoneK1eSession boot plus afon_hooks_v14 unchanged. AF-ON editor stores C3 by native keys. EMULATOR-ONLY. Role: behaviour.","change":"EMULATOR-ONLY combined AF-ON hook afon_hooks_v14, unchanged. Role: behaviour."}
+T21 STEP cand zk1e-init-6071181e zone 2 bit 0 consumer 0,0,0,0,0,0,0,0,0,0
+T21 STEP cand zk1e-init-608fe1b0 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zk1e-init-609df7e4 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zk1e-take-focus-act zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+T21 STEP cand zk1e-take-focus-settle zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zk1e-lever zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zk1e-focus-arg zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zk1e-focus-289 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+T21 STEP cand zk1e-focus-1712 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zone-landscape zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zone-link-1db1 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand zone-link-1dc1 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-menu-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-menu-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-1-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-1-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-2-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-2-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-3-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-3-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-4-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-4-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-5-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-5-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-6-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-6-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-7-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-7-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-8-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-8-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-9-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-9-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-10-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-10-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-11-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-11-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-12-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-12-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-13-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-13-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-14-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-14-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-15-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-left-15-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-enter-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-enter-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-1-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-1-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-2-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-2-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-3-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-3-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-4-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-4-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-ok-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C1-ok-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE cand C1 0 -> 1
+T21 STEP cand en-C2-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C2-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C2-ok-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C2-ok-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE cand C2 0 -> 1
+T21 STEP cand en-C3-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C3-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C3-ok-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C3-ok-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE cand C3 0 -> 1
+T21 STEP cand en-C4-0-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C4-0-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C4-ok-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand en-C4-ok-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE cand C4 0 -> 1
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"scpu"}
+T21 STEP cand home zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"afon-load","why":"load-op","cells":[0,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0],"decoded":false,"label":"EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour."}
+T21 STEP cand load zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"work-seed","seeded":[{"index":1338,"bank":0,"from":526,"to":526},{"index":1646,"bank":2,"from":526,"to":526},{"index":1648,"bank":4,"from":526,"to":526}],"writes":[true,true,true,true,true,true],"label":"EMULATOR-ONLY T15c: at the editor entry, the working-copy position cells 0x8b54[1338], [1646] and [1648] take the AF-ON mirror positions of banks 0, 2 and 4, and the zone cells [163] and [240] take their values at the last AF-ON exit (both aliases). Role: behaviour."}
+T21 STEP cand ed-enter-0 zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-0-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-0-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-1-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-1-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-dial-1 zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-2-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-2-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-dial-2 zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-3-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-3-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-dial-3 zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-4-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-4-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-dial-4 zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-5-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-5-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-dial-5 zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-6-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-up-6-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-dial-6 zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-ok-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"work-restore","why":"leave-direct-900d","restored":[{"index":1338,"from":19,"to":526},{"index":1646,"from":526,"to":526},{"index":1648,"from":526,"to":526},{"index":163,"from":8,"to":2},{"index":240,"from":8,"to":2}],"other":[],"writes":[true,true,true,true,true,true,true,true,true,true],"label":"EMULATOR-ONLY T15b/T15c: at the editor exit, the working-copy cells 0x8b54[1338], [1646], [1648], [163] and [240] return to their stock values from before the editor entry (both aliases); other lists the differences that remain after restoreLeaks. Role: behaviour."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"afon-store","why":"editor-exit","before":[0,0,0,0,0,3200,0,0,0,0,0,0,3200,3200,0,0],"after":[42767,10243,12290,1793,18489,3200,17476,17476,18724,8738,14,9744,3200,3200,19456,118],"label":"EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour."}
+T21 STEP cand ed-ok-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-exit-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand ed-exit-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STORED cand zone 8
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"nvram-save","kind":"scpu"}
+T21 STEP cand shoot-home zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-0-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-0-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-dial-0 zone 3 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-1-down zone 3 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-1-up zone 3 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-dial-1 zone 5 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-2-down zone 5 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-2-up zone 5 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-dial-2 zone 10 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-3-down zone 10 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-3-up zone 10 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-dial-3 zone 6 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-4-down zone 6 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-4-up zone 6 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-dial-4 zone 7 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-5-down zone 7 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-5-up zone 7 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP cand live-dial-5 zone 8 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 CONFIRM cand enabled-before-sample want 1 live 1 zone 8
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[19,0,7,0,3,0,3,0,0,0],"bank":0,"entryD0":17104903}
+T21 STEP cand en-af-down zone 8 bit 1 consumer 19,0,7,0,3,0,3,0,0,0
+T21 STEP cand en-af-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand en-s1-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand en-s1-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-menu-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-menu-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-enter-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-enter-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-0-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-0-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-1-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-1-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-2-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-2-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-3-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-3-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-4-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-4-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-5-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-5-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-6-down zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-down-6-up zone 8 bit 1 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-ok-down zone 2 bit 0 consumer 53,2,7,0,3,0,3,0,0,0
+T21 STEP cand off-ok-up zone 2 bit 0 consumer 53,2,7,0,3,0,3,0,0,0
+T21 POKE cand off ok bit 1 -> 0 page true
+T21 BIT cand off want 0 live 0 how ok-at-t18-landing
+T21 STEP cand off-home ERR NavError: UI_IN group 2: stopped at 0x00008940 (disasm 0xeffe7920) fault=3: 0 ch 2 off 0x5000 value 0x0007ea43 args 0x4 0xff 0x0 zone null bit 0 consumer 53,2,7,0,3,0,3,0,0,0
+{"hook":"observe","role":"observe","tag":"t21-cand","step":"done","ok":false,"error":"Error: off-home NavError: UI_IN group 2: stopped at 0x00008940 (disasm 0xeffe7920) fault=3: 0 ch 2 off 0x5000 value 0x0007ea43 args 0x4 0xff 0x0\n    at Object.one (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:87:44)\n    at async candidateBody (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:284:5)\n    at async file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/host.mjs:120:9\n    at async driveSession (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs:476:3)\n    at async drive (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/host.mjs:119:7)\n    at async runZone (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs:576:5)\n    at async runCaptured (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/host.mjs:97:18)\n    at async file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:332:14"}
+T21 cand result {"ok":false,"failed":"Error: off-home NavError: UI_IN group 2: stopped at 0x00008940 (disasm 0xeffe7920) fault=3: 0 ch 2 off 0x5000 value 0x0007ea43 args 0x4 0xff 0x0\n    at Object.one (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:87:44)\n    at async candidateBody (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:284:5)\n    at async file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/host.mjs:120:9\n    at async driveSession (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs:476:3)\n    at async drive (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/host.mjs:119:7)\n    at async runZone (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs:576:5)\n    at async runCaptured (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/host.mjs:97:18)\n    at async file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:332:14","setters":0}
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-stock","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-stock","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"nvram-seed","seedSha256":null,"clock":1764000000}
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-stock","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-stock","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-stock","step":"explanation","label":"T21 hook-free K1e control, zoneK1eSession, afon_hooks_v14 not installed. EMULATOR-ONLY. Role: test-observation.","change":"EMULATOR-ONLY passthrough. No combined AF-ON hook. Role: test-observation."}
+T21 STEP stock zk1e-init-6071181e zone 2 bit 0 consumer 0,0,0,0,0,0,0,0,0,0
+T21 STEP stock zk1e-init-608fe1b0 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zk1e-init-609df7e4 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zk1e-take-focus-act zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-stock","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+T21 STEP stock zk1e-take-focus-settle zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zk1e-lever zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zk1e-focus-arg zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zk1e-focus-289 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t21-stock","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+T21 STEP stock zk1e-focus-1712 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zone-landscape zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zone-link-1db1 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock zone-link-1dc1 zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-menu-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-menu-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-1-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-1-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-2-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-2-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-3-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-3-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-4-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-4-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-5-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-5-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-6-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-6-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-7-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-7-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-8-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-8-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-9-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-9-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-10-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-10-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-11-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-11-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-12-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-12-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-13-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-13-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-14-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-14-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-15-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-left-15-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-enter-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-enter-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-1-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-1-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-2-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-2-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-3-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-3-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-4-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-4-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-ok-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C1-ok-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE stock C1 0 -> 1
+T21 STEP stock en-C2-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C2-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C2-ok-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C2-ok-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE stock C2 0 -> 1
+T21 STEP stock en-C3-0-down zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C3-0-up zone 2 bit 0 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C3-ok-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C3-ok-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE stock C3 0 -> 1
+T21 STEP stock en-C4-0-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C4-0-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C4-ok-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock en-C4-ok-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 ENABLE stock C4 0 -> 1
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"nvram-save","kind":"scpu"}
+T21 STEP stock home zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-0-down zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-0-up zone 2 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-dial-0 zone 3 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-1-down zone 3 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-1-up zone 3 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-dial-1 zone 5 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-2-down zone 5 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-2-up zone 5 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-dial-2 zone 10 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-3-down zone 10 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-3-up zone 10 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-dial-3 zone 6 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-4-down zone 6 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-4-up zone 6 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-dial-4 zone 7 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-5-down zone 7 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-5-up zone 7 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 STEP stock live-dial-5 zone 8 bit 1 consumer 14,2,2,0,27,0,39,0,0,0
+T21 CONFIRM stock enabled-before-sample want 1 live 1 zone 8
+T21 STEP stock en-s1-down zone 8 bit 1 consumer 19,0,7,0,3,0,3,0,0,0
+T21 STEP stock en-s1-up zone 8 bit 1 consumer 19,0,7,0,3,0,3,0,0,0
+T21 STEP stock off-menu-down zone 8 bit 1 consumer 19,0,7,0,3,0,3,0,0,0
+T21 STEP stock off-menu-up zone 8 bit 1 consumer 19,0,7,0,3,0,3,0,0,0
+T21 STEP stock off-enter-down zone 8 bit 1 consumer 19,0,7,0,3,0,3,0,0,0
+T21 STEP stock off-enter-up ERR NavError: UI_IN group 1: stopped at 0x00008940 (disasm 0xeffe7920) fault=3: 0 ch 2 off 0x5000 value 0x000797af args 0x4 0xff 0x0 zone null bit 1 consumer 19,0,7,0,3,0,3,0,0,0
+{"hook":"observe","role":"observe","tag":"t21-stock","step":"done","ok":false,"error":"Error: off-enter-up NavError: UI_IN group 1: stopped at 0x00008940 (disasm 0xeffe7920) fault=3: 0 ch 2 off 0x5000 value 0x000797af args 0x4 0xff 0x0\n    at one (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:87:44)"}
+T21 stock result {"ok":false,"failed":"Error: off-enter-up NavError: UI_IN group 1: stopped at 0x00008940 (disasm 0xeffe7920) fault=3: 0 ch 2 off 0x5000 value 0x000797af args 0x4 0xff 0x0\n    at one (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:87:44)","setters":2}
+T21 reenable done fail

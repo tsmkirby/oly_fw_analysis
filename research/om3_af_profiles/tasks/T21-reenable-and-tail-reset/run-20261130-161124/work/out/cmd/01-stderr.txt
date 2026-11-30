@@ -1,0 +1,20 @@
+node:fs:782
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T21-reenable-and-tail-reset\ws\om-emu\unpacked\E143\OLY_E_143_1900_0000_0000.BIN.blk00000000.OE.0100.bin'
+    at Object.openSync (node:fs:782:18)
+    at readFileSync (node:fs:628:35)
+    at shaFile (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs:66:13)
+    at file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs:144:33
+    at Array.map (<anonymous>)
+    at runZone (file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs:144:22)
+    at async runCaptured (file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/host.mjs:93:18)
+    at async file:///C:/Dev/OM3-tasks/T21-reenable-and-tail-reset/ws/work/scripts/t21-reenable.mjs:332:14 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Dev\\OM3-tasks\\T21-reenable-and-tail-reset\\ws\\om-emu\\unpacked\\E143\\OLY_E_143_1900_0000_0000.BIN.blk00000000.OE.0100.bin'
+}
+
+Node.js v26.12.1
