@@ -1,0 +1,21 @@
+# T20 trial, one process, two sessions. Candidate b3: bank-7 tail, live 0x62959b65,
+# the first byte after the last registered value (offset 0x39465 in the M image).
+# One write: profile A codec v3, 26 bytes. Reason: test whether the unregistered tail
+# is inside the checksummed M image that a menu close saves and the next boot loads.
+wait:1000
+read:0x62920700:8
+read:0x62959b65:26
+# trial write, address 0x62959b65, 26 bytes, profile A codec v3 (marker 0xa70f version 3)
+write:0x62959b65=0fa703620110210a892626ea82c4b61951280602041c04dfa700
+read:0x62959b65:26
+menu
+wait:800
+menu
+wait:1500
+read:0x62920700:8
+read:0x62959b65:26
+read:0xA37066E5:26
+restart
+wait:1500
+read:0x62920700:8
+read:0x62959b65:26

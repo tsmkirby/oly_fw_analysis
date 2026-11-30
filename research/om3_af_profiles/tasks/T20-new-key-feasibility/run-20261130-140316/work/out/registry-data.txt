@@ -1,0 +1,414 @@
+# Registration walk
+
+main bytes 33554368 sha256 5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59
+image base 0x60021020
+
+## direct-a32bb90c
+pointer stored at 0xa32bb90c by FUN_60062691 before the descriptor pool is filled
+start 0x60095584 records 452 terminator 0x600b8f50 truncated false
+bytes at terminator 00 00 00 00 b1 01 01 00 00 00 00 00 21 02 01 00
+widths u8 156 u16 219 u32 77 payload 143418 records-with-nonzero-default 364
+
+## direct-a32bb910
+pointer stored at 0xa32bb910 by FUN_60062691
+start 0x600b8f54 records 544 terminator 0x600bb5e0 truncated false
+bytes at terminator 00 00 00 00 11 00 00 00 00 00 00 00 7d 00 14 00
+widths u8 190 u16 337 u32 17 payload 6848 records-with-nonzero-default 335
+
+## desc-0x38
+header 0x60095508 bytes 0a 00 00 00 00 00 00 00 72 13 01 00 00 00 00 00
+id halfword 0x000a next half 0x0000 dword+4 0x00000000
+FUN_60062cf7 size 0x38 writes the id halfword at 0x62960700; FUN_60062691 passes DAT_60095508 and size 0x38
+start 0x60095510 records 14 terminator 0x60095580 truncated false
+bytes at terminator 00 00 00 00 1a 00 2e 00 50 01 47 01 3e 01 35 01
+widths u8 6 u16 6 u32 2 payload 26 records-with-nonzero-default 0
+live base 0x62960700 values from 0x62960708 end 0x62960724 offset 0x00000024
+area 0x00000038 slack after last value 20 (0x14) alignment-gap bytes 2 gaps 2
+
+## f-0x20000
+header 0x600bb5e4 bytes 11 00 00 00 00 00 00 00 7d 00 14 00 30 30 30 30
+id halfword 0x0011 next half 0x0000 dword+4 0x00000000
+FUN_600629f2 validates 0x20000 then FUN_60062ad9 merges; debug printer FUN_6006303b returns end-0x628d0700 against 0x20000. Not the raw-copy path.
+start 0x600bb5ec records 128 terminator 0x600bda6c truncated false
+bytes at terminator 00 00 00 00 4c 00 00 00 00 00 00 00 c1 01 01 00
+widths u8 18 u16 94 u32 16 payload 8732 records-with-nonzero-default 64
+live base 0x628d0700 values from 0x628d0708 end 0x628d2934 offset 0x00002234
+area 0x00020000 slack after last value 122316 (0x1ddcc) alignment-gap bytes 16 gaps 10
+
+## E-0x30000
+header 0x600bda70 bytes 4c 00 00 00 00 00 00 00 c1 01 01 00 00 00 00 00
+id halfword 0x004c next half 0x0000 dword+4 0x00000000
+FUN_60062cc2; load flag at request+6 in FUN_60063dc0; mirror 0xa377d280 size 0x30000 (om-emu STORE_MIRRORS.E)
+start 0x600bda78 records 204 terminator 0x600e4b54 truncated false
+bytes at terminator 00 00 00 00 00 00 00 00 00 00 00 00 c4 03 2a 00
+widths u8 102 u16 51 u32 51 payload 158908 records-with-nonzero-default 29
+live base 0x628f0700 values from 0x628f0708 end 0x629173dd offset 0x00026cdd
+area 0x00030000 slack after last value 37667 (0x9323) alignment-gap bytes 25 gaps 15
+
+## M-bank7
+header 0x600e4be4 bytes 0c 00 00 00 00 00 00 00 51 0e 0c 00 00 00 00 00
+id halfword 0x000c next half 0x0000 dword+4 0x00000000
+FUN_60062d28; load flag at request+8; mirror 0xa36fd280 size 0x40000 (STORE_MIRRORS.M)
+start 0x600e4bec records 1215 terminator 0x6011fe20 truncated false
+bytes at terminator 00 00 00 00 06 00 00 00 00 00 00 00 aa 04 0f 00
+widths u8 939 u16 241 u32 35 payload 234489 records-with-nonzero-default 97
+live base 0x62920700 values from 0x62920708 end 0x62959b65 offset 0x00039465
+area 0x00040000 slack after last value 27547 (0x6b9b) alignment-gap bytes 100 gaps 85
+
+## fd1-plus8
+header 0x6011fe24 bytes 06 00 00 00 00 00 00 00 aa 04 0f 00 ba 04 17 00
+id halfword 0x0006 next half 0x0000 dword+4 0x00000000
+FUN_6006291e ROM base DAT_6011fe24, size 0x80000, mirror 0xa351d280; FUN_600625d4 advances 4 bytes per record (no ROM payload)
+start 0x6011fe2c records 59 terminator 0x6011ff18 truncated false
+bytes at terminator 00 00 00 00 5b 70 72 6d 5d 66 64 31 5f 69 6e 69
+widths u8 0 u16 28 u32 31 payload 521640 records-with-nonzero-default 0
+
+## fd1-at-header
+header 0x6011fe24 bytes 06 00 00 00 00 00 00 00 aa 04 0f 00 ba 04 17 00
+id halfword 0x0006 next half 0x0000 dword+4 0x00000000
+same table if the walk starts on the header halfword
+start 0x6011fe24 records 0 terminator 0x6011fe24 truncated true
+stop {"key":"0x00000006","count":"0x00000000","width":"0x00000002","at":"0x6011fe24"}
+bytes at terminator 06 00 00 00 00 00 00 00 aa 04 0f 00 ba 04 17 00
+widths u8 0 u16 0 u32 0 payload 0 records-with-nonzero-default 0
+
+# Registry slots
+embedded tables direct-a32bb90c:452, direct-a32bb910:544, desc-0x38:14, f-0x20000:128, E-0x30000:204, M-bank7:1215
+distinct slots 2557 collisions 0
+free slots in 1..4095: 1538 examples 0x002, 0x006, 0x008, 0x009, 0x00a, 0x00b, 0x00c, 0x00d
+
+# UI maps
+records walked 2830 zero-key entries 112 distinct keys named 1118
+
+# Bank 7 UI coverage
+records 1215 fully named 1019 partial 33 no UI id 163
+0x5b82 at 0x600e5874 count 16 width 2 live 0x62920ca6 offset-from-base 0x000005a6 nonzero-default-bytes 0
+UI ids 2017@5, 2031@12, 2034@13
+
+# Bank 7 keys with no UI id, by size
+count 163 total bytes 231359
+  key 0x85d4 count 50600 width 4 bytes 202400 rom 0x600e6078 live 0x62920fd0 off 0x000008d0 default-nonzero 0
+  key 0x8b64 count 4600 width 4 bytes 18400 rom 0x60119dbc live 0x62954b14 off 0x00034414 default-nonzero 0
+  key 0x8b54 count 2300 width 4 bytes 9200 rom 0x601179c8 live 0x62952724 off 0x00032024 default-nonzero 0
+  key 0x1cb4 count 76 width 4 bytes 304 rom 0x600e4d58 live 0x629207f4 off 0x000000f4 default-nonzero 0
+  key 0x6bcd count 128 width 1 bytes 128 rom 0x600e5ba8 live 0x62920dc1 off 0x000006c1 default-nonzero 0
+  key 0xfa64 count 27 width 4 bytes 108 rom 0x6011fcdc live 0x62959a88 off 0x00039388 default-nonzero 0
+  key 0x83e4 count 20 width 4 bytes 80 rom 0x600e5f20 live 0x62920f24 off 0x00000824 default-nonzero 0
+  key 0xde91 count 64 width 1 bytes 64 rom 0x6011f250 live 0x629595f4 off 0x00038ef4 default-nonzero 0
+  key 0x5f01 count 63 width 1 bytes 63 rom 0x600e5960 live 0x62920cef off 0x000005ef default-nonzero 0
+  key 0x5f11 count 63 width 1 bytes 63 rom 0x600e59a4 live 0x62920d2e off 0x0000062e default-nonzero 0
+  key 0x83f2 count 20 width 2 bytes 40 rom 0x600e5f74 live 0x62920f74 off 0x00000874 default-nonzero 0
+  key 0xeec4 count 10 width 4 bytes 40 rom 0x6011f774 live 0x629597dc off 0x000390dc default-nonzero 5
+  key 0xf284 count 6 width 4 bytes 24 rom 0x6011f9ec live 0x629598e0 off 0x000391e0 default-nonzero 0
+  key 0x0e51 count 12 width 1 bytes 12 rom 0x600e4bec live 0x62920708 off 0x00000008 default-nonzero 0
+  key 0x0e61 count 12 width 1 bytes 12 rom 0x600e4bfc live 0x62920714 off 0x00000014 default-nonzero 0
+  key 0x0e71 count 12 width 1 bytes 12 rom 0x600e4c0c live 0x62920720 off 0x00000020 default-nonzero 0
+  key 0x0e81 count 12 width 1 bytes 12 rom 0x600e4c1c live 0x6292072c off 0x0000002c default-nonzero 0
+  key 0x0e91 count 12 width 1 bytes 12 rom 0x600e4c2c live 0x62920738 off 0x00000038 default-nonzero 0
+  key 0xffb1 count 12 width 1 bytes 12 rom 0x6011fdd0 live 0x62959b29 off 0x00039429 default-nonzero 0
+  key 0xffc1 count 12 width 1 bytes 12 rom 0x6011fde0 live 0x62959b35 off 0x00039435 default-nonzero 0
+  key 0xffd1 count 12 width 1 bytes 12 rom 0x6011fdf0 live 0x62959b41 off 0x00039441 default-nonzero 0
+  key 0xffe1 count 12 width 1 bytes 12 rom 0x6011fe00 live 0x62959b4d off 0x0003944d default-nonzero 0
+  key 0xfff1 count 12 width 1 bytes 12 rom 0x6011fe10 live 0x62959b59 off 0x00039459 default-nonzero 0
+  key 0x8072 count 5 width 2 bytes 10 rom 0x600e5d80 live 0x62920eb0 off 0x000007b0 default-nonzero 0
+  key 0x8981 count 10 width 1 bytes 10 rom 0x601178d0 live 0x629526d9 off 0x00031fd9 default-nonzero 0
+  key 0xe2e1 count 9 width 1 bytes 9 rom 0x6011f420 live 0x629596b1 off 0x00038fb1 default-nonzero 0
+  key 0xef91 count 9 width 1 bytes 9 rom 0x6011f800 live 0x6295981a off 0x0003911a default-nonzero 0
+  key 0xefd1 count 9 width 1 bytes 9 rom 0x6011f828 live 0x62959826 off 0x00039126 default-nonzero 0
+  key 0x5264 count 2 width 4 bytes 8 rom 0x600e541c live 0x62920acc off 0x000003cc default-nonzero 0
+  key 0x5274 count 2 width 4 bytes 8 rom 0x600e5428 live 0x62920ad4 off 0x000003d4 default-nonzero 0
+  key 0xcc42 count 4 width 2 bytes 8 rom 0x6011f008 live 0x6295952c off 0x00038e2c default-nonzero 0
+  key 0xcc52 count 4 width 2 bytes 8 rom 0x6011f014 live 0x62959534 off 0x00038e34 default-nonzero 0
+  key 0xcc62 count 4 width 2 bytes 8 rom 0x6011f020 live 0x6295953c off 0x00038e3c default-nonzero 4
+  key 0xcc72 count 4 width 2 bytes 8 rom 0x6011f02c live 0x62959544 off 0x00038e44 default-nonzero 4
+  key 0xcc82 count 4 width 2 bytes 8 rom 0x6011f038 live 0x6295954c off 0x00038e4c default-nonzero 0
+  key 0xcc92 count 4 width 2 bytes 8 rom 0x6011f044 live 0x62959554 off 0x00038e54 default-nonzero 0
+  key 0xcca2 count 4 width 2 bytes 8 rom 0x6011f050 live 0x6295955c off 0x00038e5c default-nonzero 0
+  key 0xccb2 count 4 width 2 bytes 8 rom 0x6011f05c live 0x62959564 off 0x00038e64 default-nonzero 4
+  key 0xccc2 count 4 width 2 bytes 8 rom 0x6011f068 live 0x6295956c off 0x00038e6c default-nonzero 4
+  key 0xccd2 count 4 width 2 bytes 8 rom 0x6011f074 live 0x62959574 off 0x00038e74 default-nonzero 0
+  key 0xe331 count 8 width 1 bytes 8 rom 0x6011f448 live 0x629596bd off 0x00038fbd default-nonzero 0
+  key 0xed21 count 5 width 1 bytes 5 rom 0x6011f658 live 0x62959768 off 0x00039068 default-nonzero 0
+  key 0xed31 count 5 width 1 bytes 5 rom 0x6011f664 live 0x6295976d off 0x0003906d default-nonzero 0
+  key 0x5334 count 1 width 4 bytes 4 rom 0x600e54a8 live 0x62920b08 off 0x00000408 default-nonzero 0
+  key 0x83b4 count 1 width 4 bytes 4 rom 0x600e5f08 live 0x62920f1c off 0x0000081c default-nonzero 0
+  key 0x8511 count 4 width 1 bytes 4 rom 0x600e6018 live 0x62920fbc off 0x000008bc default-nonzero 0
+  key 0x8521 count 4 width 1 bytes 4 rom 0x600e6020 live 0x62920fc0 off 0x000008c0 default-nonzero 0
+  key 0x8844 count 1 width 4 bytes 4 rom 0x60117838 live 0x629526b4 off 0x00031fb4 default-nonzero 0
+  key 0x8904 count 1 width 4 bytes 4 rom 0x60117898 live 0x629526cc off 0x00031fcc default-nonzero 2
+  key 0x8914 count 1 width 4 bytes 4 rom 0x601178a0 live 0x629526d0 off 0x00031fd0 default-nonzero 1
+  key 0x89d4 count 1 width 4 bytes 4 rom 0x60117900 live 0x629526e8 off 0x00031fe8 default-nonzero 4
+  key 0x9474 count 1 width 4 bytes 4 rom 0x6011e958 live 0x629593d0 off 0x00038cd0 default-nonzero 0
+  key 0x9924 count 1 width 4 bytes 4 rom 0x6011eba4 live 0x6295945c off 0x00038d5c default-nonzero 0
+  key 0x9934 count 1 width 4 bytes 4 rom 0x6011ebac live 0x62959460 off 0x00038d60 default-nonzero 0
+  key 0x9954 count 1 width 4 bytes 4 rom 0x6011ebb4 live 0x62959464 off 0x00038d64 default-nonzero 1
+  key 0x3122 count 1 width 2 bytes 2 rom 0x600e5094 live 0x629209d0 off 0x000002d0 default-nonzero 0
+  key 0x5672 count 1 width 2 bytes 2 rom 0x600e56b4 live 0x62920bd4 off 0x000004d4 default-nonzero 0
+  key 0x8222 count 1 width 2 bytes 2 rom 0x600e5e74 live 0x62920efc off 0x000007fc default-nonzero 1
+  key 0x8822 count 1 width 2 bytes 2 rom 0x60117828 live 0x629526b0 off 0x00031fb0 default-nonzero 1
+  key 0x88e2 count 1 width 2 bytes 2 rom 0x60117888 live 0x629526c6 off 0x00031fc6 default-nonzero 1
+  key 0x9222 count 1 width 2 bytes 2 rom 0x6011e878 live 0x629593a4 off 0x00038ca4 default-nonzero 1
+  key 0x9242 count 1 width 2 bytes 2 rom 0x6011e888 live 0x629593a8 off 0x00038ca8 default-nonzero 1
+  key 0xe072 count 1 width 2 bytes 2 rom 0x6011f34c live 0x62959668 off 0x00038f68 default-nonzero 0
+  key 0x1891 count 1 width 1 bytes 1 rom 0x600e4c54 live 0x62920747 off 0x00000047 default-nonzero 0
+  key 0x1ee1 count 1 width 1 bytes 1 rom 0x600e4fc8 live 0x629209ae off 0x000002ae default-nonzero 0
+  key 0x1f01 count 1 width 1 bytes 1 rom 0x600e4fd0 live 0x629209af off 0x000002af default-nonzero 0
+  key 0x1f11 count 1 width 1 bytes 1 rom 0x600e4fd8 live 0x629209b0 off 0x000002b0 default-nonzero 0
+  key 0x1f21 count 1 width 1 bytes 1 rom 0x600e4fe0 live 0x629209b1 off 0x000002b1 default-nonzero 0
+  key 0x1f31 count 1 width 1 bytes 1 rom 0x600e4fe8 live 0x629209b2 off 0x000002b2 default-nonzero 0
+  key 0x1f41 count 1 width 1 bytes 1 rom 0x600e4ff0 live 0x629209b3 off 0x000002b3 default-nonzero 0
+  key 0x1f51 count 1 width 1 bytes 1 rom 0x600e4ff8 live 0x629209b4 off 0x000002b4 default-nonzero 0
+  key 0x2981 count 1 width 1 bytes 1 rom 0x600e5020 live 0x629209b9 off 0x000002b9 default-nonzero 0
+  key 0x2b11 count 1 width 1 bytes 1 rom 0x600e5038 live 0x629209bc off 0x000002bc default-nonzero 0
+  key 0x3701 count 1 width 1 bytes 1 rom 0x600e50cc live 0x629209dc off 0x000002dc default-nonzero 0
+  key 0x3741 count 1 width 1 bytes 1 rom 0x600e50e4 live 0x629209df off 0x000002df default-nonzero 0
+  key 0x5051 count 1 width 1 bytes 1 rom 0x600e5324 live 0x62920a80 off 0x00000380 default-nonzero 0
+  key 0x5311 count 1 width 1 bytes 1 rom 0x600e5498 live 0x62920b05 off 0x00000405 default-nonzero 0
+  key 0x5321 count 1 width 1 bytes 1 rom 0x600e54a0 live 0x62920b06 off 0x00000406 default-nonzero 0
+  key 0x5581 count 1 width 1 bytes 1 rom 0x600e55fc live 0x62920b79 off 0x00000479 default-nonzero 0
+  key 0x5591 count 1 width 1 bytes 1 rom 0x600e5604 live 0x62920b7a off 0x0000047a default-nonzero 0
+  key 0x5971 count 1 width 1 bytes 1 rom 0x600e576c live 0x62920bfc off 0x000004fc default-nonzero 0
+  key 0x64f1 count 1 width 1 bytes 1 rom 0x600e5a6c live 0x62920d82 off 0x00000682 default-nonzero 0
+  key 0x6681 count 1 width 1 bytes 1 rom 0x600e5aa4 live 0x62920d89 off 0x00000689 default-nonzero 0
+  key 0x6b21 count 1 width 1 bytes 1 rom 0x600e5b90 live 0x62920dbe off 0x000006be default-nonzero 0
+  key 0x6bd1 count 1 width 1 bytes 1 rom 0x600e5c2c live 0x62920e41 off 0x00000741 default-nonzero 0
+  key 0x72e1 count 1 width 1 bytes 1 rom 0x600e5cd8 live 0x62920e8c off 0x0000078c default-nonzero 0
+  key 0x76a1 count 1 width 1 bytes 1 rom 0x600e5ce0 live 0x62920e8d off 0x0000078d default-nonzero 0
+  key 0x7e51 count 1 width 1 bytes 1 rom 0x600e5d28 live 0x62920e9b off 0x0000079b default-nonzero 0
+  key 0x7ed1 count 1 width 1 bytes 1 rom 0x600e5d68 live 0x62920eac off 0x000007ac default-nonzero 0
+  key 0x8031 count 1 width 1 bytes 1 rom 0x600e5d78 live 0x62920eaf off 0x000007af default-nonzero 0
+  key 0x81b1 count 1 width 1 bytes 1 rom 0x600e5e3c live 0x62920ef4 off 0x000007f4 default-nonzero 0
+  key 0x8251 count 1 width 1 bytes 1 rom 0x600e5e84 live 0x62920eff off 0x000007ff default-nonzero 0
+  key 0x8291 count 1 width 1 bytes 1 rom 0x600e5ea4 live 0x62920f04 off 0x00000804 default-nonzero 0
+  key 0x83d1 count 1 width 1 bytes 1 rom 0x600e5f18 live 0x62920f23 off 0x00000823 default-nonzero 1
+  key 0x8491 count 1 width 1 bytes 1 rom 0x600e5fd0 live 0x62920fa2 off 0x000008a2 default-nonzero 1
+  key 0x8501 count 1 width 1 bytes 1 rom 0x600e6010 live 0x62920fbb off 0x000008bb default-nonzero 0
+  key 0x87a1 count 1 width 1 bytes 1 rom 0x601177f8 live 0x629526a7 off 0x00031fa7 default-nonzero 0
+  key 0x8831 count 1 width 1 bytes 1 rom 0x60117830 live 0x629526b2 off 0x00031fb2 default-nonzero 0
+  key 0x8851 count 1 width 1 bytes 1 rom 0x60117840 live 0x629526b8 off 0x00031fb8 default-nonzero 0
+  key 0x8861 count 1 width 1 bytes 1 rom 0x60117848 live 0x629526b9 off 0x00031fb9 default-nonzero 0
+  key 0x88a1 count 1 width 1 bytes 1 rom 0x60117868 live 0x629526be off 0x00031fbe default-nonzero 0
+  key 0x8921 count 1 width 1 bytes 1 rom 0x601178a8 live 0x629526d4 off 0x00031fd4 default-nonzero 0
+  key 0x8a01 count 1 width 1 bytes 1 rom 0x60117910 live 0x629526ed off 0x00031fed default-nonzero 0
+  key 0x8a11 count 1 width 1 bytes 1 rom 0x60117918 live 0x629526ee off 0x00031fee default-nonzero 0
+  key 0x8a31 count 1 width 1 bytes 1 rom 0x60117928 live 0x629526f0 off 0x00031ff0 default-nonzero 0
+  key 0x8a41 count 1 width 1 bytes 1 rom 0x60117930 live 0x629526f1 off 0x00031ff1 default-nonzero 0
+  key 0x8a91 count 1 width 1 bytes 1 rom 0x60117950 live 0x629526f5 off 0x00031ff5 default-nonzero 0
+  key 0x8ac1 count 1 width 1 bytes 1 rom 0x60117968 live 0x629526f8 off 0x00031ff8 default-nonzero 0
+  key 0x8ad1 count 1 width 1 bytes 1 rom 0x60117970 live 0x629526f9 off 0x00031ff9 default-nonzero 1
+  key 0x8ae1 count 1 width 1 bytes 1 rom 0x60117978 live 0x629526fa off 0x00031ffa default-nonzero 1
+  key 0x8b81 count 1 width 1 bytes 1 rom 0x6011e5a8 live 0x629592f5 off 0x00038bf5 default-nonzero 0
+  key 0x8ba1 count 1 width 1 bytes 1 rom 0x6011e5b8 live 0x629592f7 off 0x00038bf7 default-nonzero 0
+  key 0x8bd1 count 1 width 1 bytes 1 rom 0x6011e5c0 live 0x629592f8 off 0x00038bf8 default-nonzero 0
+  key 0x8e21 count 1 width 1 bytes 1 rom 0x6011e6b8 live 0x62959327 off 0x00038c27 default-nonzero 0
+  key 0x8f61 count 1 width 1 bytes 1 rom 0x6011e748 live 0x62959346 off 0x00038c46 default-nonzero 0
+  key 0x8fb1 count 1 width 1 bytes 1 rom 0x6011e758 live 0x62959348 off 0x00038c48 default-nonzero 0
+  key 0x8fd1 count 1 width 1 bytes 1 rom 0x6011e768 live 0x6295934a off 0x00038c4a default-nonzero 0
+  key 0x8fe1 count 1 width 1 bytes 1 rom 0x6011e770 live 0x6295934b off 0x00038c4b default-nonzero 0
+  key 0x9011 count 1 width 1 bytes 1 rom 0x6011e778 live 0x6295934c off 0x00038c4c default-nonzero 1
+  key 0x9021 count 1 width 1 bytes 1 rom 0x6011e780 live 0x6295934d off 0x00038c4d default-nonzero 1
+  key 0x90e1 count 1 width 1 bytes 1 rom 0x6011e7b4 live 0x6295935d off 0x00038c5d default-nonzero 0
+  key 0x9101 count 1 width 1 bytes 1 rom 0x6011e7c4 live 0x6295935f off 0x00038c5f default-nonzero 0
+  key 0x9111 count 1 width 1 bytes 1 rom 0x6011e7cc live 0x62959360 off 0x00038c60 default-nonzero 0
+  key 0x9181 count 1 width 1 bytes 1 rom 0x6011e820 live 0x6295938a off 0x00038c8a default-nonzero 1
+  key 0x9271 count 1 width 1 bytes 1 rom 0x6011e8a0 live 0x629593ac off 0x00038cac default-nonzero 0
+  key 0x9281 count 1 width 1 bytes 1 rom 0x6011e8a8 live 0x629593ad off 0x00038cad default-nonzero 0
+  key 0x94c1 count 1 width 1 bytes 1 rom 0x6011e984 live 0x629593e0 off 0x00038ce0 default-nonzero 0
+  key 0x94f1 count 1 width 1 bytes 1 rom 0x6011e994 live 0x629593e4 off 0x00038ce4 default-nonzero 0
+  key 0x96b1 count 1 width 1 bytes 1 rom 0x6011ea74 live 0x62959421 off 0x00038d21 default-nonzero 0
+  key 0x97b1 count 1 width 1 bytes 1 rom 0x6011eaf0 live 0x6295943d off 0x00038d3d default-nonzero 0
+  key 0x97c1 count 1 width 1 bytes 1 rom 0x6011eaf8 live 0x6295943e off 0x00038d3e default-nonzero 0
+  key 0x9871 count 1 width 1 bytes 1 rom 0x6011eb54 live 0x62959450 off 0x00038d50 default-nonzero 0
+  key 0x98e1 count 1 width 1 bytes 1 rom 0x6011eb84 live 0x62959456 off 0x00038d56 default-nonzero 0
+  key 0x98f1 count 1 width 1 bytes 1 rom 0x6011eb8c live 0x62959457 off 0x00038d57 default-nonzero 0
+  key 0x9901 count 1 width 1 bytes 1 rom 0x6011eb94 live 0x62959458 off 0x00038d58 default-nonzero 0
+  key 0x9911 count 1 width 1 bytes 1 rom 0x6011eb9c live 0x62959459 off 0x00038d59 default-nonzero 0
+  key 0x9971 count 1 width 1 bytes 1 rom 0x6011ebc4 live 0x62959469 off 0x00038d69 default-nonzero 0
+  key 0x9f81 count 1 width 1 bytes 1 rom 0x6011eec8 live 0x629594ef off 0x00038def default-nonzero 0
+  key 0xba51 count 1 width 1 bytes 1 rom 0x6011ef74 live 0x62959512 off 0x00038e12 default-nonzero 0
+  key 0xba61 count 1 width 1 bytes 1 rom 0x6011ef7c live 0x62959513 off 0x00038e13 default-nonzero 0
+  key 0xba71 count 1 width 1 bytes 1 rom 0x6011ef84 live 0x62959514 off 0x00038e14 default-nonzero 0
+  key 0xba81 count 1 width 1 bytes 1 rom 0x6011ef8c live 0x62959515 off 0x00038e15 default-nonzero 0
+  key 0xbab1 count 1 width 1 bytes 1 rom 0x6011efa4 live 0x62959518 off 0x00038e18 default-nonzero 0
+  key 0xbac1 count 1 width 1 bytes 1 rom 0x6011efac live 0x62959519 off 0x00038e19 default-nonzero 0
+  key 0xbb01 count 1 width 1 bytes 1 rom 0x6011efbc live 0x6295951b off 0x00038e1b default-nonzero 0
+  key 0xbb31 count 1 width 1 bytes 1 rom 0x6011efcc live 0x6295951d off 0x00038e1d default-nonzero 0
+  key 0xc5b1 count 1 width 1 bytes 1 rom 0x6011efe8 live 0x62959525 off 0x00038e25 default-nonzero 0
+  key 0xc5c1 count 1 width 1 bytes 1 rom 0x6011eff0 live 0x62959526 off 0x00038e26 default-nonzero 0
+  key 0xe081 count 1 width 1 bytes 1 rom 0x6011f354 live 0x6295966a off 0x00038f6a default-nonzero 0
+  key 0xe091 count 1 width 1 bytes 1 rom 0x6011f35c live 0x6295966b off 0x00038f6b default-nonzero 0
+  key 0xe311 count 1 width 1 bytes 1 rom 0x6011f440 live 0x629596bc off 0x00038fbc default-nonzero 0
+  key 0xe371 count 1 width 1 bytes 1 rom 0x6011f46c live 0x629596c8 off 0x00038fc8 default-nonzero 0
+  key 0xea41 count 1 width 1 bytes 1 rom 0x6011f56c live 0x629596ed off 0x00038fed default-nonzero 0
+  key 0xea51 count 1 width 1 bytes 1 rom 0x6011f574 live 0x629596ee off 0x00038fee default-nonzero 0
+  key 0xeae1 count 1 width 1 bytes 1 rom 0x6011f584 live 0x629596f2 off 0x00038ff2 default-nonzero 0
+  key 0xeb01 count 1 width 1 bytes 1 rom 0x6011f58c live 0x629596f3 off 0x00038ff3 default-nonzero 0
+  key 0xeb21 count 1 width 1 bytes 1 rom 0x6011f59c live 0x629596f6 off 0x00038ff6 default-nonzero 0
+  key 0xeb41 count 1 width 1 bytes 1 rom 0x6011f5a4 live 0x629596f7 off 0x00038ff7 default-nonzero 0
+  key 0xede1 count 1 width 1 bytes 1 rom 0x6011f704 live 0x629597c9 off 0x000390c9 default-nonzero 0
+  key 0xedf1 count 1 width 1 bytes 1 rom 0x6011f70c live 0x629597ca off 0x000390ca default-nonzero 0
+  key 0xef61 count 1 width 1 bytes 1 rom 0x6011f7e8 live 0x62959817 off 0x00039117 default-nonzero 0
+  key 0xef71 count 1 width 1 bytes 1 rom 0x6011f7f0 live 0x62959818 off 0x00039118 default-nonzero 0
+  key 0xefa1 count 1 width 1 bytes 1 rom 0x6011f810 live 0x62959823 off 0x00039123 default-nonzero 0
+
+# Bank 7 partial keys with at least 20 unnamed bytes
+  key 0x5b52 count 16 width 2 named-indices 4 unnamed-bytes 24 live 0x62920c46 ui-hits 4 out-of-range 
+  key 0x5b82 count 16 width 2 named-indices 3 unnamed-bytes 26 live 0x62920ca6 ui-hits 3 out-of-range 
+  key 0xf5f1 count 25 width 1 named-indices 3 unnamed-bytes 22 live 0x6295991a ui-hits 3 out-of-range 
+
+# Other embedded banks, keys with no UI id and >= 20 bytes
+## direct-a32bb90c records 452 no-ui 450 no-ui>=20B 142 partial 2
+  key 0x18f4 count 3339 width 4 bytes 13356 rom 0x6009938c default-nonzero 3690
+  key 0x3be4 count 2458 width 4 bytes 9832 rom 0x600a378c default-nonzero 3985
+  key 0xe15c count 2334 width 4 bytes 9336 rom 0x600ac18c default-nonzero 5235
+  key 0x18d4 count 1862 width 4 bytes 7448 rom 0x60096b88 default-nonzero 3481
+  key 0x61a4 count 1297 width 4 bytes 5188 rom 0x600a73f0 default-nonzero 1295
+  key 0xe174 count 1254 width 4 bytes 5016 rom 0x600ae62c default-nonzero 1221
+  key 0x31d4 count 1024 width 4 bytes 4096 rom 0x600a14d4 default-nonzero 0
+  key 0xf51a count 1680 width 2 bytes 3360 rom 0x600b3934 default-nonzero 0
+  key 0xf52a count 1680 width 2 bytes 3360 rom 0x600b4658 default-nonzero 0
+  key 0xf53a count 1680 width 2 bytes 3360 rom 0x600b537c default-nonzero 0
+  key 0xf54a count 1680 width 2 bytes 3360 rom 0x600b60a0 default-nonzero 0
+  key 0xd01c count 816 width 4 bytes 3264 rom 0x600aa84c default-nonzero 1024
+  key 0x18c4 count 814 width 4 bytes 3256 rom 0x60095ecc default-nonzero 1113
+  key 0x4f94 count 762 width 4 bytes 3048 rom 0x600a5e60 default-nonzero 1135
+  key 0xf44a count 1440 width 2 bytes 2880 rom 0x600b0464 default-nonzero 0
+  key 0xf45a count 1440 width 2 bytes 2880 rom 0x600b0fa8 default-nonzero 0
+  key 0xf46a count 1440 width 2 bytes 2880 rom 0x600b1aec default-nonzero 0
+  key 0xf47a count 1440 width 2 bytes 2880 rom 0x600b2630 default-nonzero 0
+  key 0x18e4 count 697 width 4 bytes 2788 rom 0x600988a4 default-nonzero 1083
+  key 0x1c54 count 649 width 4 bytes 2596 rom 0x6009d8ac default-nonzero 543
+  key 0xf552 count 1248 width 2 bytes 2496 rom 0x600b6dc4 default-nonzero 0
+  key 0xf562 count 1248 width 2 bytes 2496 rom 0x600b7788 default-nonzero 0
+  key 0xe124 count 620 width 4 bytes 2480 rom 0x600ab594 default-nonzero 612
+  key 0x36e1 count 2100 width 1 bytes 2100 rom 0x600a2f2c default-nonzero 0
+  key 0x31c4 count 512 width 4 bytes 2048 rom 0x600a0cd0 default-nonzero 0
+  key 0x31e4 count 512 width 4 bytes 2048 rom 0x600a24d8 default-nonzero 0
+  key 0x4fa4 count 480 width 4 bytes 1920 rom 0x600a6a4c default-nonzero 777
+  key 0x1994 count 468 width 4 bytes 1872 rom 0x6009d148 default-nonzero 629
+  key 0xf579 count 1776 width 1 bytes 1776 rom 0x600b814c default-nonzero 0
+  key 0x1984 count 429 width 4 bytes 1716 rom 0x6009ca90 default-nonzero 668
+## direct-a32bb910 records 544 no-ui 542 no-ui>=20B 56 partial 0
+  key 0x366c count 252 width 4 bytes 1008 rom 0x600b9954 default-nonzero 626
+  key 0x75e2 count 256 width 2 bytes 512 rom 0x600ba560 default-nonzero 341
+  key 0x7572 count 96 width 2 bytes 192 rom 0x600ba2ac default-nonzero 64
+  key 0x7582 count 96 width 2 bytes 192 rom 0x600ba370 default-nonzero 64
+  key 0x7592 count 96 width 2 bytes 192 rom 0x600ba434 default-nonzero 64
+  key 0x0572 count 36 width 2 bytes 72 rom 0x600b8f7c default-nonzero 38
+  key 0x0582 count 36 width 2 bytes 72 rom 0x600b8fc8 default-nonzero 38
+  key 0x0c32 count 36 width 2 bytes 72 rom 0x600b93f8 default-nonzero 0
+  key 0xac81 count 65 width 1 bytes 65 rom 0x600baec8 default-nonzero 65
+  key 0x0642 count 27 width 2 bytes 54 rom 0x600b9014 default-nonzero 27
+  key 0x0652 count 27 width 2 bytes 54 rom 0x600b9050 default-nonzero 27
+  key 0x17f2 count 27 width 2 bytes 54 rom 0x600b944c default-nonzero 29
+  key 0x1802 count 27 width 2 bytes 54 rom 0x600b9488 default-nonzero 27
+  key 0x7b74 count 10 width 4 bytes 40 rom 0x600ba8fc default-nonzero 0
+  key 0x3b32 count 17 width 2 bytes 34 rom 0x600b9e84 default-nonzero 16
+  key 0x75a2 count 16 width 2 bytes 32 rom 0x600ba4f8 default-nonzero 4
+  key 0x75b2 count 16 width 2 bytes 32 rom 0x600ba51c default-nonzero 4
+  key 0xc202 count 16 width 2 bytes 32 rom 0x600bb18c default-nonzero 0
+  key 0xd4e2 count 16 width 2 bytes 32 rom 0x600bb4e8 default-nonzero 16
+  key 0xdac4 count 8 width 4 bytes 32 rom 0x600bb50c default-nonzero 16
+  key 0x066a count 15 width 2 bytes 30 rom 0x600b908c default-nonzero 30
+  key 0x067a count 15 width 2 bytes 30 rom 0x600b90b0 default-nonzero 30
+  key 0x068a count 15 width 2 bytes 30 rom 0x600b90d4 default-nonzero 30
+  key 0x074a count 15 width 2 bytes 30 rom 0x600b90f8 default-nonzero 15
+  key 0x07ba count 15 width 2 bytes 30 rom 0x600b911c default-nonzero 15
+  key 0x07ca count 15 width 2 bytes 30 rom 0x600b9140 default-nonzero 15
+  key 0x07da count 15 width 2 bytes 30 rom 0x600b9164 default-nonzero 15
+  key 0x07ea count 15 width 2 bytes 30 rom 0x600b9188 default-nonzero 15
+  key 0x07fa count 15 width 2 bytes 30 rom 0x600b91ac default-nonzero 15
+  key 0x080a count 15 width 2 bytes 30 rom 0x600b91d0 default-nonzero 30
+## desc-0x38 records 14 no-ui 14 no-ui>=20B 0 partial 0
+## f-0x20000 records 128 no-ui 128 no-ui>=20B 43 partial 0
+  key 0x703a count 1000 width 2 bytes 2000 rom 0x600bc708 default-nonzero 0
+  key 0x0b1a count 640 width 2 bytes 1280 rom 0x600bb914 default-nonzero 1280
+  key 0x6e9a count 280 width 2 bytes 560 rom 0x600bc4d4 default-nonzero 560
+  key 0x7b02 count 250 width 2 bytes 500 rom 0x600bcf58 default-nonzero 0
+  key 0x7b12 count 250 width 2 bytes 500 rom 0x600bd150 default-nonzero 0
+  key 0x0aba count 240 width 2 bytes 480 rom 0x600bb710 default-nonzero 354
+  key 0x65d1 count 264 width 1 bytes 264 rom 0x600bc3c8 default-nonzero 0
+  key 0xaa92 count 65 width 2 bytes 130 rom 0x600bd404 default-nonzero 0
+  key 0xaaa2 count 65 width 2 bytes 130 rom 0x600bd48c default-nonzero 0
+  key 0xaab2 count 65 width 2 bytes 130 rom 0x600bd514 default-nonzero 0
+  key 0xaac2 count 65 width 2 bytes 130 rom 0x600bd59c default-nonzero 0
+  key 0xaad2 count 65 width 2 bytes 130 rom 0x600bd624 default-nonzero 0
+  key 0xaae2 count 65 width 2 bytes 130 rom 0x600bd6ac default-nonzero 0
+  key 0xaaf2 count 65 width 2 bytes 130 rom 0x600bd734 default-nonzero 0
+  key 0xab02 count 65 width 2 bytes 130 rom 0x600bd7bc default-nonzero 0
+  key 0xab12 count 65 width 2 bytes 130 rom 0x600bd844 default-nonzero 0
+  key 0x5bec count 31 width 4 bytes 124 rom 0x600bc200 default-nonzero 0
+  key 0x58b1 count 120 width 1 bytes 120 rom 0x600bc0c0 default-nonzero 0
+  key 0x6251 count 120 width 1 bytes 120 rom 0x600bc2c8 default-nonzero 0
+  key 0x6261 count 120 width 1 bytes 120 rom 0x600bc344 default-nonzero 0
+  key 0x8cd1 count 117 width 1 bytes 117 rom 0x600bd370 default-nonzero 0
+  key 0x712a count 56 width 2 bytes 112 rom 0x600bcedc default-nonzero 99
+  key 0x040c count 24 width 4 bytes 96 rom 0x600bb68c default-nonzero 0
+  key 0x4efa count 30 width 2 bytes 60 rom 0x600bbfc0 default-nonzero 30
+  key 0x4f0a count 30 width 2 bytes 60 rom 0x600bc000 default-nonzero 30
+  key 0x4f1a count 30 width 2 bytes 60 rom 0x600bc040 default-nonzero 30
+  key 0x4f2a count 30 width 2 bytes 60 rom 0x600bc080 default-nonzero 30
+  key 0x193a count 25 width 2 bytes 50 rom 0x600bbea8 default-nonzero 0
+  key 0x58c4 count 10 width 4 bytes 40 rom 0x600bc13c default-nonzero 0
+  key 0x58d4 count 10 width 4 bytes 40 rom 0x600bc168 default-nonzero 0
+## E-0x30000 records 204 no-ui 204 no-ui>=20B 76 partial 0
+  key 0x7084 count 10800 width 4 bytes 43200 rom 0x600d94d0 default-nonzero 0
+  key 0x23f2 count 10300 width 2 bytes 20600 rom 0x600cda24 default-nonzero 0
+  key 0x2402 count 10300 width 2 bytes 20600 rom 0x600d2aa0 default-nonzero 0
+  key 0x2392 count 5500 width 2 bytes 11000 rom 0x600c7dd4 default-nonzero 0
+  key 0x23a2 count 5500 width 2 bytes 11000 rom 0x600ca8d0 default-nonzero 0
+  key 0x2281 count 2079 width 1 bytes 2079 rom 0x600c1c9c default-nonzero 0
+  key 0x2291 count 2079 width 1 bytes 2079 rom 0x600c24c0 default-nonzero 0
+  key 0x22a1 count 2079 width 1 bytes 2079 rom 0x600c2ce4 default-nonzero 0
+  key 0x22b1 count 2079 width 1 bytes 2079 rom 0x600c3508 default-nonzero 0
+  key 0x2301 count 2067 width 1 bytes 2067 rom 0x600c4cdc default-nonzero 0
+  key 0x2311 count 2067 width 1 bytes 2067 rom 0x600c54f4 default-nonzero 0
+  key 0x2321 count 2067 width 1 bytes 2067 rom 0x600c5d0c default-nonzero 0
+  key 0x2331 count 2067 width 1 bytes 2067 rom 0x600c6524 default-nonzero 0
+  key 0x13c4 count 500 width 4 bytes 2000 rom 0x600bdd9c default-nonzero 0
+  key 0x13e4 count 500 width 4 bytes 2000 rom 0x600be578 default-nonzero 0
+  key 0x1404 count 500 width 4 bytes 2000 rom 0x600bed54 default-nonzero 0
+  key 0x1704 count 500 width 4 bytes 2000 rom 0x600bf530 default-nonzero 0
+  key 0x1724 count 500 width 4 bytes 2000 rom 0x600bfd0c default-nonzero 0
+  key 0x1744 count 500 width 4 bytes 2000 rom 0x600c04e8 default-nonzero 0
+  key 0x1764 count 500 width 4 bytes 2000 rom 0x600c0cc4 default-nonzero 0
+  key 0x1784 count 500 width 4 bytes 2000 rom 0x600c14a0 default-nonzero 0
+  key 0x2341 count 1053 width 1 bytes 1053 rom 0x600c6d3c default-nonzero 0
+  key 0x2351 count 1053 width 1 bytes 1053 rom 0x600c7160 default-nonzero 0
+  key 0x2361 count 1053 width 1 bytes 1053 rom 0x600c7584 default-nonzero 0
+  key 0x2371 count 1053 width 1 bytes 1053 rom 0x600c79a8 default-nonzero 0
+  key 0x46d9 count 1032 width 1 bytes 1032 rom 0x600d8530 default-nonzero 0
+  key 0x2422 count 500 width 2 bytes 1000 rom 0x600d7b24 default-nonzero 0
+  key 0x2432 count 500 width 2 bytes 1000 rom 0x600d7f10 default-nonzero 0
+  key 0x7164 count 250 width 4 bytes 1000 rom 0x600e3e10 default-nonzero 0
+  key 0x22c1 count 999 width 1 bytes 999 rom 0x600c3d2c default-nonzero 0
+
+# Halfword hits for bank-7 no-UI keys of >= 20 bytes
+  key 0x85d4 bytes 202400 halfword-hits 43 header 1 inside-a-walked-table 0 elsewhere 42 sample 0x6004a63d 0x60160481 0x60194458 0x6019abab 0x601abda5 0x6040b529 0x604192c0 0x60419712 0x60419762 0x604197a3 0x604197d3 0x60434b30
+  key 0x8b64 bytes 18400 halfword-hits 39 header 1 inside-a-walked-table 0 elsewhere 38 sample 0x60040604 0x60176486 0x603725e8 0x604192d3 0x60419728 0x6041974e 0x604197fc 0x60419826 0x6042daac 0x6056a81d 0x6056d488 0x6058db5c
+  key 0x8b54 bytes 9200 halfword-hits 38 header 1 inside-a-walked-table 0 elsewhere 37 sample 0x60061a1c 0x60162aa6 0x6021f034 0x604192e6 0x60419845 0x6041986d 0x60488b97 0x604d2f66 0x604d6c78 0x604da988 0x6054d5ac 0x605d9a94
+  key 0x1cb4 bytes 304 halfword-hits 140 header 1 inside-a-walked-table 0 elsewhere 139 sample 0x60068b15 0x60068c20 0x60068f5c 0x60068fcf 0x60068ffa 0x6006903c 0x60069063 0x60069112 0x60069165 0x60069197 0x600691a5 0x60069232
+  key 0x6bcd bytes 128 halfword-hits 401+ header 1 inside-a-walked-table 0 elsewhere 400 sample 0x60021cee 0x60022382 0x60022582 0x600252f5 0x600320a8 0x60032980 0x600338e8 0x60036192 0x60036e3b 0x60037409 0x60044eb6 0x60049f1c
+  key 0xfa64 bytes 108 halfword-hits 401+ header 1 inside-a-walked-table 0 elsewhere 400 sample 0x6005584c 0x6005806a 0x6013855d 0x60168519 0x60168523 0x6016852f 0x6016853d 0x60168549 0x601693e9 0x60180476 0x601935fa 0x60194443
+  key 0x83e4 bytes 80 halfword-hits 58 header 1 inside-a-walked-table 0 elsewhere 57 sample 0x60040584 0x6016101f 0x60161a8c 0x6018a857 0x601fafd7 0x6020d0be 0x602255e4 0x602669e6 0x6030e07d 0x603f3e4a 0x603f3ed9 0x604201b3
+  key 0xde91 bytes 64 halfword-hits 97 header 1 inside-a-walked-table 0 elsewhere 96 sample 0x60063069 0x602254fd 0x6023eac0 0x60455ef6 0x605aff2c 0x60627cde 0x60627ce2 0x60627ce6 0x60627cea 0x60627cee 0x60627cf2 0x60627cf6
+  key 0x5f01 bytes 63 halfword-hits 401+ header 1 inside-a-walked-table 0 elsewhere 400 sample 0x60069654 0x6007b3c5 0x60123c17 0x60126711 0x601581c0 0x6015e7d8 0x601c4f8d 0x601c50a7 0x601d26ce 0x601d2882 0x601d9ff0 0x601dd0ba
+  key 0x5f11 bytes 63 halfword-hits 113 header 1 inside-a-walked-table 0 elsewhere 112 sample 0x601a0673 0x60311b09 0x60457571 0x604a0301 0x604b5dd8 0x605b3fbc 0x60627bd6 0x60627bda 0x60627bde 0x60627be2 0x60627be6 0x60627bea
+  key 0x83f2 bytes 40 halfword-hits 180 header 1 inside-a-walked-table 0 elsewhere 179 sample 0x6004c021 0x601467a0 0x60381c7c 0x6047da35 0x60480bc8 0x604811aa 0x60481be0 0x6048253e 0x60489973 0x604d08f9 0x60542111 0x605427e7
+  key 0xeec4 bytes 40 halfword-hits 108 header 1 inside-a-walked-table 0 elsewhere 107 sample 0x60022aa1 0x6004af75 0x6004b981 0x6004c164 0x60060aa9 0x6014374b 0x60143868 0x601439ee 0x60143fb5 0x60143ffd 0x601440f4 0x6014412d
+  key 0xf284 bytes 24 halfword-hits 401+ header 1 inside-a-walked-table 0 elsewhere 400 sample 0x60024690 0x600485da 0x6004bfea 0x6007b6c3 0x600842a0 0x6013850e 0x60144b68 0x60146579 0x601466f5 0x60151e51 0x60156371 0x60157199
+
+# Append fit on bank 7, record inserted before the terminator
+  13xu16: live 0x62959b66..0x62959b80 still-inside-area true slack-after 27520 rom-record 32 bytes at 0x6011fe20 new-terminator 0x6011fe40
+    bytes currently at that ROM span: 00 00 00 00 06 00 00 00 00 00 00 00 aa 04 0f 00 ba 04 17 00 12 14 01 00 24 14 01 00 3a 14 01 00
+  16xu16: live 0x62959b66..0x62959b86 still-inside-area true slack-after 27514 rom-record 36 bytes at 0x6011fe20 new-terminator 0x6011fe44
+    bytes currently at that ROM span: 00 00 00 00 06 00 00 00 00 00 00 00 aa 04 0f 00 ba 04 17 00 12 14 01 00 24 14 01 00 3a 14 01 00
+  26xu8: live 0x62959b65..0x62959b7f still-inside-area true slack-after 27521 rom-record 32 bytes at 0x6011fe20 new-terminator 0x6011fe40
+    bytes currently at that ROM span: 00 00 00 00 06 00 00 00 00 00 00 00 aa 04 0f 00 ba 04 17 00 12 14 01 00 24 14 01 00 3a 14 01 00
+  7xu32: live 0x62959b68..0x62959b84 still-inside-area true slack-after 27516 rom-record 32 bytes at 0x6011fe20 new-terminator 0x6011fe40
+    bytes currently at that ROM span: 00 00 00 00 06 00 00 00 00 00 00 00 aa 04 0f 00 ba 04 17 00 12 14 01 00 24 14 01 00 3a 14 01 00
+
+# fd1 choice
+  fd1-plus8 records 59 truncated false end 0x6011ff18
+  fd1-at-header records 0 truncated true end 0x6011fe24
+
