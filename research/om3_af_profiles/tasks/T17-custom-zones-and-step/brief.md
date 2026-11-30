@@ -70,3 +70,34 @@ Read these first:
 ## 3. Out of scope
 
 Changing the hook, the codec, the plan or the harness; any acceptance decision or design choice; hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261130-050549-review`: REJECT)
+
+Read Sol's review `ref/tasks/T17-custom-zones-and-step/run-20261130-050549-review/review.md` first. Keep run 1's records; write new
+records under `work/out/r2/` and do not overwrite earlier files. The §0 rules still hold, with these changes:
+- **At most six further emulator process starts** in this round, counted as §0 says.
+- **The stock control.** Build it as the run-11 harness builds its stock control sessions (`zoneK1eSession` in
+  `plan_v15.mjs` and its session setup), which T15 accepted as stock: the candidate hook is **not** installed. Every
+  direct setup write it makes (outside native inputs) is listed in `work/out/r2/setup-writes.md` with its key, index,
+  value and reason. No other non-native write in a stock control.
+- **Records.** For every start keep raw command, stdout and stderr as separate files, and the exit status from the same
+  shell in its own file. Fix the malformed `LASTEXITCODE` lines of starts 00 and 01 by noting them, not by editing.
+
+Make Sol's required corrections (review §8):
+1. **The stock control** as above, rerun for what the corrected claims need: C1–C4 selection, movement at step `1,1`,
+   and C3 movement **with C3 still selected** through confirm.
+2. **Reopen each of the four candidate records** (C1, C2, C3, C4) in its own later session. For each, report the
+   decoded record, the AF-down consumer bytes (in decimal only), the release, and the live state, and compare with the
+   same-zone stock control on the fields the writer publishes.
+3. **The C3 size edit.** Complete a stock C3 size change through the custom-size editor (menu state `0x0b02`; see
+   `ref/tasks/T3m-afon-editor-state-leak/run-20261119-112342/work/out/design.md`, "Exit handling"), verify the change in `0x1dd1[6–7]`, then compare the stored
+   AF-ON record before and after and check the next AF-ON press. Run the step-mismatch trial for **C3** (profile on C3,
+   shooting on C1, live step `3,3` by one labelled write) and report the vertical **and** horizontal moves.
+4. **Correct the claims.** The position claim (finding 13: say only what the samples show; identify the read that
+   supplied the starting position if the new records show it, otherwise leave it open), the trial metadata (C2, not
+   C3), and the step conclusion. Report as a finding that selecting C1 in the AF-ON editor writes the live shooting step
+   `0x5871` (`3,3` → `1,1`) and that it survives the editor exit; give the stock behaviour for comparison.
+5. **The manifest.** Add the omitted compared sources (`setting-name-candidates.json`, T15n `source.md`, `static.mjs`,
+   `trace.mjs`, and the T3m design you use), and the brief with this section.
+
+Update `work/result.md` and `work/out/zones.md` in place for the corrected claims, citing the r2 records.
