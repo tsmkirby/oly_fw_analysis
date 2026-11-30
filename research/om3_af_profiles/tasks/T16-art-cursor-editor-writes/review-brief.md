@@ -23,3 +23,15 @@ Check:
 
 Rules: read-only; do not run anything. Verdict in the structure of `templates\review.md`: ACCEPT,
 ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
+
+## Round 2: the report correction (report only)
+
+Your previous review is `audit/previous-review.md` (`run-20261129-223508-review`) (REJECT, four required corrections).
+`brief.md` §4 is the correction round. Check:
+1. Only `work/result.md`, `work/out/editors.md`, `work/out/cmd/ledger.md` and `work/evidence-manifest.json` changed,
+   and no emulator, Ghidra or probe process ran.
+2. Each of your four required corrections is made, faithfully to the records.
+3. The manifest hashes match, and the added sources are listed.
+4. What T16 establishes, and what stays open, is now stated correctly.
+
+Verdict: ACCEPT, ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
