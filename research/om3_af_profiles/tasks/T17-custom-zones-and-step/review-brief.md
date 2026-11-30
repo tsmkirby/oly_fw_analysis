@@ -18,3 +18,19 @@ Check:
 
 Rules: read-only; do not run anything. Verdict in the structure of `templates\review.md`: ACCEPT,
 ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
+
+## Round 2 (correction run `run-20261130-052016`)
+
+Read your previous review (`audit/previous-review.md`, from `run-20261130-050549-review`) and the brief's §4. Check:
+1. **The cap and records.** At most six further starts in r2, with session opens and dry imports counted separately;
+   raw command, stdout, stderr and exit status per start under `work/out/r2/cmd/`. Run 1's records are unchanged
+   (only `result.md`, `out/zones.md`, the manifest and `scripts/manifest.mjs` differ from run 1).
+2. **The stock control.** Built as run-11's `zoneK1eSession` without the candidate hook; every direct setup write is in
+   `work/out/r2/setup-writes.md`, and no other non-native write occurs in a stock session.
+3. **Each §8 correction.** The C1–C4 reopens and their AF-down/release bytes against the same-zone stock control; the
+   C3 size edit through `0x0b02` and the stored record and next press; the C3 step trial at `3,3` on both axes; the
+   corrected claims 12, 13, 15 and the live-step finding; the completed manifest.
+4. **The C4 fault in start 02** and its recovery in start 06: is the C4 evidence still like for like?
+5. **Hashes.** Recompute the manifest, including the brief with §4.
+
+Give a fresh verdict on the corrected result.

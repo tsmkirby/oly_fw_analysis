@@ -1,0 +1,26 @@
+reg 0x99a1 count 8 width 1 live 0x6295946c rom 0x6011ebdc
+reg 0x90d1 count 8 width 1 live 0x62959355 rom 0x6011e7a8
+reg 0x1dd1 count 10 width 1 live 0x62920982 rom 0x600e4f4c
+reg 0x1de1 count 8 width 1 live 0x6292098c rom 0x600e4f5c
+reg 0x5a11 count 11 width 1 live 0x62920c18 rom 0x600e57c4
+reg 0x5871 count 2 width 1 live 0x62920be4 rom 0x600e571c
+reg 0x9a41 count 1 width 1 live 0x62959484 rom 0x6011ec34
+reg 0x84d1 count 1 width 1 live 0x62920fa5 rom 0x600e5fe8
+reg 0x88b2 count 1 width 2 live 0x629526c0 rom 0x60117870
+reg 0x5962 count 6 width 2 live 0x62920bf0 rom 0x600e575c
+layout-keys 0x1dd1,0x1de1,0x1df1,0x5962,0x5a11,0x84d1,0x88b2,0x90d1,0x99a1,0x9a41
+layout-has-5871 no
+shared-5a11 yes
+codec-zone [0,1,2,3,5,10,6,7,8,9]
+factory-5a11 [1,1,1,0,1,0,0,0,0,1,1]
+factory-1de1 [1,1,1,1,1,1,1,1]
+factory-1dd1 [3,3,3,3,3,3,3,3,3,3]
+codec-c1c2c3-banks ok
+codec-c4 ok
+hooks-file-has-5871-layout no
+codec-step-indices even-vertical
+boot-ops 12 first zk1e-init-6071181e last zone-link-1dc1
+zk1e-hooks false image candidate
+runZone-called false
+dry ok
+LASTEXITCODE=work\out\cmd\run-00.cmd

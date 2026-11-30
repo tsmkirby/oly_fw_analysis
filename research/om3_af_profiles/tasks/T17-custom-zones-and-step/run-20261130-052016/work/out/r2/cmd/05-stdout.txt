@@ -1,0 +1,200 @@
+R2 layout-has-5871 no
+R2 zk1e-hooks false image candidate
+R2 process-start 2 of 6 kind stock
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T17-custom-zones-and-step/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":true,"rowLabel":true,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"nvram-seed","seedSha256":null,"clock":1764000000}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"save-witness","label":"EMULATOR-ONLY T15 instrumentation: settings-store writes are recorded with store, posted flag and status (T10 installWitness). Role: test-observation."}
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"h-installed","label":"EMULATOR-ONLY combined one change against H: help list at 0x6031ea6c and face record +0x10. Role: behaviour.","face":"0x6031ea48","helpAt":"0x6031ea6c","rowLabel":true}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"explanation","label":"T17 r2 stock control, built as zoneK1eSession. Candidate image, T8 overlay, help, row label, pose path, session 0x120b. afon_hooks_v14 is not installed. Direct setup writes are the zk1e boot sets only. EMULATOR-ONLY. Role: test-observation.","change":"EMULATOR-ONLY passthrough observation of setter 0x60063431. No combined AF-ON hook. Role: test-observation."}
+R2 op 1 zk1e-init-6071181e gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 2 zk1e-init-608fe1b0 gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 3 zk1e-init-609df7e4 gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 4 zk1e-take-focus-act gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+R2 op 5 zk1e-take-focus-settle gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 6 zk1e-lever gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 20
+R2 op 7 zk1e-focus-arg gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 8 zk1e-focus-289 gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 10
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t17-r2-05-stock","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+R2 op 9 zk1e-focus-1712 gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 2
+R2 op 10 zone-landscape gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 11 zone-link-1db1 gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 1
+R2 op 12 zone-link-1dc1 gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 1
+R2 boot-done live 2 step 3,3
+R2 op 13 menu-open-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 32
+R2 op 14 menu-open-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 15 menu-left-0-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 16 menu-left-0-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 17 menu-left-1-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 18 menu-left-1-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 19 menu-left-2-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 20 menu-left-2-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 21 menu-left-3-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 22 menu-left-3-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 23 menu-left-4-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 24 menu-left-4-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 25 menu-left-5-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 26 menu-left-5-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 27 menu-left-6-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 28 menu-left-6-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 29 menu-left-7-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 30 menu-left-7-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 31 menu-left-8-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 32 menu-left-8-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 33 menu-left-9-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 34 menu-left-9-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 35 menu-left-10-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 36 menu-left-10-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 37 menu-left-11-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 38 menu-left-11-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 39 menu-left-12-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 40 menu-left-12-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 41 menu-left-13-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 42 menu-left-13-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 43 menu-left-14-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 44 menu-left-14-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 45 menu-left-15-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 46 menu-left-15-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 menu-tab found hl @A02C@AF Target Mode Settings
+R2 op 47 menu-enter-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 48 menu-enter-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 49 en-C1-0-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 50 en-C1-0-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 51 en-C1-1-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 52 en-C1-1-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 53 en-C1-2-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 54 en-C1-2-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 55 en-C1-3-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 56 en-C1-3-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 57 en-C1-4-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 58 en-C1-4-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 59 en-C1-ok-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 2
+R2 op 60 en-C1-ok-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 enable C1 1,0,0,0
+R2 op 61 en-C2-0-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 62 en-C2-0-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 63 en-C2-ok-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 2
+R2 op 64 en-C2-ok-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 enable C2 1,1,0,0
+R2 op 65 en-C3-0-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 66 en-C3-0-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 67 en-C3-ok-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 2
+R2 op 68 en-C3-ok-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 enable C3 1,1,1,0
+R2 op 69 en-C4-0-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 70 en-C4-0-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 op 71 en-C4-ok-down gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 2
+R2 op 72 en-C4-ok-up gui 0xb02 scr menu flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3
+R2 enable C4 1,1,1,1
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"nvram-save","kind":"scpu"}
+R2 op 73 home gui 0x108 scr shooting flag 255 live 2 mir 255 pos 526 mpos 65535 step 3,3 sets 4
+R2 avail-5-8 1,1,1,1
+R2 op 74 sel-0-up-down gui 0x405 scr direct flag 255 live 2 mir 255 pos 409 mpos 65535 step 3,3 sets 5
+R2 op 75 sel-0-up-up gui 0x405 scr direct flag 255 live 2 mir 255 pos 409 mpos 65535 step 3,3
+R2 sweep 0 active 2
+R2 op 76 sel-0-skip-ok-down gui 0x405 scr direct flag 255 live 2 mir 255 pos 409 mpos 65535 step 3,3
+R2 op 77 sel-0-skip-ok-up gui 0x108 scr shooting flag 255 live 2 mir 255 pos 409 mpos 65535 step 3,3 sets 2
+R2 op 78 sel-1-up-down gui 0x405 scr direct flag 255 live 2 mir 255 pos 292 mpos 65535 step 3,3 sets 5
+R2 op 79 sel-1-up-up gui 0x405 scr direct flag 255 live 2 mir 255 pos 292 mpos 65535 step 3,3
+R2 op 80 sel-1-dial gui 0x405 scr direct flag 255 live 3 mir 255 pos 292 mpos 65535 step 3,3 sets 9
+R2 sweep 1 active 3
+R2 op 81 sel-1-skip-ok-down gui 0x405 scr direct flag 255 live 3 mir 255 pos 292 mpos 65535 step 3,3
+R2 op 82 sel-1-skip-ok-up gui 0x108 scr shooting flag 255 live 3 mir 255 pos 292 mpos 65535 step 3,3 sets 2
+R2 op 83 sel-2-up-down gui 0x405 scr direct flag 255 live 3 mir 255 pos 175 mpos 65535 step 3,3 sets 5
+R2 op 84 sel-2-up-up gui 0x405 scr direct flag 255 live 3 mir 255 pos 175 mpos 65535 step 3,3
+R2 op 85 sel-2-dial gui 0x405 scr direct flag 255 live 5 mir 255 pos 175 mpos 65535 step 3,3 sets 7
+R2 sweep 2 active 5
+R2 op 86 sel-2-skip-ok-down gui 0x405 scr direct flag 255 live 5 mir 255 pos 175 mpos 65535 step 3,3
+R2 op 87 sel-2-skip-ok-up gui 0x108 scr shooting flag 255 live 5 mir 255 pos 175 mpos 65535 step 3,3 sets 2
+R2 op 88 sel-3-up-down gui 0x405 scr direct flag 255 live 5 mir 255 pos 58 mpos 65535 step 3,3 sets 5
+R2 op 89 sel-3-up-up gui 0x405 scr direct flag 255 live 5 mir 255 pos 58 mpos 65535 step 3,3
+R2 op 90 sel-3-dial gui 0x405 scr direct flag 255 live 10 mir 255 pos 58 mpos 65535 step 3,3 sets 8
+R2 sweep 3 active 10
+R2 op 91 sel-3-skip-ok-down gui 0x405 scr direct flag 255 live 10 mir 255 pos 58 mpos 65535 step 3,3
+R2 op 92 sel-3-skip-ok-up gui 0x108 scr shooting flag 255 live 10 mir 255 pos 58 mpos 65535 step 3,3 sets 2
+R2 op 93 sel-4-up-down gui 0x405 scr direct flag 255 live 10 mir 255 pos 58 mpos 65535 step 3,3 sets 2
+R2 op 94 sel-4-up-up gui 0x405 scr direct flag 255 live 10 mir 255 pos 58 mpos 65535 step 3,3
+R2 op 95 sel-4-dial gui 0x405 scr direct flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1 sets 12
+R2 sweep 4 active 6
+R2 op 96 c6-ok-down gui 0x405 scr direct flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 97 c6-ok-up gui 0x108 scr shooting flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1 sets 2
+R2 op 98 c6-up-down gui 0x405 scr direct flag 255 live 6 mir 255 pos 19 mpos 65535 step 1,1 sets 5
+R2 op 99 c6-up-up gui 0x405 scr direct flag 255 live 6 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 100 c6-down-down gui 0x405 scr direct flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 101 c6-down-up gui 0x405 scr direct flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 102 c6-left-down gui 0x405 scr direct flag 255 live 6 mir 255 pos 57 mpos 65535 step 1,1 sets 3
+R2 op 103 c6-left-up gui 0x405 scr direct flag 255 live 6 mir 255 pos 57 mpos 65535 step 1,1
+R2 op 104 c6-right-down gui 0x405 scr direct flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 105 c6-right-up gui 0x405 scr direct flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 106 c6-confirm-down gui 0x405 scr direct flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 107 c6-confirm-up gui 0x108 scr shooting flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1 sets 2
+R2 op 108 c6-s1-down gui 0x108 scr shooting flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 109 c6-s1-up gui 0x108 scr shooting flag 255 live 6 mir 255 pos 58 mpos 65535 step 1,1
+R2 zone-done C1 live 6 mir 255 step 1,1
+R2 op 110 sel-5-up-down gui 0x405 scr direct flag 255 live 6 mir 255 pos 19 mpos 65535 step 1,1 sets 5
+R2 op 111 sel-5-up-up gui 0x405 scr direct flag 255 live 6 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 112 sel-5-dial gui 0x405 scr direct flag 255 live 7 mir 255 pos 19 mpos 65535 step 1,1 sets 6
+R2 sweep 5 active 7
+R2 op 113 c7-ok-down gui 0x405 scr direct flag 255 live 7 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 114 c7-ok-up gui 0x108 scr shooting flag 255 live 7 mir 255 pos 19 mpos 65535 step 1,1 sets 2
+R2 op 115 c7-up-down gui 0x405 scr direct flag 255 live 7 mir 255 pos 19 mpos 65535 step 1,1 sets 2
+R2 op 116 c7-up-up gui 0x405 scr direct flag 255 live 7 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 117 c7-down-down gui 0x405 scr direct flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 118 c7-down-up gui 0x405 scr direct flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 119 c7-left-down gui 0x405 scr direct flag 255 live 7 mir 255 pos 57 mpos 65535 step 1,1 sets 3
+R2 op 120 c7-left-up gui 0x405 scr direct flag 255 live 7 mir 255 pos 57 mpos 65535 step 1,1
+R2 op 121 c7-right-down gui 0x405 scr direct flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 122 c7-right-up gui 0x405 scr direct flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 123 c7-confirm-down gui 0x405 scr direct flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 124 c7-confirm-up gui 0x108 scr shooting flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1 sets 2
+R2 op 125 c7-s1-down gui 0x108 scr shooting flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 126 c7-s1-up gui 0x108 scr shooting flag 255 live 7 mir 255 pos 58 mpos 65535 step 1,1
+R2 zone-done C2 live 7 mir 255 step 1,1
+R2 op 127 sel-6-up-down gui 0x405 scr direct flag 255 live 7 mir 255 pos 19 mpos 65535 step 1,1 sets 5
+R2 op 128 sel-6-up-up gui 0x405 scr direct flag 255 live 7 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 129 sel-6-dial gui 0x405 scr direct flag 255 live 8 mir 255 pos 19 mpos 65535 step 1,1 sets 6
+R2 sweep 6 active 8
+R2 op 130 c8-ok-down gui 0x405 scr direct flag 255 live 8 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 131 c8-ok-up gui 0x108 scr shooting flag 255 live 8 mir 255 pos 19 mpos 65535 step 1,1 sets 2
+R2 op 132 c8-up-down gui 0x405 scr direct flag 255 live 8 mir 255 pos 19 mpos 65535 step 1,1 sets 2
+R2 op 133 c8-up-up gui 0x405 scr direct flag 255 live 8 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 134 c8-down-down gui 0x405 scr direct flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 135 c8-down-up gui 0x405 scr direct flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 136 c8-left-down gui 0x405 scr direct flag 255 live 8 mir 255 pos 57 mpos 65535 step 1,1 sets 3
+R2 op 137 c8-left-up gui 0x405 scr direct flag 255 live 8 mir 255 pos 57 mpos 65535 step 1,1
+R2 op 138 c8-right-down gui 0x405 scr direct flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 139 c8-right-up gui 0x405 scr direct flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 140 c8-confirm-down gui 0x405 scr direct flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 141 c8-confirm-up gui 0x108 scr shooting flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1 sets 2
+R2 op 142 c8-s1-down gui 0x108 scr shooting flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 143 c8-s1-up gui 0x108 scr shooting flag 255 live 8 mir 255 pos 58 mpos 65535 step 1,1
+R2 zone-done C3 live 8 mir 255 step 1,1
+R2 op 144 sel-7-up-down gui 0x405 scr direct flag 255 live 8 mir 255 pos 19 mpos 65535 step 1,1 sets 5
+R2 op 145 sel-7-up-up gui 0x405 scr direct flag 255 live 8 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 146 sel-7-dial gui 0x405 scr direct flag 255 live 9 mir 255 pos 19 mpos 65535 step 1,1 sets 6
+R2 sweep 7 active 9
+R2 op 147 c9-ok-down gui 0x405 scr direct flag 255 live 9 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 148 c9-ok-up gui 0x108 scr shooting flag 255 live 9 mir 255 pos 19 mpos 65535 step 1,1 sets 2
+R2 op 149 c9-up-down gui 0x405 scr direct flag 255 live 9 mir 255 pos 19 mpos 65535 step 1,1 sets 2
+R2 op 150 c9-up-up gui 0x405 scr direct flag 255 live 9 mir 255 pos 19 mpos 65535 step 1,1
+R2 op 151 c9-down-down gui 0x405 scr direct flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 152 c9-down-up gui 0x405 scr direct flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 153 c9-left-down gui 0x405 scr direct flag 255 live 9 mir 255 pos 57 mpos 65535 step 1,1 sets 3
+R2 op 154 c9-left-up gui 0x405 scr direct flag 255 live 9 mir 255 pos 57 mpos 65535 step 1,1
+R2 op 155 c9-right-down gui 0x405 scr direct flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1 sets 3
+R2 op 156 c9-right-up gui 0x405 scr direct flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 157 c9-confirm-down gui 0x405 scr direct flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 158 c9-confirm-up gui 0x108 scr shooting flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1 sets 2
+R2 op 159 c9-s1-down gui 0x108 scr shooting flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1
+R2 op 160 c9-s1-up gui 0x108 scr shooting flag 255 live 9 mir 255 pos 58 mpos 65535 step 1,1
+R2 zone-done C4 live 9 mir 255 step 1,1
+{"hook":"observe","role":"observe","tag":"t17-r2-05-stock","step":"done","ok":true}
+R2 summary {"id":"05-stock","hooks":false,"ok":true,"failed":null,"ms":77812,"nvramError":null,"setters":240,"getters":0,"zones":["6","7","8","9"]}
