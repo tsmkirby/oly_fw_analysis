@@ -1,0 +1,229 @@
+﻿{
+    "task":  "T23-native-space-and-binding",
+    "batch":  [
+                  "T23-native-space-and-binding"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "947d8824e24d396bd44d1e7e7c19228e75fbd114d1995593820557818e507557",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T23-native-space-and-binding\\launch-20261201-025509.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T23-native-space-and-binding\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-01T04:08:03.1177561-05:00",
+    "ended":  "2026-12-01T04:42:08.6650297-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 12 targets in 46.9 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  10485,
+                          "sha256":  "cf4a6dd06c4e02262f63c68fc9e9b5ada81814283eba7b4b00d591f33d5edbe5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  10940,
+                          "sha256":  "a4a8d14e295e26ba251a3f7e11a2d29d7c545978f4e8dced90b22890c1b75f11",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\binding.md",
+                          "bytes":  7706,
+                          "sha256":  "95adff539563494168d160c177952b0a94d30f3d7d8ba0101400cf2f0d73f4ce",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\branch-candidates.txt",
+                          "bytes":  1333,
+                          "sha256":  "ce3cbf0dda04754972185121110e494bf0212a1d0ce814a2ef4d8964ad6d182e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\caller-candidates.txt",
+                          "bytes":  1994,
+                          "sha256":  "134ab9ddbbd09b0f53752ab9cd022b110fcb9c3e7abbff8a926eef631efcb786",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\classify.txt",
+                          "bytes":  7326,
+                          "sha256":  "4fe60e3b4a4f113131f4552edd117bf22769d5a11bcb2efcaa2ccad6d463cc19",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cluster.txt",
+                          "bytes":  1226,
+                          "sha256":  "17392949d21f9ec9660070777c4c8c12d3770bdc2bad1f8eab36ebb021b8fe14",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-branches.txt",
+                          "bytes":  36,
+                          "sha256":  "462e842a938d0fea16427d5f75707d2acf329015278ebdb5ad68edaef168c60d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-callees.txt",
+                          "bytes":  342,
+                          "sha256":  "013121df85e43b1f1bbbe1c86252845360a71a18d97e58a96495ae2902a0ff35",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-callers.txt",
+                          "bytes":  70816,
+                          "sha256":  "5e1c084a94fa5fa5a1a1d16177e1f5158647c924cc284b9df206b5a62fe0e7ad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-hooks.txt",
+                          "bytes":  3056,
+                          "sha256":  "3ed4965f86824306a88e93a0a5275a0a90e0a2d2155d0262427418219925464d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-list.log",
+                          "bytes":  4918,
+                          "sha256":  "f58043b9d9191e1aed0793ca29b7f115bfb5d7baa16908bdc70a077f86f4c5fd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-refs.txt",
+                          "bytes":  11879,
+                          "sha256":  "b99c1908874941963665c21d7ff8ff26336f48828ad697c80bcc23882530c3d0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-t23.log",
+                          "bytes":  5408,
+                          "sha256":  "25ca2c0ebdc188c2603caab3a59d65193563b137e9eeccb76eaa353cb4251517",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-walk.txt",
+                          "bytes":  185857,
+                          "sha256":  "10218af72463778bc0d2c3e943ee7182d51e30239bdef4656bddb13b11d2adb7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-walkers.log",
+                          "bytes":  4893,
+                          "sha256":  "864f5c2a97671b60b064dcb742294f2f7dbf30da765f21082a207dad633a219b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-walkers3.log",
+                          "bytes":  4889,
+                          "sha256":  "693f4aff422e5a2d91a90034126b44ab11b3ee952f254b122655bbb7771e65b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\keys.txt",
+                          "bytes":  3734,
+                          "sha256":  "a214b3d62b5ce5d63f008e28a5b3e7ae9931709ad0ec34de70ddd103e462420a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\loader.md",
+                          "bytes":  4963,
+                          "sha256":  "ffececf9b4f199e4014f34bc4dcc94a628967e280ac1244db01d588dd12bf439",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\mul24.txt",
+                          "bytes":  20428,
+                          "sha256":  "2002a9817c41273d0c7f53a66539a015bec9803dd8a25b0909ca443aa5ba9501",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\runs.txt",
+                          "bytes":  3888,
+                          "sha256":  "b2e81582c704152f7707fb59460727d57495cfb1bb7c853ab19fd96525dca7cc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\scan.txt",
+                          "bytes":  113452,
+                          "sha256":  "0d4dcfae17e0e07f5a2bc25ac3c84bc0dcffe9f2e5c52cf61e0d994676ef149d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\sites-list.txt",
+                          "bytes":  1827,
+                          "sha256":  "8f9c0e38b9f97ac1d13aaa6e56b4ad3e9d55d11d9b156c9c11e0cae5d5882e80",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\space.md",
+                          "bytes":  14615,
+                          "sha256":  "12d7b4c23e3a9c834d32ee8bea7a1530b254158bfdf2891dd772729748f0f896",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\walkers-3.txt",
+                          "bytes":  2151,
+                          "sha256":  "9e82c774c4466512c6b4a3e5e78812dc4097603f9330e4bcf0173aff8e6aa7fc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\walkers-list.txt",
+                          "bytes":  4456,
+                          "sha256":  "e018c2a8a9a5875566481ac1efd27313c914e8a2b7d1c7ed0177d2a5f1c1d059",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\T23List.java",
+                          "bytes":  1307,
+                          "sha256":  "b568f55a4ec5295c1b52ad714ca8b5bd6006e82df3bc6c43137cb97d2124d74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\T23Walk.java",
+                          "bytes":  13855,
+                          "sha256":  "c771911c54aeb5304158136852be6d6b6462e9dbf529e934635bc0192769192e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t23_classify.py",
+                          "bytes":  4433,
+                          "sha256":  "69c000fc942473cc12c0f34d4ef29946d378d394676be5f5bb97e9290f5f5650",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t23_cluster.py",
+                          "bytes":  1241,
+                          "sha256":  "a5bedc877e380748203a54092f6b0b43df0cb0fcc3a7eb5d1e4869f3301e5da2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t23_keys.py",
+                          "bytes":  3340,
+                          "sha256":  "1dc1d51f7fbb26b98c8579c53b128ce5caa662bcf29f9b118c17d96640fe7120",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t23_manifest.py",
+                          "bytes":  5059,
+                          "sha256":  "297857e6779368dafdda5c14ca2918204a5f29b67f23f6ac7bf486b2559ef6d3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t23_scan.py",
+                          "bytes":  20185,
+                          "sha256":  "a4aa50b60eccacdeaafbe3a1b1ff70a2b5d24d084e38aadd496babcc5daea4ff",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  522219,
+                  "outputTokens":  150535,
+                  "cacheReadTokens":  9892608,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  97431
+              },
+    "ok":  true
+}

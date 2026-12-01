@@ -1,0 +1,91 @@
+program 00_0100_50000020.decoded.bin
+SITE 6041931e
+  6041931e	82	mov D0,D2 len 1
+  6041931f	00	clr D0 len 1
+  60419320	4204	mov D0,(0x4,sp) len 2
+  60419322	1e	exthu D2 len 1
+  60419323	2d7017	mov 0x1770,D1 len 3
+  60419326	a6	cmp D1,D2 len 1
+  60419327	c014	blt 0x6041933b len 2
+  60419329	a6	cmp D1,D2 len 1
+  first-8-bytes-span 12
+SITE 6041935b
+  6041935b	cd9e0e0004	call 0x6041a1f9,[],0x4 len 5
+  60419360	dfe014	ret [d2,d3,a2],0x14 len 3
+  60419363	cfc0	movm [d2,d3],(sp) len 2
+  60419365	f8fefc	add -0x4,sp len 3
+  60419368	87	mov D1,D3 len 1
+  60419369	82	mov D0,D2 len 1
+  6041936a	cda20a0000	call 0x60419e0c,[],0x0 len 5
+  6041936f	14	extbu D0 len 1
+  first-8-bytes-span 21
+SITE 6041937f
+  6041937f	f1e6	mov D1,A2 len 2
+  60419381	82	mov D0,D2 len 1
+  60419382	00	clr D0 len 1
+  60419383	4204	mov D0,(0x4,sp) len 2
+  60419385	1e	exthu D2 len 1
+  60419386	2d7017	mov 0x1770,D1 len 3
+  60419389	a6	cmp D1,D2 len 1
+  6041938a	c016	blt 0x604193a0 len 2
+  first-8-bytes-span 13
+SITE 604193c0
+  604193c0	dd71a0c4fff028	call 0x60063431,[d2,d3,a2,a3],0x28 len 7
+  604193c7	dfe014	ret [d2,d3,a2],0x14 len 3
+  604193ca	04	clr D1 len 1
+  604193cb	4604	mov D1,(0x4,sp) len 2
+  604193cd	1c	exthu D0 len 1
+  604193ce	247017	mov 0x1770,A0 len 3
+  604193d1	f190	cmp A0,D0 len 2
+  604193d3	c01f	blt 0x604193f2 len 2
+  first-8-bytes-span 21
+SITE 604193ca
+  604193ca	04	clr D1 len 1
+  604193cb	4604	mov D1,(0x4,sp) len 2
+  604193cd	1c	exthu D0 len 1
+  604193ce	247017	mov 0x1770,A0 len 3
+  604193d1	f190	cmp A0,D0 len 2
+  604193d3	c01f	blt 0x604193f2 len 2
+  604193d5	f190	cmp A0,D0 len 2
+  604193d7	c11b	bgt 0x604193f2 len 2
+  first-8-bytes-span 15
+SITE 60419446
+  60419446	4304	mov A0,(0x4,sp) len 2
+  60419448	83	mov D0,D3 len 1
+  60419449	8e	mov D3,D2 len 1
+  6041944a	1e	exthu D2 len 1
+  6041944b	aa00	cmp 0x0,D2 len 2
+  6041944d	c055	blt 0x604194a2 len 2
+  6041944f	facacf08	cmp 0x8cf,D2 len 4
+  60419453	c14f	bgt 0x604194a2 len 2
+  first-8-bytes-span 15
+SITE 60419696
+  60419696	1c	exthu D0 len 1
+  60419697	a000	cmp 0x0,D0 len 2
+  60419699	c016	blt 0x604196af len 2
+  6041969b	fac8cf08	cmp 0x8cf,D0 len 4
+  6041969f	c110	bgt 0x604196af len 2
+  604196a1	54	asl2 D0 len 1
+  604196a2	fcc05c556260	add 0x6062555c,D0 len 6
+  604196a8	f1e0	mov D0,A0 len 2
+  first-8-bytes-span 20
+SITE 6041a1fb
+  6041a1fb	dd8591c4ffc00c	call 0x60063380,[d2,d3],0xc len 7
+  6041a205	97	mov A1,A3 len 1
+  6041a206	92	mov A0,A2 len 1
+  6041a207	82	mov D0,D2 len 1
+  6041a208	fccc28000f00	mov 0xf0028,D0 len 6
+  6041a20e	dd612effffe028	call 0x6040d06f,[d2,d3,a2],0x28 len 7
+  6041a215	83	mov D0,D3 len 1
+  6041a216	89	mov D2,D1 len 1
+  first-8-bytes-span 25
+SITE 609b3c79
+  609b3c79	04	clr D1 len 1
+  609b3c7a	fccc419a0000	mov 0x9a41,D0 len 6
+  609b3c80	9000	mov 0x0,A0 len 2
+  609b3c82	ddfef66affc00c	call 0x60063380,[d2,d3],0xc len 7
+  609b3d96	92	mov A0,A2 len 1
+  609b3d97	fccce1ee0000	mov 0xeee1,D0 len 6
+  609b3d9d	9000	mov 0x0,A0 len 2
+  609b3d9f	04	clr D1 len 1
+  first-8-bytes-span 26
