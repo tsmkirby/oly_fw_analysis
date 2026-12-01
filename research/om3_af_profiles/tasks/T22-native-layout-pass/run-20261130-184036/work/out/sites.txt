@@ -1,0 +1,35 @@
+Stock bytes from inputs/00_0100_50000020.decoded.bin, file offset = address - 0x60021020.
+Dumped by the same read used for work/out/measure.txt.
+
+0x6158f0fc 44dc586102000000   page-27 pointer 0x6158dc44, count 2
+0x61529cec 1298526102000000   source pointer 0x61529812, count 2
+0x6150f5f0 14c5506102000000   action pointer 0x6150c514, count 2
+0x615cc934 080000000c545c61a00100000e000000
+  directory +4 = 0x615c540c, +8 = 0x01a0 (416)
+0x6031e920 .. 0x6031ea6c in the section-1 tail: ff
+0x6031e9b8 ff (node hole)
+0x60a8f709 .. ff (section-4 tail)
+0x610bf5e3 982cfd
+0x611f7f37 dcbe3760 f062a3 c906 f018 ca08
+  immediate 0x6037bedc at 0x611f7f37; bne/mov/bra at 0x611f7f3e is c9 06 f0 18 ca 08
+
+Profile-read rows (source column profile-read) against the archived CSV.
+Address, stock, T8 proposed, archived proposed:
+
+0x60a8f709 ff cc cc same
+0x60a8f70a ff a1 a1 same
+0x60a8f70b ff a1 9f different
+0x60a8f70c ff 00 00 same
+0x60a8f70d ff 00 00 same
+0x60a8f70e ff 89 89 same
+0x60a8f70f ff fc fc same
+0x60a8f710 ff dc dc same
+0x60a8f715 ff dd dd same
+0x60a8f716 ff 6b 6b same
+0x60a8f717 ff 3c 3c same
+0x60a8f718 ff 5d 5d same
+0x60a8f719 ff ff (not an archived row; stock already ff)
+0x60a8f71a ff c0 c0 same
+0x60a8f71b ff 0c 0c same
+
+The one proposed-byte difference is the low byte of the key immediate: archived 0x9fa1, T8 0x99a1.

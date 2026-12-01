@@ -1,0 +1,19 @@
+python -I -c "import csv; from pathlib import Path
+def load(p, arch=False):
+    rows={}
+    with open(p, newline='', encoding='utf-8') as f:
+        r=csv.reader(f); next(r)
+        for parts in r:
+            rows[int(parts[1],16)]=(int(parts[2],16), int(parts[3],16), parts[4] if not arch else parts[4])
+    return rows
+t8=load(Path('ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv'))
+arch=load(Path('ref/analysis/button-af/readiness/om-emu-af-acceptance1/proposed-changed-bytes.csv'), True)
+for a,(old,neu,src) in sorted(t8.items()):
+    if src=='profile-read':
+        if a in arch:
+            ao,an,_=arch[a]
+            rel='same' if an==neu else 'DIFF'
+            print(hex(a), 'stock', format(old,'02x'), 't8', format(neu,'02x'), 'arch', format(an,'02x'), rel)
+        else:
+            print(hex(a), 'stock', format(old,'02x'), 't8', format(neu,'02x'), 'ARCH-ABSENT')
+"

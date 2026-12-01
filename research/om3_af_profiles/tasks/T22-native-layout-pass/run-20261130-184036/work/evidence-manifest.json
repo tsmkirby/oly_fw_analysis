@@ -1,0 +1,223 @@
+{
+  "task": "T22-native-layout-pass",
+  "brief_version": "2026-11-30",
+  "brief_sha256": "79e9f40bee9f1c506527f26fd02ab2cd698645c8f7439438b4b12208014e60c0",
+  "inputs": [
+    {
+      "path": "inputs/00_0100_50000020.decoded.bin",
+      "sha256": "5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59",
+      "bytes": 33554368
+    },
+    {
+      "path": "inputs/02_0106_458c0020.decoded.bin",
+      "sha256": "3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059",
+      "bytes": 143523776
+    }
+  ],
+  "sources": [
+    {
+      "path": "brief.md",
+      "sha256": "79e9f40bee9f1c506527f26fd02ab2cd698645c8f7439438b4b12208014e60c0"
+    },
+    {
+      "path": "TASK.md",
+      "sha256": "8c048de9563af593bdc9eed949bd64d19d0893709ea105c7d7a9079512390af9"
+    },
+    {
+      "path": "templates/result.md",
+      "sha256": "18d605fc1f70369c40245130cdd499288bd3ae1a8fe1bdb84575cb58532d0110"
+    },
+    {
+      "path": "ref/PROJECT-STATE.md",
+      "sha256": "c176e1e54bff0dc560797c7f499aad5eaac8a6e9120822fb01c7b1959cc9dd87"
+    },
+    {
+      "path": "ref/HARDWARE-STAGE0-RECORD.md",
+      "sha256": "53c725620759c10dbe49d8e7568ab8ad9aa15f7d02844dd0c49ac1892a46abde"
+    },
+    {
+      "path": "ref/HARDWARE-STAGE1-2-LOG.md",
+      "sha256": "f07bf5c5a641d993504e70b19f301d916c5d76b1e2aeb920300ef882348645c0"
+    },
+    {
+      "path": "ref/tasks/T4-afon-packaging/decision.md",
+      "sha256": "ce55be2378bee563bc1bb7a8318824eab7bca89fee42859e005cd5be9756dd28"
+    },
+    {
+      "path": "ref/tasks/T4b-afon-boot-order/decision.md",
+      "sha256": "ba4519b1286ee57d79c8a4de28991a14f2b110a01e51b7627b9653481a3dba35"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/decision-close.md",
+      "sha256": "4badd97f8586173f43ff3c52dc2829a65276a16084deb6d33c37bbc727a461ce"
+    },
+    {
+      "path": "ref/tasks/T17-custom-zones-and-step/decision.md",
+      "sha256": "81c4ccae76e525f2705841ae40a404cf7fc1afd56689b34a62681bf4e2cc72db"
+    },
+    {
+      "path": "ref/tasks/T18-afon-outside-window-reads/decision.md",
+      "sha256": "238bdcb580256b4631d9a5fc9f6279c5c5866f7dc2ad43645c03eb2778f05232"
+    },
+    {
+      "path": "ref/tasks/T19-settings-export-import/decision.md",
+      "sha256": "8982737e4bfd57c79d38090e0ec6f99a8b23db0fd7ae16a680464c05b30d0071"
+    },
+    {
+      "path": "ref/tasks/T20-new-key-feasibility/decision.md",
+      "sha256": "f954c8429e13c008538df1841c3ebf0e0e98aff7efd3a27e3439fddef7ba8f97"
+    },
+    {
+      "path": "ref/tasks/T21-reenable-and-tail-reset/run-20261130-161124/work/result.md",
+      "sha256": "4f1f78cdf62902a04b9df51a113cd1310c0b6bba66aea33b0bd5a6cdee0f6206"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/afon_hooks_v14.mjs",
+      "sha256": "7584442af6a8457aeb8638d5c7eb2432be89f897783646e30c0f41c95dd7ce0d"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/codec_v3.mjs",
+      "sha256": "c5c4f7f58f7fb0a5670a7f1101d0b9ed9078468319e6c5de74acf419f11df457"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs",
+      "sha256": "ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/plan_v15.mjs",
+      "sha256": "c8042ed6ace880e9fa051292e1233b52e5696b44afb10acbef41f35d1d701816"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/predicates_v3.mjs",
+      "sha256": "c6a11a0d03a8a355beb021cd2578d9be304498695c118250a1464f22de8a046f"
+    },
+    {
+      "path": "ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv",
+      "sha256": "3601999e17086a23f29053d90d84ab56676b7f3cb450bd9fa9e3f1e89e98d63e"
+    },
+    {
+      "path": "ref/tasks/T8b-afon-integrated-acceptance-generated/run-20261119-153249/work/scripts/lib_map_c1.mjs",
+      "sha256": "60d5ed07990cf74526380d566409c297877c9e18c2fc8b8a0ffc0fda030200e7"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t6-afon-target-size-position/out/overlay-changed-bytes.csv",
+      "sha256": "99b60124f27a7d3d926108574897d1d50bbb297c7b2ec32b54c7010b04091224"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/om-emu-af-acceptance1/proposed-changed-bytes.csv",
+      "sha256": "f523b903b6a6355a51a2162fc4868790dab935f16426699b7270ac52a7936859"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t3-afon-zone-row/README.md",
+      "sha256": "e3b4574336f5c9a155f63869d0b85b9584b16f9974eaf7cb0f17fcb2cc2692e1"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t3m-afon-editor-state-leak/README.md",
+      "sha256": "039fbb6f1888b46e4bafc7aa4d89f9fca4f023699db136137b49a19515a666b8"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t4-afon-packaging/README.md",
+      "sha256": "aa99b15b36f15ae446ef9e8c80cf7c4d537814bc393ed5c6f7a7b10129a8b5e1"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t4-afon-packaging/out/packaging-c1.md",
+      "sha256": "5ef1809b99b8d78bf169e8ccaf2464ab5e08599af9c8dcfdedeb7fbec4b4e5d1"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t4-afon-packaging/out/listings/head.txt",
+      "sha256": "9e3171f9fac8522ccc7963e67c7e1b333eb3b3fbb9ada01f8619c20630973477"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t4b-afon-boot-order/README.md",
+      "sha256": "b8eb137afb43252b1b10695dc56d160154583f13af8c4e1a3fcb83d34ffa7e0a"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t5-afon-button-handoff/README.md",
+      "sha256": "d52d3319053c1ba0601616a3a3a52b9518f04b9c05a48834ae2ee5fb5c99d9bb"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t6-afon-target-size-position/README.md",
+      "sha256": "105d43920b2353ef2674aa1de9f5c686bbf4d39246214753defe3deeb52ce146"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t7-orientation-producer/README.md",
+      "sha256": "1a6d56e897e2344ca787c0af2021ce9b175767591fe8dffa250029a4fcf961c9"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t8d-afon-target-record/README.md",
+      "sha256": "e211761c8c19d4dce0d85364ff9096faf3acd61fdb38e8aa43e09f8ccaabccfa"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t9d-afon-display-size/README.md",
+      "sha256": "5b3d82dc8b9d4abae865e7bba05a991c8aeb1003c0c8135345c035dc8e2a5116"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/t10b-afon-profile-codec/README.md",
+      "sha256": "aed8b3ccaa26bf3aeb39231e5689c34aea2e6be4bf368aa4321f5f552829acc0"
+    },
+    {
+      "path": "ref/analysis/button-af/readiness/consolidated-installer5/live-profile-relocation-map.txt",
+      "sha256": "ba78ca924b150dcb710429d9ed55eacd115068de2efec046cc92591d1e669145"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/out/cmd/profile-read.cmd.txt",
+      "sha256": "21a9e44980c234e778c9dff8db993b43d0931ee90e288956d3265a57d13ec8b4",
+      "bytes": 945
+    },
+    {
+      "path": "work/out/cmd/sites.cmd.txt",
+      "sha256": "e066e3e87c41ce9d369bcfcf64513883c8770587d0ab260373f09a8714616502",
+      "bytes": 384
+    },
+    {
+      "path": "work/out/inventory.md",
+      "sha256": "46c6193d1dbb396717f24cdb3d5ae69b9f55971b8a5b82b605655156b6cfeba6",
+      "bytes": 18209
+    },
+    {
+      "path": "work/out/layout.md",
+      "sha256": "9d6529367f79cee9c0aa59d046919f4d0f6654187f7d1ebb87887ef9fd9310b3",
+      "bytes": 19681
+    },
+    {
+      "path": "work/out/measure.txt",
+      "sha256": "1026bf4a1f3c497539a632a5088aa57e1a1d40294ea9a6ce4979c031f7b7bcac",
+      "bytes": 21201
+    },
+    {
+      "path": "work/out/sites.txt",
+      "sha256": "f6bd9abc926967d75f9409bfe48907e0fd05a196b158e4006947907cee9b0ab5",
+      "bytes": 1359
+    },
+    {
+      "path": "work/result.md",
+      "sha256": "83081deeee9d59219ce639bce13e0f1d569e9c4f11ef56a35ffbf6184411f0ae",
+      "bytes": 12324
+    },
+    {
+      "path": "work/scripts/measure_layout.py",
+      "sha256": "7f3fae048805d037cde5301d456e8908743eb867e58e315124230639de1ee7f3",
+      "bytes": 18946
+    },
+    {
+      "path": "work/scripts/write_manifest.py",
+      "sha256": "a4ebc6fea89bbc32d9f1b33755112bd59ca17e7c5bd71d23650678582426be2b",
+      "bytes": 4500
+    }
+  ],
+  "commands": [
+    "python -I work/scripts/measure_layout.py  (first run exit 1: unquoted CSV split)",
+    "python -I work/scripts/measure_layout.py",
+    "python -I work/scripts/measure_layout.py",
+    "python -I -c  (text in work/out/cmd/profile-read.cmd.txt)",
+    "python -I -c  (text in work/out/cmd/sites.cmd.txt)",
+    "python -I work/scripts/write_manifest.py"
+  ],
+  "tool_versions": {
+    "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+    "ghidra": "not used",
+    "node26": "not used"
+  }
+}
