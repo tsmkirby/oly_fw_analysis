@@ -1,0 +1,6 @@
+python -I -c "p=r'inputs/00_0100_50000020.decoded.bin'; d=open(p,'rb').read(); B=0x60021020
+addrs=[(0x6158f0fc,8),(0x61529cec,8),(0x6150f5f0,8),(0x615cc934,16),(0x6031e920,16),(0x6031e978,8),(0x6031e9a0,8),(0x6031ea00,8),(0x6031ea48,8),(0x6031ea6c,8),(0x6031e9b8,8),(0x60a8f709,16),(0x610bf5e3,3),(0x611f7f37,16)]
+for a,n in addrs:
+    o=a-B
+    print(hex(a), d[o:o+n].hex())
+"

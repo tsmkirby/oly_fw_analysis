@@ -1,0 +1,57 @@
+Stock and proposed bytes. Image file offset = address - 0x60021020.
+Profile-read rows are generated from the parsed CSVs.
+
+menu-getter 0x6041931e 820042041e2d7017a6c014a6c111eaf1
+menu-setter 0x6041937f f1e6820042041e2d7017a6c016a6c113
+pose-return 0x604193c0 dd71a0c4fff028dfe0140446041c247017f190c01ff190c1
+default-writer 0x604193ca 0446041c247017f190c01ff190c11b2d
+mapped-getter 0x60419446 4304838e1eaa00c055facacf
+index-getter 0x60419696 1ca000c016fac8cf08c11054
+display-call 0x6041935b cd9e0e0004dfe014cfc0f8fe
+size-call 0x6041a1fb dd8591c4ffc00cdf00049792
+getter-fn 0x60063380 8782b000c9121ccd4cf18014
+setter-fn 0x60063431 97878292f1d9fced00000080
+editor-copy 0x6119af02 cf30f8fefc93fcccd4665061
+face 0x611f7f30 f91424f1e2fcd2dcbe3760f062a3c906f018ca0848881eaa60d400249c09f17c
+sec7-call 0x610bf5e3 982cfdff80044220
+key-port 0x6017a5fc cf20f8fef8dd1d61
+pose-issue 0x6006a8ab f8fef8800e420480
+pose-publish 0x6007805e fc8390562ca3fcac
+writer 0x609b3c79 04fccc419a000090
+page-ptr 0x6158f0fc 44dc586102000000
+source-ptr 0x61529cec 1298526102000000
+action-ptr 0x6150f5f0 14c5506102000000
+directory 0x615cc934 080000000c545c61a00100000e000000
+node 0x6031e9b8 ffffffffffffffff
+helper-hole 0x6031e9c0 ffffffffffffffff
+mode-byte 0x6031eef7 ffffffff
+mirror 0x6031eeb0 ffffffffffffffff
+
+Profile-read rows. Columns: address, image, T8 proposed, T6 proposed, 3617 proposed, 3612 proposed.
+0x60a8f709 image ff T8 cc T6 cc arch3617 cc stage3612 cc
+0x60a8f70a image ff T8 a1 T6 a1 arch3617 a1 stage3612 a1
+0x60a8f70b image ff T8 99 T6 99 arch3617 9f stage3612 9f
+0x60a8f70c image ff T8 00 T6 00 arch3617 00 stage3612 00
+0x60a8f70d image ff T8 00 T6 00 arch3617 00 stage3612 00
+0x60a8f70e image ff T8 89 T6 89 arch3617 89 stage3612 89
+0x60a8f70f image ff T8 fc T6 fc arch3617 fc stage3612 fc
+0x60a8f710 image ff T8 dc T6 dc arch3617 dc stage3612 dc
+0x60a8f715 image ff T8 dd T6 dd arch3617 dd stage3612 dd
+0x60a8f716 image ff T8 6b T6 6b arch3617 6b stage3612 6b
+0x60a8f717 image ff T8 3c T6 3c arch3617 3c stage3612 3c
+0x60a8f718 image ff T8 5d T6 5d arch3617 5d stage3612 5d
+0x60a8f719 image ff T8 ff T6 ff arch3617 - stage3612 -
+0x60a8f71a image ff T8 c0 T6 c0 arch3617 c0 stage3612 c0
+0x60a8f71b image ff T8 0c T6 0c arch3617 0c stage3612 0c
+
+The halfword at 0x60a8f70a is little-endian. T8 and T6 propose 0x99 at 0x60a8f70b and 0xa1 at 0x60a8f70a, so the immediate is 0x99a1. The 3617 and 3612 archives propose 0x9f at 0x60a8f70b, so their immediate is 0x9fa1. The change from the archived immediate is the high byte.
+
+Node rows [0x6031e9b8, 0x6031e9c0).
+0x6031e9b8 image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
+0x6031e9b9 image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
+0x6031e9ba image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
+0x6031e9bb image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
+0x6031e9bc image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
+0x6031e9bd image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
+0x6031e9be image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
+0x6031e9bf image ff T8 00 source central-edge purpose central-edge overlay byte, EMULATOR-ONLY
