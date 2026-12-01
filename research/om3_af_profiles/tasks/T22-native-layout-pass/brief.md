@@ -67,3 +67,39 @@ Read these first:
 
 Building or assembling any native code or image; changing the hook, codec, plan, harness or OM-Emu; any acceptance
 decision or design choice; hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261130-221205-review`: REJECT)
+
+Read Sol's review `ref/tasks/T22-native-layout-pass/run-20261130-221205-review/review.md` first. Keep run 1's records;
+write new records under `work/out/r2/` and do not overwrite earlier files. The §0 rules still hold (static only, no
+emulator start, Ghidra read-only via the launcher, labels `STATIC` and `INFERRED`, hash every compared source).
+
+Make Sol's required corrections (review §8, with §5's contradictions):
+1. **Complete the inventory** (`work/out/r2/inventory.md`). Trace the harness's native responsibilities through entry,
+   exit and deferred work. R14: who sets MODE, the direct and size-menu exits, copy-return restoration, the five stock
+   snapshots and the two carried values. R13/R18: pose-gate termination on key or dial input, and refresh of both live
+   link settings. R15/R19: the settle ordering, and the thirteen-word RAM store versus the stock settings save. For each
+   native site give the address and displaced bytes where established, or mark it unresolved. Reconcile T4's
+   default-writer site `0x604193ca` with the run-11 routing. Reclassify S3/S5 parts that carry behaviour.
+2. **Correct the byte ledger.** `0x60a8f70b` is `99` in both overlays (immediate `0x9fa1` → `0x99a1` via the high byte);
+   fix finding 10 and everything derived from it (write a corrected `work/out/r2/sites.txt`). Separate R2's profile byte
+   and leading data from the provider lists. Count R10's runtime node apart from Z and identify its existing overlay
+   rows (eight zero-valued central-edge rows at `0x6031e9b8`). Do not double count R16/R21 inside R20. Distinguish CSV
+   rows, changed bytes (two overlay rows propose the stock byte), reserved spans and runtime writes.
+3. **Reconcile the installer baselines.** Name separately: the 3,617-row `proposed-changed-bytes.csv`, the stage-0
+   exact 3,612-row proposal, and the older 174-byte installer; use `HARDWARE-STAGE0-RECORD.md` Finding 5 and the
+   task-context repair (66-byte ENSURE, 105-byte IRQ installer). Repeat the overlap counts against the 3,612-row CSV.
+   Do not describe T4b's stock key-port hook-point executions as installer executions. Budget task-context work, IRQ
+   publication, descriptor and bucket ordering, repeat-call safety and runtime data writes; include the editor-copy
+   site among runtime instruction patches. Give a supported basis for cache synchronisation or leave its size open.
+4. **Capacity per placement** (`work/out/r2/layout.md`). Separate figures for the overlay, the archive and their union
+   (Sol: section-1 window 468 / 114 / 70; full section-4 tail 61 / 62 / 61, largest window 43), as exact half-open
+   intervals, accounting for occupied spans, the mirror and MODE RAM, contiguity and branch reach. Correct the candidate
+   arithmetic (no single listed tail holds the high estimate; the section-5 tail does not hold the low one).
+5. **Bound the open questions and the conclusion.** Restore T4/T4b's binding coverage gaps (walks 2 and 3, scans past
+   index 151, indexed readers, page 28, editor routes). Keep the stock staged order distinct from actual publication and
+   state, per consumer, the evidence that would establish reset order. Keep the settings-registry caveat for a new key
+   and the save requirement for the existing key. Keep section-7 transformation, integrity checks and physical order
+   open. Conclude only that the two layouts conflict as drawn and a reconciled native layout is not yet established.
+
+Update `work/result.md` and the manifest for the corrected claims, citing the r2 records.
