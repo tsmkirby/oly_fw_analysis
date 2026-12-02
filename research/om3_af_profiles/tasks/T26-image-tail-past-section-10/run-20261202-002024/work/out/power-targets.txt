@@ -1,0 +1,80 @@
+mov/add/cmp/abs immediates in 0x50002000..0x50003000 (the copy destination)
+  0x60021213 op1 dc value 0x50002000
+  0x60029bc5 op1 dc value 0x500027fc
+  0x60029bfa op1 dc value 0x50002000
+  0x60029f4a op1 dc value 0x500027fc
+  0x60029f7f op1 dc value 0x50002000
+  0x6002a2d6 op1 dc value 0x500027fc
+  0x6002a30b op1 dc value 0x50002000
+  0x61aad0fb op1 dc value 0x50002d6c
+  0x61aad28a op1 dc value 0x50002d7e
+  0x61aad8bc op1 dc value 0x50002d94
+count 10
+
+instruction immediates in 0x50000000..0x50002000, first 40 and count
+  0x6002109a op1 dc value 0x500007fc
+  0x6002179f op1 cd value 0x50000000
+  0x600235c0 op1 cf value 0x50000000
+  0x600235d8 op1 cf value 0x50000000
+  0x60023609 op1 cf value 0x50000000
+  0x60023628 op1 cf value 0x50000000
+  0x60052b74 op1 df value 0x50000000
+  0x60052b8d op1 a4 value 0x5000000c
+  0x60052ba0 op1 a4 value 0x50000008
+  0x60052bb7 op1 a4 value 0x50000004
+  0x60058279 op1 ca value 0x50000000
+  0x6005b61b op1 a4 value 0x5000000c
+  0x6005b62e op1 a4 value 0x50000008
+  0x6005b645 op1 a4 value 0x50000030
+  0x6005b658 op1 a4 value 0x50000034
+  0x6005b66b op1 a4 value 0x50000038
+  0x6005b67e op1 a4 value 0x5000003c
+  0x6005b691 op1 a4 value 0x50000040
+  0x6005b6a4 op1 a4 value 0x50000044
+  0x6005b6b7 op1 a4 value 0x50000048
+  0x6005b6ca op1 a4 value 0x5000004c
+  0x6005b6dd op1 a4 value 0x50000004
+  0x6005b6f0 op1 a4 value 0x50000000
+  0x6005f8ac op1 c9 value 0x50000000
+  0x60071220 op1 ca value 0x50000000
+  0x600718d0 op1 c0 value 0x50000000
+  0x6107ec36 op1 cd value 0x50000000
+count 27
+
+rel32 calls inside the 4k block, retargeted to base 0x50002000
+  call32 file+0x000000b6 run-at-5000 0x60075ffb run-at-61aa 0x71b20ffb rel 268910405
+  call32 file+0x00000105 run-at-5000 0x60023f59 run-at-61aa 0x71acef59 rel 268574292
+  call32 file+0x0000010c run-at-5000 0x600737bf run-at-61aa 0x71b1e7bf rel 268900019
+  call32 file+0x00000113 run-at-5000 0x60066f9d run-at-61aa 0x71b11f9d rel 268848778
+  call32 file+0x0000011a run-at-5000 0x60075110 run-at-61aa 0x71b20110 rel 268906486
+  call32 file+0x00000121 run-at-5000 0x6017894d run-at-61aa 0x71c2394d rel 269969452
+  call32 file+0x00000129 run-at-5000 0x608d63ea run-at-61aa 0x723813ea rel 277693121
+  call32 file+0x00000132 run-at-5000 0x60071ae2 run-at-61aa 0x71b1cae2 rel 268892592
+  call32 file+0x00000144 run-at-5000 0x6004f3bd run-at-61aa 0x71afa3bd rel 268751481
+  call32 file+0x0000014b run-at-5000 0x6006fc6c run-at-61aa 0x71b1ac6c rel 268884769
+  call32 file+0x00000153 run-at-5000 0x6007ab68 run-at-61aa 0x71b25b68 rel 268929557
+  call32 file+0x0000015c run-at-5000 0x6006544a run-at-61aa 0x71b1044a rel 268841710
+  call32 file+0x0000016d run-at-5000 0x6004f3bd run-at-61aa 0x71afa3bd rel 268751440
+  call32 file+0x00000176 run-at-5000 0x6005e802 run-at-61aa 0x71b09802 rel 268813964
+  call32 file+0x0000017d run-at-5000 0x600669ad run-at-61aa 0x71b119ad rel 268847152
+  call32 file+0x00000193 run-at-5000 0x600669fe run-at-61aa 0x71b119fe rel 268847211
+  call32 file+0x0000019a run-at-5000 0x600640c3 run-at-61aa 0x71b0f0c3 rel 268836649
+  call32 file+0x000001fd run-at-5000 0x60066a08 run-at-61aa 0x71b11a08 rel 268847115
+  call32 file+0x00000209 run-at-5000 0x600669d5 run-at-61aa 0x71b119d5 rel 268847052
+  call32 file+0x0000021b run-at-5000 0x6004f3bd run-at-61aa 0x71afa3bd rel 268751266
+  call32 file+0x00000224 run-at-5000 0x6006544a run-at-61aa 0x71b1044a rel 268841510
+  call32 file+0x0000022d run-at-5000 0x6007ab68 run-at-61aa 0x71b25b68 rel 268929339
+  call32 file+0x00000234 run-at-5000 0x6006fcc2 run-at-61aa 0x71b1acc2 rel 268884622
+  call32 file+0x00000246 run-at-5000 0x6004f3bd run-at-61aa 0x71afa3bd rel 268751223
+  call32 file+0x0000024f run-at-5000 0x60071ae2 run-at-61aa 0x71b1cae2 rel 268892307
+  call32 file+0x00000258 run-at-5000 0x608d63ea run-at-61aa 0x723813ea rel 277692818
+  call32 file+0x0000025f run-at-5000 0x60178989 run-at-61aa 0x71c23989 rel 269969194
+  call32 file+0x00000266 run-at-5000 0x60075113 run-at-61aa 0x71b20113 rel 268906157
+  call32 file+0x0000026d run-at-5000 0x60066fb6 run-at-61aa 0x71b11fb6 rel 268848457
+  call32 file+0x00000274 run-at-5000 0x601ffbff run-at-61aa 0x71caabff rel 270522763
+  call32 file+0x0000027b run-at-5000 0x600737c9 run-at-61aa 0x71b1e7c9 rel 268899662
+  call32 file+0x00000282 run-at-5000 0x602efee9 run-at-61aa 0x71d9aee9 rel 271506535
+  call32 file+0x00000290 run-at-5000 0x60023f59 run-at-61aa 0x71acef59 rel 268573897
+  call32 file+0x000002d9 run-at-5000 0x60075f73 run-at-61aa 0x71b20f73 rel 268909722
+  call32 file+0x00000326 run-at-5000 0x60075fbc run-at-61aa 0x71b20fbc rel 268909718
+  call32 file+0x000008c3 run-at-5000 0x60023f59 run-at-61aa 0x71acef59 rel 268572310

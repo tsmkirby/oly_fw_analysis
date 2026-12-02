@@ -1,0 +1,275 @@
+main bytes 33554368 0x01ffffc0
+runtime base 0x60021020 exclusive end 0x62020fe0
+mapping: file = runtime - 0x60021020; flash = 0x50000020 + file
+delta runtime-to-flash 0x10021000 (not 0x10000000)
+
+blob runtime 0x61aad000 .. 0x61aaddc0 (3520 bytes)
+blob file 0x01a8bfe0 .. 0x01a8cda0
+blob flash 0x51a8c000 .. 0x51a8cdc0
+copy source flash 0x51a8c000 length 0x1000 ends 0x51a8d000
+non-ff exclusive end flash 0x51a8cdc0 is 3520 bytes into that copy
+bytes of 0xff after the non-ff end and still inside the 0x1000 copy: 576
+rejected anchor 0x51aaddc0 = runtime end - 0x10000000; file mapping of the same runtime end is 0x51a8cdc0
+byte at file 0x01a8cda0 (runtime 0x61aaddc0) = ff
+byte before it = 00
+ff run starting at blob end length 5714464 next runtime 0x62020fe0
+file 0x01a8cfe0 runtime 0x61aae000 flash 0x51a8d000 first 16 ffffffffffffffffffffffffffffffff all_ff True
+file 0x01a8d5e0 runtime 0x61aae600 flash 0x51a8d600 first 32 ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff all_ff True
+
+runs with file and flash
+  runtime 0x61aad000 .. 0x61aad04c file 0x01a8bfe0 .. 0x01a8c02c flash 0x51a8c000 .. 0x51a8c04c len 76
+  runtime 0x61aad04d .. 0x61aad076 file 0x01a8c02d .. 0x01a8c056 flash 0x51a8c04d .. 0x51a8c076 len 41
+  runtime 0x61aad077 .. 0x61aad1ab file 0x01a8c057 .. 0x01a8c18b flash 0x51a8c077 .. 0x51a8c1ab len 308
+  runtime 0x61aad1ad .. 0x61aad1ef file 0x01a8c18d .. 0x01a8c1cf flash 0x51a8c1ad .. 0x51a8c1ef len 66
+  runtime 0x61aad1f1 .. 0x61aad32f file 0x01a8c1d1 .. 0x01a8c30f flash 0x51a8c1f1 .. 0x51a8c32f len 318
+  runtime 0x61aad330 .. 0x61aad8f6 file 0x01a8c310 .. 0x01a8c8d6 flash 0x51a8c330 .. 0x51a8c8f6 len 1478
+  runtime 0x61aad8f7 .. 0x61aad97c file 0x01a8c8d7 .. 0x01a8c95c flash 0x51a8c8f7 .. 0x51a8c97c len 133
+  runtime 0x61aad97f .. 0x61aad991 file 0x01a8c95f .. 0x01a8c971 flash 0x51a8c97f .. 0x51a8c991 len 18
+  runtime 0x61aad994 .. 0x61aad999 file 0x01a8c974 .. 0x01a8c979 flash 0x51a8c994 .. 0x51a8c999 len 5
+  runtime 0x61aad99c .. 0x61aad9cb file 0x01a8c97c .. 0x01a8c9ab flash 0x51a8c99c .. 0x51a8c9cb len 47
+  runtime 0x61aad9ce .. 0x61aad9f3 file 0x01a8c9ae .. 0x01a8c9d3 flash 0x51a8c9ce .. 0x51a8c9f3 len 37
+  runtime 0x61aad9f6 .. 0x61aada6a file 0x01a8c9d6 .. 0x01a8ca4a flash 0x51a8c9f6 .. 0x51a8ca6a len 116
+  runtime 0x61aada6d .. 0x61aadd62 file 0x01a8ca4d .. 0x01a8cd42 flash 0x51a8ca6d .. 0x51a8cd62 len 757
+  runtime 0x61aadd63 .. 0x61aadd6b file 0x01a8cd43 .. 0x01a8cd4b flash 0x51a8cd63 .. 0x51a8cd6b len 8
+  runtime 0x61aadd6c .. 0x61aaddc0 file 0x01a8cd4c .. 0x01a8cda0 flash 0x51a8cd6c .. 0x51a8cdc0 len 84
+
+first 32 bytes at runtime 0x61aad000 file 0x01a8bfe0
+04fc85d800f097fc85dc00f097fc85e000f097fc81c000f097fc81c400f097fc
+u32s
+  +00 0xd885fc04
+  +04 0xfc97f000
+  +08 0xf000dc85
+  +0c 0xe085fc97
+  +10 0xfc97f000
+  +14 0xf000c081
+  +18 0xc481fc97
+  +1c 0xfc97f000
+last 16 bytes before exclusive end
+70755f636c6b20202d20636c6b200000
+sum of u32 before the final u32 0x14ddec97
+final u32 0x0000206b
+final equals that sum False
+final equals negation of that sum False
+sum of all u32 in the span 0x14de0d02 zero False
+header-sized values among the first 8 u32:
+  +00 0xd885fc04 
+  +04 0xfc97f000 
+  +08 0xf000dc85 
+  +0c 0xe085fc97 
+  +10 0xfc97f000 
+  +14 0xf000c081 
+  +18 0xc481fc97 
+  +1c 0xfc97f000 
+
+watch exact little-endian counts
+  0x51a8cdc0 count 0
+  0x51aaddc0 count 0
+  0x51a8c000 count 1
+  0x51a8d000 count 0
+  0x61aad000 count 0
+  0x61aaddc0 count 0
+
+bytes at runtime 0x607f0b20 for 32
+0x607f0b20 57e71bd9e74ead50eff65a6224fde72acca85ffca60661eb51a401dc3ad822ba
+instruction-shaped fc a6 at 0x607f0b33 fca6
+imm32 after fc a6 0x51eb6106
+same body byte as runtime 0x61ed7106 file 0x01eb60e6 byte ff
+
+pointer table runtime 0x60091dcc file 0x00070dac
+  0x60091dcc 0x99700000
+  0x60091dd0 0x99700004
+  0x60091dd4 0x99700010
+  0x60091dd8 0x99700014
+  0x60091ddc 0x99700018
+  0x60091de0 0x9970001c
+  0x60091de4 0x99700020
+  0x60091de8 0x99700024
+  0x60091dec 0x99700028
+  0x60091df0 0x99700040
+  0x60091df4 0x99700048
+  0x60091df8 0x99700050
+DbgSup offset in first 0x80 of the table absent
+
+section-table bytes after row 10
+file 0x00008b80 runtime 0x60029ba0 raw 657869740a000000fafcfff0cbcb8f300f70808f030f7080
+ascii exit...........0.p....p.
+
+control-transfer byte patterns whose target is in the tail
+rel hits 1466
+by kind {'jmp32': 340, 'calls32': 387, 'call32': 691, 'jmp16': 18, 'call16': 30}
+distinct displacements 622
+most common displacements
+  rel 1081081856 0x40700000 count 126
+  rel 1079574528 0x40590000 count 56
+  rel 9438208 0x00900400 count 55
+  rel 10485760 0x00a00000 count 47
+  rel 15266077 0x00e8f11d count 46
+  rel 1076887552 0x40300000 count 44
+  rel 10492064 0x00a018a0 count 42
+  rel 10490016 0x00a010a0 count 39
+  rel 25171184 0x018014f0 count 28
+  rel 1080459264 0x40668000 count 26
+  rel 14619824 0x00df14b0 count 23
+  rel 1077149696 0x40340000 count 18
+targets by 64KiB page
+  0x61aa0000 51
+  0x61ab0000 85
+  0x61ac0000 36
+  0x61ad0000 5
+  0x61ae0000 11
+  0x61af0000 24
+  0x61b00000 26
+  0x61b10000 20
+  0x61b20000 10
+  0x61b30000 15
+  0x61b40000 6
+  0x61b50000 9
+  0x61b60000 6
+  0x61b70000 12
+  0x61b80000 18
+  0x61b90000 7
+  0x61ba0000 10
+  0x61bb0000 14
+  0x61bc0000 6
+  0x61bd0000 41
+  0x61be0000 10
+  0x61bf0000 10
+  0x61c00000 13
+  0x61c10000 13
+  0x61c20000 8
+  0x61c30000 9
+  0x61c40000 45
+  0x61c50000 7
+  0x61c60000 6
+  0x61c70000 5
+  0x61c80000 3
+  0x61c90000 11
+  0x61ca0000 5
+  0x61cb0000 17
+  0x61cc0000 18
+  0x61cd0000 74
+  0x61ce0000 8
+  0x61cf0000 6
+  0x61d00000 11
+  0x61d10000 7
+  0x61d20000 4
+  0x61d30000 10
+  0x61d40000 6
+  0x61d50000 9
+  0x61d60000 18
+  0x61d70000 17
+  0x61d80000 9
+  0x61d90000 9
+  0x61da0000 9
+  0x61db0000 8
+  0x61dc0000 5
+  0x61dd0000 4
+  0x61de0000 3
+  0x61df0000 5
+  0x61e00000 3
+  0x61e10000 2
+  0x61e20000 2
+  0x61e30000 4
+  0x61e40000 2
+  0x61e50000 1
+  0x61e60000 7
+  0x61e70000 4
+  0x61e80000 2
+  0x61ea0000 12
+  0x61eb0000 3
+  0x61ec0000 2
+  0x61ee0000 6
+  0x61ef0000 4
+  0x61f00000 1
+  0x61f10000 1
+  0x61f20000 2
+  0x61f30000 3
+  0x61f40000 1
+  0x61f50000 1
+  0x61f70000 5
+  0x61f80000 1
+  0x61f90000 2
+  0x61fa0000 1
+  0x61fc0000 1
+  0x61fe0000 13
+  0x61ff0000 14
+  0x62000000 1
+  0x62010000 5
+  0xa1aa0000 3
+  0xa1ab0000 14
+  0xa1ac0000 4
+  0xa1ad0000 5
+  0xa1ae0000 5
+  0xa1af0000 9
+  0xa1b00000 2
+  0xa1b10000 5
+  0xa1b30000 4
+  0xa1b50000 2
+  0xa1b60000 7
+  0xa1b70000 3
+  0xa1b80000 14
+  0xa1b90000 33
+  0xa1ba0000 3
+  0xa1bb0000 6
+  0xa1bc0000 7
+  0xa1bd0000 10
+  0xa1be0000 7
+  0xa1bf0000 3
+  0xa1c00000 5
+  0xa1c10000 8
+  0xa1c20000 4
+  0xa1c30000 7
+  0xa1c40000 6
+  0xa1c50000 9
+  0xa1c60000 19
+  0xa1c70000 12
+  0xa1c80000 22
+  0xa1c90000 21
+  0xa1ca0000 4
+  0xa1cb0000 1
+  0xa1cc0000 2
+  0xa1cd0000 1
+  0xa1ce0000 2
+  0xa1cf0000 6
+  0xa1d20000 6
+  0xa1d70000 2
+  0xa1d80000 1
+  0xa1d90000 1
+  0xa1da0000 1
+  0xa1db0000 1
+  0xa1dd0000 6
+  0xa1de0000 27
+  0xa1df0000 8
+  0xa1e00000 4
+  0xa1e10000 12
+  0xa1e20000 9
+  0xa1e30000 1
+  0xa1e50000 1
+  0xa1ea0000 2
+  0xa1eb0000 19
+  0xa1ec0000 6
+  0xa1ed0000 1
+  0xa1ee0000 1
+  0xa1ef0000 3
+  0xa1f00000 1
+  0xa1f40000 2
+  0xa1f50000 4
+  0xa1f60000 6
+  0xa1f70000 12
+  0xa1f80000 82
+  0xa1f90000 19
+  0xa1fa0000 1
+  0xa1fb0000 9
+  0xa1fc0000 11
+  0xa1fe0000 1
+  0xa1ff0000 5
+  0xa2000000 6
+wrote rel-sites.txt 1466
+
+aligned u32 outside the blob naming the blob (runtime, uncached, flash)
+  site 0x600211d8 value 0xa1aad000 unc
+  site 0x608f3490 value 0xa1aadd04 unc
+  site 0x609649a8 value 0x61aadd18 dram
+  site 0x60d43500 value 0x61aadd92 dram
+  site 0x61212338 value 0xa1aadd2c unc
+counts {'outside-unc': 3, 'outside-dram': 2}
