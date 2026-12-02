@@ -1,0 +1,51 @@
+# T27 review (Codex Sol, read-only)
+
+1. **Verdict:** ACCEPT-WITH-CORRECTIONS  
+   - **Part A — OM-Emu change:** ACCEPT-WITH-CORRECTIONS. The existing emulator paths cover the tested E147 TFT touch route. The test verifies touch delivery and a frame change, but its assertion does not identify the control that changed.
+   - **Part B — Run:** ACCEPT-WITH-CORRECTIONS. The paired key regression and profile A persistence are supported. Entry and own-index-only behavior remain unverified for all three editors.
+
+2. **Baseline checked:** `TASK.md`, `review-brief.md`, `brief.md`, `work/result.md`, the manifest, the run reports, raw captures, scripts, NVRAM records, representative screenshots, both emulator trees, the delivered patch, and the audit files. Research checked includes T24’s established findings and corrections 1–5, T16’s established findings and limits, T16b’s watch and seed procedure and corrections 1–3, T15 run 11’s identity and AF Button references, the owner decision item 3, `om1-input-spec.md` §6, and `hle-gaps.md` §§4.4.2–4.4.3. I used read-only inspection and did not rerun the emulator.
+
+3. **Hash verification:** All 378 file entries in `work/evidence-manifest.json` independently recomputed as **MATCH** — both inputs, all 28 sources, and all 348 outputs, including all 284 PNGs. The separate `brief_sha256` field also matched. All 349 additions in the audit’s harvest matched, including the evidence manifest itself. Both audit diffs matched their pinned digests after CRLF-to-LF normalization, and the normalized touch diff matched the delivered patch. The actual `0101` resource loaded by both checkouts is absent from the evidence manifest. Its full SHA-256 is `6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226`.
+
+4. **Claim-by-claim:**
+
+   **Part A**
+
+   - **CONFIRMED — patch scope.** An independent comparison of 452 files per checkout found exactly three changed files. `models.mjs` removes the E147 touch gate and replaces its comment. `run.mjs` uses `fileURLToPath`. `test_touch.mjs` adds the E147 icon, switch setup, and frame masking. The four shared pinned hunks are identical.
+   - **CONFIRMED — T24 dependencies on the tested path.** The `models.mjs` comment agrees with T24 correction 1. The wait on semaphore `0x60042f0a` has timeout 0 and the task signals it on the mask-`0x04` path. The existing mapped write and read hooks bypass the serial paths that use `0x60043014` and `0x60043016`. `S-TPREG` replaces the read for touch bring-up, and touch input sets bit 0 through the mapped `0x60043018` flag. The `0x70` controller model supplies flipped Y, and Q3 records matching HFW coordinates through the firmware path containing the orientation branches at `0x501f26d7`. The other orientation branch remains untested. Q3 reports `app_touch: true`, which suppresses synthetic GUI posts, and the ART controls respond. No additional stand-in is indicated for this TFT route.
+   - **CONFIRMED — setup and mask.** The switch values select stills and P. The mask spans x=760–879 and y=550–594 inside the 900×600 frame and leaves the touch icon unmasked. Other bodies receive the original unmasked bytes and no extra switch events. The E147 entry adds it to the touch suite. The test comment saying the still/movie switch starts in movie mode conflicts with E147’s configured stills default.
+   - **OVERSTATED — icon-specific proof.** The 500 ms hold, matching HFW press and release, and changed masked frame make the test meaningful. A change elsewhere outside the ISO mask during the second interval could still satisfy the frame assertion. The nonzero-nibble test can also match report filler. Q3 independently shows native touch operating real ART controls. The imported helper ran on Windows, while the existing Windows CLI guard and aggregate launcher remain outside that verification.
+
+   **Part B**
+
+   1. **SUPPORTED-NOT-INDEPENDENT.** `q1.stdout` reports seven passing checks, and the conditions match `touchSession`. The pass record contains no raw reports, gestures, or icon pixels.
+   2. **CONFIRMED.** The independent tree comparison and normalized audit diffs agree with the three-file claim.
+   3. **CONFIRMED.** The 110 paired Q2 rows agree on the stated GUI, text, cell, and digest fields. The draw-clear offsets differ as reported. All 59 paired Q2 and AF screenshots are byte-identical. AF follow-up cells were sampled, and those follow-ups had no range watch.
+   4. **CONFIRMED.** Detent 10 selects Pin Hole III. Up opens Add Effects, and Menu goes to the settings page headed `1.` and `Card Formatting`.
+   5. **CONFIRMED.** Both trees reach `2.` `AF` at Left 20. One Down and OK opens C-AF Setting. Two Downs and OK opens AF Button with two Priority rows. The sampled cells match.
+   6. **SUPPORTED-NOT-INDEPENDENT.** The AF Button screen is consistent with the T15 page-27 reference. T27 did not read the numeric page ID or open the additional Priority chooser.
+   7. **CONFIRMED.** No sampled rect record exactly matches the three T24 rectangles. The scan cannot identify a widget rendered through other draw operations or establish screen coverage by overlap.
+   8. **CONFIRMED.** All 26 candidate taps record matching HFW `PRESS` and `CLICK` and reads from `0x501f3254`. The recorded outcomes include Add Effects, filter selection, and returns to the shooting display. The (865, 478) tap starts on Add Effects. The (450, 477) Add Effects taps hit the title. The Pin Hole III and Vintage III screenshots show option tiles below it that were left untested.
+   9. **CONFIRMED.** Partial Color III Up and SCP OK retain ART state `0x0418` and raise the stated `PLANC_UNOBSERVED` error. Taps still reach HFW. Up after the SCP-OK surface composes Add Effects.
+   10. **OVERSTATED.** No entry was verified for 2017, 2031, or 2034. The 11 `editor-entered` markers are generic GUI transitions to `0x0108`. I independently counted 7,002 mapped-setter records, with zero for the three IDs. Neither those records nor unchanged cells can determine the identity of the uncomposed Partial Color surface.
+   11. **CONFIRMED within the recorded watch windows.** The 13 labelled seeds match T15’s `pas-presave` words. The log contains 26 range hits across the two aliases, 13 key commits, 13 key indexed-setter calls, and zero dropped hits. All of those key events are from seeding. The saved M image at `+0x5a6` contains the expected words, and its CRC independently recomputes to `0xa237`. The recorded final save count advances from 38 to 39 and session 3 reads the seeded pattern. The `seed-check` row itself omits `crc`; `seed-profile-a` and the reopen rows contain it.
+   12. **CONFIRMED.** Own-index-only behavior is unverified for 2017/index 5, 2031/index 12, and 2034/index 13. The conclusion preserves that boundary.
+
+5. **Contradictions with established findings**
+   - The start-switch comment in `test_touch.mjs` conflicts with `models.mjs:671–686` and `play.mjs`’s switch initialization. E147 is configured to start the still/movie switch at position 2, stills. The recorded setup can put the shooting screen in a known state without establishing why the first frame failed to compose.
+   - `result.md` §2 attributes the accepted resource-prefix hash to the supplied `0106` block. Both loaders select the checkout’s `0101` block. Its 10,197,472-byte prefix hashes to the model’s `119370d5…d724`. The same prefix length from `0106` hashes to `cf225a79…a262`.
+   - No contradiction with the T16 or T16b cursor-editor boundary once T27’s entry claim is limited to verified observations.
+
+6. **Alternative explanations** A delayed redraw or a change elsewhere on the shooting screen could account for the Q1 digest difference. The Partial Color surface may contain an editor that the compositor cannot display, and a widget can render without emitting a rectangle equal to its stored layout. Writes during open, after the final drain through close, or through a different backing address fall outside the captured CPU watch. The repeated mapped-setter `mdr` identifies an entry vicinity and leaves the upstream callers unresolved.
+
+7. **Scope and safety:** The audit reports zero isolation violations and zero allowed changes. Its run log records the workspace and inputs unchanged, and both tree statuses agree with their pinned diffs. Eight emulator-bearing starts opened ten sessions. One dry import brings the captured invocation total to nine, still within ten. All nine captures have four raw files and a single `LASTEXITCODE=0` line from the launch shell’s return status. The T27 watch uses passthrough observers and was armed before the seed and route actions in each relevant session. The only scripted key writes are the labelled profile A seeds. I found no firmware image construction, edits to either tree, harness or `ref`, or hardware recommendations in the T27 run.
+
+8. **Required corrections** and **optional improvements**.
+
+   1. **A.** Correct the start-switch comment. Bind the E147 pass condition to the touch-mode icon’s observed change, using an icon-region assertion or a verified mode transition. Keep the no-input control and HFW checks.
+   2. **B.** Correct the resource provenance in `result.md` §2. Record the actual checkout `0101` path and hash for both trees and distinguish it from the supplied `0106` research input.
+   3. **B.** Mark all three editors as having no verified entry and own-index-only behavior as unobserved. Give the pre-tap state and text for each candidate, identify the visible but untested Add Effects tiles, and mark the Partial Color surface unidentified.
+   4. **B.** State the watch window as post-open arm through final recorded drain per session. Cite the seed CRC on `seed-profile-a` and the reopen rows, and correct the Q2 overrun to 41 Left presses. Retain the page-27 identification as an inference and the Priority chooser as untested.
+
+   **Optional improvements.** Preserve the successful Q1 controller reports and icon frames, record the already-computed text boxes, and track the pre-existing Windows aggregate test entry point separately.

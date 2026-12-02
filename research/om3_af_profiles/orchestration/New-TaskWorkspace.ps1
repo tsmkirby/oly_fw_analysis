@@ -115,7 +115,7 @@ if ($OmEmuTouch) {
   $diff = ((Invoke-Git --no-optional-locks -C "$ws\om-emu-touch" diff) -join "`n") + "`n"
   $sha = [System.Security.Cryptography.SHA256]::Create()
   $dh = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($diff.Replace("`r", ''))) | ForEach-Object { $_.ToString('x2') })
-  if ($head -ne '4e4ec4ef084542a7e30eecce56970c7e09c123c9' -or $dh -ne 'ef2af4e05c72daea0dc0b2ba11a2a9824311f9713b71d0dbfc634a5561eb0734') {
+  if ($head -ne '4e4ec4ef084542a7e30eecce56970c7e09c123c9' -or $dh -ne '1b2a2dea2420b41161fd18b4fa2a5def14a9bd02ed34c7d0e0277b58185165e1') {
     throw "OM-Emu touch copy does not match its pin (head $head, diff $dh)" }
   $emuTouchInfo = [pscustomobject]@{ path = 'om-emu-touch'; head = $head; local_diff_sha256 = $dh }
 }

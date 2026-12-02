@@ -33,7 +33,7 @@ if (Test-Path $touch) {
   $th = Invoke-Git -C $touch rev-parse HEAD
   $td = ((Invoke-Git -C $touch diff) -join "`n") + "`n"
   $tdh = -join ($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($td.Replace("`r",''))) | ForEach-Object { $_.ToString('x2') })
-  $s = if ($th -eq '4e4ec4ef084542a7e30eecce56970c7e09c123c9' -and $tdh -eq 'ef2af4e05c72daea0dc0b2ba11a2a9824311f9713b71d0dbfc634a5561eb0734') { 'OK  ' } else { $bad++; 'FAIL' }
+  $s = if ($th -eq '4e4ec4ef084542a7e30eecce56970c7e09c123c9' -and $tdh -eq '1b2a2dea2420b41161fd18b4fa2a5def14a9bd02ed34c7d0e0277b58185165e1') { 'OK  ' } else { $bad++; 'FAIL' }
   "$s om-emu-touch head $th diff $tdh"
 }
 if ($bad) { exit 1 } else { exit 0 }
