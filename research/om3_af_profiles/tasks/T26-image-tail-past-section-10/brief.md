@@ -52,3 +52,38 @@ Hash every compared source and the brief in `work\evidence-manifest.json`.
 ## 3. Out of scope
 
 Building a package, changing the image, any acceptance decision, hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261202-000529-review`: REJECT)
+
+Read Sol's review `ref/tasks/T26-image-tail-past-section-10/run-20261202-000529-review/review.md` first. Keep run 1's
+records; write new records under `work/out/r2/` and do not overwrite earlier files. The §0 rules still hold (static
+only, Ghidra read-only via the launcher, labels `STATIC` and `INFERRED`, hash every compared source).
+
+Make Sol's required corrections (review §8, with §5's contradictions):
+1. **Tail block and readers (Q1–Q2).** Correct the flash-end anchor to `0x51a8cdc0` and give the block's decoded-file
+   offsets. Bound the header, checksum and reader claims to the inspected bytes and paths. Resolve `0x607f0b33` (the
+   direct flash load also in archived `607f0ab7.c`): reachable code or a false function, and what it reads. Triage the
+   1,466 relative-transfer patterns in `scan.txt` and cover other operand forms, pointer tables and computed ranges, or
+   state precisely what is not covered. Trace the startup BSS clear and allocator set-up far enough to give supported
+   bounds or a precise stop point (`0x60024018` passes classes to the dispatcher `0x60024470`; it is not the heap
+   bound). Keep secondary-CPU and DMA coverage open.
+2. **Section 10 and the loader (Q3).** Record the verified order: `0x600455c5` fills the 32-byte record before the
+   section-10 copy (`mov 10,D0` and call at `0x600458bc`/`0x600458be`). Record the `0x60045f44` per-section step that
+   selects section 10's end at `0x60045f88` and uses it in region set-up for earlier sections (Caduceus §6,
+   `hle-gaps.md` §4.6.4): what region it sets and what a raised end would change. Update the overwrite analysis for
+   extensions that include the trailer destination `0x61aae600`. Bound checksum, status and transform findings to the
+   upper loader and T23's traced edges, including its recorded stops.
+3. **Flash execution (Q4).** Separate observed loads, stores and instruction fetches from the device and mapping they
+   imply. Use the archived flash callers and controller paths, including the direct callers in `600219ed.c`,
+   `600231ed.c` and `600608a9.c`. Say which paths demonstrably gate reads; leave read blocking, remapping and execution
+   unknown where they are.
+4. **Updater (Q5).** Identify `0x60d41ea8` as a site inside `FUN_60d41e05`. Use the archived start, check and execution
+   paths to bound what is known about size, block checksum, per-section validation and reads of the changed bytes.
+   State checksum invalidation as a change to the summed word total (cancelling edits preserve it); keep OM-3 updater
+   acceptance open where the evidence stops.
+5. **Records and conclusion.** Hash the actual launcher and every compared source (the settings note, each archived
+   decompilation used). Preserve the exact inline scan commands. Revise each route's established, likely, unknown and
+   hardware-evidence statements, and record the deviations in result §12. Optionally fix the operand order in
+   `runtime-range.md`, label the adjacent section-table samples, and use fixed-width hex in `refs.txt`.
+
+Update `work/result.md` and the manifest for the corrected claims, citing the r2 records.
