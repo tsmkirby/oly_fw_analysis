@@ -1,0 +1,23 @@
+enu OlympusLanguage_enutft count 4848
+  0x5b4 'Off'
+  0xc6 'On'
+  0x63d 'Enable the eye sensor.\\r\\n@A023@: live view On/Off.'
+  0xcb0 'Disable the eye sensor.\\r\\n@A023@: to switch between monitor\\r\\ndisplay and EVF display.'
+  0x6a1 'S-AF'
+  0x6b1 '@A0BF@/Value'
+  0x122b 'C-AF/C-AF+TR'
+  0x282c 'ERR list index out of range'
+  0x1a8 'Choose the AF target area.'
+  0xdd2 '@A040@AF Target Mode'
+  0x124f '@A02F@ Priority'
+  0x127b '@A066@ Priority'
+  0x1279 '@A02C@@A065@AF Button'
+  0xf2a 'Reset'
+  0xf29 'Hold'
+exact 'Off' n 6 0xbf 0x149 0x38b 0x4a2 0x5b4 0x6ae
+exact 'On' n 3 0xc6 0x398 0x4af
+linked-hits []
+0101 needle 'Position Link' absent
+0101 needle 'AF Target Mode' file-off 0x230034
+0101 needle 'Orientation Linked' file-off 0x2308bc
+0101 needle 'Choose the AF target' file-off 0x206308
