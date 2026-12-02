@@ -1,0 +1,49 @@
+# T28 review (Codex Sol, read-only)
+
+1. **Verdict:** REJECT
+
+2. **Baseline checked:** `TASK.md`, `review-brief.md`, `brief.md` §§0–4, `work/result.md`, both rounds’ evidence and scripts, the manifest, the audits, and the previous review §§6–8. I checked the decoded main image, OM-Emu’s input and event observation code and input spec §§4–6, the run-11 harness and pose helper, T24’s event map, T25’s arrow decision and trace, T8c’s K1e ruling, and T23/T26’s transfer and tail findings. I used read-only file inspection and hash computation. The emulator, Ghidra, and task scripts were not rerun.
+
+3. **Hash verification:** MATCH for all 219 file entries in the current manifest.
+
+   - **Inputs, 4 MATCH:** decoded `0100`, decoded `0106`, the emulator’s actual `0100`, and the full 60,817,344-byte `0101` resource. The two `0100` files also match each other.
+   - **Sources, 33 MATCH:** `brief.md`, `TASK.md`, `templates/result.md`, both OM-Emu docs, the five `lab` files, the four `fw` files, the six listed harness modules, the pose helper, the T8 overlay, the T8c/T24/T25/T26 decisions, T25’s `arrow-path.md`, `all-functions.c`, `calls.tsv`, and the four listed function extracts.
+   - **Outputs, 182 MATCH:** every entry under `01-stock` (18), `02-k1e` (14), `03-cand` (17), `cmd` (26), `screens` (18), `r2/04-stock` (16), `r2/05-cand` (16), `r2/cmd` (14), and `r2/screens` (14), plus the nine files directly under `r2`, the nine files directly under `work/out`, `work/result.md`, and all ten scripts.
+   - **Separate digests, MATCH:** the current brief digest, the first 10,197,472 bytes of `0101`, the current manifest against the round-2 harvest, and the line-ending-normalized OM-Emu diff against the pin.
+   - **Run-1 preservation, MISMATCH:** excluding `result.md` and the manifest, 107 of 108 harvested files match. `work/scripts/hash-manifest.mjs` changed from `d429f5fe…` to `c0f18098…` in place.
+   - **Manifest coverage remains incomplete.** The archived review and `functions/6119a2c3.c` are cited and absent. The harness imports `gate_v16.mjs`, while the manifest lists `gate_v15.mjs`. The span generator also imports the unlisted `emu/src/core/cpu.mjs`.
+
+4. **Claim-by-claim:**
+
+   1. **6.1 — CONFIRMED.** The image shows both calls from the forwarder. The free-Right trace records the full key `0x02000008` and return `0x601785d0`, followed by table entry.
+   2. **6.2 — CONFIRMED.** The image shows the compare with `0x77` and the call to `0x60047195`. The sampled byte and the observed fall-through agree in both sessions.
+   3. **6.3 — CONFIRMED.** The image shows the halfword gate and the call to the eight-byte copy helper. The installed probe records zero copy-site hits. The halfword value during the presses remains unmeasured.
+   4. **6.4 — CONFIRMED.** Mode 0 and status 2 are in the trace. Both success-store probes have zero hits. The corrected description of `0x6002551e` as an observed entry is supported.
+   5. **6.5 — CONFIRMED.** The wrapper and `sendEvent` return addresses match the image. Both free-Right traces send `0x9f` and `0xaf`. I independently checked the message mappings and the nominal Right index `0x11`.
+   6. **6.6 — SUPPORTED-NOT-INDEPENDENT.** The state logger records the listed transitions and the samples show 526 → 529. Run 1 supplies queue set/take evidence at `GESetEvent` `0x610f48ef`. The corrected account still leaves the application delivery to the wrapper and the shooting-state callback unresolved.
+   7. **6.7 — CONFIRMED.** The recorded return addresses support the two indirect calls. The first loads the slot at `+0x4c` from the vtable obtained by dereferencing A0. The actuator and `right_direct_af` hits precede the `0x9ab9` state-log row in both traces.
+   8. **6.8 — SUPPORTED-NOT-INDEPENDENT.** All eight held downs reach the listed front-end stages. The surrounding samples support stable shooting state and live point, with owner `0xff` in stock and 2 in the candidate. These are sampled hold conditions.
+   9. **6.9 — CONFIRMED.** Both wrapper calls carry the expected direction-correlated D0 for each held down. A1 points to `0x6246593c` and `0x62465954` at the two calls. Both words are 1 and the sampled slot is `0x624566b0`.
+   10. **6.10 — CONFIRMED.** The image and traces agree that the `*A1 == 1` branch returns at `0x610c7fae` in all eight held-down trials. The null-slot return has zero hits under instrumentation. The evidence supports withdrawing the attribution to a compare inside `0x6108166e`.
+   11. **6.11 — OVERSTATED.** The `0xb0` sends and the `0xf000` state-log rows are supported. `0x3000065` is D0 at wrapper entry. D0 at the associated `sendEvent` entry is `0x624566b0`. A matching send on AF-ON down leaves the cause of the later up/down-window sends open.
+   12. **6.12 — OVERSTATED.** All seven listed sites’ byte spans and signed displacements match the image. The full-code entry has neither a span nor a reach figure in `sites.md`. The translate entry carries raw D0 codes 5–8, and its caller skips the post only when the translate result is zero.
+   13. **6.13 — CONFIRMED.** Both sessions return `0x3b` for every held direction and free Right. The immediate caller copies and returns that value without testing it. The lookup is an observed site.
+   14. **6.14 — CONFIRMED.** Session 02 starts on shooting, moves 526 → 529, returns to shooting, and records one writer entry during S1 down. Both cited stores carry 529 during that window. Stdout and script order place the screenshot after S1 up.
+   15. **6.15 — OVERSTATED.** The overlay, inherited H construction, pose stand-in, and absence of `afon_hooks_v14` in K1e are supported. The candidate write inventory adds the consumer copy but still omits `applyWriter`’s staging restore, dirty-byte restore, flag clear/restore, and their aliases.
+   16. **6.16 — OVERSTATED.** The observed wrapper invocations establish where the direction sends stop. Translate, post, and forwarder are interception candidates with known local effects. Their ability to prevent the later application delivery is unverified while that handoff remains unresolved. The report chooses no design.
+
+5. **Contradictions with established findings:** None in the corrected emulator observations. T24 §“Established” agrees on the event-map base. T25 §“Arrows” places `0x900a` at the movement method, consistent with the observed `0x9713` and `0x9749` sends. The write inventory still omits staging and flag writes already identified in T25 §“Sol’s round-2 corrections,” item 4. T8c §“Coordinator rulings,” item 1, supports the overlay-backed S1 reference. T26 §“Established” supports the tail address, with runtime availability still open.
+
+6. **Alternative explanations:** The same wrapper call sites receive direction-correlated values free and held, which establishes the immediate divert and rules out the null-slot return for those calls. The producer of the two argument words remains unidentified. The `0xb0` traffic may be a secondary response to held up/down or coincident AF-ON traffic. Its presence on AF-ON down establishes a separate trigger but does not attribute the later sends. An unprobed handler or queue remains possible. The free-Right queue and actuator records do not identify the shooting-state callback that connects them.
+
+7. **Scope and safety:** The isolation audit records zero violations and zero allowed changes outside the harvested work. The OM-Emu HEAD and normalized diff match their pins. The launcher supplies `-readOnly -noanalysis`, and all four Ghidra logs record read-only processing. Round 1 used four starts, including the dry import. Round 2 used two of four further starts. All six have command, stdout, stderr, and exit files, with single-integer exits matching the shell records. The new probes use passthrough observers and non-stopping watchpoints, installed after `open_session()` and before the measured inputs. The overlay, H setup, pose stand-in, and candidate hook are inherited emulator constructions. I found no distributable image, hardware recommendation, or quick-move implementation.
+
+8. **Required corrections** (numbered, minimal) and **optional improvements**.
+
+   1. Complete Q1’s application handoff and shooting-state callback chain. Carry forward the run-1 input tuple and `GESetEvent` set/take evidence, identify the connection from UI_IN to the wrapper, and link the state handler to the actuator. Identify any edge that remains unverified in the deviations.
+   2. Bound Q2 to the installed probes and recorded windows. Give the A1 word addresses, the owner/consumer/mirror watch ranges, and the 80 ms down and 280 ms up windows. Correct where `0x3000065` was observed and leave the cause of the later `0xb0` sends open.
+   3. Complete Q3’s verified-site record. State the entry registers and zero-return requirement at translate, give the missing full-code and ring-entry span and reach details or explicitly leave those stages unassessed, and limit consumption claims to their established downstream effects.
+   4. Preserve the corrected Q4 account. In the write inventory, add the candidate writer’s temporary flag and restore writes with aliases. Cite the `session.jsonl` writer event and harness source for the host-side copy, and identify the CPU watchpoint store separately.
+   5. Restore the archived run-1 `hash-manifest.mjs` and keep the correction revision under a new name. Add the missing cited and directly used source hashes. Keep `BOUNDARY` and update the deviations to include the unresolved Q1 handoff and handler.
+
+   **Optional improvements.** State the order of the actuator and `0x9ab9` rows explicitly. Cite the file and line for each watch range beside the corresponding absence claim.
