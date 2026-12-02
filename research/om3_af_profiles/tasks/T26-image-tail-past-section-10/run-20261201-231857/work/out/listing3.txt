@@ -1,0 +1,192 @@
+RANGE 6070dd20 count 18
+6070dd20	fccc00000521	mov 0x21050000,D0	listing
+6070dd26	fccd3b00d503	mov 0x3d5003b,D1	listing
+6070dd2c	9c	mov A3,A0	listing
+6070dd2d	9500	mov 0x0,A1	listing
+6070dd2f	cd14fdf010	call 0x6070da43,[d2,d3,a2,a3],0x10	listing
+6070dd34	ba00	cmp 0x0,A2	listing
+6070dd36	c90a	bne 0x6070dd40	listing
+6070dd38	fccf819c0000	mov 0x9c81,D3	listing
+6070dd3e	ca36	bra 0x6070dd74	listing
+6070dd40	8001	mov 0x1,D0	listing
+6070dd42	fccd41000162	mov 0x62010041,D1	listing
+6070dd48	9000	mov 0x0,A0	listing
+6070dd4a	91	mov A0,A1	listing
+6070dd4b	cd22fe8008	call 0x6070db6d,[d2],0x8	listing
+6070dd50	f86210	movhu (0x10,A2),D0	listing
+6070dd53	98	mov A2,A0	listing
+6070dd54	9508	mov 0x8,A1	listing
+6070dd56	f171	add A0,A1	listing
+
+RANGE 608a2ee0 count 18
+608a2ee0	8057	mov 0x57,D0	listing
+608a2ee2	f87004	movhu D0,(0x4,A0)	listing
+608a2ee5	8074	mov 0x74,D0	listing
+608a2ee7	f87006	movhu D0,(0x6,A0)	listing
+608a2eea	2c9100	mov 0x91,D0	listing
+608a2eed	f87008	movhu D0,(0x8,A0)	listing
+608a2ef0	2cae00	mov 0xae,D0	listing
+608a2ef3	f8700a	movhu D0,(0xa,A0)	listing
+608a2ef6	2ccb00	mov 0xcb,D0	listing
+608a2ef9	f8700c	movhu D0,(0xc,A0)	listing
+608a2efc	5c18	mov (0x18,sp),A0	listing
+608a2efe	8001	mov 0x1,D0	listing
+608a2f00	dd37981901a00c	call 0x61a3c737,[d2,a2],0xc	listing
+608a2f07	8001	mov 0x1,D0	listing
+608a2f09	fccdaf000262	mov 0x620200af,D1	listing
+608a2f0f	9000	mov 0x0,A0	listing
+608a2f11	91	mov A0,A1	listing
+608a2f12	dd5bace6ff8008	call 0x6070db6d,[d2],0x8	listing
+
+RANGE 607f0b10 count 16
+607f0b10	1a	exth D2	pseudo
+607f0b11	32e361	mov (0x61e3),D2	pseudo
+607f0b14	6e	mov D3,(A2)	pseudo
+607f0b15	b8	cmp A2,A0	pseudo
+607f0b16	24a6f8	mov 0xf8a6,A0	pseudo
+607f0b19	18	exth D0	pseudo
+607f0b1a	472a	mov A1,(0x2a,sp)	pseudo
+607f0b1c	13	extb D3	pseudo
+607f0b1d	46d7	mov D1,(0xd7,sp)	pseudo
+607f0b1f	7e	mov (A2),D3	pseudo
+607f0b20	57	asl2 D3	pseudo
+607f0b21	e7	add D1,D3	pseudo
+607f0b22	1b	exth D3	pseudo
+607f0b23	d9	lne	pseudo
+607f0b24	e7	add D1,D3	pseudo
+607f0b25	4ead	mov D3,(0xad,sp)	pseudo
+
+RANGE 618acec0 count 20
+618acec0	10	extb D0	pseudo
+618acec1	a002	cmp 0x2,D0	pseudo
+618acec3	fa14a402	mov D1,(0x2a4,A0)	listing
+618acec7	fccc713d0ad7	mov -0x28f5c28f,D0	listing
+618acecd	fccda3700540	mov 0x400570a3,D1	listing
+618aced3	dd87ef0000e010	call 0x618bbe5a,[d2,d3,a2],0x10	listing
+618aceda	5c04	mov (0x4,sp),A0	listing
+618acedc	fa10a802	mov D0,(0x2a8,A0)	listing
+618acee0	fa14ac02	mov D1,(0x2ac,A0)	listing
+618acee4	fccc1f85eb51	mov 0x51eb851f,D0	listing
+618aceea	fccdb81ee53f	mov 0x3fe51eb8,D1	listing
+618acef0	dd6aef0000e010	call 0x618bbe5a,[d2,d3,a2],0x10	listing
+618acef7	5c04	mov (0x4,sp),A0	listing
+618acef9	fa10b002	mov D0,(0x2b0,A0)	listing
+618acefd	fa14b402	mov D1,(0x2b4,A0)	listing
+618acf01	fccccdcccccc	mov -0x33333333,D0	listing
+618acf07	fccdcccce43f	mov 0x3fe4cccc,D1	listing
+618acf0d	dd4def0000e010	call 0x618bbe5a,[d2,d3,a2],0x10	listing
+618acf14	5c04	mov (0x4,sp),A0	listing
+618acf16	fa10b802	mov D0,(0x2b8,A0)	listing
+
+RANGE 618b3ec0 count 16
+618b3ec0	3f	mov sp,A3	pseudo
+618b3ec1	cd997fe010	call 0x618bbe5a,[d2,d3,a2],0x10	listing
+618b3ec6	fa12a800	mov D0,(0xa8,A2)	listing
+618b3eca	fa16ac00	mov D1,(0xac,A2)	listing
+618b3ece	fccc9a999999	mov -0x66666666,D0	listing
+618b3ed4	fccd9999a93f	mov 0x3fa99999,D1	listing
+618b3eda	cd807fe010	call 0x618bbe5a,[d2,d3,a2],0x10	listing
+618b3edf	fa12b000	mov D0,(0xb0,A2)	listing
+618b3ee3	fa16b400	mov D1,(0xb4,A2)	listing
+618b3ee7	fccc1f85eb51	mov 0x51eb851f,D0	listing
+618b3eed	fccdb81eed3f	mov 0x3fed1eb8,D1	listing
+618b3ef3	cd677fe010	call 0x618bbe5a,[d2,d3,a2],0x10	listing
+618b3ef8	f1e8	mov D2,A0	listing
+618b3efa	fa100403	mov D0,(0x304,A0)	listing
+618b3efe	fa140803	mov D1,(0x308,A0)	listing
+618b3f02	fccc9a999999	mov -0x66666666,D0	listing
+
+RANGE 600552c0 count 50
+600552c0	f1e8	mov D2,A0	listing
+600552c2	dd1e0d88000008	call 0x608d5fe0,[],0x8	listing
+600552c9	a000	cmp 0x0,D0	listing
+600552cb	c80b	beq 0x600552d6	listing
+600552cd	f1e8	mov D2,A0	listing
+600552cf	dd20fe8700b018	call 0x608d50ef,[d2,a2,a3],0x18	listing
+600552d6	f1e8	mov D2,A0	listing
+600552d8	fcdd5cfe0860	mov 0x6008fe5c,A1	listing
+600552de	dd44fa87000004	call 0x608d4d22,[],0x4	listing
+600552e5	92	mov A0,A2	listing
+600552e6	ba00	cmp 0x0,A2	listing
+600552e8	c843	beq 0x6005532b	listing
+600552ea	99	mov A2,A1	listing
+600552eb	fca590582aa3	mov (0xa32a5890),D1	listing
+600552f1	fcdc20e6aaa1	mov -0x5e5519e0,A0	listing
+600552f7	8001	mov 0x1,D0	listing
+600552f9	ddb0fa8700f018	call 0x608d4da9,[d2,d3,a2,a3],0x18	listing
+60055300	98	mov A2,A0	listing
+60055301	dd2afa8700b010	call 0x608d4d2b,[d2,a2,a3],0x10	listing
+60055308	fccc5efe0860	mov 0x6008fe5e,D0	listing
+6005530e	4204	mov D0,(0x4,sp)	listing
+60055310	fca490582aa3	mov (0xa32a5890),D0	listing
+60055316	3e	mov sp,A2	listing
+60055317	2250	add 0x50,A2	listing
+60055319	4208	mov D0,(0x8,sp)	listing
+6005531b	98	mov A2,A0	listing
+6005531c	dd3852ffff000c	call 0x6004a554,[],0xc	listing
+60055323	98	mov A2,A0	listing
+60055324	ddc7eafcfff01c	call 0x60023deb,[d2,d3,a2,a3],0x1c	listing
+6005532b	dfb09c	ret [d2,a2,a3],0x9c	listing
+6005532e	cff0	movm [d2,d3,a2,a3],(sp)	listing
+60055330	f8fef8	add -0x8,sp	listing
+60055333	00	clr D0	listing
+60055334	4204	mov D0,(0x4,sp)	listing
+60055336	fcad54582aa3	movhu (0xa32a5854),D1	listing
+6005533c	2ce803	mov 0x3e8,D0	listing
+6005533f	a1	cmp D0,D1	listing
+60055340	c005	blt 0x60055345	listing
+60055342	cc4203	jmp 0x60055684	listing
+60055345	08	clr D2	listing
+60055346	9f00	mov 0x0,A3	listing
+60055348	db	setlb	listing
+60055349	1e	exthu D2	listing
+6005534a	88	mov D2,D0	listing
+6005534b	e0	add D0,D0	listing
+6005534c	f1e1	mov D0,A1	listing
+6005534e	fcd15c582aa3	add -0x5cd5a7a4,A1	listing
+60055354	f061	movhu (A1),D0	listing
+60055356	f91644	udfu01 0x44,D2	listing
+60055359	f1e8	mov D2,A0	listing
+
+RANGE 600557e0 count 40
+600557e0	70	mov (A0),D0	pseudo
+600557e1	9c	mov A3,A0	pseudo
+600557e2	fc850c08709c	mov D1,(0x9c70080c)	listing
+600557e8	df0004	ret [],0x4	listing
+600557eb	cff0	movm [d2,d3,a2,a3],(sp)	listing
+600557ed	f8feec	add -0x14,sp	listing
+600557f0	fcdcc3fe0860	mov 0x6008fec3,A0	listing
+600557f6	ddf5e5fcfff01c	call 0x60023deb,[d2,d3,a2,a3],0x1c	listing
+600557fd	fca590582aa3	mov (0xa32a5890),D1	listing
+60055803	0c	clr D3	listing
+60055804	ad	cmp D3,D1	listing
+60055805	800c	mov 0xc,D0	listing
+60055807	c975	bne 0x6005587c	listing
+60055809	8e	mov D3,D2	listing
+6005580a	fcdea8582aa3	mov -0x5cd5a758,A2	listing
+60055810	fcdcb4eb0860	mov 0x6008ebb4,A0	listing
+60055816	91	mov A0,A1	listing
+60055817	db	setlb	listing
+60055818	8504	mov 0x4,D1	listing
+6005581a	e1	add D0,D1	listing
+6005581b	fccc20e6aaa1	mov -0x5e5519e0,D0	listing
+60055821	e4	add D1,D0	listing
+60055822	62	mov D0,(A2)	listing
+60055823	aa08	cmp 0x8,D2	listing
+60055825	c209	bge 0x6005582e	listing
+60055827	71	mov (A1),D0	listing
+60055828	fb14409c	udfu01 0x9c40,D0	listing
+6005582c	ca07	bra 0x60055833	listing
+6005582e	70	mov (A0),D0	listing
+6005582f	fb14803e	udfu01 0x3e80,D0	listing
+60055833	e4	add D1,D0	listing
+60055834	48	inc D2	listing
+60055835	2044	add 0x44,A0	listing
+60055837	2144	add 0x44,A1	listing
+60055839	52	inc4 A2	listing
+6005583a	aa1a	cmp 0x1a,D2	listing
+6005583c	d0	llt	listing
+6005583d	8e	mov D3,D2	listing
+6005583e	fcdc10592aa3	mov -0x5cd5a6f0,A0	listing
+60055844	fccd20e6aaa1	mov -0x5e5519e0,D1	listing
+

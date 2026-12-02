@@ -1,0 +1,922 @@
+{
+  "task": "T25",
+  "brief_sha256": "1f460df8d624a5ec478acb462d58ed2067e0bb1ab06adbd044c71cded1b0da17",
+  "inputs": [
+    {
+      "path": "inputs/00_0100_50000020.decoded.bin",
+      "sha256": "5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59"
+    },
+    {
+      "path": "inputs/02_0106_458c0020.decoded.bin",
+      "sha256": "3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059"
+    }
+  ],
+  "sources": [
+    {
+      "path": "brief.md",
+      "sha256": "1f460df8d624a5ec478acb462d58ed2067e0bb1ab06adbd044c71cded1b0da17"
+    },
+    {
+      "path": "TASK.md",
+      "sha256": "55872649ed700d5d861e981d46fe9a0b8c469c24822f2fad393dafa1a0a4e6dc"
+    },
+    {
+      "path": "templates/result.md",
+      "sha256": "18d605fc1f70369c40245130cdd499288bd3ae1a8fe1bdb84575cb58532d0110"
+    },
+    {
+      "path": "tools/bin/run-ghidra.cmd",
+      "sha256": "ea03fa01beebec1febb532ea8293f214898a67052c3db103e2fd28ef318513fb"
+    },
+    {
+      "path": "tools/bin/node26.cmd",
+      "sha256": "0dc9aa6201773ae84c491264cc8fd4ef2084a6369337795b5b3657a5e14f3878"
+    },
+    {
+      "path": "om-emu/emu/src/lab/play.mjs",
+      "sha256": "ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8"
+    },
+    {
+      "path": "om-emu/emu/src/lab/playui.mjs",
+      "sha256": "35f7f25880a89c46d6753d5cee7733f40506bbbe82328a34d86563b9b6b4ed57"
+    },
+    {
+      "path": "om-emu/emu/src/lab/player.mjs",
+      "sha256": "bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404"
+    },
+    {
+      "path": "om-emu/emu/src/fw/models.mjs",
+      "sha256": "115c8349e4f0aadbe56f24638db4e195ca3ba59739c64607eb5b34e4e14db3db"
+    },
+    {
+      "path": "ref/tasks/OWNER-2026-12-01/decision-owner.md",
+      "sha256": "5adc6779f290494ec923172939b1a922eb7f905500c1c315fce82ebada3bfe18"
+    },
+    {
+      "path": "ref/analysis/button-af/FEATURE-SPEC.md",
+      "sha256": "079fcea48944f33565954370c2057abb5309feeaa83b9d8642a5fd5029a5a45f"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/afon_hooks_v14.mjs",
+      "sha256": "7584442af6a8457aeb8638d5c7eb2432be89f897783646e30c0f41c95dd7ce0d"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/codec_v3.mjs",
+      "sha256": "c5c4f7f58f7fb0a5670a7f1101d0b9ed9078468319e6c5de74acf419f11df457"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs",
+      "sha256": "ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/plan_v15.mjs",
+      "sha256": "c8042ed6ace880e9fa051292e1233b52e5696b44afb10acbef41f35d1d701816"
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs",
+      "sha256": "7009bdc86d35ea526f1dad239e7f91fb396ad98627b971787cfdff28084a45fa"
+    },
+    {
+      "path": "ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv",
+      "sha256": "3601999e17086a23f29053d90d84ab56676b7f3cb450bd9fa9e3f1e89e98d63e"
+    },
+    {
+      "path": "work/scripts/scan.mjs",
+      "sha256": "f0bfd60b6be4809048e1c0f623cd102e144103e73df7694c6c1675a9b0e09f06"
+    },
+    {
+      "path": "work/scripts/t25.mjs",
+      "sha256": "d854d97c008e1797d0584bf2099225b224ccee37bfa2548b0d8586c797b8d47a"
+    },
+    {
+      "path": "work/scripts/T25Disasm.java",
+      "sha256": "556af07b89721f540f104c183c55c798c36c136b54ec43cbbbda9662d6f1a9a9"
+    },
+    {
+      "path": "work/scripts/hash-manifest.mjs",
+      "sha256": "4e25a1ba44da46c1ed1c06f532919eaf67f3ee78b83704b4fac2a8791fc330d6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/out/01-stock/samples.json",
+      "sha256": "a7d7a85035e0626570536441aeafbb814598a87c2d33e483ece01d6e3c3212c4",
+      "bytes": 7597
+    },
+    {
+      "path": "work/out/01-stock/session.jsonl",
+      "sha256": "29faac945c446f391521af0952f7c735bfaea02f7fd6e74a7a8f27126d959dd8",
+      "bytes": 5798
+    },
+    {
+      "path": "work/out/01-stock/setters.json",
+      "sha256": "3a517360bf0fcf322443188d69d0f47d1816ffb28aca0acdaf1882db7dc262b4",
+      "bytes": 7182
+    },
+    {
+      "path": "work/out/01-stock/shots.json",
+      "sha256": "4cfcc10039322532df5165ffe55d00b005a95ac938935d1678808caa6d57bed6",
+      "bytes": 1534
+    },
+    {
+      "path": "work/out/01-stock/summary.json",
+      "sha256": "90278fdd61307a647c67ba8f470e48c34b5e5162192cf46fe1172f9f7d53609d",
+      "bytes": 1021
+    },
+    {
+      "path": "work/out/01-stock/t25-01-stock-bare-down.png",
+      "sha256": "13894fbc2a2a31ced248261d02b166557a71472c311b86dee26aba5cfc3f1f46",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/01-stock/t25-01-stock-bare-left.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/01-stock/t25-01-stock-bare-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/01-stock/t25-01-stock-bare-up.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/01-stock/t25-01-stock-shoot-0.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/01-stock/trial-writes.json",
+      "sha256": "7e1182398912afa5656a0090c994bc4ab6c2378ce222f6ca216b0951b67e5a8f",
+      "bytes": 359
+    },
+    {
+      "path": "work/out/02-stock/edge-large.json",
+      "sha256": "9ba47a90d8b3af4b31581de9a7b16103e2bc70c7bbeae3465eeb9afd076e34b0",
+      "bytes": 53
+    },
+    {
+      "path": "work/out/02-stock/edge-single.json",
+      "sha256": "c76d142efac73f8febf006a58edf7bf7d34ddfe63c09a74a22511b08e15aa856",
+      "bytes": 62
+    },
+    {
+      "path": "work/out/02-stock/owner-watch.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/02-stock/samples.json",
+      "sha256": "5e4fbdebc569d18773757d9dec6746b79becccf305a411722c0ca8345a45ae0c",
+      "bytes": 40997
+    },
+    {
+      "path": "work/out/02-stock/session.jsonl",
+      "sha256": "2286e95770ad9985e11fafa204b24392dc6675f8cd9f99046208bb46d8296bd4",
+      "bytes": 4901
+    },
+    {
+      "path": "work/out/02-stock/setters.json",
+      "sha256": "dbc30d501c34b41e72383349a01e1bfb18d284e3d3d4cdd2187540a3d0e27afe",
+      "bytes": 46469
+    },
+    {
+      "path": "work/out/02-stock/shots.json",
+      "sha256": "39faa34e0ef66285e9062848582ff2e2e6b8d06be0c2a309757e0b478b9976b5",
+      "bytes": 9432
+    },
+    {
+      "path": "work/out/02-stock/summary.json",
+      "sha256": "3647d9c97532a737e26a817c039b394fd00655ea190171cc562d144bd6c3c08c",
+      "bytes": 141
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-afon-before.png",
+      "sha256": "0f477d8ed955edc8b5755d072ef503c1d162aa47ce2374ca750d6b1dd2d2ce06",
+      "bytes": 15220
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-afon-held-right.png",
+      "sha256": "2a822d2aa787854351a9c6d23a648911e31d505ee0866a0a1ceb13126deee45c",
+      "bytes": 13031
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-afon-held.png",
+      "sha256": "2a822d2aa787854351a9c6d23a648911e31d505ee0866a0a1ceb13126deee45c",
+      "bytes": 13031
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-afon-up.png",
+      "sha256": "2a822d2aa787854351a9c6d23a648911e31d505ee0866a0a1ceb13126deee45c",
+      "bytes": 13031
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-bare-down.png",
+      "sha256": "13894fbc2a2a31ced248261d02b166557a71472c311b86dee26aba5cfc3f1f46",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-bare-left.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-bare-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-bare-up.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-custom-before.png",
+      "sha256": "04212f12a59f4dfb40c566c6517d29b50f77cfc61e7aa4943cf3b0f5ea38e698",
+      "bytes": 6221
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-custom-down.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-custom-left.png",
+      "sha256": "45446ad560291862a410b0068c994b83cf96c531643be4cab5c6d951f1ea2ac2",
+      "bytes": 5033
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-custom-right.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-custom-s1.png",
+      "sha256": "1f0c631ba86742724541ecde4df7196e336e6dbf50cb2b21b92f24057646848a",
+      "bytes": 15486
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-custom-up.png",
+      "sha256": "17cc9c4d0e4b44e1afc58ea78159c0d80da4f6ce01b3ba0e3905c5b98e56a471",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-edge-large-edge.png",
+      "sha256": "74c3ec89cf5599069c89882ffca44f644e25f8653cc7c76bb4207b152cc44446",
+      "bytes": 6741
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-edge-single-edge.png",
+      "sha256": "eae4b24ae2c8253d1113fcc53d23b2a6f855001acb4aa7c67747c6edfc69016e",
+      "bytes": 4409
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-shoot-0.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-single-before.png",
+      "sha256": "cf68abd283a08343e40efdc1e595117dcef49bd892a4e8a55c0e4a986575b0a9",
+      "bytes": 6303
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-single-down.png",
+      "sha256": "e5139ae87761e6087199bfd4b4052570fdf7d5edc118abc0ac0e80d4b0424f78",
+      "bytes": 4537
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-single-left.png",
+      "sha256": "a2ed3697e44bedfb6eed4c503f96cba897ea76fc1cac140aec7dc4fb37bcc988",
+      "bytes": 4528
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-single-right.png",
+      "sha256": "e5139ae87761e6087199bfd4b4052570fdf7d5edc118abc0ac0e80d4b0424f78",
+      "bytes": 4537
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-single-s1.png",
+      "sha256": "a8933cb6036840428694c915cb620924122989f608cec58a97e0ebb59004fdd2",
+      "bytes": 16192
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-single-up.png",
+      "sha256": "4704f725d2a455231943eb6bd27865fb3e4235f1a1309654be0230e550a92e09",
+      "bytes": 4537
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-walk-all-s1.png",
+      "sha256": "1f6959c9c4f78be0f857ff2a459f85a4a8810ef28a4e41855ea50fcbca0288c0",
+      "bytes": 16268
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-walk-all.png",
+      "sha256": "74c3ec89cf5599069c89882ffca44f644e25f8653cc7c76bb4207b152cc44446",
+      "bytes": 6741
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-walk-back-single-s1.png",
+      "sha256": "0f477d8ed955edc8b5755d072ef503c1d162aa47ce2374ca750d6b1dd2d2ce06",
+      "bytes": 15220
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-walk-back-single.png",
+      "sha256": "70d13f1dc69b687f822d9e178a3e7d1773e8bff99c1240cbda45383ff3de755e",
+      "bytes": 6150
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-walk-large-s1.png",
+      "sha256": "e04d277616699fbd1b799d752c65484208615d78085ccc3335b199da497ec41c",
+      "bytes": 15327
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-walk-large.png",
+      "sha256": "74c3ec89cf5599069c89882ffca44f644e25f8653cc7c76bb4207b152cc44446",
+      "bytes": 6741
+    },
+    {
+      "path": "work/out/02-stock/t25-02-stock-walk-single.png",
+      "sha256": "76eb26233dc4e2e794be247c05ddf3cbb6df30c470fbde9b258c2b74f5fcb675",
+      "bytes": 4522
+    },
+    {
+      "path": "work/out/02-stock/trial-writes.json",
+      "sha256": "62e52faa362c3389b2d2b0220140cac9c18edf6649a91dea0ffe316d3b7a73f2",
+      "bytes": 595
+    },
+    {
+      "path": "work/out/03-ring/ring.json",
+      "sha256": "2f898d398a29ed83fbd537244a60258dbb2cd6d5167f17a4369d9737343f9724",
+      "bytes": 3381
+    },
+    {
+      "path": "work/out/03-ring/samples.json",
+      "sha256": "ae3b2a22b958e42127d0b1c614a7c5bc423db884e923031dd7dd88d7903e3432",
+      "bytes": 2275
+    },
+    {
+      "path": "work/out/03-ring/session.jsonl",
+      "sha256": "0ebe684d509fb592adebc57df28a9bd389a134d08ca80d4fd6b6c69dc7854cd4",
+      "bytes": 4893
+    },
+    {
+      "path": "work/out/03-ring/setters.json",
+      "sha256": "6a3ed02582f7e38b62b5536debd44f0ae00074f428b712a5d15179e86f267076",
+      "bytes": 33680
+    },
+    {
+      "path": "work/out/03-ring/shots.json",
+      "sha256": "c74df3a4f668541433ffa8fcfb1e2070b78e66385b37d19bef11927f690633f9",
+      "bytes": 306
+    },
+    {
+      "path": "work/out/03-ring/summary.json",
+      "sha256": "dd02ccf9cefb1dd13182a345e9082508a9ee49f496c524068b87712ed0e88f0f",
+      "bytes": 138
+    },
+    {
+      "path": "work/out/03-ring/t25-03-ring-ring-end.png",
+      "sha256": "fa333c1d19e4820ed8aaffd4b8d9e560a05c461be1206994171701f2181d7c86",
+      "bytes": 6556
+    },
+    {
+      "path": "work/out/03-ring/trial-writes.json",
+      "sha256": "7e1182398912afa5656a0090c994bc4ab6c2378ce222f6ca216b0951b67e5a8f",
+      "bytes": 359
+    },
+    {
+      "path": "work/out/04-cand/samples.json",
+      "sha256": "878147621a1cea800c38e6180092891a0d627fa78cd71aa1445825a6b4eb2715",
+      "bytes": 6821
+    },
+    {
+      "path": "work/out/04-cand/session.jsonl",
+      "sha256": "c449446203aa1e0da69c89991befbfef77e0456a968437f6fbee783e987c85fe",
+      "bytes": 5973
+    },
+    {
+      "path": "work/out/04-cand/setters.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/04-cand/shots.json",
+      "sha256": "ef4a84d6e56b557a7a1f44c00bf71946210ad3ab8ab17eb2f3f1c0cc0edad984",
+      "bytes": 1593
+    },
+    {
+      "path": "work/out/04-cand/summary.json",
+      "sha256": "1e5626e55c8803f58a82eaac1e8b8f121c83ed112b024257878e0cc71a853907",
+      "bytes": 136
+    },
+    {
+      "path": "work/out/04-cand/t25-04-cand-cand-afon-held.png",
+      "sha256": "0af953f47b807a7b4df194e8ef66e777d8e82b1c1c6cb2c93cf4090f5e640eba",
+      "bytes": 13056
+    },
+    {
+      "path": "work/out/04-cand/t25-04-cand-cand-afon-up.png",
+      "sha256": "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+      "bytes": 12345
+    },
+    {
+      "path": "work/out/04-cand/t25-04-cand-cand-boot.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/04-cand/t25-04-cand-cand-free-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/04-cand/t25-04-cand-cand-held-right.png",
+      "sha256": "0af953f47b807a7b4df194e8ef66e777d8e82b1c1c6cb2c93cf4090f5e640eba",
+      "bytes": 13056
+    },
+    {
+      "path": "work/out/04-cand/trial-writes.json",
+      "sha256": "a925b76abe0ef344a474089d80899a5c88ebb0335d048ed5ccaaa77fb1ed9cb4",
+      "bytes": 769
+    },
+    {
+      "path": "work/out/arrow-path.md",
+      "sha256": "fdf99c8abe5ec51663ccec7c68d28d25fa5da1635100a491c6a3736a05cbc8ab",
+      "bytes": 8339
+    },
+    {
+      "path": "work/out/cmd/00-command.txt",
+      "sha256": "36caa8c07cddd1d84d43e3a236466a3ab758e7314afdac77ec3e7e0b0a3b82f1",
+      "bytes": 38
+    },
+    {
+      "path": "work/out/cmd/00-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/00-shell.txt",
+      "sha256": "c38ca72dce1e80a042bd129d1633c10cd482d0078cfa1562639152facdcf062b",
+      "bytes": 16
+    },
+    {
+      "path": "work/out/cmd/00-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/00-stdout.txt",
+      "sha256": "eb2f70dfe7410b68d39b33439c8590c57ee3e3007fa58db4e1e7d39c809173ac",
+      "bytes": 113
+    },
+    {
+      "path": "work/out/cmd/01-command.txt",
+      "sha256": "4b50f2731a04b3c9c88f5254cbd4fc2e8aae937ec35ba999509202eb68790299",
+      "bytes": 38
+    },
+    {
+      "path": "work/out/cmd/01-exit.txt",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/01-shell.txt",
+      "sha256": "1e5d7ce1f8202909204facb5a992f16910d65edb39f74e77ff9d68a7642a923e",
+      "bytes": 16
+    },
+    {
+      "path": "work/out/cmd/01-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/01-stdout.txt",
+      "sha256": "034e6687933c7f5afdc1a3e229c122d3d1eece07f91d87088e7a9011b3b42d5e",
+      "bytes": 8343
+    },
+    {
+      "path": "work/out/cmd/02-command.txt",
+      "sha256": "2c5b4af62e1f5d3465d9fca42b2fc498277906e26fa85f0151220ab8e55dabeb",
+      "bytes": 38
+    },
+    {
+      "path": "work/out/cmd/02-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/02-shell.txt",
+      "sha256": "c38ca72dce1e80a042bd129d1633c10cd482d0078cfa1562639152facdcf062b",
+      "bytes": 16
+    },
+    {
+      "path": "work/out/cmd/02-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/02-stdout.txt",
+      "sha256": "484ce3db50cd21efa502e1e4b37a982a2eb343cc116191fda7b3bb4507fdd05f",
+      "bytes": 9990
+    },
+    {
+      "path": "work/out/cmd/03-command.txt",
+      "sha256": "d44c4cd207ad6b3313186c54d7a7969cc3dff90f81f6970225ab2db317916297",
+      "bytes": 37
+    },
+    {
+      "path": "work/out/cmd/03-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/03-shell.txt",
+      "sha256": "c38ca72dce1e80a042bd129d1633c10cd482d0078cfa1562639152facdcf062b",
+      "bytes": 16
+    },
+    {
+      "path": "work/out/cmd/03-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/03-stdout.txt",
+      "sha256": "fff9387992ca7da13616a766889aa4a73333dbb2a81676695b6ac19fc64d8738",
+      "bytes": 6694
+    },
+    {
+      "path": "work/out/cmd/04-command.txt",
+      "sha256": "8d7466aadcc17ce08246a38167508f7efe710cf4a9bc9db2e412d596883eee6e",
+      "bytes": 37
+    },
+    {
+      "path": "work/out/cmd/04-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/04-shell.txt",
+      "sha256": "c38ca72dce1e80a042bd129d1633c10cd482d0078cfa1562639152facdcf062b",
+      "bytes": 16
+    },
+    {
+      "path": "work/out/cmd/04-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/04-stdout.txt",
+      "sha256": "27e98421d99a6a6a3125d40872ed06c303268326cc607e79a55f5f18f30020d3",
+      "bytes": 7347
+    },
+    {
+      "path": "work/out/cmd/ledger.md",
+      "sha256": "0f54734a69f71542d41014d790a86e732af796ae9844a202c44efa765d299761",
+      "bytes": 2174
+    },
+    {
+      "path": "work/out/cmd/run-00.cmd",
+      "sha256": "e3d1be33ff9ab8b5972bfb305f68143fd76cad51f86acd837ee96ccf32f0b2bc",
+      "bytes": 184
+    },
+    {
+      "path": "work/out/cmd/run-01.cmd",
+      "sha256": "3a2b4df877a1ec758265ace205baf3d3c8a8b835b37d41c26c7a58f9a300478c",
+      "bytes": 184
+    },
+    {
+      "path": "work/out/cmd/run-02.cmd",
+      "sha256": "2320518826346b70c178f71651f061879dc0307149bc2866d60f8f707234e4eb",
+      "bytes": 184
+    },
+    {
+      "path": "work/out/cmd/run-03.cmd",
+      "sha256": "a9047446838cb0afa725df934b192ac379ea2850b4bcdaeb10f16ec0f6003d52",
+      "bytes": 183
+    },
+    {
+      "path": "work/out/cmd/run-04.cmd",
+      "sha256": "ac59c067d66f8df43bbb8da4a52cdb4c75152c59c43be33fe0bf54488cfcee57",
+      "bytes": 183
+    },
+    {
+      "path": "work/out/cmd/starts.log",
+      "sha256": "afd48e61c221b523ceaaa8cde7114d78ce9e3872cd5347df3d056b429df86e75",
+      "bytes": 34
+    },
+    {
+      "path": "work/out/codec-room.md",
+      "sha256": "225358e541de9445fddf8fc9201f71608e229ec3a5de341a0d006c14aa53b866",
+      "bytes": 2165
+    },
+    {
+      "path": "work/out/disasm.txt",
+      "sha256": "971393de70c538e166dceda6d0a86c8da48724e00a943fbe351a8b8a0fd50d46",
+      "bytes": 11691
+    },
+    {
+      "path": "work/out/ghidra-disasm.log",
+      "sha256": "93307b6a2935bdf9f8eebce086b42dfdd48274684a5747fb9e858693c6f67e56",
+      "bytes": 5211
+    },
+    {
+      "path": "work/out/position.md",
+      "sha256": "ad7e4d7b6321f261f786d843062c81cbde71a25244649fae087fcaf5afbbf528",
+      "bytes": 6444
+    },
+    {
+      "path": "work/out/scan.md",
+      "sha256": "66299f7bcd232a320759765b131abf33224d8fe3842579ed10be60ff4314b809",
+      "bytes": 6684
+    },
+    {
+      "path": "work/out/screens/t25-01-bare-down.png",
+      "sha256": "13894fbc2a2a31ced248261d02b166557a71472c311b86dee26aba5cfc3f1f46",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/screens/t25-01-bare-left.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/screens/t25-01-bare-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/screens/t25-01-bare-up.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/screens/t25-01-shoot-0.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/screens/t25-02-afon-before.png",
+      "sha256": "0f477d8ed955edc8b5755d072ef503c1d162aa47ce2374ca750d6b1dd2d2ce06",
+      "bytes": 15220
+    },
+    {
+      "path": "work/out/screens/t25-02-afon-held-right.png",
+      "sha256": "2a822d2aa787854351a9c6d23a648911e31d505ee0866a0a1ceb13126deee45c",
+      "bytes": 13031
+    },
+    {
+      "path": "work/out/screens/t25-02-afon-held.png",
+      "sha256": "2a822d2aa787854351a9c6d23a648911e31d505ee0866a0a1ceb13126deee45c",
+      "bytes": 13031
+    },
+    {
+      "path": "work/out/screens/t25-02-afon-up.png",
+      "sha256": "2a822d2aa787854351a9c6d23a648911e31d505ee0866a0a1ceb13126deee45c",
+      "bytes": 13031
+    },
+    {
+      "path": "work/out/screens/t25-02-bare-down.png",
+      "sha256": "13894fbc2a2a31ced248261d02b166557a71472c311b86dee26aba5cfc3f1f46",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/screens/t25-02-bare-left.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/screens/t25-02-bare-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/screens/t25-02-bare-up.png",
+      "sha256": "67f7d7ee9a0ab81b4d9d8423a19ee51396d195a611f73fb2eed1850b9dbeb1e2",
+      "bytes": 4977
+    },
+    {
+      "path": "work/out/screens/t25-02-custom-before.png",
+      "sha256": "04212f12a59f4dfb40c566c6517d29b50f77cfc61e7aa4943cf3b0f5ea38e698",
+      "bytes": 6221
+    },
+    {
+      "path": "work/out/screens/t25-02-custom-down.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/screens/t25-02-custom-left.png",
+      "sha256": "45446ad560291862a410b0068c994b83cf96c531643be4cab5c6d951f1ea2ac2",
+      "bytes": 5033
+    },
+    {
+      "path": "work/out/screens/t25-02-custom-right.png",
+      "sha256": "79116a608feaa84f3a32a5ab6a73b1af99a4c5f292bb3fda4d32a24a339628d6",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/screens/t25-02-custom-s1.png",
+      "sha256": "1f0c631ba86742724541ecde4df7196e336e6dbf50cb2b21b92f24057646848a",
+      "bytes": 15486
+    },
+    {
+      "path": "work/out/screens/t25-02-custom-up.png",
+      "sha256": "17cc9c4d0e4b44e1afc58ea78159c0d80da4f6ce01b3ba0e3905c5b98e56a471",
+      "bytes": 4986
+    },
+    {
+      "path": "work/out/screens/t25-02-edge-large-edge.png",
+      "sha256": "74c3ec89cf5599069c89882ffca44f644e25f8653cc7c76bb4207b152cc44446",
+      "bytes": 6741
+    },
+    {
+      "path": "work/out/screens/t25-02-edge-single-edge.png",
+      "sha256": "eae4b24ae2c8253d1113fcc53d23b2a6f855001acb4aa7c67747c6edfc69016e",
+      "bytes": 4409
+    },
+    {
+      "path": "work/out/screens/t25-02-shoot-0.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/screens/t25-02-single-before.png",
+      "sha256": "cf68abd283a08343e40efdc1e595117dcef49bd892a4e8a55c0e4a986575b0a9",
+      "bytes": 6303
+    },
+    {
+      "path": "work/out/screens/t25-02-single-down.png",
+      "sha256": "e5139ae87761e6087199bfd4b4052570fdf7d5edc118abc0ac0e80d4b0424f78",
+      "bytes": 4537
+    },
+    {
+      "path": "work/out/screens/t25-02-single-left.png",
+      "sha256": "a2ed3697e44bedfb6eed4c503f96cba897ea76fc1cac140aec7dc4fb37bcc988",
+      "bytes": 4528
+    },
+    {
+      "path": "work/out/screens/t25-02-single-right.png",
+      "sha256": "e5139ae87761e6087199bfd4b4052570fdf7d5edc118abc0ac0e80d4b0424f78",
+      "bytes": 4537
+    },
+    {
+      "path": "work/out/screens/t25-02-single-s1.png",
+      "sha256": "a8933cb6036840428694c915cb620924122989f608cec58a97e0ebb59004fdd2",
+      "bytes": 16192
+    },
+    {
+      "path": "work/out/screens/t25-02-single-up.png",
+      "sha256": "4704f725d2a455231943eb6bd27865fb3e4235f1a1309654be0230e550a92e09",
+      "bytes": 4537
+    },
+    {
+      "path": "work/out/screens/t25-02-walk-all-s1.png",
+      "sha256": "1f6959c9c4f78be0f857ff2a459f85a4a8810ef28a4e41855ea50fcbca0288c0",
+      "bytes": 16268
+    },
+    {
+      "path": "work/out/screens/t25-02-walk-all.png",
+      "sha256": "74c3ec89cf5599069c89882ffca44f644e25f8653cc7c76bb4207b152cc44446",
+      "bytes": 6741
+    },
+    {
+      "path": "work/out/screens/t25-02-walk-back-single-s1.png",
+      "sha256": "0f477d8ed955edc8b5755d072ef503c1d162aa47ce2374ca750d6b1dd2d2ce06",
+      "bytes": 15220
+    },
+    {
+      "path": "work/out/screens/t25-02-walk-back-single.png",
+      "sha256": "70d13f1dc69b687f822d9e178a3e7d1773e8bff99c1240cbda45383ff3de755e",
+      "bytes": 6150
+    },
+    {
+      "path": "work/out/screens/t25-02-walk-large-s1.png",
+      "sha256": "e04d277616699fbd1b799d752c65484208615d78085ccc3335b199da497ec41c",
+      "bytes": 15327
+    },
+    {
+      "path": "work/out/screens/t25-02-walk-large.png",
+      "sha256": "74c3ec89cf5599069c89882ffca44f644e25f8653cc7c76bb4207b152cc44446",
+      "bytes": 6741
+    },
+    {
+      "path": "work/out/screens/t25-02-walk-single.png",
+      "sha256": "76eb26233dc4e2e794be247c05ddf3cbb6df30c470fbde9b258c2b74f5fcb675",
+      "bytes": 4522
+    },
+    {
+      "path": "work/out/screens/t25-03-ring-end.png",
+      "sha256": "fa333c1d19e4820ed8aaffd4b8d9e560a05c461be1206994171701f2181d7c86",
+      "bytes": 6556
+    },
+    {
+      "path": "work/out/screens/t25-04-cand-afon-held.png",
+      "sha256": "0af953f47b807a7b4df194e8ef66e777d8e82b1c1c6cb2c93cf4090f5e640eba",
+      "bytes": 13056
+    },
+    {
+      "path": "work/out/screens/t25-04-cand-afon-up.png",
+      "sha256": "116e0f121cfd8cc456aa3de06d610d29644c7593816af7d827e803564c582105",
+      "bytes": 12345
+    },
+    {
+      "path": "work/out/screens/t25-04-cand-boot.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/screens/t25-04-cand-free-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/screens/t25-04-cand-held-right.png",
+      "sha256": "0af953f47b807a7b4df194e8ef66e777d8e82b1c1c6cb2c93cf4090f5e640eba",
+      "bytes": 13056
+    },
+    {
+      "path": "work/out/setup-writes.md",
+      "sha256": "4dfa21d72ddef4a4c113623ea089d09ff9c279419e95a8f9b84c7f451f77db1c",
+      "bytes": 3311
+    },
+    {
+      "path": "work/result.md",
+      "sha256": "cf02df4f8ee1ef1df1c1a92763f810d0ac5aec2a596fbc0b14f7537735a18593",
+      "bytes": 13469
+    },
+    {
+      "path": "work/scripts/T25Disasm.java",
+      "sha256": "556af07b89721f540f104c183c55c798c36c136b54ec43cbbbda9662d6f1a9a9",
+      "bytes": 1617
+    },
+    {
+      "path": "work/scripts/hash-manifest.mjs",
+      "sha256": "4e25a1ba44da46c1ed1c06f532919eaf67f3ee78b83704b4fac2a8791fc330d6",
+      "bytes": 3731
+    },
+    {
+      "path": "work/scripts/scan.mjs",
+      "sha256": "f0bfd60b6be4809048e1c0f623cd102e144103e73df7694c6c1675a9b0e09f06",
+      "bytes": 3060
+    },
+    {
+      "path": "work/scripts/t25.mjs",
+      "sha256": "d854d97c008e1797d0584bf2099225b224ccee37bfa2548b0d8586c797b8d47a",
+      "bytes": 20531
+    }
+  ],
+  "commands": [
+    {
+      "id": "scan",
+      "command": "node26 work/scripts/scan.mjs",
+      "counted": false,
+      "exit": 0
+    },
+    {
+      "id": "ghidra",
+      "command": "tools\\bin\\run-ghidra.cmd -postScript T25Disasm.java C:\\Dev\\OM3-tasks\\T25-quick-move-and-link-mechanisms\\ws\\work\\out\\disasm.txt -log work\\out\\ghidra-disasm.log",
+      "counted": false,
+      "exit": 0
+    },
+    {
+      "id": "00",
+      "command": "node26 work/scripts/t25.mjs --dry 00",
+      "counted": false,
+      "exit": 0,
+      "note": "dry import, runZone not called"
+    },
+    {
+      "id": "01",
+      "command": "node26 work/scripts/t25.mjs stock 01",
+      "counted": true,
+      "exit": 1
+    },
+    {
+      "id": "02",
+      "command": "node26 work/scripts/t25.mjs stock 02",
+      "counted": true,
+      "exit": 0
+    },
+    {
+      "id": "03",
+      "command": "node26 work/scripts/t25.mjs ring 03",
+      "counted": true,
+      "exit": 0
+    },
+    {
+      "id": "04",
+      "command": "node26 work/scripts/t25.mjs cand 04",
+      "counted": true,
+      "exit": 0
+    }
+  ],
+  "tool_versions": {
+    "node26": "v26.12.1",
+    "java": "openjdk 25.0.5+8 Temurin",
+    "ghidra": "12.2 PUBLIC"
+  }
+}

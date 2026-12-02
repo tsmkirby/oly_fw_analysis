@@ -1,0 +1,176 @@
+﻿{
+    "task":  "T26-image-tail-past-section-10",
+    "batch":  [
+                  "T25-quick-move-and-link-mechanisms",
+                  "T26-image-tail-past-section-10"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "0ebf9ac38e49cf3d26d82395e7dfe758740d70ea16b7b118152cd789faa3690d",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T26-image-tail-past-section-10\\launch-20261201-231857.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T26-image-tail-past-section-10\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-01T23:21:46.6765818-05:00",
+    "ended":  "2026-12-01T23:50:49.6941386-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 16 targets in 45.9 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  7213,
+                          "sha256":  "5369e7e039f9dbcdc94b02e37d2272c05574ff0dc8ca2b45fc8654b205687164",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  12472,
+                          "sha256":  "3038ce4adde72e68521f871795bc41b668d3858b3fd7b7a5a8eea1d9bb6eae69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\callers.md",
+                          "bytes":  1247,
+                          "sha256":  "a6edb0030da7fbc5700e93e7baa48e235819753ecfa7dca58bfc6cb5c22e1598",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\check.txt",
+                          "bytes":  1297,
+                          "sha256":  "133d7c7920a46c486effa193f46214557266dd7763fb56e570d531dc9062da1a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-check.log",
+                          "bytes":  5678,
+                          "sha256":  "5957a20514eb4eabae020e6eba4ed6f6e69119faec20d65a1329af36381cb7b3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-list.log",
+                          "bytes":  5297,
+                          "sha256":  "4a52df8402195805c9f68398e22a9cd798626fa77936cb363bb4af51c1680f19",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ghidra-list3.log",
+                          "bytes":  4942,
+                          "sha256":  "a6ef92dcdbaa614b7df575a8550b898319eea7566f32ff57075e4594a140ae7a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\listing.txt",
+                          "bytes":  51229,
+                          "sha256":  "da79c0c49c42c37499fa07d5379769a5deefd056d7820b45af6bb504b93cc313",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\listing2.txt",
+                          "bytes":  23910,
+                          "sha256":  "d7a8760a998e44e85a667777f76a8962c7903f7359f798cec589ee8346cfe456",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\listing3.txt",
+                          "bytes":  7405,
+                          "sha256":  "5616e4a25d7cd1d26a4c475268e23eb59e8519cc0aa803855691b4192125895c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\power-targets.txt",
+                          "bytes":  4657,
+                          "sha256":  "be0b313f655445b4a2d0ab861b880cb974e651c804e73693e6bbca89fbd3d698",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\refs.txt",
+                          "bytes":  161091,
+                          "sha256":  "b0b388a4532bfc2ca3be513a2495880d71d72201e2889b8cdc1e6d437129a8d7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\routes.md",
+                          "bytes":  8884,
+                          "sha256":  "445e513f42425242010cc0aaedde5b3bc55850e4e2fcba6f9e757cb85b2daa10",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\runtime-range.md",
+                          "bytes":  6097,
+                          "sha256":  "caa157fc86cf00103c3565656f6510b5275c6099884c0a5d520ceeb91c14c47e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\scan.txt",
+                          "bytes":  31134,
+                          "sha256":  "5dda71432df6d70d6866c83d19b22516e33dbc7a029e35f9c551c1752f46cebe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\tail-block.md",
+                          "bytes":  5225,
+                          "sha256":  "d018dc56df8e1ed5bfd910ce5e20c1cf243d9b762684f3485ec47d03e0fa7994",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\tail-dump.txt",
+                          "bytes":  39523,
+                          "sha256":  "19ad0d865ef24151c674b50548d5b31eeb5e235b3c0f0cd06a9fef2f0663c93f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\updater-strings.txt",
+                          "bytes":  695,
+                          "sha256":  "ac132ff5352dcbab4c7e4814e8fdbb76466541527ea2778b47c372ae11abad0f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\T26Check.java",
+                          "bytes":  1101,
+                          "sha256":  "90d016d772f766f3b165cdbc087e947d543e423ddd73cdeb2fb5011bd795b714",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\T26List.java",
+                          "bytes":  1976,
+                          "sha256":  "8341f035a965a4b354fc0f9a5dad786a2008e90294810086bb536a8d34259666",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t26_filter.py",
+                          "bytes":  6249,
+                          "sha256":  "c16c97a677f094f07c81a03fd00f97f691996a1a87f42a17ccc39d13f07908fa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t26_manifest.py",
+                          "bytes":  3346,
+                          "sha256":  "bb27aa1ced7ab55d24c6ebd0fd20a7a34a38be2ad4241edaa98652e31a23e660",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t26_power.py",
+                          "bytes":  2847,
+                          "sha256":  "085b5b51f35be2fb84cf3d208094281bee1230b90759f49d01ad1a4d0cb0931a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\t26_scan.py",
+                          "bytes":  15743,
+                          "sha256":  "b221afaece6e06392f9c23871368f60f938781d536428c322b32fffdf28d4e56",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  393825,
+                  "outputTokens":  107035,
+                  "cacheReadTokens":  8141568,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  61687
+              },
+    "ok":  true
+}
