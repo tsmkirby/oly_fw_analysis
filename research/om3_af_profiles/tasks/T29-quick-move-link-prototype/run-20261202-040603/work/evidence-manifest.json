@@ -1,0 +1,576 @@
+{
+  "task": "T29-quick-move-link-prototype",
+  "brief_sha256": "46a7b8d16efb1bacf66412b5dca42c3a2fc908bdfc7b8177ddbdcc7828b42f49",
+  "inputs": [
+    {
+      "path": "inputs/00_0100_50000020.decoded.bin",
+      "sha256": "5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59",
+      "bytes": 33554368
+    },
+    {
+      "path": "inputs/02_0106_458c0020.decoded.bin",
+      "sha256": "3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059",
+      "bytes": 143523776
+    },
+    {
+      "path": "om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin",
+      "sha256": "6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226",
+      "bytes": 60817344
+    }
+  ],
+  "sources": [
+    {
+      "path": "brief.md",
+      "sha256": "46a7b8d16efb1bacf66412b5dca42c3a2fc908bdfc7b8177ddbdcc7828b42f49",
+      "bytes": 2991
+    },
+    {
+      "path": "work/scripts/afon_hooks_qm.mjs",
+      "sha256": "9ae2b93339488ef1ad3c8188b7dbe95949933d7778dffe80497c681ac1eca34e",
+      "bytes": 42400
+    },
+    {
+      "path": "work/scripts/qm_v1.mjs",
+      "sha256": "ea167257ad6f9e5fb724876070629efb0da0f18b5aa47796b33f87ce0c718b0f",
+      "bytes": 21988
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/plan_v15.mjs",
+      "sha256": "c8042ed6ace880e9fa051292e1233b52e5696b44afb10acbef41f35d1d701816",
+      "bytes": 45238
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs",
+      "sha256": "ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674",
+      "bytes": 31417
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs",
+      "sha256": "7009bdc86d35ea526f1dad239e7f91fb396ad98627b971787cfdff28084a45fa",
+      "bytes": 28212
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/afon_hooks_v14.mjs",
+      "sha256": "7584442af6a8457aeb8638d5c7eb2432be89f897783646e30c0f41c95dd7ce0d",
+      "bytes": 38129
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/state_v1.mjs",
+      "sha256": "8b5752adcf905e53af86d92e640135e3e9a83ed50bf3743f9e74a6f1c3da0677",
+      "bytes": 3647
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/predicates_v3.mjs",
+      "sha256": "c6a11a0d03a8a355beb021cd2578d9be304498695c118250a1464f22de8a046f",
+      "bytes": 1605
+    },
+    {
+      "path": "ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/codec_v3.mjs",
+      "sha256": "c5c4f7f58f7fb0a5670a7f1101d0b9ed9078468319e6c5de74acf419f11df457",
+      "bytes": 10470
+    },
+    {
+      "path": "ref/tasks/T8b-afon-integrated-acceptance-generated/run-20261119-153249/work/scripts/lib_map_c1.mjs",
+      "sha256": "60d5ed07990cf74526380d566409c297877c9e18c2fc8b8a0ffc0fda030200e7",
+      "bytes": 2539
+    },
+    {
+      "path": "om-emu/emu/src/fw/model.mjs",
+      "sha256": "f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44",
+      "bytes": 4718
+    },
+    {
+      "path": "om-emu/emu/src/fw/board.mjs",
+      "sha256": "6a02f7c74bee6f0b6409c57c3ee78c62e16280794ee55557edb42d2f723d7875",
+      "bytes": 39911
+    },
+    {
+      "path": "om-emu/emu/src/lab/menu.mjs",
+      "sha256": "f1fbb65e5a9d30e90ac4eb5565ad6852733d4ae20ff3a3de590d916cf4ec4e94",
+      "bytes": 85212
+    },
+    {
+      "path": "om-emu/emu/src/lab/display.mjs",
+      "sha256": "7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb",
+      "bytes": 91058
+    },
+    {
+      "path": "om-emu/emu/checks/lib/png.mjs",
+      "sha256": "77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99",
+      "bytes": 5493
+    },
+    {
+      "path": "om-emu/emu/src/dev/vsc.mjs",
+      "sha256": "38de0fa08a4ff6197c60868c6b893d46775908ccf9389f1d1ddcc5f6b6342602",
+      "bytes": 31927
+    },
+    {
+      "path": "om-emu/emu/src/dev/vsccompose.mjs",
+      "sha256": "ba3da9916f999ca91b4c1b9857c13f95239628be334e58478154e682aa05971c",
+      "bytes": 33867
+    },
+    {
+      "path": "om-emu/emu/src/dev/vsccompose2.mjs",
+      "sha256": "234572564acef358dd7084d35ca624d62312c42f005ef9c3dcb314fcc1a4d638",
+      "bytes": 18331
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/out/analyze.txt",
+      "sha256": "1d9c63204f188dac07d93ed169c43ec37cf83ecbebe0f9c8c8e4463ea15688e7",
+      "bytes": 16466
+    },
+    {
+      "path": "work/out/claims.md",
+      "sha256": "f8586100123588675ce7daf5f3f69af1317ddfe0f95fe5b3224af4cbb19e9c5f",
+      "bytes": 4801
+    },
+    {
+      "path": "work/out/cmd/copy-hashes.txt",
+      "sha256": "2ac87ed220f7a5756eb31a53fd3636b3b7c034b170cf5a6ce21ba892112803f4",
+      "bytes": 228
+    },
+    {
+      "path": "work/out/cmd/ledger.md",
+      "sha256": "57eaffbd0b0c393de89cda471a485cab7aefb1dbb3dbc0c1b46d7649f31a6ae3",
+      "bytes": 1037
+    },
+    {
+      "path": "work/out/cmd/q11-command.txt",
+      "sha256": "d4ff8341317f22d558d8c59ecee4e723f672ad2ec963d1c7a683b4c4a6663801",
+      "bytes": 40
+    },
+    {
+      "path": "work/out/cmd/q11-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/q11-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/q11-stdout.txt",
+      "sha256": "d282e490491d69a062df71d268d89fa7be60e82c581709ada55e6a76929b2d83",
+      "bytes": 17115
+    },
+    {
+      "path": "work/out/cmd/q12-command.txt",
+      "sha256": "146540da9906406d1928e5b2efc018116e528d2831b932c972cc761c430563f7",
+      "bytes": 51
+    },
+    {
+      "path": "work/out/cmd/q12-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/q12-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/q12-stdout.txt",
+      "sha256": "5fb2f1b645e0772f17e1b24da24ed588f1139fcaf0425a551a7d80706d856c5e",
+      "bytes": 11486
+    },
+    {
+      "path": "work/out/cmd/q13-command.txt",
+      "sha256": "cd413fb0c97ff225d50ad5de0f5244f1079dfbf366d62a03b825122665bc4c6f",
+      "bytes": 41
+    },
+    {
+      "path": "work/out/cmd/q13-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "path": "work/out/cmd/q13-stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "work/out/cmd/q13-stdout.txt",
+      "sha256": "1a0acf53daf92847683afaced0022596d776a93fd9172d8269f8d1f4b5f916d7",
+      "bytes": 7626
+    },
+    {
+      "path": "work/out/cmd/run-q11.cmd",
+      "sha256": "d59a222f5e4a2123430d8dce61afdbfee16e3754b7a396c21a2fee932cd94cf5",
+      "bytes": 203
+    },
+    {
+      "path": "work/out/cmd/run-q12.cmd",
+      "sha256": "4cd7da1c6ebdee7b34561c455865885a766e00214539f350363b67b8fbe00f8d",
+      "bytes": 204
+    },
+    {
+      "path": "work/out/cmd/run-q13.cmd",
+      "sha256": "894e904788cca4290e927f540a67a5be8f8bd1c98484603cb079b3c4d8359ccd",
+      "bytes": 204
+    },
+    {
+      "path": "work/out/qm/cmd/starts.log",
+      "sha256": "6dd5eac3e804812da8ab459223e08a6d26049fe2ca6edc75eb5674f314820a75",
+      "bytes": 28
+    },
+    {
+      "path": "work/out/qm/q11-cand/counts.json",
+      "sha256": "7676b0ec5614f59ab74b2efd0d333e37ea58de06f57a1f274cb083a74846e78d",
+      "bytes": 12057
+    },
+    {
+      "path": "work/out/qm/q11-cand/hits.json",
+      "sha256": "9fd521e410fa95f0f74f67eb00e5b49e3b37936cf3f0ea8d35aa1fe0429e8698",
+      "bytes": 99326
+    },
+    {
+      "path": "work/out/qm/q11-cand/qm-steps.json",
+      "sha256": "36d2e9c313107d2304472ca37b768791b1c20ad799e3e256ae04da6e0e108929",
+      "bytes": 2224
+    },
+    {
+      "path": "work/out/qm/q11-cand/samples.json",
+      "sha256": "25b408685074a72d04c85e7f388018a173970edf99c1f5eae15b02025ee6c547",
+      "bytes": 17087
+    },
+    {
+      "path": "work/out/qm/q11-cand/session.jsonl",
+      "sha256": "d9afb80d3458748c8073b3c9754e58fe6d7c0a49ac4c8f396a29f1ea4573e74f",
+      "bytes": 10778
+    },
+    {
+      "path": "work/out/qm/q11-cand/shots.json",
+      "sha256": "471529e621f6c53384e36fdb50aa690e2805ea0896067f3bd2465c5f3d4fd98f",
+      "bytes": 1191
+    },
+    {
+      "path": "work/out/qm/q11-cand/summary.json",
+      "sha256": "63c24b3f6ce1efe19e213cd81f2ae27c4ea701f34ba89c975c8066e9ddc0e96b",
+      "bytes": 98
+    },
+    {
+      "path": "work/out/qm/q11-cand/t28r2-q11-cand-afon-held.png",
+      "sha256": "2436b667e188c9785e32c50c19cac9880d534025372437813ff444ace1a71523",
+      "bytes": 12117
+    },
+    {
+      "path": "work/out/qm/q11-cand/t28r2-q11-cand-afon-held2.png",
+      "sha256": "6a4b43175ac7028e0f6715b149657b50e50fb004f4e086af38808f8f660d4427",
+      "bytes": 13013
+    },
+    {
+      "path": "work/out/qm/q11-cand/t28r2-q11-cand-after-moves.png",
+      "sha256": "6a4b43175ac7028e0f6715b149657b50e50fb004f4e086af38808f8f660d4427",
+      "bytes": 13013
+    },
+    {
+      "path": "work/out/qm/q11-cand/t28r2-q11-cand-free-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/qm/q11-cand/trial-writes.json",
+      "sha256": "f6447ca63561aa68086f6ebb3e4dcf3564cabf73a0bf2d062cc879ad330f7686",
+      "bytes": 1460
+    },
+    {
+      "path": "work/out/qm/q11-cand/watches.json",
+      "sha256": "01032cfb317a7eb6779c96e4433e8e721adf92a2b2a91a6602d9b22950180b60",
+      "bytes": 641
+    },
+    {
+      "path": "work/out/qm/q12-cand/counts.json",
+      "sha256": "8c8cdacdc36a8892095eea94e2732729f6eedef966b46afeec5d3923fcf32560",
+      "bytes": 5222
+    },
+    {
+      "path": "work/out/qm/q12-cand/hits.json",
+      "sha256": "a419290d6181a7df7109e82bcdae46b17372d8c90bfe9e6df3fb206dbe40f2e8",
+      "bytes": 41381
+    },
+    {
+      "path": "work/out/qm/q12-cand/qm-steps.json",
+      "sha256": "d6d1107db84071705f21f81265a62405aedcf8cba35872e2db47b239c7f60c7d",
+      "bytes": 3140
+    },
+    {
+      "path": "work/out/qm/q12-cand/samples.json",
+      "sha256": "69f76e09fd94395e03817ee283c3fb6d0d5d588b66766f6801e9ad3914c79a02",
+      "bytes": 10331
+    },
+    {
+      "path": "work/out/qm/q12-cand/session.jsonl",
+      "sha256": "6937e3df141f260f1a360c22dea1c14497094a0dfb72478e266306549354dd30",
+      "bytes": 7191
+    },
+    {
+      "path": "work/out/qm/q12-cand/shots.json",
+      "sha256": "0a4b7d8c2106d006e72fd3cc754e2ff619f710de6a1a66b45394ae202d26bbf2",
+      "bytes": 867
+    },
+    {
+      "path": "work/out/qm/q12-cand/summary.json",
+      "sha256": "e1cee49fc67a0b192791c9fa6d7a2ebbb2516a77e3599abf2d5f9098c5fcfd51",
+      "bytes": 98
+    },
+    {
+      "path": "work/out/qm/q12-cand/t28r2-q12-cand-a1-held.png",
+      "sha256": "dd827b85c985bceae3c7ee9c58a2d9db40522bbe0280b10921248c23ec5e7f7e",
+      "bytes": 12113
+    },
+    {
+      "path": "work/out/qm/q12-cand/t28r2-q12-cand-a2-held.png",
+      "sha256": "5dc14d3c81ba968135aecf021fcfa3cf158aa061a019b3ec00a9d30992eba68e",
+      "bytes": 15122
+    },
+    {
+      "path": "work/out/qm/q12-cand/t28r2-q12-cand-std-all.png",
+      "sha256": "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+      "bytes": 7274
+    },
+    {
+      "path": "work/out/qm/q12-cand/trial-writes.json",
+      "sha256": "15ea1645ded6ab58a86826565650ab08292d75cbf494ac92075184fac02a56a5",
+      "bytes": 1419
+    },
+    {
+      "path": "work/out/qm/q12-cand/watches.json",
+      "sha256": "c600818576607672c310c76f231c0a545e5d817cafeb935ce0ebb079f35c1266",
+      "bytes": 218
+    },
+    {
+      "path": "work/out/qm/q13-stock/counts.json",
+      "sha256": "267f85bd1ca9620064150145194b97cf982d2de2e64b271b2671a67411d84c15",
+      "bytes": 8160
+    },
+    {
+      "path": "work/out/qm/q13-stock/hits.json",
+      "sha256": "e36d9c94252a3ec8edbb3e60281bc222d3c70ed0dce8b0d92c27c7490d4b0898",
+      "bytes": 100897
+    },
+    {
+      "path": "work/out/qm/q13-stock/samples.json",
+      "sha256": "61d776e8596788febb84151b8d361bfcde49660ea5ae67ea14f2298b09070aa5",
+      "bytes": 9346
+    },
+    {
+      "path": "work/out/qm/q13-stock/session.jsonl",
+      "sha256": "fa05b4fc368607d26c6e5fa4a43cbb2c49d252c6a7798397edf1a15c06fe7ca2",
+      "bytes": 4863
+    },
+    {
+      "path": "work/out/qm/q13-stock/shots.json",
+      "sha256": "f93e96573d2e215f8c8821178207830c377797ddedf557fe67a5efffdb97db69",
+      "bytes": 2060
+    },
+    {
+      "path": "work/out/qm/q13-stock/summary.json",
+      "sha256": "6a3a4c485d94808eb736711f1b5d61456a4d4bbd5f1718d934e64563f98fb368",
+      "bytes": 99
+    },
+    {
+      "path": "work/out/qm/q13-stock/t28r2-q13-stock-afon-held.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/qm/q13-stock/t28r2-q13-stock-boot.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/qm/q13-stock/t28r2-q13-stock-free-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/qm/q13-stock/t28r2-q13-stock-held-down.png",
+      "sha256": "437084d55c1f90bed3034e681777a4ac8c40f8e2ba6ebd145f58fb22bffb2fac",
+      "bytes": 12342
+    },
+    {
+      "path": "work/out/qm/q13-stock/t28r2-q13-stock-held-left.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/qm/q13-stock/t28r2-q13-stock-held-right.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/qm/q13-stock/t28r2-q13-stock-held-up.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/qm/q13-stock/trace.json",
+      "sha256": "7c82e4307c274f6762839d8742a24b07af5c9f2c2ffc9565487eab88a5a547d0",
+      "bytes": 9232
+    },
+    {
+      "path": "work/out/qm/q13-stock/trial-writes.json",
+      "sha256": "96aa8d96803016485d87da2eefa1e68b3ea0438150852110a64a3f1e33c2c8e0",
+      "bytes": 1257
+    },
+    {
+      "path": "work/out/qm/q13-stock/watches.json",
+      "sha256": "bddac27101a869e8d58af21dd6e1280f10cbdab15549407bcdc1f8668f708008",
+      "bytes": 411
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q11-afon-held.png",
+      "sha256": "2436b667e188c9785e32c50c19cac9880d534025372437813ff444ace1a71523",
+      "bytes": 12117
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q11-afon-held2.png",
+      "sha256": "6a4b43175ac7028e0f6715b149657b50e50fb004f4e086af38808f8f660d4427",
+      "bytes": 13013
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q11-after-moves.png",
+      "sha256": "6a4b43175ac7028e0f6715b149657b50e50fb004f4e086af38808f8f660d4427",
+      "bytes": 13013
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q11-free-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q12-a1-held.png",
+      "sha256": "dd827b85c985bceae3c7ee9c58a2d9db40522bbe0280b10921248c23ec5e7f7e",
+      "bytes": 12113
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q12-a2-held.png",
+      "sha256": "5dc14d3c81ba968135aecf021fcfa3cf158aa061a019b3ec00a9d30992eba68e",
+      "bytes": 15122
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q12-std-all.png",
+      "sha256": "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+      "bytes": 7274
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q13-afon-held.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q13-boot.png",
+      "sha256": "be761c643f200cdcc700e67cb0aa972f0d7d17d46d382635b9e75c98ec16847b",
+      "bytes": 12469
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q13-free-right.png",
+      "sha256": "aa5d830034f42fe0a180373e2f120f4e225752da4a6e31f2cba16c67b3c41525",
+      "bytes": 5022
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q13-held-down.png",
+      "sha256": "437084d55c1f90bed3034e681777a4ac8c40f8e2ba6ebd145f58fb22bffb2fac",
+      "bytes": 12342
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q13-held-left.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q13-held-right.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/qm/screens/t28r2-q13-held-up.png",
+      "sha256": "69bf8542c0592798cbb7378c7f42f8d352e84aa4f5e618484d960e91e55d3173",
+      "bytes": 13279
+    },
+    {
+      "path": "work/out/reproduce.md",
+      "sha256": "79eb32951b5e411c6679fdd592f6b97713a73ed7fb89c5d7acd7bd120298b91a",
+      "bytes": 7066
+    },
+    {
+      "path": "work/out/stock.md",
+      "sha256": "70b76f94dc8535aab4804ec38faac3260cf9fc134b43a1be5818c95ea99f640b",
+      "bytes": 3507
+    },
+    {
+      "path": "work/result.md",
+      "sha256": "e170925e2b848bcbf978194d07aa9359895682df47c8dab9220a8cb838566349",
+      "bytes": 11073
+    },
+    {
+      "path": "work/scripts/afon_hooks_qm.mjs",
+      "sha256": "9ae2b93339488ef1ad3c8188b7dbe95949933d7778dffe80497c681ac1eca34e",
+      "bytes": 42400
+    },
+    {
+      "path": "work/scripts/analyze.mjs",
+      "sha256": "12432840ecebcf46213f93df160277b37f6b96c523ac5173a15b909fc232032a",
+      "bytes": 6835
+    },
+    {
+      "path": "work/scripts/manifest.mjs",
+      "sha256": "11461952f7fb787b61bfe3ad75393cf8cdfcc6a58ac463712b358f3dd9029cfe",
+      "bytes": 3460
+    },
+    {
+      "path": "work/scripts/qm_v1.mjs",
+      "sha256": "ea167257ad6f9e5fb724876070629efb0da0f18b5aa47796b33f87ce0c718b0f",
+      "bytes": 21988
+    },
+    {
+      "path": "work/scripts/verify-copies.mjs",
+      "sha256": "de6d551e31b15d4956a2901651661b3ec690f7d13e6cfd5f53785527833bc6e5",
+      "bytes": 1009
+    }
+  ],
+  "commands": [
+    {
+      "id": "q11",
+      "command": "node26 work/scripts/qm_v1.mjs cand q11",
+      "env": {
+        "QM_LINK": null
+      },
+      "exit": 0,
+      "command_file": "work/out/cmd/q11-command.txt",
+      "stdout": "work/out/cmd/q11-stdout.txt",
+      "stderr": "work/out/cmd/q11-stderr.txt",
+      "exit_file": "work/out/cmd/q11-exit.txt"
+    },
+    {
+      "id": "q12",
+      "command": "node26 work/scripts/qm_v1.mjs cand q12",
+      "env": {
+        "QM_LINK": "1"
+      },
+      "exit": 0,
+      "command_file": "work/out/cmd/q12-command.txt",
+      "stdout": "work/out/cmd/q12-stdout.txt",
+      "stderr": "work/out/cmd/q12-stderr.txt",
+      "exit_file": "work/out/cmd/q12-exit.txt"
+    },
+    {
+      "id": "q13",
+      "command": "node26 work/scripts/qm_v1.mjs stock q13",
+      "env": {
+        "QM_LINK": null
+      },
+      "exit": 0,
+      "command_file": "work/out/cmd/q13-command.txt",
+      "stdout": "work/out/cmd/q13-stdout.txt",
+      "stderr": "work/out/cmd/q13-stderr.txt",
+      "exit_file": "work/out/cmd/q13-exit.txt"
+    }
+  ],
+  "tool_versions": {
+    "node": "v26.12.1"
+  }
+}
