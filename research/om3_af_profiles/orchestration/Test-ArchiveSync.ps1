@@ -29,11 +29,29 @@ $Adapted = @('README.md', 'scripts/decode_om3_queue95.py')
 $NotArchived = @('om3-concise-pr-description.md', 'om3-draft-pr-body.md')
 
 $diff = 0; $missing = New-Object System.Collections.Generic.List[string]
+# One git process for all files (2026-12-01: one process per file took over an hour on ~260k task files).
+$rels = New-Object System.Collections.Generic.List[string]; $paths = New-Object System.Collections.Generic.List[string]
 foreach ($rel in $tree.Keys) {
   if ($rel -like 'recorded-evidence/*') { continue }       # archive-only material
   $p = Join-Path $Root ($rel -replace '/', '\')
   if (-not (Test-Path -LiteralPath $p)) { continue }        # removed or relocated in workspace: not a sync error
-  $id = Invoke-Git -C $Repo hash-object --no-filters -- $p
+  $rels.Add($rel); $paths.Add($p)
+}
+$ids = @()
+if ($paths.Count) {
+  # The list goes through a BOM-free file and cmd's redirection: a PowerShell 5.1 pipe to a native program prepends
+  # a BOM to the first path.
+  $list = [System.IO.Path]::GetTempFileName()
+  try {
+    [System.IO.File]::WriteAllText($list, (($paths -join "`n") + "`n"), (New-Object System.Text.UTF8Encoding $false))
+    $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { $ids = @(& cmd.exe /d /c "git.exe -c core.safecrlf=false -C `"$Repo`" hash-object --no-filters --stdin-paths < `"$list`" 2>nul") }
+    finally { $ErrorActionPreference = $old }
+  } finally { Remove-Item -LiteralPath $list -ErrorAction SilentlyContinue }
+  if ($ids.Count -ne $paths.Count) { Write-Error "hash-object returned $($ids.Count) ids for $($paths.Count) files"; exit 2 }
+}
+for ($k = 0; $k -lt $rels.Count; $k++) {
+  $rel = $rels[$k]; $p = $paths[$k]; $id = $ids[$k]
   if ($id -eq $tree[$rel]) { continue }
   if ($Adapted -contains $rel) { "ADAPTED  $rel (intentional archive version; reconcile by hand)"; continue }
   # Some files were archived with different line endings (e.g. START-HERE.md is CRLF in the archive).
