@@ -1,0 +1,52 @@
+--- /c/Dev/OM3-research/tasks/T29-quick-move-link-prototype/prototype-r2/afon_hooks_qm.mjs	2026-12-02 04:44:44.219756700 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/dev/afon_hooks_qm-v4path.mjs	2026-12-02 18:49:59.173749900 -0500
+@@ -38,7 +38,8 @@
+ import { FACTORY_HALF, factorySlots } from 'file:///C:/Dev/OM3-research/tasks/T8b-afon-integrated-acceptance-generated/run-20261119-153249/work/scripts/lib_map_c1.mjs';
+ import { LIVE as LIVE_ADDR } from 'file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/state_v1.mjs';
+ import { createPoseGate, shouldArmWriter } from 'file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/predicates_v3.mjs';
+-import { decode, encode } from 'file:///C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/codec_v3.mjs';
++// T30: codec v4 (the position-link bit; v3 records decode with link false). T31 correction 3.
++import { decode, encode } from './codec_v4.mjs';
+ 
+ const GETTER = 0x60063380;
+ const SETTER = 0x60063431;
+@@ -369,16 +370,18 @@
+     const profile = decode(rec);
+     writeMirror71(mirrorOf(profile));
+     if (!profile) st.inited = false;
++    qm.link = profile ? profile.link : false;
++    qm.cache = null;
+     persist.lastRecord = Array.from(rec);
+     persist.loads += 1;
+-    const row = { step: 'afon-load', why, cells, decoded: !!profile };
++    const row = { step: 'afon-load', why, cells, decoded: !!profile, version: profile ? profile.version : null, link: qm.link };
+     persist.log.push(row);
+     ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour.' });
+     return profile;
+   };
+   const storeProfile = (why) => {
+     const before = readCells();
+-    const profile = profileOf(Array.from(readBytes(EXT, 71)));
++    const profile = { ...profileOf(Array.from(readBytes(EXT, 71))), link: !!qm.link };
+     const bytes = encode(profile);
+     let o = 0;
+     for (const i of T15_UNNAMED) {
+@@ -391,7 +394,7 @@
+     for (const i of T15_NAMED) if (after[i] !== before[i]) throw new Error('T15 store changed named cell ' + i);
+     persist.lastRecord = Array.from(bytes);
+     persist.stores += 1;
+-    const row = { step: 'afon-store', why, before, after };
++    const row = { step: 'afon-store', why, before, after, link: !!qm.link, version: 4 };
+     persist.log.push(row);
+     ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour.' });
+   };
+@@ -873,6 +876,9 @@
+ 
+   return {
+     refresh, counts, enter, readByte, reads, bank, applyWriter, pressLog, qmLog: () => qm.log.slice(),
++    // T30: the Position Link value (UI 0x3D70 row). setLink queues a store when persistence is armed.
++    getLink: () => !!qm.link,
++    setLink: (v) => { depthGuard('setLink'); const nv = !!v; const changed = nv !== !!qm.link; qm.link = nv; qm.cache = null; if (changed && persist.armed) persist.storeOwed = true; qm.log.push({ event: 'set-link', link: nv, changed }); return { link: nv, changed, storeOwed: persist.storeOwed }; },
+     armWatches, drainWatches, refused, display: disp, poseGate,
+     // T15
+     load: () => { depthGuard('load'); if (readByte(MODE) === 1) throw new Error('T15 load while the editor is open'); persist.armed = true; return loadProfile('load-op'); },
