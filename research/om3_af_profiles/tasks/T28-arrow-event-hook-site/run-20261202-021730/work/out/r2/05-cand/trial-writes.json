@@ -1,0 +1,44 @@
+[
+  {
+    "op": "pose-injection",
+    "site": "0x6006f28e ASYNC_READ and 0x6006f3a5 SYNC_READ",
+    "bytes": "14 at ASYNC_READ (the landscape sample when D1 low byte is 0x20, otherwise 14 zero bytes); up to 16 at SYNC_READ",
+    "destination": "the firmware buffer in A0 at that call. This script does not hook those sites: hook() replaces the stand-in.",
+    "reason": "Inherited zone pose path. real_v24 constructionOf sets pose for every non-display role, and attachPose writes these buffers. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-landscape",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e",
+    "value": "landscape sample (0, -16384, 0) when the read is register 0x20",
+    "reason": "Inherited pose deliver in the zone boot. The stand-in writes the 14-byte sample. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-link-1db1",
+    "key": "0x1db1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "zoneK1eSession boot: Orientation Linked cell, accepted K1e construction. One byte."
+  },
+  {
+    "op": "zone-link-1dc1",
+    "key": "0x1dc1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "zoneK1eSession boot: Orientation Linked cell, accepted K1e construction. One byte."
+  },
+  {
+    "op": "mirror-seed",
+    "address": "0xa031eeb0 and alias 0x6031eeb0",
+    "bytes": 71,
+    "value": "zone 1 at banks 0, 2, 4; position 400 at those banks and at 0x22; kind 0; size 0; other bytes 0xff",
+    "reason": "trial write: AF-ON publication is a non-centre Single point. The candidate hook is unchanged."
+  },
+  {
+    "op": "candidate-publication",
+    "site": "afon_hooks_v14 applyWriter writeBytes(CONSUMER 0xa33ca384, 10) and the cached alias",
+    "reason": "The candidate hook publishes the stock writer record while owner is 2. Watchpoint stores during AF-ON and the held arrows are in watches.json. The hook file was not modified."
+  }
+]
