@@ -1,0 +1,121 @@
+﻿{
+    "task":  "T24-e147-touch-scope",
+    "batch":  [
+                  "T24-e147-touch-scope"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "9b7e33d21e1874d4ccb0f0bda41aa1ad3445a0ce26ac6912a879960d0a39e444",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T24-e147-touch-scope\\launch-20261201-175432.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T24-e147-touch-scope\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-01T19:08:19.4487763-05:00",
+    "ended":  "2026-12-01T19:30:16.2359706-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 12 targets in 51.3 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  6799,
+                          "sha256":  "f1b26367e99ec9f78d324c114b37edd275883011c01fefa81ae6489f7bc12cd9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  11696,
+                          "sha256":  "01349a9a5b02555ce580786f4b1e6fa27d190bf89635e20b1c25ea864563ff4f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\e147-touch.md",
+                          "bytes":  11303,
+                          "sha256":  "985d8b5168025ed8de63fb095b46c3d6af1190164a6a696a4bda44aaadb1c48d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\editor-entry.md",
+                          "bytes":  3452,
+                          "sha256":  "d7b33d48500201e9bd8df236a57995bb41b3158a0c4cc381d19512d191087206",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\omemu-touch.md",
+                          "bytes":  5504,
+                          "sha256":  "c7f9db13d5ba923dba924b611b62ff1c2e354bbb89ae711d6e5f1fab9050d38f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\spec.md",
+                          "bytes":  7329,
+                          "sha256":  "d0bf54907e6b92f02fdf22e07a3125e5238805798aca926777ddbfb649f9797f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\touch-deep.txt",
+                          "bytes":  5617,
+                          "sha256":  "c3c44b96d75862f60fc81c8550847ee5e4640259958f281e02dbb1dbd4f69f6c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\touch-facts.txt",
+                          "bytes":  17675,
+                          "sha256":  "91fa5cd78543169a459b856ecf9b4fff782296e8e8a28ff6d433d60d9fce0d87",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\touch-tail.txt",
+                          "bytes":  627,
+                          "sha256":  "4d49d7b89d25ee33c8ad485f2d80bbf312e7de798719908a2df4354f00d6e47c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\touch-wait.txt",
+                          "bytes":  3062,
+                          "sha256":  "9bb5ecce0ebce3d6bd2ceec08e9809e895f818a10bafcfc21344bd2eff77c587",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\hash_manifest.py",
+                          "bytes":  3035,
+                          "sha256":  "6e2068cf23c93e0c39725fde997d3e990735c4afe6dcbc28cb5c3219d548a84f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\touch_deep.mjs",
+                          "bytes":  7579,
+                          "sha256":  "d31caa2e64a5d6e11b387ee596ba7e94068bce4e0428bb6ccc36fdcbbee5411e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\touch_facts.mjs",
+                          "bytes":  7493,
+                          "sha256":  "37df947c99534720fe4c4f5d32bcbbbc6fc3cf37fc0a2cae8e2fe0c74363ae64",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\touch_tail.mjs",
+                          "bytes":  1966,
+                          "sha256":  "a6eefc6216732f9c3c0c5d1eb222261eb65124d11c044618d2f061586afd64eb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\touch_wait.mjs",
+                          "bytes":  5749,
+                          "sha256":  "b4565f09a1424ae73a9ed2e82be573717e609356cb9ac4c8c5ff8ff053302897",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  452930,
+                  "outputTokens":  109442,
+                  "cacheReadTokens":  8217856,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  63671
+              },
+    "ok":  true
+}
