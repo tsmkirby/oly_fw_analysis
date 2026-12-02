@@ -1,0 +1,168 @@
+{
+  "liveBefore": 526,
+  "liveAfter": 529,
+  "screenBefore": {
+    "id": 264,
+    "name": "0x0108 SS_COMMON/ID_ST_CA_REQ_DISP",
+    "screen": "shooting"
+  },
+  "screenAfter": {
+    "id": 1029,
+    "name": "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT",
+    "screen": "direct"
+  },
+  "sink": 6,
+  "stage": {
+    "dir": "right",
+    "opId": "free-right",
+    "translatedFull": true,
+    "forwarded": true,
+    "sendIndex": 0,
+    "setMsg": 0,
+    "takeMsg": 0,
+    "setRepeat": 0,
+    "takeRepeat": 0,
+    "setUp": 1,
+    "takeUp": 1
+  },
+  "newCounts": {
+    "free-right-down|translate": 1,
+    "free-right-down|table_gate": 1,
+    "free-right-down|module_post": 1,
+    "free-right-down|button_lookup": 3,
+    "free-right-down|send_event": 2,
+    "free-right-down|right_direct_af": 1,
+    "free-right-up|translate": 1,
+    "free-right-up|table_gate": 1,
+    "free-right-up|button_lookup": 2,
+    "free-right-up|send_event": 1,
+    "free-right-up|direct_af_event": 1
+  },
+  "down": {
+    "wrapperKeys": [
+      "before",
+      "after",
+      "ident",
+      "commit",
+      "settle",
+      "result"
+    ],
+    "result": null
+  },
+  "up": {
+    "wrapperKeys": [
+      "before",
+      "after",
+      "ident",
+      "commit",
+      "settle",
+      "result"
+    ],
+    "result": null
+  },
+  "window": {
+    "uiin": [
+      [
+        "05-key right down",
+        33554440
+      ],
+      [
+        "06-key right up",
+        33619976
+      ]
+    ],
+    "uiinCount": 2,
+    "decoded": [
+      [
+        "05-key right down",
+        33554440
+      ],
+      [
+        "06-key right up",
+        33619976
+      ]
+    ],
+    "decodedCount": 2,
+    "eventTally": {
+      "set:0x9713": 1,
+      "set:0x9749": 3,
+      "take:0x9713": 1,
+      "set:0x1900": 7,
+      "set:0x9ab9": 1,
+      "set:0xa308": 1,
+      "state:0x9713": 1,
+      "take:0x9749": 3,
+      "state:0x9749": 3,
+      "take:0x9ab9": 1,
+      "set:0x1100": 1,
+      "set:0x0001": 32,
+      "state:0x9ab9": 1,
+      "take:0x1100": 1,
+      "set:0x1002": 77,
+      "set:0xa401": 2,
+      "take:0x1002": 2,
+      "take:0xa308": 1,
+      "state:0xa308": 1,
+      "take:0x0001": 32,
+      "take:0x1900": 1,
+      "take:0xa401": 1,
+      "set:0x900b": 1,
+      "take:0x900b": 1,
+      "state:0x900b": 1
+    },
+    "arrowEvents": [
+      [
+        "set",
+        "0x900b"
+      ],
+      [
+        "take",
+        "0x900b"
+      ]
+    ],
+    "stateEvents": [
+      [
+        "state",
+        "0x9713",
+        "0x0108 SS_COMMON/ID_ST_CA_REQ_DISP",
+        "0x0201 SS_REC/ID_ST_DIRECT_PREPARE"
+      ],
+      [
+        "state",
+        "0x9749",
+        "0x0201 SS_REC/ID_ST_DIRECT_PREPARE",
+        "0x0201 SS_REC/ID_ST_DIRECT_PREPARE"
+      ],
+      [
+        "state",
+        "0x9ab9",
+        "0x0201 SS_REC/ID_ST_DIRECT_PREPARE",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT"
+      ],
+      [
+        "state",
+        "0xa308",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT"
+      ],
+      [
+        "state",
+        "0x9749",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT"
+      ],
+      [
+        "state",
+        "0x9749",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT"
+      ],
+      [
+        "state",
+        "0x900b",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT",
+        "0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT"
+      ]
+    ]
+  }
+}
