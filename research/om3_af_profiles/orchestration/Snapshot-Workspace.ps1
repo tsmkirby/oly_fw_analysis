@@ -22,7 +22,7 @@ $Summarised = @(
 )
 # Git metadata is skipped entirely: Git state is checked through git itself
 # (om_emu block below; Opus checks the contribution repository separately).
-$Skipped = @('contribution\.git', 'tooling\om-emu\.git', 'reference\.git')
+$Skipped = @('contribution\.git', 'tooling\om-emu\.git', 'tooling\om-emu-touch\.git', 'reference\.git')
 # Protected: hashed every time.
 $HashPatterns = @(
   '^[^\\]+\.md$', '^analysis\\button-af\\[^\\]+\.md$', '^scripts\\', '^orchestration\\',

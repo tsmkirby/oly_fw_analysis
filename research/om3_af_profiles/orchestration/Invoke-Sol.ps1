@@ -30,7 +30,7 @@ Copy-Item "$rec\review-brief.md" "$ws\review-brief.md" -Force
 $lastRun = Get-ChildItem $rec -Directory -Filter 'run-*' | Where-Object Name -notmatch '-review$' | Sort-Object Name | Select-Object -Last 1
 if (-not $lastRun) { Fail 'no Grok run record to review' }
 New-Item -ItemType Directory -Force "$ws\audit" | Out-Null
-foreach ($f in 'isolation-workspace.txt', 'run-log.json', 'manifest-in.json', 'om-emu.diff', 'om-emu-status.txt', 'other-writes-in-ws.txt') {
+foreach ($f in 'isolation-workspace.txt', 'run-log.json', 'manifest-in.json', 'om-emu.diff', 'om-emu-status.txt', 'om-emu-touch.diff', 'om-emu-touch-status.txt', 'other-writes-in-ws.txt') {
   if (Test-Path "$($lastRun.FullName)\$f") { Copy-Item "$($lastRun.FullName)\$f" "$ws\audit\$f" -Force } }
 Set-Content "$ws\audit\SOURCE.txt" "Copied by Opus from $($lastRun.FullName) before the review."
 $stamp = (Get-Date).ToString('yyyyMMdd-HHmmss')
@@ -46,7 +46,7 @@ $prompt = "Read TASK.md, then review-brief.md in this folder completely, and car
           "Your final message must follow templates/review.md exactly."
 $cliArgs += ('"' + $prompt + '"')
 # Lock only junction-free folders: the workspace root holds the ref\ junction into the research tree.
-$extra = @("$ws\work") + @(if (Test-Path "$ws\om-emu") { "$ws\om-emu" })
+$extra = @("$ws\work") + @(if (Test-Path "$ws\om-emu") { "$ws\om-emu" }) + @(if (Test-Path "$ws\om-emu-touch") { "$ws\om-emu-touch" })
 $lockOut = & "$orc\Lock-Research.ps1" -Mode Lock -Task "$Task-review" -Extra $extra
 $lockOk = ($LASTEXITCODE -eq 0)
 $done = $false; $p = $null; $start = Get-Date

@@ -27,4 +27,13 @@ $sha = [System.Security.Cryptography.SHA256]::Create()
 $dh = -join ($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($diff.Replace("`r",''))) | ForEach-Object { $_.ToString('x2') })
 $s = if ($dh -eq '61cd13270e82f9bc5236c36c945783defda4c97a2e99f93b75f11da521877702') { 'OK  ' } else { $bad++; 'FAIL' }
 "$s om-emu local diff $dh"
+# The E147 touch variant (tooling\om-emu-touch, 2026-12-01, T24/T27): checked when present, same diff hashing.
+$touch = Join-Path $Root 'tooling\om-emu-touch'
+if (Test-Path $touch) {
+  $th = Invoke-Git -C $touch rev-parse HEAD
+  $td = ((Invoke-Git -C $touch diff) -join "`n") + "`n"
+  $tdh = -join ($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($td.Replace("`r",''))) | ForEach-Object { $_.ToString('x2') })
+  $s = if ($th -eq '4e4ec4ef084542a7e30eecce56970c7e09c123c9' -and $tdh -eq 'ef2af4e05c72daea0dc0b2ba11a2a9824311f9713b71d0dbfc634a5561eb0734') { 'OK  ' } else { $bad++; 'FAIL' }
+  "$s om-emu-touch head $th diff $tdh"
+}
 if ($bad) { exit 1 } else { exit 0 }

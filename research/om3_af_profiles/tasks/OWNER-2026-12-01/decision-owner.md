@@ -21,3 +21,23 @@ Recorded by Opus from the owner's reply to the pre-hardware summary (private Art
    No log of the rehearsal is in the archive; the owner's statement is the record.
 
 No hardware operation is authorized by these answers.
+
+## Addendum (same day): new features requested by the owner
+
+Owner, after asking how the AF-ON point is moved: "I do want to add quick move. Additionally, there should be the
+ability to link AF-ON target position and standard target position. If a user wants AF-ON to single point and standard
+to Medium or Large, it would be more convenient to move the target point normally when linked, and then press AF-ON to
+access the other targeting mode. The issue comes in when Standard is set to all, there isn't a point to move for AF-ON
+if we ONLY implemented this way."
+
+Choices the owner made (asked by Opus, recommended options chosen):
+
+6. **Position link (new setting).** AF-ON position can be **linked** to the standard target position. When linked,
+   AF-ON uses its own zone type at the standard target's position. **When the standard target is All**, AF-ON uses
+   its **own saved point**, and quick move moves that point; switching standard back to a point zone resumes the link
+   with nothing lost.
+7. **Quick move.** **While AF-ON is held, the arrow pad moves the AF-ON point**. When AF-ON is released, the arrows move
+   the standard target as stock. No new button.
+
+These are functional requirements added to FEATURE-SPEC. Before design, the next research task (T25) establishes
+the stock mechanisms they depend on. Packaging note: both add native code to a budget T22/T23 already found short.

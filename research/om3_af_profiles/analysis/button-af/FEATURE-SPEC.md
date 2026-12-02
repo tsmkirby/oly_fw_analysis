@@ -22,6 +22,14 @@ Research notes for this revision: [AFON-MENU-RESEARCH.md](AFON-MENU-RESEARCH.md)
 
 The risk is higher than the AF Home design. Menu, resource and settings-storage changes reach code that runs at boot (settings load) and into stored data, which the hardware plan treats as the riskier category. The hardware plan's stages 4–7 must account for this before any image is built.
 
+## Requirement addition, 1 December 2026: quick move and position link
+
+Owner decision items 6 and 7 ([decision](../../tasks/OWNER-2026-12-01/decision-owner.md)). Not yet designed; T25 establishes the stock mechanisms first.
+
+- **Quick move.** While AF-ON is held, the arrow pad moves the AF-ON point. When AF-ON is released, the arrows move the standard target as stock does. No new button.
+- **Position link (a setting).** When linked, AF-ON uses its own zone type at the standard target's position, so the user moves the target normally and presses AF-ON for the other zone type. When the standard target is All, AF-ON uses its own saved point, and quick move moves that point; switching standard back to a point zone resumes the link with nothing lost.
+- Both add native code; the packaging budget found by T22/T23 is already short (T26 examines the image tail past section 10).
+
 ## Installation constraint, corrected 1 November 2026
 
 The user intends to load the extension from an SD card, keeping the camera intact. Their earlier selection of “USB only” answered an incomplete options list and must not be treated as excluding SD installation. USB remains available.

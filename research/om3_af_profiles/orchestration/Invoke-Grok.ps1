@@ -22,6 +22,7 @@ param(
   [Parameter(Mandatory)] [string[]] $Task,
   [switch] $Ghidra,
   [switch] $OmEmu,
+  [switch] $OmEmuTouch,               # also supply tooling\om-emu-touch (New-TaskWorkspace -OmEmuTouch)
   [int] $TimeoutMinutes = 180,
   [switch] $NoSandbox,                 # Cursor's sandbox is macOS/Linux only; on Windows it is never requested
   [string] $Root = 'C:\Dev\OM3-research',
@@ -58,7 +59,7 @@ foreach ($t in $Task) {
   $pins | Out-File "$runRec\pins.txt" -Encoding utf8
   $sync | Out-File "$runRec\archive-sync.txt" -Encoding utf8
   if (-not (Test-Path $ws)) {
-    & "$orc\New-TaskWorkspace.ps1" -Task $t -Ghidra:$Ghidra -OmEmu:$OmEmu -Root $Root -TasksRoot $TasksRoot | Out-File "$runRec\workspace.txt" -Encoding utf8
+    & "$orc\New-TaskWorkspace.ps1" -Task $t -Ghidra:$Ghidra -OmEmu:$OmEmu -OmEmuTouch:$OmEmuTouch -Root $Root -TasksRoot $TasksRoot | Out-File "$runRec\workspace.txt" -Encoding utf8
   } elseif ((Sha "$ws\brief.md") -ne (Sha "$rec\brief.md")) {
     Copy-Item "$rec\brief.md" "$ws\brief.md" -Force      # a correction round: refreshed brief, same workspace
   }
@@ -144,8 +145,10 @@ foreach ($r in $runs) {
   foreach ($i in $r.manIn.inputs) { if ((Sha (Join-Path $ws $i.path)) -ne $i.sha256) { $inputsOk = $false } }
   if (Test-Path "$ws\om-emu") { (Invoke-Git --no-optional-locks -C "$ws\om-emu" diff) | Set-Content -Encoding utf8 "$runRec\om-emu.diff"
                                 (Invoke-Git --no-optional-locks -C "$ws\om-emu" status --porcelain) | Set-Content -Encoding utf8 "$runRec\om-emu-status.txt" }
+  if (Test-Path "$ws\om-emu-touch") { (Invoke-Git --no-optional-locks -C "$ws\om-emu-touch" diff) | Set-Content -Encoding utf8 "$runRec\om-emu-touch.diff"
+                                (Invoke-Git --no-optional-locks -C "$ws\om-emu-touch" status --porcelain) | Set-Content -Encoding utf8 "$runRec\om-emu-touch-status.txt" }
   Get-ChildItem $ws -Recurse -File -Force -ErrorAction SilentlyContinue |
-    Where-Object { $_.FullName -notlike "$ws\work\*" -and $_.FullName -notlike "$ws\om-emu\*" -and $_.FullName -notlike "$ws\ref\*" -and
+    Where-Object { $_.FullName -notlike "$ws\work\*" -and $_.FullName -notlike "$ws\om-emu\*" -and $_.FullName -notlike "$ws\om-emu-touch\*" -and $_.FullName -notlike "$ws\ref\*" -and
                    $_.FullName -notlike "$ws\projects\*" -and $_.FullName -notlike "$ws\tools\*" -and $_.FullName -notlike "$ws\state\*" -and
                    $_.LastWriteTime -ge $start } |
     ForEach-Object { $_.FullName.Substring($ws.Length + 1) } | Set-Content -Encoding utf8 "$runRec\other-writes-in-ws.txt"

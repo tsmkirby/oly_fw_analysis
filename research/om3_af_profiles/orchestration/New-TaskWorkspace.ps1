@@ -10,6 +10,7 @@ Builds a disposable execution workspace for one agent task, outside the research
       inputs\                copies of the pinned decoded main and resource 0106 (hash-verified; locked during runs)
       projects\              copy of ghidra-projects\OM3_main_full (with -Ghidra)
       om-emu\                copy of tooling\om-emu including its pinned local changes (with -OmEmu)
+      om-emu-touch\          copy of tooling\om-emu-touch, the E147 touch variant, its own pin (with -OmEmuTouch, 2026-12-01)
       tools\ghidra\          the Ghidra install through junctions, with a private support\ whose
                              launch.properties points settings/cache/temp into state\ghidra-user
       state\                 ghidra-user, tmp
@@ -21,6 +22,7 @@ param(
   [Parameter(Mandatory)] [string] $Task,
   [switch] $Ghidra,
   [switch] $OmEmu,
+  [switch] $OmEmuTouch,  # also supply tooling\om-emu-touch (E147 touch variant, T24/T27), checked against its own pin
   [switch] $Rebuild,     # set an existing workspace aside as ws-superseded-<stamp> (never deleted) and build a new one
   [string] $Root = 'C:\Dev\OM3-research',
   [string] $TasksRoot = 'C:\Dev\OM3-tasks'
@@ -105,6 +107,18 @@ if ($OmEmu) {
     throw "OM-Emu copy does not match the pinned state (head $head, diff $dh)" }
   $emuInfo = [pscustomobject]@{ path = 'om-emu'; head = $head; local_diff_sha256 = $dh }
 }
+$emuTouchInfo = $null
+if ($OmEmuTouch) {
+  & robocopy.exe "$Root\tooling\om-emu-touch" "$ws\om-emu-touch" /E /NFL /NDL /NJH /NJS /NP | Out-Null
+  if ($LASTEXITCODE -ge 8) { throw "robocopy of OM-Emu touch variant failed ($LASTEXITCODE)" }
+  $head = Invoke-Git -C "$ws\om-emu-touch" rev-parse HEAD
+  $diff = ((Invoke-Git --no-optional-locks -C "$ws\om-emu-touch" diff) -join "`n") + "`n"
+  $sha = [System.Security.Cryptography.SHA256]::Create()
+  $dh = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($diff.Replace("`r", ''))) | ForEach-Object { $_.ToString('x2') })
+  if ($head -ne '4e4ec4ef084542a7e30eecce56970c7e09c123c9' -or $dh -ne 'ef2af4e05c72daea0dc0b2ba11a2a9824311f9713b71d0dbfc634a5561eb0734') {
+    throw "OM-Emu touch copy does not match its pin (head $head, diff $dh)" }
+  $emuTouchInfo = [pscustomobject]@{ path = 'om-emu-touch'; head = $head; local_diff_sha256 = $dh }
+}
 
 # Pinned Node under a name of its own: inside the agent's shell, plain `node` resolves to the
 # Cursor CLI's bundled Node (v24.22.1, T0 attempt 4), not the pinned v26.12.1.
@@ -158,7 +172,7 @@ New-Item -ItemType Directory -Force "$ws\tools\bin" | Out-Null
 # recursive icacls followed the ref\ junction into the research tree).
 # Setting a label needs WRITE_OWNER: C:\Dev\OM3-tasks carries an inheritable Full Control
 # grant for this user (set once, 17 Nov 2026), so no ACL change is made here.
-$writable = @('work', 'state') + @(foreach ($d in 'projects', 'om-emu') { if (Test-Path (Join-Path $ws $d)) { $d } })
+$writable = @('work', 'state') + @(foreach ($d in 'projects', 'om-emu', 'om-emu-touch') { if (Test-Path (Join-Path $ws $d)) { $d } })
 foreach ($d in $writable) {
   $p = Join-Path $ws $d
   if (Get-ChildItem $p -Recurse -Force -Attributes ReparsePoint -ErrorAction SilentlyContinue) { throw "reparse point inside $p; refusing recursive operations" }
@@ -179,6 +193,7 @@ You are in a disposable copy made for this task. Read ``brief.md`` first; sectio
 | ``inputs\`` | Hash-verified copies of decoded main and resource 0106 | read-only (enforced) |
 | ``projects\`` | Private copy of Ghidra project OM3_main_full | use with ``-readOnly -noanalysis`` |
 | ``om-emu\`` | Private copy of OM-Emu at the pinned commit with its local changes | you may modify it if the brief allows; every change is diffed afterwards |
+| ``om-emu-touch\`` | (only if supplied) OM-Emu's E147 touch variant: the pinned copy plus Opus's touch change | as the brief allows; every change is diffed afterwards |
 | ``state\`` | Ghidra settings/cache and TEMP for this workspace | written by tools |
 | ``tools\`` | Ghidra launcher (``tools\bin\run-ghidra.cmd``) | read-only |
 | ``templates\`` | result/review templates | read-only |
@@ -209,7 +224,7 @@ Set-Content -Encoding utf8 "$ws\TASK.md" $taskMd
 
 [pscustomobject]@{
   task = $Task; created_utc = (Get-Date).ToUniversalTime().ToString('o'); workspace = $ws
-  brief_sha256 = (Sha "$ws\brief.md"); inputs = $inputs; ghidra = $ghidraInfo; om_emu = $emuInfo
+  brief_sha256 = (Sha "$ws\brief.md"); inputs = $inputs; ghidra = $ghidraInfo; om_emu = $emuInfo; om_emu_touch = $emuTouchInfo
   ref = $Root; jdk = $jdk; node = $node
 } | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 "$tr\manifest-in.json"
 "task workspace ready: $ws"
