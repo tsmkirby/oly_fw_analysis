@@ -662,6 +662,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-12-02 | T29 closed. Reproduction byte-identical; stock control matches T28. Sol A: ACCEPT-WITH-CORRECTIONS (0x5871 axes swapped, writer unset check, stale cache/hold, logging) — fixed in prototype r2, re-run identical with 44/8 claim rows logged. Sol B: REJECT (claim triples not saved in the reproduction; manifest gaps), recorded. | Opus | T29 decision.md |
 | 2026-12-02 | T30 started (Opus development): codec v4 adds the position-link bit in the first CRC-covered pad bit; v3 records decode with link false; 28/28 pure tests. | Opus | T30 README |
 | 2026-12-02 | T31 started (Grok, -Ghidra -OmEmu): the menu-row recipe for the position-link setting. | Opus | T31 brief.md |
+| 2026-12-02 | T31 run 20261202-060356 interrupted (session ended mid-run; no exit status). Recovered: unlock clean (0 missing rules), recovery isolation audit 0 violations; work kept as work-unaudited (not evidence); workspace set aside; T31 rerun from a fresh workspace. | Opus | T31 run NOTE-INTERRUPTED.txt |
 
 ## 12. Session resumption checklist (Opus)
 

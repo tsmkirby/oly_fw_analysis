@@ -1,0 +1,30 @@
+# python -I work/scripts/donor_t31.py
+entry5 addr 0x420c3600 size 309248
+0x5b4 Off
+0xc6 On
+0x63d Enable the eye sensor.\r\n@A023@: live view On/Off.
+0xcb0 Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display.
+0x6a1 S-AF
+0x6b1 @A0BF@/Value
+0x122b C-AF/C-AF+TR
+0xb90 Release Priority
+0x1a8 Choose the AF target area.
+0xdd2 @A040@AF Target Mode
+face0 000000007448576102000000444b5761505c5761e46b5761000000000000000000000000
+list 0x61574b44 help 0x61575c50 count 2
+ face 0 val 1 kind 4 id 0xc6
+ face 1 val 0 kind 4 id 0x5b4
+ help 0 val 1 kind 4 id 0x63d Enable the eye sensor.\r\n@A023@: live view On/Off.
+ help 1 val 0 kind 4 id 0xcb0 Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display.
+opt list 1633202376
+  0 val 0 kind 4 id 0x5b4 Off
+  1 val 1 kind 4 id 0xc6 On
+desc50 50008000db616160000000000200010000010000 table 0x606161db
+values 0001
+0x6158dbfc ui 0x4f kind 4 label 0x6a1 S-AF opt 0x6158b0c8 n 2
+0x6158dc20 ui 0x50 kind 4 label 0x122b C-AF/C-AF+TR opt 0x6158b0c8 n 2
+bindings for ui 0x4f/0x50 and editors 0x7c/0x23e/0x20a/0x1e6
+  rec 0x615c6624 i 193 ed 0x7c ui 0x50 face 0x0
+  rec 0x615c663c i 194 ed 0x23e ui 0x50 face 0x0
+  rec 0x615c7374 i 335 ed 0x2d5 ui 0x4f face 0x3
+0x20a present False 0x1e6 present False

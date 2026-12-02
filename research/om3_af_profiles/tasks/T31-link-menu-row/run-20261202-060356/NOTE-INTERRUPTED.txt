@@ -1,0 +1,9 @@
+Run 20261202-060356 was interrupted: the Claude Code session that started Invoke-Grok ended while the agent ran.
+The Grok process left empty out.json/err.txt; the launcher never reached unlock, audit or harvest, so there is no
+run-log.json and no exit status. Opus (2026-12-02) recovered as follows:
+- Lock-Research -Mode Unlock: "rules that had disappeared while locked: 0; probe failures: 0".
+- Recovery isolation audit against snap-before-20261202-060356.json: VIOLATIONS 0, allowed changes 0
+  (isolation-workspace-recovery.txt).
+- The workspace's work/ folder is copied unchanged into work-unaudited/ for the record only. It is NOT evidence:
+  completion and exit status are unknown. The workspace was set aside as ws-interrupted-20261202-060356 (not deleted).
+- T31 is rerun from a fresh workspace.
