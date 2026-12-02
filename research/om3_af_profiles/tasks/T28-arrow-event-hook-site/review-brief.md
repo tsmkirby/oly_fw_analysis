@@ -19,3 +19,10 @@ Check:
 
 Rules: read-only; do not run anything. Verdict in the structure of `templates\review.md`: ACCEPT,
 ACCEPT-WITH-CORRECTIONS (numbered), or REJECT.
+
+## Round 2
+
+Read your previous review (`audit/previous-review.md`, from `run-20261202-020426-review`) and the brief's §4. Check each
+of the five corrections and the §6 alternatives; that the round kept to its four further starts, each with four raw
+files; that run 1's records are unchanged apart from `result.md` and the manifest; and recompute the hashes. Give a
+fresh verdict on the corrected result.

@@ -77,3 +77,36 @@ Read first:
 ## 3. Out of scope
 
 Designing or implementing quick move; changing OM-Emu, the hook or the harness; acceptance; hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261202-020426-review`: REJECT)
+
+Read Sol's review `ref/tasks/T28-arrow-event-hook-site/run-20261202-020426-review/review.md` first. Keep run 1's
+records; write new records under `work/out/r2/` and do not overwrite earlier files. The §0 rules hold, with **at most
+four further emulator process starts** in this round (ledger continued, four raw files each, every script revision
+kept).
+
+Make Sol's required corrections (review §8, with §6's alternatives):
+1. **Q1, the free-Right chain.** Account for both calls out of the UI_IN forwarder, including `0x601785a4` passing the
+   full key code to `0x600460ff` at `0x601785c9`. Identify the application handoff and its queue or event, and link the
+   GUI dispatch to the shooting-state handler and the actuator. Where success at `0x6002551e` was not verified, call it
+   an observed entry.
+2. **Q2, the held press.** For all four directions, in stock and in the candidate:
+   - find the last stage that receives the held press, and the condition (address and value) that diverts it;
+   - cover both the press and the hold state in the observations;
+   - trace from the full-code forwarding (`0x600460ff`) and the `sendEvent` wrapper `0x610c7fa9`, including its early
+     returns (`*A1 == 1`, `[A0+0x44] == 0`), and any substitute handler (the `0xb0`/`0xf001` traffic).
+   Withdraw the `0x6108166e` attribution unless the evidence supports it. State the watch addresses, observed functions
+   and time windows behind every absence claim.
+3. **Q3, the hook sites.** Use the correct transfer encodings (`facts.mjs:15`: `0xdd` seven-byte `call`; `fc ff`
+   six-byte REL32 `calls`; a five-byte `jmp` as T23 used). Give the complete displaced span for each site, not only the
+   first instruction. Account for the earlier full-code forwarding at the table and module sites. Keep the button
+   lookup as an observed site unless its caller is shown to consume a press on a particular return. Update the
+   conclusion to the verified sites and the remaining gaps.
+4. **Q4.** Correct the S1 screenshot label (captured after S1 up). Cite the consumer's down-window store at
+   `0x60903e5f` beside the staging store. Keep the K1e description explicit: the overlay, the inherited H
+   construction, and no `afon_hooks_v14`.
+5. **Records.** Count the dry import in the ledger and manifest. Complete the source hashes and the write inventory
+   (inherited pose-injection buffer writes and candidate publication writes). Replace `DATA` with `STATIC`. Make the
+   PASS and deviation entries reflect what is still unresolved.
+
+Update `work/result.md` and the manifest for the corrected claims, citing the r2 records.
