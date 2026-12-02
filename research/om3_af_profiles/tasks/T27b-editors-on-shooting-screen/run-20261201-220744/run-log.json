@@ -1,0 +1,3607 @@
+﻿{
+    "task":  "T27b-editors-on-shooting-screen",
+    "batch":  [
+                  "T27b-editors-on-shooting-screen"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "a51a4b1de619e4cf4d2f2acdcee4132fef8202c9ed6bc6399e87b7372c0a5efe",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T27b-editors-on-shooting-screen\\launch-20261201-220744.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T27b-editors-on-shooting-screen\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-01T22:10:18.9306703-05:00",
+    "ended":  "2026-12-01T22:57:09.4908879-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 44.7 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  118646,
+                          "sha256":  "7769bfc72c0b5dae125715e0a7b739a1b3d752852e22ccdc94fafbf5a2315ca7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  11172,
+                          "sha256":  "b95c88f8d8ccf9fdd42a1c0a6ffea32872a6f78ae64b1947ebd5f4be37f250e3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\add-effects.md",
+                          "bytes":  4983,
+                          "sha256":  "d02c644c4929872468526a588c40e7a829eec22d26c36b028667eccf46082031",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\adjust-route.md",
+                          "bytes":  9802,
+                          "sha256":  "bd98f8d8194db58c5aeeb7bbc1c55182b31690d33fd7bcd154455a348dd698a4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\adjust-summary.json",
+                          "bytes":  85702,
+                          "sha256":  "9257e2c97c0650cd1fce30f925ba748564c2dfc6ae74eaea31aa5f6f204c3fee",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\adjust.jsonl",
+                          "bytes":  54181,
+                          "sha256":  "7c3ced9f483517209f16507d213c3b13309edae9054c0b2ef2c3523a432fab2a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\adjust2-summary.json",
+                          "bytes":  3832937,
+                          "sha256":  "cf66d59579c63345e4d372011fb3523895f4ee5056f5ee83ea15fe8a6d8a2202",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\adjust2.jsonl",
+                          "bytes":  3318009,
+                          "sha256":  "7ea5dea7c2827b7b437b6f429a14e79b1a1be3cec05dad0985e58ddc56a980d0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\clean-summary.json",
+                          "bytes":  392030,
+                          "sha256":  "0c4182518fad3774a75b88791f61a01c48428e130c633fa1a34926bb4eb31664",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\clean.jsonl",
+                          "bytes":  242772,
+                          "sha256":  "b2d8212ec8ec145dce31b8b6538a32d084d2d94db5d8ef837d0d305797b398a7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\confirm-summary.json",
+                          "bytes":  177083,
+                          "sha256":  "6db66ebff74b71a0165d59bee1a1f0aaf8f6e798532e8c2b9e1293d70b310e61",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\confirm.jsonl",
+                          "bytes":  113017,
+                          "sha256":  "d8d9ba0c91f02b92f54cac2c738723b3f57b078e561e85c296bae041e82bc25c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\confirm.md",
+                          "bytes":  4490,
+                          "sha256":  "fc89019200e1ebdbd3397cc549b2e8e13cd9582c07315c4c12cc5058be470388",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\dry-v2.json",
+                          "bytes":  1446,
+                          "sha256":  "925303ce59dde35c725fd1064997c852c6aaa76e9be0525d159cd7f10e57f481",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\dry.json",
+                          "bytes":  1341,
+                          "sha256":  "d21587c6c3b8c48a1a52a59a24cc8f2cc050ed055d7560eecc62e1d4be704f5a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\editor-writes.md",
+                          "bytes":  3516,
+                          "sha256":  "f591a3a2be2fafc7dc317e4aa3289fd2db3c811c1df0df75e40bd7ac94869aa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effects-summary.json",
+                          "bytes":  818302,
+                          "sha256":  "db0417c23e5ded63902868c336193025e4e21b24d86a4da9c8a4a84768252a5f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\effects.jsonl",
+                          "bytes":  460528,
+                          "sha256":  "d42a1cde19962c03284b588476c35dceffb9af89318ccd8f1d4dcecf76e21f36",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\keys-summary.json",
+                          "bytes":  254301,
+                          "sha256":  "60541eb094dc6eacf16b90050fe208a0af5cfe194be86a43c9d89aa6852085ca",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\keys.jsonl",
+                          "bytes":  146159,
+                          "sha256":  "46c6722a7fd0915fc7efa87b7293d6732daedeab4ec178ff5962e4940e322fdd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\seed-summary.json",
+                          "bytes":  25234,
+                          "sha256":  "48521965605edb5a0b2126da7eb8af8c21fcad41c860bee478a8ab5540c5e575",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\seed.jsonl",
+                          "bytes":  27561,
+                          "sha256":  "aa5c6c83eca16583d37e33e8b9273f2c2245b703384c4f16b31301742c9fdaff",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust.cmd",
+                          "bytes":  92,
+                          "sha256":  "8030ca3b6c5c2f6a5f22c04c67562d6697f33e012f6b2bae928237aa0cb7db72",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust.exit",
+                          "bytes":  15,
+                          "sha256":  "78519037b6e961569989bac007939064a15394a7dc23b1d722e2d2b836fe0278",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust.stderr",
+                          "bytes":  834,
+                          "sha256":  "d9070712357177f5ba16ac57732ad1d89562e5256ceaf1d37ead55754d4ad9cc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust.stdout",
+                          "bytes":  54181,
+                          "sha256":  "7c3ced9f483517209f16507d213c3b13309edae9054c0b2ef2c3523a432fab2a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust2.cmd",
+                          "bytes":  93,
+                          "sha256":  "ec933e1a0f33eb988dd4d7c1e9cecf765537379f961ab22820837b13f31a8d4e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust2.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust2.stderr",
+                          "bytes":  104057,
+                          "sha256":  "ef0db5d2e5442a6971aa95629d7e8856f031583a92da87b1500c64e2900b2120",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\adjust2.stdout",
+                          "bytes":  3318009,
+                          "sha256":  "7ea5dea7c2827b7b437b6f429a14e79b1a1be3cec05dad0985e58ddc56a980d0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\clean.cmd",
+                          "bytes":  91,
+                          "sha256":  "a5c7fedc8ee0e910f93e4edde244234141d6a7e4bc2037f4eb496612d18e7dc7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\clean.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\clean.stderr",
+                          "bytes":  3836,
+                          "sha256":  "2d7c1c16460af39e8b68c1fed0579cea1364c128ca3ae6d9f84fa9b19b368dfa",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\clean.stdout",
+                          "bytes":  242772,
+                          "sha256":  "b2d8212ec8ec145dce31b8b6538a32d084d2d94db5d8ef837d0d305797b398a7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\confirm.cmd",
+                          "bytes":  94,
+                          "sha256":  "37f0fd5c5cf308e05c4ca241381d3b4945c4daa965e9a9a0c28080082d54d7df",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\confirm.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\confirm.stderr",
+                          "bytes":  1672,
+                          "sha256":  "3083dc16b985ae9d9583930a44de165ff93e48920745c77b528716129cbd2e46",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\confirm.stdout",
+                          "bytes":  113017,
+                          "sha256":  "d8d9ba0c91f02b92f54cac2c738723b3f57b078e561e85c296bae041e82bc25c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry.cmd",
+                          "bytes":  69,
+                          "sha256":  "865dce8263040d43acc2e985251daf57621a4aa5ee91cf8965712e60a5f35f79",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry.stderr",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry.stdout",
+                          "bytes":  1096,
+                          "sha256":  "4c5f614adf1aa9e984e6ab78e74d9d7a36ab5808e2dbf8cf168d5a0798cd9449",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry2.cmd",
+                          "bytes":  69,
+                          "sha256":  "a5689d6e912198e0290843f8225146a2e28e54ff067e04caed174d5a827a93e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry2.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry2.stderr",
+                          "bytes":  0,
+                          "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\dry2.stdout",
+                          "bytes":  1155,
+                          "sha256":  "ed14798c9946745a2d6b430dc3b15a639d913720a85184780e07f998e0e4707f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\effects.cmd",
+                          "bytes":  94,
+                          "sha256":  "26445e8ec06b61bfc7a4d5302500629824eb713618f5d15bb6d8ecb0d6153bf9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\effects.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\effects.stderr",
+                          "bytes":  8325,
+                          "sha256":  "88d4d53660aee337b1c29866007376202ea76e60cab173cc5623f71d93aa6891",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\effects.stdout",
+                          "bytes":  460528,
+                          "sha256":  "d42a1cde19962c03284b588476c35dceffb9af89318ccd8f1d4dcecf76e21f36",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\keys.cmd",
+                          "bytes":  90,
+                          "sha256":  "717ba6ff34bb540d3c1fca7c87befd2b5738e984958cedadaf2cc349ad95ecb8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\keys.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\keys.stderr",
+                          "bytes":  2372,
+                          "sha256":  "aca3e3cefce3aa6e45a8d1e2e34605526c344723ec9b3652ed82e25f3ed4c2df",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\keys.stdout",
+                          "bytes":  146159,
+                          "sha256":  "46c6722a7fd0915fc7efa87b7293d6732daedeab4ec178ff5962e4940e322fdd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\ledger.md",
+                          "bytes":  1846,
+                          "sha256":  "c50b56ba3cd13b584e6f04df4f48be6b5adde4b796294b7bfdaf52ba7949021f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\seed.cmd",
+                          "bytes":  88,
+                          "sha256":  "dd92e1440f1f065f061b7d601349ff8829c46173e724a8f3c61336c760090fa6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\seed.exit",
+                          "bytes":  15,
+                          "sha256":  "accbefa67e323f66f4ba0fe12d442d417a26318243d0e0e6fbea6ff4355e745f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\seed.stderr",
+                          "bytes":  227,
+                          "sha256":  "8a37cd9fc5aebb2b987c1e6b7df3f141c166c15fe44715409c61d860de51daee",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\cmd\\seed.stdout",
+                          "bytes":  27561,
+                          "sha256":  "aa5c6c83eca16583d37e33e8b9273f2c2245b703384c4f16b31301742c9fdaff",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\nvram\\profile-a.json",
+                          "bytes":  611828,
+                          "sha256":  "6b213338fd593b575ac45e3b66e1d43dcd5c14860d8c051f3c2b5319a9c1736f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0001-adjust-boot.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0002-after-arm-idle.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0003-mode-p.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0004-art.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0005-pinhole-shoot-landed.png",
+                          "bytes":  13834,
+                          "sha256":  "f3acc4828e0c3ef4a5504e61ad2d96787467b9e0d1947a1ac0fd465f33b1c9f4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0006-pinhole-shoot-ok.png",
+                          "bytes":  15975,
+                          "sha256":  "080dfb475f0bdf03c8cb0f824b673f7942132f2341b13217f795c275d18228af",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0007-pinhole-main-plus.png",
+                          "bytes":  12019,
+                          "sha256":  "e56ed756668f7aee5fa138b207afa89778427b404709a53a5c1ae1fd2e0dff15",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0008-pinhole-main-minus.png",
+                          "bytes":  13024,
+                          "sha256":  "0694fce90e37c04ff8c89b3e1897fa571f319855db3a79b5f210d91b892ea4b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0009-pinhole-sub-plus.png",
+                          "bytes":  12295,
+                          "sha256":  "674a6f1ccedd6a3372efbb7885b7bc66fdf73865a35f352e159a7c945d03a472",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0010-pinhole-sub-minus.png",
+                          "bytes":  13024,
+                          "sha256":  "0694fce90e37c04ff8c89b3e1897fa571f319855db3a79b5f210d91b892ea4b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0011-pinhole-up.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0012-pinhole-down.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0013-pinhole-left.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0014-pinhole-right.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0015-pinhole-info.png",
+                          "bytes":  14528,
+                          "sha256":  "fc35b679d7bdc031e0448f0a386a1a967bdeee93faea0b0bf9e4f3f4a1a76c05",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0016-pinhole-tap-2017.png",
+                          "bytes":  14528,
+                          "sha256":  "fc35b679d7bdc031e0448f0a386a1a967bdeee93faea0b0bf9e4f3f4a1a76c05",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0017-pinhole-tap-2031.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust-0018-pinhole-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0001-adjust-boot.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0002-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0003-mode-p.png",
+                          "bytes":  11902,
+                          "sha256":  "d3f6075b9f83cc156a568bd587426ac94c736a4b33233e06412e20ebddd767f1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0004-art.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0005-pinhole-shoot-landed.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0006-pinhole-shoot-ok.png",
+                          "bytes":  16044,
+                          "sha256":  "d1d48600bf420054faba4eb0f0d243215c9adf810d45eb3c29b73bfcd0d8277c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0007-pinhole-main-plus.png",
+                          "bytes":  12019,
+                          "sha256":  "e56ed756668f7aee5fa138b207afa89778427b404709a53a5c1ae1fd2e0dff15",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0008-pinhole-main-minus.png",
+                          "bytes":  13024,
+                          "sha256":  "0694fce90e37c04ff8c89b3e1897fa571f319855db3a79b5f210d91b892ea4b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0009-pinhole-sub-plus.png",
+                          "bytes":  12295,
+                          "sha256":  "674a6f1ccedd6a3372efbb7885b7bc66fdf73865a35f352e159a7c945d03a472",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0010-pinhole-sub-minus.png",
+                          "bytes":  13024,
+                          "sha256":  "0694fce90e37c04ff8c89b3e1897fa571f319855db3a79b5f210d91b892ea4b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0011-pinhole-up.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0012-pinhole-down.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0013-pinhole-left.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0014-pinhole-right.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0015-pinhole-info.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0016-pinhole-tap-2017.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0017-pinhole-tap-2031.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0018-pinhole-restore-tap-2031-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0019-pinhole-restore-tap-2031-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0020-pinhole-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0021-pinhole-restore-tap-2034-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0022-pinhole-restore-tap-2034-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0023-pinhole-fn-iso.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0024-pinhole-restore-fn-iso-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0025-pinhole-restore-fn-iso-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0026-pinhole-fn-exp.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0027-pinhole-restore-fn-exp-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0028-pinhole-restore-fn-exp-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0029-pinhole-fn-drive.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0030-pinhole-restore-fn-drive-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0031-pinhole-restore-fn-drive-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0032-pinhole-fn-afmeter.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0033-pinhole-restore-fn-afmeter-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0034-pinhole-restore-fn-afmeter-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0035-pinhole-fn-afon.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0036-pinhole-restore-fn-afon-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0037-pinhole-restore-fn-afon-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0038-pinhole-fn-lvkey.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0039-pinhole-restore-fn-lvkey-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0040-pinhole-restore-fn-lvkey-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0041-pinhole-fn-front1.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0042-pinhole-restore-fn-front1-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0043-pinhole-restore-fn-front1-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0044-pinhole-fn-front2.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0045-pinhole-restore-fn-front2-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0046-pinhole-restore-fn-front2-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0047-pinhole-fn-lever.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0048-pinhole-restore-fn-lever-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0049-pinhole-restore-fn-lever-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0050-pinhole-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0051-pinhole-restore-ok-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0052-pinhole-restore-ok-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0053-vintage-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0054-vintage-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0055-vintage-main-plus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0056-vintage-restore-main-plus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0057-vintage-restore-main-plus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0058-vintage-main-minus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0059-vintage-restore-main-minus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0060-vintage-restore-main-minus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0061-vintage-sub-plus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0062-vintage-restore-sub-plus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0063-vintage-restore-sub-plus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0064-vintage-sub-minus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0065-vintage-restore-sub-minus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0066-vintage-restore-sub-minus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0067-vintage-up.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0068-vintage-restore-up-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0069-vintage-restore-up-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0070-vintage-down.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0071-vintage-restore-down-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0072-vintage-restore-down-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0073-vintage-left.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0074-vintage-restore-left-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0075-vintage-restore-left-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0076-vintage-right.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0077-vintage-restore-right-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0078-vintage-restore-right-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0079-vintage-info.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0080-vintage-restore-info-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0081-vintage-restore-info-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0082-vintage-tap-2017.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0083-vintage-restore-tap-2017-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0084-vintage-restore-tap-2017-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0085-vintage-tap-2031.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0086-vintage-restore-tap-2031-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0087-vintage-restore-tap-2031-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0088-vintage-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0089-vintage-restore-tap-2034-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0090-vintage-restore-tap-2034-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0091-vintage-fn-iso.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0092-vintage-restore-fn-iso-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0093-vintage-restore-fn-iso-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0094-vintage-fn-exp.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0095-vintage-restore-fn-exp-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0096-vintage-restore-fn-exp-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0097-vintage-fn-drive.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0098-vintage-restore-fn-drive-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0099-vintage-restore-fn-drive-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0100-vintage-fn-afmeter.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0101-vintage-restore-fn-afmeter-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0102-vintage-restore-fn-afmeter-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0103-vintage-fn-afon.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0104-vintage-restore-fn-afon-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0105-vintage-restore-fn-afon-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0106-vintage-fn-lvkey.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0107-vintage-restore-fn-lvkey-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0108-vintage-restore-fn-lvkey-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0109-vintage-fn-front1.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0110-vintage-restore-fn-front1-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0111-vintage-restore-fn-front1-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0112-vintage-fn-front2.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0113-vintage-restore-fn-front2-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0114-vintage-restore-fn-front2-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0115-vintage-fn-lever.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0116-vintage-restore-fn-lever-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0117-vintage-restore-fn-lever-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0118-vintage-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0119-vintage-restore-ok-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0120-vintage-restore-ok-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0121-partial-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0122-partial-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0123-partial-main-plus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0124-partial-restore-main-plus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0125-partial-restore-main-plus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0126-partial-main-minus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0127-partial-restore-main-minus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0128-partial-restore-main-minus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0129-partial-sub-plus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0130-partial-restore-sub-plus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0131-partial-restore-sub-plus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0132-partial-sub-minus.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0133-partial-restore-sub-minus-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0134-partial-restore-sub-minus-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0135-partial-up.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0136-partial-restore-up-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0137-partial-restore-up-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0138-partial-down.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0139-partial-restore-down-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0140-partial-restore-down-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0141-partial-left.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0142-partial-restore-left-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0143-partial-restore-left-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0144-partial-right.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0145-partial-restore-right-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0146-partial-restore-right-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0147-partial-info.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0148-partial-restore-info-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0149-partial-restore-info-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0150-partial-tap-2017.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0151-partial-restore-tap-2017-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0152-partial-restore-tap-2017-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0153-partial-tap-2031.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0154-partial-restore-tap-2031-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0155-partial-restore-tap-2031-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0156-partial-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0157-partial-restore-tap-2034-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0158-partial-restore-tap-2034-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0159-partial-fn-iso.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0160-partial-restore-fn-iso-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0161-partial-restore-fn-iso-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0162-partial-fn-exp.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0163-partial-restore-fn-exp-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0164-partial-restore-fn-exp-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0165-partial-fn-drive.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0166-partial-restore-fn-drive-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0167-partial-restore-fn-drive-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0168-partial-fn-afmeter.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0169-partial-restore-fn-afmeter-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0170-partial-restore-fn-afmeter-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0171-partial-fn-afon.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0172-partial-restore-fn-afon-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0173-partial-restore-fn-afon-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0174-partial-fn-lvkey.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0175-partial-restore-fn-lvkey-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0176-partial-restore-fn-lvkey-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0177-partial-fn-front1.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0178-partial-restore-fn-front1-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0179-partial-restore-fn-front1-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0180-partial-fn-front2.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0181-partial-restore-fn-front2-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0182-partial-restore-fn-front2-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0183-partial-fn-lever.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0184-partial-restore-fn-lever-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0185-partial-restore-fn-lever-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0186-partial-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0187-partial-restore-ok-shoot-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0188-partial-restore-ok-shoot-ok.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0189-partial-up-art.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0190-partial-art-up.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0191-adjust-final-menu-open.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0192-adjust-final-save-done.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0193-final-drain.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0194-adjust-reopen.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0195-final-drain.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0196-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0197-mode-p.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0198-pinhole-drag2031-shoot-landed.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0199-pinhole-drag2031-shoot-ok.png",
+                          "bytes":  16044,
+                          "sha256":  "d1d48600bf420054faba4eb0f0d243215c9adf810d45eb3c29b73bfcd0d8277c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0200-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0201-mode-p.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0202-pinhole-drag2034-shoot-landed.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0203-pinhole-drag2034-shoot-ok.png",
+                          "bytes":  16044,
+                          "sha256":  "d1d48600bf420054faba4eb0f0d243215c9adf810d45eb3c29b73bfcd0d8277c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0204-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0205-mode-p.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0206-vintage-drag2031-shoot-landed.png",
+                          "bytes":  14378,
+                          "sha256":  "80a18a318c1c8e7739a1f6bad77b13159437d7159e991fc57d270d7de630f9e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0207-vintage-drag2031-shoot-ok.png",
+                          "bytes":  16101,
+                          "sha256":  "2b60088c22809877e789ce99562470c0097d45349d383fe61a594a0a3ff0f0e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0208-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0209-mode-p.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0210-vintage-drag2034-shoot-landed.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0211-vintage-drag2034-shoot-ok.png",
+                          "bytes":  16101,
+                          "sha256":  "2b60088c22809877e789ce99562470c0097d45349d383fe61a594a0a3ff0f0e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0212-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0213-mode-p.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0214-partial-drag2031-shoot-landed.png",
+                          "bytes":  15512,
+                          "sha256":  "a7ce77e86d98ad71ce839e975554898042f0a509ce0dcd67f98a510fed2e0f5f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0215-partial-drag2031-shoot-ok.png",
+                          "bytes":  16030,
+                          "sha256":  "47e6fb8f1408ecd76ee484ca52ea7b1cba039c077efe5b7b028df5e397ad6386",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0216-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0217-mode-p.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0218-partial-drag2034-shoot-landed.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\adjust2-0219-partial-drag2034-shoot-ok.png",
+                          "bytes":  16030,
+                          "sha256":  "47e6fb8f1408ecd76ee484ca52ea7b1cba039c077efe5b7b028df5e397ad6386",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0001-pinhole-clean-boot.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0002-after-arm-idle.png",
+                          "bytes":  14916,
+                          "sha256":  "7d434e1cf1271d7ef3eca5fc37c07099093de139bb823e2942fe970c0459da69",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0003-mode-p.png",
+                          "bytes":  11902,
+                          "sha256":  "d3f6075b9f83cc156a568bd587426ac94c736a4b33233e06412e20ebddd767f1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0004-pinhole-art.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0005-pinhole-shoot-landed.png",
+                          "bytes":  13834,
+                          "sha256":  "f3acc4828e0c3ef4a5504e61ad2d96787467b9e0d1947a1ac0fd465f33b1c9f4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0006-pinhole-shoot-ok.png",
+                          "bytes":  16044,
+                          "sha256":  "d1d48600bf420054faba4eb0f0d243215c9adf810d45eb3c29b73bfcd0d8277c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0007-pinhole-main-plus.png",
+                          "bytes":  12019,
+                          "sha256":  "e56ed756668f7aee5fa138b207afa89778427b404709a53a5c1ae1fd2e0dff15",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0008-pinhole-main-minus.png",
+                          "bytes":  13024,
+                          "sha256":  "0694fce90e37c04ff8c89b3e1897fa571f319855db3a79b5f210d91b892ea4b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0009-pinhole-sub-plus.png",
+                          "bytes":  12295,
+                          "sha256":  "674a6f1ccedd6a3372efbb7885b7bc66fdf73865a35f352e159a7c945d03a472",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0010-pinhole-sub-minus.png",
+                          "bytes":  13024,
+                          "sha256":  "0694fce90e37c04ff8c89b3e1897fa571f319855db3a79b5f210d91b892ea4b5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0011-pinhole-up.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0012-pinhole-down.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0013-pinhole-left.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0014-pinhole-right.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0015-pinhole-info.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0016-pinhole-fn-iso.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0017-pinhole-fn-exp.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0018-pinhole-fn-drive.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0019-pinhole-fn-afmeter.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0020-pinhole-fn-afon.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0021-pinhole-fn-lvkey.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0022-pinhole-fn-front1.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0023-pinhole-fn-front2.png",
+                          "bytes":  13509,
+                          "sha256":  "3033a5045dafd2921df0f4369e70adfa0afe72da25345056e2c779f779f84f68",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0024-pinhole-fn-lever.png",
+                          "bytes":  14057,
+                          "sha256":  "d01b76d7b089b7f6c528d1963ccdaf029b75a013c00035668c571d029c1aacad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0025-pinhole-ok.png",
+                          "bytes":  20224,
+                          "sha256":  "2af21445e0d3454014f10f9f6a384bccf508fb478f6a59fc19e2cdc43ab1de7b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0026-pinhole-tap-2017.png",
+                          "bytes":  17057,
+                          "sha256":  "48bd90867f25064dd33b01306de0196e8caf8692c54664debacc5854c1f1847f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0027-pinhole-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0028-final-drain.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0029-vintage-clean-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0030-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0031-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0032-vintage-art.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0033-vintage-shoot-landed.png",
+                          "bytes":  14378,
+                          "sha256":  "80a18a318c1c8e7739a1f6bad77b13159437d7159e991fc57d270d7de630f9e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0034-vintage-shoot-ok.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0035-vintage-main-plus.png",
+                          "bytes":  13574,
+                          "sha256":  "ebe920ba78a81ec2632cf53afeb9635cab0b6b03dfb750732bcd93f1aa89b829",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0036-vintage-main-minus.png",
+                          "bytes":  14586,
+                          "sha256":  "d6d0e8596a648837d875304b353c1ffb1de00aa6fcaf3a677103ad14dccbf605",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0037-vintage-sub-plus.png",
+                          "bytes":  14675,
+                          "sha256":  "c9869b44b3bb336bbd88c26e2c0e60c181209270f6b4e55e3ec23821ab2b2fbe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0038-vintage-sub-minus.png",
+                          "bytes":  13566,
+                          "sha256":  "2c8e99566ce75288dcaaa28384d85290360bf79fae9c9fe42e5b10c6fee1a7c1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0039-vintage-up.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0040-vintage-down.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0041-vintage-left.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0042-vintage-right.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0043-vintage-info.png",
+                          "bytes":  4373,
+                          "sha256":  "0b77dbb2be39f0dd075314fc1fbefd8fc2ba106acaf6529effa1d7530e3a0c4f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0044-final-drain.png",
+                          "bytes":  4373,
+                          "sha256":  "0b77dbb2be39f0dd075314fc1fbefd8fc2ba106acaf6529effa1d7530e3a0c4f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0045-partial-clean-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0046-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0047-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0048-partial-art.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0049-partial-shoot-landed.png",
+                          "bytes":  15512,
+                          "sha256":  "a7ce77e86d98ad71ce839e975554898042f0a509ce0dcd67f98a510fed2e0f5f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0050-partial-shoot-ok.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0051-partial-main-plus.png",
+                          "bytes":  13503,
+                          "sha256":  "88955e94cfede9e3778342c0caaf638f209dce0d0e587fdda9c6731e7b7ec9ca",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0052-partial-main-minus.png",
+                          "bytes":  14513,
+                          "sha256":  "dae55a7e4a3634d79544f27dd25c16a5cc8aa235aa2616b372fefea2afa893ed",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0053-partial-sub-plus.png",
+                          "bytes":  14602,
+                          "sha256":  "7e755a6141d6b3b688bc54069c48553553b89e95bed1163c089da640f8c03a7f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0054-partial-sub-minus.png",
+                          "bytes":  13495,
+                          "sha256":  "ad948d6a059d22590e1bd02d8f06c51632d493ef1478b710d1841ddc7f8a0e9c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0055-partial-up.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0056-partial-down.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0057-partial-left.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0058-partial-right.png",
+                          "bytes":  7274,
+                          "sha256":  "9c63127a3573186a1f10a0cebaa2656f54e4740a41ae6e52247de39b91188f6a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0059-partial-info.png",
+                          "bytes":  4373,
+                          "sha256":  "0b77dbb2be39f0dd075314fc1fbefd8fc2ba106acaf6529effa1d7530e3a0c4f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0060-final-drain.png",
+                          "bytes":  4373,
+                          "sha256":  "0b77dbb2be39f0dd075314fc1fbefd8fc2ba106acaf6529effa1d7530e3a0c4f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0061-partial-up-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0062-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0063-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0064-partial-up-landed.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0065-pinhole-tap2031-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0066-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0067-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0068-pinhole-tap2031-shoot-landed.png",
+                          "bytes":  13834,
+                          "sha256":  "f3acc4828e0c3ef4a5504e61ad2d96787467b9e0d1947a1ac0fd465f33b1c9f4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0069-pinhole-tap2031-shoot-ok.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0070-pinhole-tap-2031.png",
+                          "bytes":  13208,
+                          "sha256":  "8702fcedf4a49c93e1bbfbd0206a05be8e7e40b1d9107b020de754b2f5f065d5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0071-final-drain.png",
+                          "bytes":  13208,
+                          "sha256":  "8702fcedf4a49c93e1bbfbd0206a05be8e7e40b1d9107b020de754b2f5f065d5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0072-vintage-tap2031-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0073-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0074-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0075-vintage-tap2031-shoot-landed.png",
+                          "bytes":  14378,
+                          "sha256":  "80a18a318c1c8e7739a1f6bad77b13159437d7159e991fc57d270d7de630f9e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0076-vintage-tap2031-shoot-ok.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0077-vintage-tap-2031.png",
+                          "bytes":  13266,
+                          "sha256":  "d4e3960b842201f24c27382b8e2a6419f2fb5cfac3f1ab631398270884f305b6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0078-final-drain.png",
+                          "bytes":  13266,
+                          "sha256":  "d4e3960b842201f24c27382b8e2a6419f2fb5cfac3f1ab631398270884f305b6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0079-partial-tap2031-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0080-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0081-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0082-partial-tap2031-shoot-landed.png",
+                          "bytes":  15512,
+                          "sha256":  "a7ce77e86d98ad71ce839e975554898042f0a509ce0dcd67f98a510fed2e0f5f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0083-partial-tap2031-shoot-ok.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0084-partial-tap-2031.png",
+                          "bytes":  13192,
+                          "sha256":  "9de63ae5a5429a216427d45eb422dc7f113d413a4db2f7131a7b451e0112cdad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\clean-0085-final-drain.png",
+                          "bytes":  13192,
+                          "sha256":  "9de63ae5a5429a216427d45eb422dc7f113d413a4db2f7131a7b451e0112cdad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0001-confirm-boot.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0002-after-arm-idle.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0003-mode-p.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0004-art.png",
+                          "bytes":  13834,
+                          "sha256":  "f6c74d836921cf0b8c43cc2694b5daacbfe6df23f4c459923b32db0eb53b498c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0005-pinhole-ok-landed.png",
+                          "bytes":  14174,
+                          "sha256":  "3bea60cdb2120f979c2e564bdb7051760f059078aca867775daee1638e7e945d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0006-pinhole-ok.png",
+                          "bytes":  15975,
+                          "sha256":  "080dfb475f0bdf03c8cb0f824b673f7942132f2341b13217f795c275d18228af",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0007-pinhole-tap-art.png",
+                          "bytes":  14299,
+                          "sha256":  "631924429e3eb5b35f069ef7c258d006a2001c36672894e69ce34cfd2428aee8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0008-pinhole-tap-landed.png",
+                          "bytes":  14299,
+                          "sha256":  "631924429e3eb5b35f069ef7c258d006a2001c36672894e69ce34cfd2428aee8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0009-pinhole-tap.png",
+                          "bytes":  15034,
+                          "sha256":  "a325784099ad8b675e61dafe75234ed627c977d5ecbd7b5b0915239b85c1b0d8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0010-pinhole-half-art.png",
+                          "bytes":  14299,
+                          "sha256":  "631924429e3eb5b35f069ef7c258d006a2001c36672894e69ce34cfd2428aee8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0011-pinhole-half-landed.png",
+                          "bytes":  14299,
+                          "sha256":  "631924429e3eb5b35f069ef7c258d006a2001c36672894e69ce34cfd2428aee8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0012-pinhole-half.png",
+                          "bytes":  15034,
+                          "sha256":  "a325784099ad8b675e61dafe75234ed627c977d5ecbd7b5b0915239b85c1b0d8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0013-vintage-ok-art.png",
+                          "bytes":  14299,
+                          "sha256":  "631924429e3eb5b35f069ef7c258d006a2001c36672894e69ce34cfd2428aee8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0014-vintage-ok-landed.png",
+                          "bytes":  14773,
+                          "sha256":  "cc3ee278105eb1776b85b98f8b39e3bc9e7a9c93eed7bd80f0e052dfc5c84b09",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0015-vintage-ok.png",
+                          "bytes":  16033,
+                          "sha256":  "16513934a4684fa887b84445d6289d724e894c3f766b9c608d5bd1cc7bbe3694",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0016-vintage-tap-art.png",
+                          "bytes":  14781,
+                          "sha256":  "a1f31527da699626a6ac86de7c804a6dcf3f8644756d290590dd04d46f4e0c5b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0017-vintage-tap-landed.png",
+                          "bytes":  14781,
+                          "sha256":  "a1f31527da699626a6ac86de7c804a6dcf3f8644756d290590dd04d46f4e0c5b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0018-vintage-tap.png",
+                          "bytes":  15091,
+                          "sha256":  "362cf6afb5682df8f10f37761d1a3e85e0cab66aebceec2fdd98e45f83632eea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0019-vintage-half-art.png",
+                          "bytes":  14781,
+                          "sha256":  "a1f31527da699626a6ac86de7c804a6dcf3f8644756d290590dd04d46f4e0c5b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0020-vintage-half-landed.png",
+                          "bytes":  14781,
+                          "sha256":  "a1f31527da699626a6ac86de7c804a6dcf3f8644756d290590dd04d46f4e0c5b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0021-vintage-half.png",
+                          "bytes":  15091,
+                          "sha256":  "362cf6afb5682df8f10f37761d1a3e85e0cab66aebceec2fdd98e45f83632eea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0022-partial-ok-art.png",
+                          "bytes":  14781,
+                          "sha256":  "a1f31527da699626a6ac86de7c804a6dcf3f8644756d290590dd04d46f4e0c5b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0023-partial-ok-landed.png",
+                          "bytes":  15512,
+                          "sha256":  "a7ce77e86d98ad71ce839e975554898042f0a509ce0dcd67f98a510fed2e0f5f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0024-partial-ok.png",
+                          "bytes":  15960,
+                          "sha256":  "260b38dff33b79cb7f1259d8d0f93a3b8e3c1a982c6177a24c206d6535af024e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0025-partial-tap-art.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0026-partial-tap-landed.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0027-partial-tap.png",
+                          "bytes":  15021,
+                          "sha256":  "11bfdccd0be57eecb8c57d05a2ce73d170cd1dc990895456a6464b8f0fea3fc5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0028-partial-half-art.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0029-partial-half-landed.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0030-partial-half.png",
+                          "bytes":  15021,
+                          "sha256":  "11bfdccd0be57eecb8c57d05a2ce73d170cd1dc990895456a6464b8f0fea3fc5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0031-confirm-final-menu-open.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0032-confirm-final-save-done.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0033-final-drain.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0034-confirm-reopen.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\confirm-0035-final-drain.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0001-effects-boot.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0002-after-arm-idle.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0003-mode-p.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0004-art.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0005-pinhole-landed.png",
+                          "bytes":  14296,
+                          "sha256":  "1fe798ecf781631578d664ff91f620144973c29787abde3a08970ae174010ae7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0006-pinhole-up.png",
+                          "bytes":  12567,
+                          "sha256":  "a341a957319b71a888dad45852a505163dbe86546bd0027915167a77b872e671",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0007-pinhole-key-left.png",
+                          "bytes":  11900,
+                          "sha256":  "c77efc11daf6beb593da26c3e81d07b30883d003731edb2058ec5ed7a55098fe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0008-pinhole-rekey-left-up.png",
+                          "bytes":  14650,
+                          "sha256":  "cb5085c4328748b3344974ac91a5f1b07f107170b1d15d79494073dd8ef89fe3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0009-pinhole-key-right.png",
+                          "bytes":  14490,
+                          "sha256":  "71cad29d300b88750ea1e34e02db1fd5618ee960443f082aca70f7de079cbe91",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0010-pinhole-rekey-right-landed.png",
+                          "bytes":  13710,
+                          "sha256":  "fa890803972196206f937fcd2af3869aa32da48493348391f069116346c84c0e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0011-pinhole-rekey-right-up.png",
+                          "bytes":  12135,
+                          "sha256":  "31c917c3d6896299533dbf8c344f58fc8bd0a4b9d664525c447454494790b2af",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0012-pinhole-key-ok.png",
+                          "bytes":  15975,
+                          "sha256":  "080dfb475f0bdf03c8cb0f824b673f7942132f2341b13217f795c275d18228af",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0013-pinhole-rekey-ok-art.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0014-pinhole-rekey-ok-landed.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0015-pinhole-rekey-ok-up.png",
+                          "bytes":  12135,
+                          "sha256":  "31c917c3d6896299533dbf8c344f58fc8bd0a4b9d664525c447454494790b2af",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0016-pinhole-tiles-art.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0017-pinhole-tiles-landed.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0018-pinhole-tiles-up.png",
+                          "bytes":  12135,
+                          "sha256":  "31c917c3d6896299533dbf8c344f58fc8bd0a4b9d664525c447454494790b2af",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0019-pinhole-tile-0.png",
+                          "bytes":  11288,
+                          "sha256":  "847d2fd7c7de71688ee047561dec64a00d52e2b41929d5460d982de2e18a1334",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0020-pinhole-tile-0-left.png",
+                          "bytes":  11900,
+                          "sha256":  "c77efc11daf6beb593da26c3e81d07b30883d003731edb2058ec5ed7a55098fe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0021-pinhole-tile-0-right.png",
+                          "bytes":  11288,
+                          "sha256":  "847d2fd7c7de71688ee047561dec64a00d52e2b41929d5460d982de2e18a1334",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0022-pinhole-tile-0-ok.png",
+                          "bytes":  15975,
+                          "sha256":  "080dfb475f0bdf03c8cb0f824b673f7942132f2341b13217f795c275d18228af",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0023-pinhole-tile-1-art.png",
+                          "bytes":  14299,
+                          "sha256":  "631924429e3eb5b35f069ef7c258d006a2001c36672894e69ce34cfd2428aee8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0024-pinhole-tile-1-landed.png",
+                          "bytes":  14299,
+                          "sha256":  "631924429e3eb5b35f069ef7c258d006a2001c36672894e69ce34cfd2428aee8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0025-pinhole-tile-1-up.png",
+                          "bytes":  12567,
+                          "sha256":  "a341a957319b71a888dad45852a505163dbe86546bd0027915167a77b872e671",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0026-pinhole-tile-1.png",
+                          "bytes":  11900,
+                          "sha256":  "c77efc11daf6beb593da26c3e81d07b30883d003731edb2058ec5ed7a55098fe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0027-pinhole-tile-1-left.png",
+                          "bytes":  11288,
+                          "sha256":  "847d2fd7c7de71688ee047561dec64a00d52e2b41929d5460d982de2e18a1334",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0028-pinhole-tile-1-right.png",
+                          "bytes":  11900,
+                          "sha256":  "c77efc11daf6beb593da26c3e81d07b30883d003731edb2058ec5ed7a55098fe",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0029-pinhole-tile-1-ok.png",
+                          "bytes":  15034,
+                          "sha256":  "a325784099ad8b675e61dafe75234ed627c977d5ecbd7b5b0915239b85c1b0d8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0030-vintage-art.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0031-vintage-landed.png",
+                          "bytes":  14773,
+                          "sha256":  "cc3ee278105eb1776b85b98f8b39e3bc9e7a9c93eed7bd80f0e052dfc5c84b09",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0032-vintage-up.png",
+                          "bytes":  14507,
+                          "sha256":  "c108242ce078069e99c7603ffa2cdff24152e115da38548410f0e3be0b4008f0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0033-vintage-key-left.png",
+                          "bytes":  15815,
+                          "sha256":  "7b4913f39703a92b9d639cbc6173c3039fe40f4c90616e51d81422921be2e52e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0034-vintage-rekey-left-up.png",
+                          "bytes":  14945,
+                          "sha256":  "367a0800bc8dc7fbd51e44ce1f486957461c6a7ea494e08bae54a825ade92d09",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0035-vintage-key-right.png",
+                          "bytes":  15608,
+                          "sha256":  "4aa68530aa3fca9738e6d13541ff20117847406608b471127937a10557d57554",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0036-vintage-rekey-right-landed.png",
+                          "bytes":  14378,
+                          "sha256":  "80a18a318c1c8e7739a1f6bad77b13159437d7159e991fc57d270d7de630f9e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0037-vintage-rekey-right-up.png",
+                          "bytes":  14324,
+                          "sha256":  "f50b0337d0be7df910d2267295f8d805fa09000e3f8243756e116b71c7d16267",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0038-vintage-key-ok.png",
+                          "bytes":  16033,
+                          "sha256":  "16513934a4684fa887b84445d6289d724e894c3f766b9c608d5bd1cc7bbe3694",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0039-vintage-rekey-ok-art.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0040-vintage-rekey-ok-landed.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0041-vintage-rekey-ok-up.png",
+                          "bytes":  14324,
+                          "sha256":  "f50b0337d0be7df910d2267295f8d805fa09000e3f8243756e116b71c7d16267",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0042-vintage-tiles-art.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0043-vintage-tiles-landed.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0044-vintage-tiles-up.png",
+                          "bytes":  14324,
+                          "sha256":  "f50b0337d0be7df910d2267295f8d805fa09000e3f8243756e116b71c7d16267",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0045-vintage-tile-0.png",
+                          "bytes":  14839,
+                          "sha256":  "928c60c687f71b8f8300e4400fedf775f91fca490fcb20035a7083e71ce657e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0046-vintage-tile-0-left.png",
+                          "bytes":  14428,
+                          "sha256":  "c28b96d13958e873d6b8b2e906a8b67089aa9f05439232f97bf3d6eb9cc646f0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0047-vintage-tile-0-right.png",
+                          "bytes":  15042,
+                          "sha256":  "fd9c6484a74d2c584549894c8e2d33c1327855ede298fefefb18ab53c6ece3c1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0048-vintage-tile-0-ok.png",
+                          "bytes":  16033,
+                          "sha256":  "16513934a4684fa887b84445d6289d724e894c3f766b9c608d5bd1cc7bbe3694",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0049-vintage-tile-1-art.png",
+                          "bytes":  14261,
+                          "sha256":  "793f6c0edb5eb1bd4e6260c2c4c6801faf091bcf8eecfb697c6d3b6d54f250e7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0050-vintage-tile-1-landed.png",
+                          "bytes":  14261,
+                          "sha256":  "793f6c0edb5eb1bd4e6260c2c4c6801faf091bcf8eecfb697c6d3b6d54f250e7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0051-vintage-tile-1-up.png",
+                          "bytes":  14534,
+                          "sha256":  "c030639e63f8b044e517416b50f35177529d40735ad649f4a1b52cb0c304bff0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0052-vintage-tile-1.png",
+                          "bytes":  14525,
+                          "sha256":  "04e04f5487813430453ff955f2e3a68e195e74ebcbecf266e29edffa7b44aea5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0053-vintage-tile-1-left.png",
+                          "bytes":  13491,
+                          "sha256":  "a9f89840e34bee175268b54419b92b40f121ff37f3be80c34572ba0940fb3da4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0054-vintage-tile-1-right.png",
+                          "bytes":  14525,
+                          "sha256":  "04e04f5487813430453ff955f2e3a68e195e74ebcbecf266e29edffa7b44aea5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0055-vintage-tile-1-ok.png",
+                          "bytes":  15091,
+                          "sha256":  "362cf6afb5682df8f10f37761d1a3e85e0cab66aebceec2fdd98e45f83632eea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0056-vintage-tile-2-art.png",
+                          "bytes":  14083,
+                          "sha256":  "8603da5439da6269550ec59df4937c6cdd73676f564f356f7397825d16c36f32",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0057-vintage-tile-2-landed.png",
+                          "bytes":  14083,
+                          "sha256":  "8603da5439da6269550ec59df4937c6cdd73676f564f356f7397825d16c36f32",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0058-vintage-tile-2-up.png",
+                          "bytes":  14225,
+                          "sha256":  "508c6cd2c5bca91b66d1623ad40eccf98ae4442f0735a38013c7815a18254904",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0059-vintage-tile-2.png",
+                          "bytes":  14503,
+                          "sha256":  "7bb22d3ec1a5a411952ba11879d825e865b8f29b1cc9a9ab0c0ca7c7c12fe014",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0060-vintage-tile-2-left.png",
+                          "bytes":  14525,
+                          "sha256":  "04e04f5487813430453ff955f2e3a68e195e74ebcbecf266e29edffa7b44aea5",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0061-vintage-tile-2-right.png",
+                          "bytes":  14503,
+                          "sha256":  "7bb22d3ec1a5a411952ba11879d825e865b8f29b1cc9a9ab0c0ca7c7c12fe014",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0062-vintage-tile-2-ok.png",
+                          "bytes":  16033,
+                          "sha256":  "16513934a4684fa887b84445d6289d724e894c3f766b9c608d5bd1cc7bbe3694",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0063-vintage-tile-3-art.png",
+                          "bytes":  14316,
+                          "sha256":  "12199bdc041405dc7d5718eafd9bfeb86105a2ced32ef2d97f1a405f51b07bc2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0064-vintage-tile-3-landed.png",
+                          "bytes":  14316,
+                          "sha256":  "12199bdc041405dc7d5718eafd9bfeb86105a2ced32ef2d97f1a405f51b07bc2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0065-vintage-tile-3-up.png",
+                          "bytes":  14594,
+                          "sha256":  "45a41ebcbf516f237205348a37be5dc347fa30958b1fa1f9bb0c9a4efbeb11eb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0066-vintage-tile-3.png",
+                          "bytes":  15079,
+                          "sha256":  "9152f173d830be0e8261270411eb21d06536fa2b4d0780549c0ea471a7502d2b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0067-vintage-tile-3-left.png",
+                          "bytes":  14503,
+                          "sha256":  "7bb22d3ec1a5a411952ba11879d825e865b8f29b1cc9a9ab0c0ca7c7c12fe014",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0068-vintage-tile-3-right.png",
+                          "bytes":  15079,
+                          "sha256":  "9152f173d830be0e8261270411eb21d06536fa2b4d0780549c0ea471a7502d2b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0069-vintage-tile-3-ok.png",
+                          "bytes":  15091,
+                          "sha256":  "362cf6afb5682df8f10f37761d1a3e85e0cab66aebceec2fdd98e45f83632eea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0070-vintage-tile-4-art.png",
+                          "bytes":  14261,
+                          "sha256":  "793f6c0edb5eb1bd4e6260c2c4c6801faf091bcf8eecfb697c6d3b6d54f250e7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0071-vintage-tile-4-landed.png",
+                          "bytes":  14261,
+                          "sha256":  "793f6c0edb5eb1bd4e6260c2c4c6801faf091bcf8eecfb697c6d3b6d54f250e7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0072-vintage-tile-4-up.png",
+                          "bytes":  14534,
+                          "sha256":  "c030639e63f8b044e517416b50f35177529d40735ad649f4a1b52cb0c304bff0",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0073-vintage-tile-4.png",
+                          "bytes":  14422,
+                          "sha256":  "3444e4cbedb251b273edf8ad4194f86d719abf59954b2327900437508556c3c7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0074-vintage-tile-4-left.png",
+                          "bytes":  15079,
+                          "sha256":  "9152f173d830be0e8261270411eb21d06536fa2b4d0780549c0ea471a7502d2b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0075-vintage-tile-4-right.png",
+                          "bytes":  14422,
+                          "sha256":  "3444e4cbedb251b273edf8ad4194f86d719abf59954b2327900437508556c3c7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0076-vintage-tile-4-ok.png",
+                          "bytes":  16033,
+                          "sha256":  "16513934a4684fa887b84445d6289d724e894c3f766b9c608d5bd1cc7bbe3694",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0077-vintage-tile-5-art.png",
+                          "bytes":  14321,
+                          "sha256":  "f752a93ba34afdde098449133704f77222df2b558658fdb9658ec24d859c4696",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0078-vintage-tile-5-landed.png",
+                          "bytes":  14321,
+                          "sha256":  "f752a93ba34afdde098449133704f77222df2b558658fdb9658ec24d859c4696",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0079-vintage-tile-5-up.png",
+                          "bytes":  14448,
+                          "sha256":  "3a265b91054b56aa335858ae6025db38f5524bfe2027e24e78018cbeab1c181e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0080-vintage-tile-5.png",
+                          "bytes":  15610,
+                          "sha256":  "d451faddd39a054a2c374dfeb2a08092b143240b04e6c8711de1b51db544d8be",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0081-vintage-tile-5-left.png",
+                          "bytes":  14809,
+                          "sha256":  "0b51acd7e1aabd7a3f924717c904ad53e42ace84930b8fc7cb4ebe27a6addff6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0082-vintage-tile-5-right.png",
+                          "bytes":  15610,
+                          "sha256":  "d451faddd39a054a2c374dfeb2a08092b143240b04e6c8711de1b51db544d8be",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0083-vintage-tile-5-ok.png",
+                          "bytes":  15091,
+                          "sha256":  "362cf6afb5682df8f10f37761d1a3e85e0cab66aebceec2fdd98e45f83632eea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0084-vintage-tile-6-art.png",
+                          "bytes":  14145,
+                          "sha256":  "c8725bf4e5a8cc4a3e5e14e87331d648e41f03aa76dc92d3da89c6f59bdda350",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0085-vintage-tile-6-landed.png",
+                          "bytes":  14145,
+                          "sha256":  "c8725bf4e5a8cc4a3e5e14e87331d648e41f03aa76dc92d3da89c6f59bdda350",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0086-vintage-tile-6-up.png",
+                          "bytes":  14259,
+                          "sha256":  "7cab8f97e30f91b5917cfffe5fbb7ce5eb179fc79ebfbe9e5fde562969e22912",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0087-vintage-tile-6.png",
+                          "bytes":  15815,
+                          "sha256":  "7b4913f39703a92b9d639cbc6173c3039fe40f4c90616e51d81422921be2e52e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0088-vintage-tile-6-left.png",
+                          "bytes":  15950,
+                          "sha256":  "3032022b8da3976af671bf49d9565ec9fd90f0fa18596befae3bd25c3f7b4dea",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0089-vintage-tile-6-right.png",
+                          "bytes":  15815,
+                          "sha256":  "7b4913f39703a92b9d639cbc6173c3039fe40f4c90616e51d81422921be2e52e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0090-vintage-tile-6-ok.png",
+                          "bytes":  16033,
+                          "sha256":  "16513934a4684fa887b84445d6289d724e894c3f766b9c608d5bd1cc7bbe3694",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0091-effects-final-menu-open.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0092-effects-final-save-done.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0093-final-drain.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0094-effects-reopen.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\effects-0095-final-drain.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0001-pinhole-keys-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0002-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0003-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0004-pinhole-art.png",
+                          "bytes":  15544,
+                          "sha256":  "19c3c66325582bccc70364610253d2b146207c82cf02ac4dc5e9ab619b04bef4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0005-pinhole-shoot-landed.png",
+                          "bytes":  13834,
+                          "sha256":  "f3acc4828e0c3ef4a5504e61ad2d96787467b9e0d1947a1ac0fd465f33b1c9f4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0006-pinhole-shoot-ok.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0007-pinhole-fn-iso.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0008-pinhole-fn-exp.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0009-pinhole-fn-drive.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0010-pinhole-fn-afmeter.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0011-pinhole-fn-afon.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0012-pinhole-fn-lvkey.png",
+                          "bytes":  16506,
+                          "sha256":  "26447203789fd0788434870fd669b2aabf1edb536d42315901fa3de56c91690a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0013-pinhole-fn-front1.png",
+                          "bytes":  17531,
+                          "sha256":  "7348e7098c99b00ac869cc31d916a0e10db4b4e7462060b14a468f6e15ff953c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0014-pinhole-fn-front2.png",
+                          "bytes":  17531,
+                          "sha256":  "7348e7098c99b00ac869cc31d916a0e10db4b4e7462060b14a468f6e15ff953c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0015-pinhole-fn-lever.png",
+                          "bytes":  18084,
+                          "sha256":  "958c92e12eb50dc96a37e91a9c7f4771deee6fca19f5cce216e58e48628f0f95",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0016-pinhole-ok.png",
+                          "bytes":  18804,
+                          "sha256":  "0cfacc939dda13f50d3e87569d897f5945d4d9156613fb8376e1e77ba84070ae",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0017-pinhole-tap-2017.png",
+                          "bytes":  18084,
+                          "sha256":  "958c92e12eb50dc96a37e91a9c7f4771deee6fca19f5cce216e58e48628f0f95",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0018-pinhole-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0019-final-drain.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0020-vintage-keys-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0021-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0022-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0023-vintage-art.png",
+                          "bytes":  13836,
+                          "sha256":  "88e7b8339119497cff9e5ddf3c04964d5c16deb760944b721c9e6393d23d0d30",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0024-vintage-shoot-landed.png",
+                          "bytes":  14378,
+                          "sha256":  "80a18a318c1c8e7739a1f6bad77b13159437d7159e991fc57d270d7de630f9e8",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0025-vintage-shoot-ok.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0026-vintage-fn-iso.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0027-vintage-fn-exp.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0028-vintage-fn-drive.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0029-vintage-fn-afmeter.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0030-vintage-fn-afon.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0031-vintage-fn-lvkey.png",
+                          "bytes":  16564,
+                          "sha256":  "4f6a2a1821a7da971a81ac1cfa4e7f7850244d1476f900c07a2df3eea700d00d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0032-vintage-fn-front1.png",
+                          "bytes":  17588,
+                          "sha256":  "9aa457b6e410cd62f9c7c5417fa06dd9bec8104dd73d3d217f2ab7c071536a1a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0033-vintage-fn-front2.png",
+                          "bytes":  17588,
+                          "sha256":  "9aa457b6e410cd62f9c7c5417fa06dd9bec8104dd73d3d217f2ab7c071536a1a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0034-vintage-fn-lever.png",
+                          "bytes":  18141,
+                          "sha256":  "6c5f0393bd2ffbc76c7b2ad2bb81586aec4d798ea02a9d8cf54468143169fcc2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0035-vintage-ok.png",
+                          "bytes":  19051,
+                          "sha256":  "0b4c071f1f0735a3355266272d30a4a99b3c77e4b37a27fe9ed443a4a050389f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0036-vintage-tap-2017.png",
+                          "bytes":  18141,
+                          "sha256":  "6c5f0393bd2ffbc76c7b2ad2bb81586aec4d798ea02a9d8cf54468143169fcc2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0037-vintage-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0038-final-drain.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0039-partial-keys-boot.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0040-after-arm-idle.png",
+                          "bytes":  16400,
+                          "sha256":  "2848c8e65e9276a2b3762981001af25d521231a12860f7d698b3bccd6987c843",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0041-mode-p.png",
+                          "bytes":  14422,
+                          "sha256":  "d8e67cecf9e0d5232d8410d70b7ddfd510c6686f16071d055356ce8591f92ae6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0042-partial-art.png",
+                          "bytes":  14386,
+                          "sha256":  "588a6794e389cf81fc2cdce2bf7b84c14b00c863196ccdf1ab52c4c7d866fe29",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0043-partial-shoot-landed.png",
+                          "bytes":  15512,
+                          "sha256":  "a7ce77e86d98ad71ce839e975554898042f0a509ce0dcd67f98a510fed2e0f5f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0044-partial-shoot-ok.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0045-partial-fn-iso.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0046-partial-fn-exp.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0047-partial-fn-drive.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0048-partial-fn-afmeter.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0049-partial-fn-afon.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0050-partial-fn-lvkey.png",
+                          "bytes":  16492,
+                          "sha256":  "89ee0b9e2d0ce0f74d18ee274dc5effe5651974e2f248ce84bd7e0730041c74a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0051-partial-fn-front1.png",
+                          "bytes":  17517,
+                          "sha256":  "29bc1881da4b75b1e79076d85b1caffc2ce2c695b94212a4ef51cfaa9f3debcf",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0052-partial-fn-front2.png",
+                          "bytes":  17517,
+                          "sha256":  "29bc1881da4b75b1e79076d85b1caffc2ce2c695b94212a4ef51cfaa9f3debcf",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0053-partial-fn-lever.png",
+                          "bytes":  18071,
+                          "sha256":  "bcedfd992015911386a6dc10367d5fd3037ed6b85ac99b519e893a8d537210ef",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0054-partial-ok.png",
+                          "bytes":  19199,
+                          "sha256":  "bc5038f943008e756c4eb7e7adfbbe5a51a4d8c307f8d25ba1629a978975dbe3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0055-partial-tap-2017.png",
+                          "bytes":  18071,
+                          "sha256":  "bcedfd992015911386a6dc10367d5fd3037ed6b85ac99b519e893a8d537210ef",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0056-partial-tap-2034.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\keys-0057-final-drain.png",
+                          "bytes":  3482,
+                          "sha256":  "306c16f4f7228001a86c39b8499f12c76e5850a272a8a1bb7b3285e3eb091c0d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0001-after-arm-idle.png",
+                          "bytes":  6799,
+                          "sha256":  "ff0a276eb6db88237146b9b048a0faecf263ac295aaa0d1a8a1ef4697177a9de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0002-mode-p.png",
+                          "bytes":  6799,
+                          "sha256":  "ff0a276eb6db88237146b9b048a0faecf263ac295aaa0d1a8a1ef4697177a9de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0003-seed-before.png",
+                          "bytes":  6799,
+                          "sha256":  "ff0a276eb6db88237146b9b048a0faecf263ac295aaa0d1a8a1ef4697177a9de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0004-seed-profile-a.png",
+                          "bytes":  6799,
+                          "sha256":  "ff0a276eb6db88237146b9b048a0faecf263ac295aaa0d1a8a1ef4697177a9de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0005-seed-menu-open.png",
+                          "bytes":  14163,
+                          "sha256":  "542ed40b758684c43091a6fd9b1f1634cf1e5084f6cfa9a93c3cbeda0cec9715",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0006-seed-save-done.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0007-final-drain.png",
+                          "bytes":  15867,
+                          "sha256":  "dc7badd44f4699885052b49ab01cc24dbf6c4270009958ed79a2a3ab22d077eb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0008-seed-reopen.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\screens\\seed-0009-final-drain.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\build_manifest_v1.py",
+                          "bytes":  3513,
+                          "sha256":  "049cdd782e2af5aff713220c2bc575927912dbde028165a9f548534629fb69d7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\count_writes_v1.py",
+                          "bytes":  1008,
+                          "sha256":  "c8cd05e764bbdba154f863880412540d640d6c244e56ae982b440aba9a7eb2a1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\ed_v1.mjs",
+                          "bytes":  44789,
+                          "sha256":  "f04a012679bfab4cd04c9866ff6038f6a24b7267123dd5ead7045184c48c5e3f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\ed_v2.mjs",
+                          "bytes":  45222,
+                          "sha256":  "9d6953aebd31b81d05626cfcee3af98c861f1c12dff3cbc8c80410adf445977f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\ed_v3.mjs",
+                          "bytes":  48191,
+                          "sha256":  "5036b8c188337c4292e0d284bbf59b2bfb34fecbeba7839bbe50aeb9c5c13e3d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\ed_v4.mjs",
+                          "bytes":  53688,
+                          "sha256":  "734980b8d816a2225cfeda18a94991ba6e6f6b76e594b5d62d7d25d7d33ac2a9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\ed_v5.mjs",
+                          "bytes":  55686,
+                          "sha256":  "6a854ffda6ede61e712724b55c341dd2a5957931124c5e6a731e92732f0dc234",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\facts_adjust2_v1.py",
+                          "bytes":  1773,
+                          "sha256":  "85e79e04e3b58b8ea57b74cb1f70867c960b0008105f2813dfadce1b01f1fd4c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\facts_clean_v1.py",
+                          "bytes":  1730,
+                          "sha256":  "7d39f291a6b9814d347d9f31a5350f9288537bb2f05763484a1b09709629712a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\facts_drag_v1.py",
+                          "bytes":  732,
+                          "sha256":  "9d7ecf7ebd78c6d3a29403c8df6f1df2e2b6c995cd64c6a93f6a09ab1e0da54e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\facts_v1.py",
+                          "bytes":  2024,
+                          "sha256":  "fc7239704fca28ed56579036f7a0ab7769d2f304a5dcff908419d52ec8fb5640",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\facts_v2.py",
+                          "bytes":  851,
+                          "sha256":  "78e5189031f4629755d0b95b074d2bb4c74a8cc6630992f78f8290778dae5859",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\launch.py",
+                          "bytes":  1632,
+                          "sha256":  "699877bc490dd6b71e41820d8c3154095a6838e1c7cf6a02700ac8693cbb6c26",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\peek_adjust_v1.py",
+                          "bytes":  897,
+                          "sha256":  "3fcae68ed19de654445f9aac9a05e91c25b0784d5c87669e9b02a46890dd8c8b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\peek_v1.py",
+                          "bytes":  1995,
+                          "sha256":  "3bd7b7c350002cc41bd4603b03f0f66e248c5d7d229edbbfdba3ed4ed27a42d3",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\ret_scan_v1.mjs",
+                          "bytes":  1114,
+                          "sha256":  "1c6b21928bf708ea921494fc8b725ef2c24390a9a87074c6ce18d7f41eb81814",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\seed_row_v1.py",
+                          "bytes":  651,
+                          "sha256":  "4ca201b6f7221a0e3cfcf74c7420740663f21ec334f12e5a80f52f185929adc1",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\shots_v1.py",
+                          "bytes":  252,
+                          "sha256":  "0635cf9e2cd8771bb9fd7ac27aaed53dfddd823157de868cb65ab24780bae99c",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  820606,
+                  "outputTokens":  180095,
+                  "cacheReadTokens":  24283392,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  103667
+              },
+    "ok":  true
+}

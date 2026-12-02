@@ -1,0 +1,192 @@
+﻿diff --git a/emu/bin/run.mjs b/emu/bin/run.mjs
+index 6f74ab4..54e4bb0 100644
+--- a/emu/bin/run.mjs
++++ b/emu/bin/run.mjs
+@@ -1,4 +1,5 @@
+ #!/usr/bin/env node
++import { fileURLToPath } from 'node:url';
+ // Run the Stage 0, 1, 2 and 3 scenarios on the JS lab.
+ //   node emu/bin/run.mjs <scenario|group> ... [--trace DIR] [--calls DIR] [--time] [--slice N]
+ // Scenarios: kernel-1, kernel-5b, kernel-5c, kernel-6, kernel-7, kernel-7b, osd, shoot-tft, shoot-evf, menu-tft, nav-a,
+@@ -39,7 +40,7 @@ import { Session, dump, logical, inventory, fmtOf, FORMAT4, STAGE2_SCENARIOS, ST
+ import * as K from '../scenarios/kernel.mjs';
+ import { R, S, PC } from '../src/core/cpu.mjs';
+ 
+-const REPO = path.resolve(new URL('../../', import.meta.url).pathname);
++const REPO = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
+ const IMAGE = path.join(REPO, romPath(MODEL_INFO));
+ const KERNEL = K.SESSIONS;
+ const STAGE0 = [...KERNEL, 'osd'];
+diff --git a/emu/checks/lib/env.mjs b/emu/checks/lib/env.mjs
+index 230e35b..c8fd16c 100644
+--- a/emu/checks/lib/env.mjs
++++ b/emu/checks/lib/env.mjs
+@@ -1,3 +1,4 @@
++import { fileURLToPath } from 'node:url';
+ // The node side of a check: repository paths, the firmware image and resource block, sha256, the lab env the
+ // harness modules take (as bin/run.mjs builds it, without tracing: no session, so no Stats or harness digest), and the
+ // process conventions of a check (an exit with a message, a usage error, an uncaught error).
+@@ -15,7 +16,7 @@ import { coverageOption } from './coverage.mjs';
+ import { PatchRefused, readPatchText, applyPatches, patchLayout, mainPatches } from '../../src/fw/patch.mjs';
+ import { extractSource, decodeExtract } from '../../src/fw/nand.mjs';
+ 
+-export const REPO = path.resolve(new URL('../../../', import.meta.url).pathname);
++export const REPO = path.resolve(fileURLToPath(new URL('../../../', import.meta.url)));
+ // the checks' own fixtures: their pinned notes, the VSC register header and class tables, check_perf's P7 address list
+ // and P10a cases
+ export const FIXTURES = path.join(REPO, 'emu/checks/fixtures');
+diff --git a/emu/host/blobs.mjs b/emu/host/blobs.mjs
+index 181a8f6..7b0feec 100644
+--- a/emu/host/blobs.mjs
++++ b/emu/host/blobs.mjs
+@@ -1,3 +1,4 @@
++import { fileURLToPath } from 'node:url';
+ // A MODELS body's firmware files on disk: its .BIN's pin in BLOBS.sha256 and whether its unpacked files are there (the
+ // two blocks, src/fw/models.mjs romPath, resPath, and on a body that gives res_nand its NAND extract, nandPath). It
+ // reads src/fw/models.mjs only, never src/fw/model.mjs, so it answers for any model, not only the run's: --model list
+@@ -6,7 +7,7 @@ import fs from 'node:fs';
+ import path from 'node:path';
+ import { romPath, resPath, nandPath } from '../src/fw/models.mjs';
+ 
+-export const REPO = path.resolve(new URL('../../', import.meta.url).pathname);
++export const REPO = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
+ 
+ // A MODELS entry's .BIN as BLOBS.sha256 pins it: {rel (fw/... or fw/old/...), sha256}, or null
+ export function binPin(m) {
+diff --git a/emu/src/fw/models.mjs b/emu/src/fw/models.mjs
+index 3a9e5cb..b652b33 100644
+--- a/emu/src/fw/models.mjs
++++ b/emu/src/fw/models.mjs
+@@ -592,8 +592,9 @@ export const MODELS = {
+     vsc_extra: [0x6800, 0x1400],
+     // the feature registers' values E147 writes for its EVF (1024 x 768 panel) where E143's differ (X: the EVF start)
+     vsc_features: { 0x428: [0x22], 0x580: [0], 0x584: [0], 0x588: [0], 0x58c: [0], 0x598: [0] },
+-    // the touch init starts the touch task itself and both wait for the controller's I2C completion (X): not modelled
+-    touch: false,
++    // the touch panel runs (no touch: false) since 2026-12-01 (OM3-research T24): the E143 family's driver at the port's
++    // places; the boot calls the init, then starts task 84 (0x50024cf2, 0x50024d00); the init's semaphore wait has
++    // timeout 0 and the task signals it (0x501f2203)
+     g4set: G4SET_UNCHECKED,
+     // the lens on the mount natively, the default, as on E146 (src/lab/lens.mjs; docs/hle-gaps.md 4.4.3; X: the same
+     // compares and frames); LLPSW is bit 6 of group 1 byte 0 in its UI_IN tables (E143's bit 4 of byte 1)
+diff --git a/emu/src/lab/camapp.mjs b/emu/src/lab/camapp.mjs
+index 48a594b..d9ec3f2 100644
+--- a/emu/src/lab/camapp.mjs
++++ b/emu/src/lab/camapp.mjs
+@@ -1810,6 +1810,8 @@ export class CamApp {
+     let bits = this.df_bits;
+     this.df_bits = 0;
+     while (intc.ipi_pending(CPU3)) {
++      const pending = intc.ipi_pending(CPU3);
++      if (pending & ~bit) throw new FirmwareError(`S-CPU3: unserved doorbell bits ${h8(pending & ~bit)} (ring [3][0] uses ${h8(bit)})`);
+       // the entries posted so far taken off and the doorbell acknowledged, then each served (an MDET post's service
+       // may post more: the next round takes those)
+       const w = lab.sim.read(wp, 1)[0], entries = [];
+@@ -1826,6 +1828,9 @@ export class CamApp {
+         } else if (this.mdet?.event_fn(fn)) {
+           this.log.push(['cpu3', `MDET event ${h8(fn)} ${h8(arg)}`]);
+           this.mdet.serve(arg, this.mdet.event_fn(fn));                             // S-MDETDL
++        } else if (this.research_cpu3_handlers?.has(fn)) {
++          // Explicit opt-in research delivery; unknown callbacks still fail.
++          this.research_cpu3_handlers.get(fn)(arg, nested);
+         } else {
+           throw new FirmwareError(`S-CPU3: ring [3][0] entry ${k}: function ${h8(fn)}, not DISP_FRAME's ${h8(runtime(CPU3_REMOTE_CALL))}${mdetFn === null ? '' : ` or MDET's ${h8(mdetFn)}`}`);
+         }
+diff --git a/emu/src/lab/rtos.mjs b/emu/src/lab/rtos.mjs
+index 665ef39..e0edd05 100644
+--- a/emu/src/lab/rtos.mjs
++++ b/emu/src/lab/rtos.mjs
+@@ -1,7 +1,7 @@
+ // Kernel-side stand-in for HLE sessions (RTOS wrapper stand-ins, error log,
+ // IRQ attach and its K-native observer, clock control, prints). Addresses are disassembly notation.
+-import { A } from '../fw/model.mjs';
+-import { ISR_CALLER, ISR_SP, FirmwareError, disasm, where } from './hle.mjs';
++import { A, MODEL } from '../fw/model.mjs';
++import { CORE_INDEX, ISR_CALLER, ISR_SP, FirmwareError, disasm, where } from './hle.mjs';
+ import { packRegs } from './sim.mjs';
+ import { RuntimeError, AssertionError } from './errors.mjs';
+ import { unpack } from '../util/bytes.mjs';
+@@ -103,13 +103,18 @@ export class Kernel {
+   }
+   _irq_attach_observer(hle, r) {
+     const irq = r.d0, handler = r.a0;
+-    this.irq_handlers.set(irq, handler);
++    const core = hle.sim.u32(CORE_INDEX) & 0xff;
++    // E147 6007602b passes CORE_INDEX to 6004f86e. Its four handler
++    // tables are selected at 6004f90f/929/943/95d, stride 0x590.
++    const tableBase = MODEL === 'E147' ? [0xa32600c0,0xa3260650,0xa3260be0,0xa3261170][core] : HANDLER_TABLE;
++    if (tableBase === undefined) throw new FirmwareError(`obs-irq_attach: invalid E147 core ${core}`);
++    if (MODEL !== 'E147' || core === 0) this.irq_handlers.set(irq, handler);
+     this.events.push(['irq_attach', `irq=${irq} level=${r.d1}`, where(handler), where(r.mdr)]);
+     const ra = r.mdr;
+     if (hle.hooks.has(ra)) throw new FirmwareError(`obs-irq_attach: return address ${where(ra)} is already hooked`);
+     const back = (hle2, r2) => {
+       hle2.hooks.delete(ra);
+-      const table = hle2.sim.u32(HANDLER_TABLE + 4 * irq);
++      const table = hle2.sim.u32(tableBase + 4 * irq);
+       if (s32(r2.d0) !== 0 || table !== handler) {
+         throw new FirmwareError(`attach(irq ${irq}, level ${r.d1}) from ${where(ra)}: returned ${s32(r2.d0)}, handler table 0x${fx(table, 8)}, want 0x${fx(handler, 8)}`);
+       }
+diff --git a/emu/test/test_touch.mjs b/emu/test/test_touch.mjs
+index baa95ef..0e7bc00 100644
+--- a/emu/test/test_touch.mjs
++++ b/emu/test/test_touch.mjs
+@@ -26,13 +26,34 @@ import zlib from 'node:zlib';
+ // the clock warning E137, E142, E140, E125, E130 and E133 show at their start; the icon at the left edge, a tap
+ // there cycles it, X: the frames after)
+ export const TOUCH_ICON = {
+-  E143: [35, 465], E148: [30, 372], E144: [40, 333], E139: [40, 333], E134: [40, 333], E137: [40, 333], E142: [40, 333],
++  E143: [35, 465], E147: [35, 465], E148: [30, 372], E144: [40, 333], E139: [40, 333], E134: [40, 333], E137: [40, 333], E142: [40, 333],
+   E140: [40, 333], E125: [40, 333], E130: [40, 333], E133: [40, 333], E118: [40, 333], E120: [40, 333], E122: [40, 333],
+ };
+ // a cell of the super control panel OK opens, the pixel the test taps (X: the panel's frame; the tap selects the AF
+ // Mode cell on the E118 family and Face Priority on E144, docs/model-survey.md findings 75 and 87)
+ export const SCP_CELL = { E144: [360, 240], E118: [360, 240], E120: [360, 240], E122: [360, 240] };
+ const IDLE_MS = 6000;
++// the switches set after the open on a body whose first shooting frame does not compose (X: on E147 the frame at the
++// open stops on channel 2 offset 0x04e0 unwritten, why is not read; the model starts the still/movie switch at stills,
++// and setting stills and the mode dial's P again gives a shooting screen that composes, OM3-research T27)
++export const START_SWITCHES = { E147: [['still_movie', 2], ['mode_dial', 2]] };
++// the rects [x, y, w, h] of the shooting screen left out of the frame's digest: readouts the lab's exposure redraws
++// without input (X: E147's ISO Auto value, x 763..875, y 554..591, alternates between two frames every few seconds)
++export const FRAME_MASK = { E147: [[760, 550, 120, 45]] };
++const masked = (rgb, w, rects = []) => {
++  if (!rects.length) return rgb;
++  const out = Uint8Array.from(rgb);
++  for (const [x0, y0, rw, rh] of rects) for (let y = y0; y < y0 + rh; y++) out.fill(0, (y * w + x0) * 3, (y * w + x0 + rw) * 3);
++  return out;
++};
++// the touch mode icon's rect [x, y, w, h] on a body where the test also requires the tap's change inside it, so a change
++// elsewhere on the screen cannot pass for the icon's (X: E147's icon box drawn at x 2..71, y 442..491)
++export const ICON_RECT = { E147: [0, 438, 76, 58] };
++const region = (rgb, w, [x0, y0, rw, rh]) => {
++  const out = new Uint8Array(rw * rh * 3);
++  for (let y = 0; y < rh; y++) out.set(rgb.subarray(((y0 + y) * w + x0) * 3, ((y0 + y) * w + x0 + rw) * 3), y * rw * 3);
++  return out;
++};
+ // the bodies besides E143 whose touch the test covers: every body with a touch panel the lab runs (src/fw/models.mjs
+ // touch not false, a touch driver: src/fw/facts.mjs touchDriver)
+ export const TOUCH_BODIES = Object.keys(TOUCH_ICON).filter((m) => m !== 'E143');
+@@ -73,9 +94,12 @@ export async function touchSession() {
+   pl.open_session();
+   const s = pl.session, lab = s.lab;
+   ok(s.touch_on, `${MODEL}: touch is on in the session`);
++  for (const [id, value] of START_SWITCHES[MODEL] ?? []) { pl.run_input({ type: 'switch', id, value }); s.idle_slice(lab.lab_time() + 700e6); }
+   s.idle_slice(lab.lab_time() + IDLE_MS * 1e6);
+-  const digest = () => { const [, , words] = s.frame('boundary'); return createHash('sha256').update(words_to_rgb(words)).digest('hex'); };
+-  const before = digest(), state0 = lab.state();
++  const digest = () => { const [w, , words] = s.frame('boundary'); return createHash('sha256').update(masked(words_to_rgb(words), w, FRAME_MASK[MODEL])).digest('hex'); };
++  const icon = ICON_RECT[MODEL];
++  const iconDigest = () => { const [w, , words] = s.frame('boundary'); return createHash('sha256').update(region(words_to_rgb(words), w, icon)).digest('hex'); };
++  const before = digest(), state0 = lab.state(), iconBefore = icon ? iconDigest() : null;
+   // the control: the frame holds without a tap for as long as the tap is given below
+   s.idle_slice(lab.lab_time() + 500e6);
+   ok(digest() === before, `${MODEL}: the shooting screen's frame holds for 500 ms without a tap`);
+@@ -90,6 +114,7 @@ export async function touchSession() {
+   ok(gestures.some(([n, gx, gy]) => (n === 'CLICK' || n === 'LIFTOFF') && gx === x && gy === y), `${MODEL}: HFW saw the tap's end at ${x},${y} (${JSON.stringify(gestures)})`);
+   ok(lab.state() === state0, `${MODEL}: the GUI stays in its shooting state (0x${state0.toString(16)} -> 0x${lab.state().toString(16)})`);
+   ok(digest() !== before, `${MODEL}: the tap on the touch mode icon changed the frame`);
++  if (icon) ok(iconDigest() !== iconBefore, `${MODEL}: the tap changed the touch mode icon's rect ${icon}`);
+   if (SCP_CELL[MODEL]) {
+     const [cx, cy] = SCP_CELL[MODEL];
+     s.key('ok', 'down'); s.camapp.pump(); s.idle_slice(lab.lab_time() + 150e6);
