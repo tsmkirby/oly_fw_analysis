@@ -1,0 +1,50 @@
+--- /c/Dev/OM3-research/tasks/T35-v29-dev-consolidation/bundle/afon_hooks_qm.mjs	2026-12-03 02:04:35.515474100 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/dev/a1/afon_hooks_qm.mjs	2026-12-03 02:44:22.334201100 -0500
+@@ -698,6 +698,7 @@
+     const owner = readByte(OWNER);
+     const fire = shouldArmWriter(ownerAtEntry, owner, builderThisEntry);
+     pressLog.push({ event: 'ret', entryD0, owner, ownerAtEntry, builder: builderThisEntry, fire });
++    if (owner !== 2 && ownerAtEntry === 2) qm.epoch += 1; // T35 A1: the AF-ON hold ended
+     builderThisEntry = false;
+     if (fire) owed = true;
+   }, 'EMULATOR-ONLY AF-ON press path. Owner entering 2 after the builder arms the stock writer. Role: behaviour.', true);
+@@ -708,7 +709,11 @@
+     if (persist.storeOwed) { persist.storeOwed = false; storeProfile('editor-exit'); }
+     const reloaded = reloadIfChanged();
+     if (readByte(OWNER) !== 2 || readByte(MODE) === 1) { if (qm.pending.length) qm.log.push({ event: 'drop', n: qm.pending.length, why: 'hold-ended' }); qm.pending.length = 0; qm.cache = null; }
+-    if (qm.pending.length) { qmRefreshLink(); applyQuickMoves(); }
++    // T35 A1: a settle whose stored record changed replaced the profile the queued moves were made against
++    if (reloaded && qm.pending.length) { qm.log.push({ event: 'drop', n: qm.pending.length, why: 'record-reloaded' }); qm.pending.length = 0; qm.cache = null; }
++    // T35 A1: only moves claimed in the current hold apply
++    if (qm.pending.length) { const stale = qm.pending.filter((m) => m.epoch !== qm.epoch).length; if (stale) { qm.log.push({ event: 'drop', n: stale, why: 'earlier-hold' }); qm.pending = qm.pending.filter((m) => m.epoch === qm.epoch); } }
++    if (qm.pending.length && !(reloaded && owed)) { qmRefreshLink(); applyQuickMoves(); }
+     if (owed) qmRefreshLink();
+     if (owed) {
+       if (reloaded) throw new Error('T15: the stored record changed in a settle that owes the writer');
+@@ -807,7 +812,7 @@
+   // where the next step would leave the grid (as stock does, T25), and the AF-ON record is republished.
+   const QM_DIR = { 0x100000a: [0, -1], 0x100000e: [0, 1], 0x1000012: [-1, 0], 0x1000016: [1, 0] };
+   const QM_COLS = 39, QM_ROWS = 27;
+-  const qm = { pending: [], claimedDown: new Set(), log: [], link: Reflect.get(globalThis, 'process')?.env?.QM_LINK === '1', cache: null };
++  const qm = { pending: [], epoch: 0, claimedDown: new Set(), log: [], link: Reflect.get(globalThis, 'process')?.env?.QM_LINK === '1', cache: null };
+   // Position link (owner item 6): linked, and the standard zone is not All (live kind 0x84d1[0] != 2), the AF-ON
+   // point is the standard live position 0x88b2[0] with AF-ON's own zone type; otherwise AF-ON's own saved point.
+   const qmRefreshLink = () => {
+@@ -833,7 +838,7 @@
+         if (readByte(OWNER) !== 2 || readByte(MODE) === 1) { l.passthrough(r); return; }
+         qm.claimedDown.add(key);
+       } else {
+-        // T30: releases always pass to stock. A held press's release normally carries *A1 == 1 and stock drops it; when
++        // T30/T33: releases always pass to stock. A held press's release normally carries *A1 == 1 and stock drops it; when
+         // it carries a real 0x900b send (word 19), skipping it left the GUI waiting for a release and the next free
+         // arrow was ignored. An unpaired release reaching stock was observed harmless (edge case a).
+         qm.claimedDown.delete(key);
+@@ -841,7 +846,7 @@
+       }
+       const word = l.sim.u32(r.a1 >>> 0) >>> 0;
+       const bq = bank();
+-      if (first && QM_DIR[d0]) qm.pending.push({ d0, dir: QM_DIR[d0], word, bank: bq, t: l.lab_time() });
++      if (first && QM_DIR[d0]) qm.pending.push({ d0, dir: QM_DIR[d0], word, bank: bq, epoch: qm.epoch, t: l.lab_time() });
+       const claim = { event: 'claim', site, d0, word, owner: readByte(OWNER), mode: readByte(MODE), bank: bq, queued: !!(first && QM_DIR[d0]), kind: isPress ? 'press' : 'release' };
+       qm.log.push(claim);
+       r.d0 = 0; // T30: the skipped call returns 0, as a completed send would

@@ -24,6 +24,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - `dev/t34fix/`: the three T34 mismatches fixed (refresh before bank(); the moved zone's own step; preset outer-ring bound). Checked with T34's driver (q71–q73) and the regressions (q60–q62). See the T34 decision.
 
+- T35: Grok reproduced the consolidated build; Sol accepted it as the development baseline with corrections. `dev/a1/`: A1 made (no quick-move side effect in a reload settle; hold epoch), regressions identical. A2 and A3 are carried to the seal (T35 decision).
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.
