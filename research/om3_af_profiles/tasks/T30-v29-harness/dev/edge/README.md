@@ -31,3 +31,16 @@ Sequence (`edgeBody` in `qm_v1.mjs`, `QM_EDGE=1`):
 - **Next:** T33 identifies the producer of the argument word and how a claimed open-editor-mode press can leave it in
   step.
 - **Hook state.** Releases now always pass to stock, and a skipped call returns 0.
+
+## Fix (T33 option 1), 2026-12-02 (`fix/`)
+
+The QM hook skips `FUN_610b43f9` at its arrow call site `0x610a2553` when the owner byte is 2, MODE is not 1, and the
+UI_IN full key (observed at `0x600460ff`) is an arrow press.
+
+| Run | Result |
+|---|---|
+| `q52` edge | Held Right 403 → 406; the next free Right opens direct and moves 529 → 532 (previously ignored). |
+| `q53` regression, unlinked | Identical to `q06`. |
+| `q54` regression, linked | Identical to `q05`. |
+
+See the T33 decision.
