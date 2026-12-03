@@ -1,0 +1,204 @@
+[
+  {
+    "op": "pose-injection",
+    "site": "0x6006f28e ASYNC_READ and 0x6006f3a5 SYNC_READ",
+    "bytes": "14 at ASYNC_READ (the landscape sample when D1 low byte is 0x20, otherwise 14 zero bytes); up to 16 at SYNC_READ",
+    "destination": "the firmware buffer in A0 at that call",
+    "reason": "Inherited zone pose path. real_v24 constructionOf sets pose for every non-display role, and attachPose writes these buffers. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-landscape",
+    "action": "pose",
+    "pose": "landscape",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Boot stand-in, landscape sample (0, -16384, 0). EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-link-1db1",
+    "action": "set",
+    "key": "0x1db1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1db1[0]=1 (area). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "zone-link-1dc1",
+    "action": "set",
+    "key": "0x1dc1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1dc1[0]=1 (AF Target Point). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "offer-c1-live",
+    "action": "set",
+    "key": "0x5a11",
+    "index": 5,
+    "value": 1,
+    "bytes": 1,
+    "reason": "zone cell 0x5a11[5]=1 while the direct screen is open, so the stock dial can select custom C1. One byte."
+  },
+  {
+    "op": "step-v",
+    "action": "set",
+    "key": "0x5871",
+    "index": 0,
+    "value": 1,
+    "bytes": 2,
+    "reason": "step cell 0x5871[0]=1 vertical. Unequal custom step 1 x 2 on C1."
+  },
+  {
+    "op": "step-h",
+    "action": "set",
+    "key": "0x5871",
+    "index": 1,
+    "value": 2,
+    "bytes": 2,
+    "reason": "step cell 0x5871[1]=2 horizontal. Unequal custom step 1 x 2 on C1."
+  },
+  {
+    "op": "portrait-exif6-live",
+    "action": "set",
+    "key": "0x88b2",
+    "index": 0,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 526 before the portrait free arrow. Not a pose write."
+  },
+  {
+    "op": "portrait-exif6-b0",
+    "action": "set",
+    "key": "0x5962",
+    "index": 0,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[0]=526 so the free arrow under pose exif6 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif6-b1",
+    "action": "set",
+    "key": "0x5962",
+    "index": 1,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[1]=526 so the free arrow under pose exif6 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif6-b2",
+    "action": "set",
+    "key": "0x5962",
+    "index": 2,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[2]=526 so the free arrow under pose exif6 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif6-b3",
+    "action": "set",
+    "key": "0x5962",
+    "index": 3,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[3]=526 so the free arrow under pose exif6 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif6-b4",
+    "action": "set",
+    "key": "0x5962",
+    "index": 4,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[4]=526 so the free arrow under pose exif6 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif6-b5",
+    "action": "set",
+    "key": "0x5962",
+    "index": 5,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[5]=526 so the free arrow under pose exif6 shows which bank changes."
+  },
+  {
+    "op": "portrait-pose-exif6",
+    "action": "pose",
+    "pose": "exif6",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Stand-in exif6 (EXIF 6). EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "portrait-exif8-live",
+    "action": "set",
+    "key": "0x88b2",
+    "index": 0,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 526 before the portrait free arrow. Not a pose write."
+  },
+  {
+    "op": "portrait-exif8-b0",
+    "action": "set",
+    "key": "0x5962",
+    "index": 0,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[0]=526 so the free arrow under pose exif8 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif8-b1",
+    "action": "set",
+    "key": "0x5962",
+    "index": 1,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[1]=526 so the free arrow under pose exif8 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif8-b2",
+    "action": "set",
+    "key": "0x5962",
+    "index": 2,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[2]=526 so the free arrow under pose exif8 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif8-b3",
+    "action": "set",
+    "key": "0x5962",
+    "index": 3,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[3]=526 so the free arrow under pose exif8 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif8-b4",
+    "action": "set",
+    "key": "0x5962",
+    "index": 4,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[4]=526 so the free arrow under pose exif8 shows which bank changes."
+  },
+  {
+    "op": "portrait-exif8-b5",
+    "action": "set",
+    "key": "0x5962",
+    "index": 5,
+    "value": 526,
+    "bytes": 2,
+    "reason": "position seed 0x5962[5]=526 so the free arrow under pose exif8 shows which bank changes."
+  },
+  {
+    "op": "portrait-pose-exif8",
+    "action": "pose",
+    "pose": "exif8",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Stand-in exif8 (EXIF 8). EMULATOR-ONLY. Role: behaviour."
+  }
+]

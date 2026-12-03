@@ -1,0 +1,56 @@
+T34 import ok
+{"hook":"observe","role":"observe","tag":"t34-q02-stock","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T34-qm-edges-steps-portrait/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":false,"help":false,"rowLabel":false,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t34-q02-stock","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t34-q02-stock","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t34-q02-stock","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t34-q02-stock","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t34-q02-stock","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t34-q02-stock","step":"explanation","label":"T34 stock measurement. Passthrough probes on the bound, custom-adjust and bank selector. EMULATOR-ONLY. Role: behaviour.","change":"none"}
+T34 switches {"mode_dial":2,"creative_dial":1,"still_movie":2}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t34-q02-stock","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t34-q02-stock","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+T34 shot rest-boot ok
+T34 zone live-Single want 1 got 1 dials 5 step 3,3 kind 0
+T34 live Single left stop 391 c1 r10 stopped true
+T34 live Single down stop 976 c1 r25 stopped true
+T34 live Single right stop 1012 c37 r25 stopped true
+T34 live Single up stop 76 c37 r1 stopped true
+T34 shot live-Single ok
+T34 zone live-Small want 2 got 2 dials 1 step 3,3 kind 3
+T34 live Small left stop 40 c1 r1 stopped true
+T34 live Small down stop 976 c1 r25 stopped true
+T34 live Small right stop 1012 c37 r25 stopped true
+T34 live Small up stop 76 c37 r1 stopped true
+T34 shot live-Small ok
+T34 zone live-Cross want 3 got 3 dials 1 step 3,3 kind 6
+T34 live Cross left stop 40 c1 r1 stopped true
+T34 live Cross down stop 976 c1 r25 stopped true
+T34 live Cross right stop 1012 c37 r25 stopped true
+T34 live Cross up stop 76 c37 r1 stopped true
+T34 shot live-Cross ok
+T34 zone live-Mid want 5 got 5 dials 1 step 3,3 kind 3
+T34 live Mid left stop 40 c1 r1 stopped true
+T34 live Mid down stop 976 c1 r25 stopped true
+T34 live Mid right stop 1012 c37 r25 stopped true
+T34 live Mid up stop 76 c37 r1 stopped true
+T34 shot live-Mid ok
+T34 zone live-Large want 10 got 10 dials 1 step 3,3 kind 3
+T34 live Large left stop 40 c1 r1 stopped true
+T34 live Large down stop 976 c1 r25 stopped true
+T34 live Large right stop 1012 c37 r25 stopped true
+T34 live Large up stop 76 c37 r1 stopped true
+T34 shot live-Large ok
+T34 zone live-C1 want 6 got 10 dials 12 step 3,3 kind 3
+T34 shot live-C1 ok
+T34 step down 76 -> 58 d -18
+T34 step right 58 -> 508 d 450
+T34 step left 508 -> 508 d 0
+T34 step up 508 -> 994 d 486
+T34 shot step-c1 ok
+T34 zone portrait-single want 1 got 1 dials 3 step 3,3 kind 0
+T34 portrait exif6 word 2 changed [{"index":4,"from":526,"to":529}] select 1648 ui {"0x2c":0,"0x3b69":0,"0x3ba0":2,"0x53e":1,"0x217":0,"0x673":1,"0xd6c":0,"0x822":1}
+T34 shot portrait-exif6 ok
+T34 portrait exif8 word 4 changed [{"index":2,"from":526,"to":529}] select 1646 ui {"0x2c":0,"0x3b69":0,"0x3ba0":1,"0x53e":1,"0x217":0,"0x673":1,"0xd6c":0,"0x822":1}
+T34 shot portrait-exif8 ok
+{"hook":"observe","role":"observe","tag":"t34-q02-stock","step":"done","ok":true}
+T34 summary {"id":"stock","body":"rest","ok":true,"failed":null,"ms":79534}

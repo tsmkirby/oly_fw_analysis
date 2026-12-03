@@ -1,0 +1,74 @@
+[
+  {
+    "op": "pose-injection",
+    "site": "0x6006f28e ASYNC_READ and 0x6006f3a5 SYNC_READ",
+    "bytes": "14 at ASYNC_READ (the landscape sample when D1 low byte is 0x20, otherwise 14 zero bytes); up to 16 at SYNC_READ",
+    "destination": "the firmware buffer in A0 at that call",
+    "reason": "Inherited zone pose path. real_v24 constructionOf sets pose for every non-display role, and attachPose writes these buffers. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-landscape",
+    "action": "pose",
+    "pose": "landscape",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Boot stand-in, landscape sample (0, -16384, 0). EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-link-1db1",
+    "action": "set",
+    "key": "0x1db1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1db1[0]=1 (area). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "zone-link-1dc1",
+    "action": "set",
+    "key": "0x1dc1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1dc1[0]=1 (AF Target Point). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "hooks-refresh",
+    "action": "refresh",
+    "bytes": 0,
+    "destination": "the prototype link cache (link.area, link.pos)",
+    "reason": "Calls the hook refresh so bank() re-reads 0x1db1 and 0x1dc1. No image bytes are written. The q04 portrait did not call this."
+  },
+  {
+    "op": "mirror-bank-exif6",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "distinct bank positions 400,500,600,700,800,900",
+    "reason": "mirror seed after refresh, so the moved bank identifies bank() under pose exif6."
+  },
+  {
+    "op": "pose-exif6",
+    "action": "pose",
+    "pose": "exif6",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Stand-in exif6. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "mirror-bank-exif8",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "distinct bank positions 410,510,610,710,810,910",
+    "reason": "mirror seed after refresh, so the moved bank identifies bank() under pose exif8."
+  },
+  {
+    "op": "pose-exif8",
+    "action": "pose",
+    "pose": "exif8",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Stand-in exif8. EMULATOR-ONLY. Role: behaviour."
+  }
+]

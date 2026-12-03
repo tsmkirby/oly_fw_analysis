@@ -1,0 +1,236 @@
+[
+  {
+    "op": "pose-injection",
+    "site": "0x6006f28e ASYNC_READ and 0x6006f3a5 SYNC_READ",
+    "bytes": "14 at ASYNC_READ (the landscape sample when D1 low byte is 0x20, otherwise 14 zero bytes); up to 16 at SYNC_READ",
+    "destination": "the firmware buffer in A0 at that call",
+    "reason": "Inherited zone pose path. real_v24 constructionOf sets pose for every non-display role, and attachPose writes these buffers. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-landscape",
+    "action": "pose",
+    "pose": "landscape",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Boot stand-in, landscape sample (0, -16384, 0). EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-link-1db1",
+    "action": "set",
+    "key": "0x1db1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1db1[0]=1 (area). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "zone-link-1dc1",
+    "action": "set",
+    "key": "0x1dc1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1dc1[0]=1 (AF Target Point). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "mirror-Single-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single code 1 at banks 0-5, position 538 near the right edge, kind 0",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Single-left",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single code 1 at banks 0-5, position 514 near the left edge, kind 0",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Single-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single code 1 at banks 0-5, position 292 near the up edge, kind 0",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Single-down",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single code 1 at banks 0-5, position 760 near the down edge, kind 0",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Small-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Small code 2 at banks 0-5, position 538 near the right edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Small-left",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Small code 2 at banks 0-5, position 514 near the left edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Small-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Small code 2 at banks 0-5, position 292 near the up edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Small-down",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Small code 2 at banks 0-5, position 760 near the down edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Cross-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Cross code 3 at banks 0-5, position 538 near the right edge, kind 6",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Cross-left",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Cross code 3 at banks 0-5, position 514 near the left edge, kind 6",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Cross-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Cross code 3 at banks 0-5, position 292 near the up edge, kind 6",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Cross-down",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Cross code 3 at banks 0-5, position 760 near the down edge, kind 6",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Mid-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Mid code 5 at banks 0-5, position 538 near the right edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Mid-left",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Mid code 5 at banks 0-5, position 514 near the left edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Mid-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Mid code 5 at banks 0-5, position 292 near the up edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Mid-down",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Mid code 5 at banks 0-5, position 760 near the down edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Large-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Large code 10 at banks 0-5, position 538 near the right edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Large-left",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Large code 10 at banks 0-5, position 514 near the left edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Large-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Large code 10 at banks 0-5, position 292 near the up edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-Large-down",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Large code 10 at banks 0-5, position 760 near the down edge, kind 3",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "cand-offer-c1",
+    "action": "set",
+    "key": "0x5a11",
+    "index": 5,
+    "value": 1,
+    "bytes": 1,
+    "reason": "zone cell 0x5a11[5]=1 so the stock dial selects C1 and the live step is C1's. One byte."
+  },
+  {
+    "op": "mirror-C1-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone C1 code 6 at banks 0-5, position 542 near the right edge, kind 7",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-C1-left",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone C1 code 6 at banks 0-5, position 510 near the left edge, kind 7",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-C1-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone C1 code 6 at banks 0-5, position 136 near the up edge, kind 7",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  },
+  {
+    "op": "mirror-C1-down",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone C1 code 6 at banks 0-5, position 916 near the down edge, kind 7",
+    "reason": "mirror seed. AF-ON zone for the quick-move edge, same zone code as the standard zone just selected so the live step matches. Labelled."
+  }
+]
