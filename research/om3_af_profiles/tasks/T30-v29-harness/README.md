@@ -30,6 +30,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - `v29/PLAN.md`: the v29 acceptance plan (draft): requirements R1–R14 mapped to sessions and pass conditions, construction (plan_v16, real_v25, v29 launcher/freeze/exitcheck, test_v30), review path.
 
+- Owner text (T36 route, `v29/session_v6.mjs` opts.linkText; check t4): GetString FUN_610f56a6 answers private ids 0x12f0/0x12f1 with UTF-16LE strings in the section-10 gap (pointer returned in A0). OBSERVED-EMU: the row reads "AF-ON Position Link"; the chooser help reads the owner's two lines. **Open:** the chooser title still reads "EVF Auto Switch" (id 0x0cac): it comes from the stock face table by key, not the substituted face record; a private face-table entry is needed (T37).
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.

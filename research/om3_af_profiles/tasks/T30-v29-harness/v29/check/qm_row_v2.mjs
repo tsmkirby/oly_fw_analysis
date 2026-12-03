@@ -85,6 +85,7 @@ const result = await runZone({
   tag: 'page27-' + id,
   candidate: true,
   linkRow: true,
+  linkText: process.env.QM_TEXT === '0' ? undefined : { label: 'AF-ON Position Link', help: 'Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.' },
   help: true,
   rowLabel: true,
   fatalShots: true,
@@ -221,7 +222,9 @@ const result = await runZone({
     const scan=(lo,hi)=>{const b=Buffer.from(ctx.l.sim.read(lo,hi-lo));const runs=[];let st=-1,cur=-1;for(let i=0;i<b.length;i++){const v=b[i]===0xa5?1:(b[i]===0xff?2:0);if(v!==cur){if(cur>=0)runs.push([(lo+st).toString(16),i-st,cur===1?'a5':cur===2?'ff':'data']);st=i;cur=v;}}runs.push([(lo+st).toString(16),b.length-st,cur===1?'a5':cur===2?'ff':'data']);return runs.filter(r=>r[1]>=16).slice(0,40);};
     console.log('SCAN '+JSON.stringify(scan(0x60320000,0x60323000)));
     const rec417=Buffer.from(ctx.l.sim.read(0x60320000+417*24,24)).toString('hex');const rec416=Buffer.from(ctx.l.sim.read(0x60320000+416*24,24)).toString('hex');
+    const sl0 = ctx.stringLog().length;
     ctx.press('ok'); steps.push(look('ok-open')); ctx.shot('chooser');
+    { const ids=[...new Set(ctx.stringLog().slice(sl0))]; const out=[]; for (const id of ids) { try { const saved=ctx.l.sim.registers(); let p; try { const rr=ctx.l.call(ctx.native(0x610f56a6),{d0:id},null,null,200000); p=(rr.a0>>>0)||(rr.d0>>>0); } finally { ctx.l.sim.reset(saved); } let t=''; for(let i=0;i<60;i++){ const c=ctx.l.sim.read(p+2*i,2); const v=c[0]|(c[1]<<8); if(!v)break; t+=String.fromCharCode(v);} out.push([id.toString(16),t]); } catch(e){ out.push([id.toString(16),'ERR '+String(e&&e.message||e).slice(0,60)]); } } console.log('OPENIDS '+JSON.stringify(out)); }
     note('probe',{P,rec416,rec417});console.log('PROBE '+JSON.stringify({P,rec416,rec417}));
     ctx.press('right'); steps.push(look('chooser-right')); ctx.shot('chooser-on');
     ctx.press('ok'); steps.push(look('ok-confirm')); ctx.shot('after-confirm');
@@ -234,6 +237,7 @@ const result = await runZone({
     const dec = rec ? codec4.decode(rec) : null;
     note('row-result', { label: 'EMULATOR-ONLY T30 Position Link row result. Role: behaviour.', link: afon.getLink(), persist: ps,
       decoded: dec ? { version: dec.version, link: dec.link } : null, linkLog: ctx.linkRowLog(), qmLog: afon.qmLog() });
+    console.log('STRINGS ' + JSON.stringify([...new Set(ctx.stringLog().map((x) => x.toString(16)))]));
     console.log('ROW ' + JSON.stringify({ steps: steps.map((x) => [x.tag, x.highlight, x.link]), link: afon.getLink(), stores: ps.stores, storeOwed: ps.storeOwed, decoded: dec ? { version: dec.version, link: dec.link } : null, linkLog: ctx.linkRowLog().length }));
     if (process.env.QM_QMSAVE === '1') {
       for (let n = 0; n < 5 && ctx.s.screen() !== 'shooting'; n++) ctx.press('menu');

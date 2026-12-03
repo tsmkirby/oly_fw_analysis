@@ -350,6 +350,18 @@ export async function runZone(opts) {
     const half = (addr) => { const b = l.sim.read(addr, 2); return b[0] | (b[1] << 8); };
     const gate = { reading: false };
     const late = { api: null, log: [] }; // T35 A3: the combined hook API, bound by the driver with ctx.bindAfon
+    // T36: GetString FUN_610f56a6 returns (&DAT_603794a0)[slot][id]; private ids above 0x12ef are answered here.
+    const GET_STRING = 0x610f56a6, TEXT_AT = 0x61aa4800, TEXT_LABEL = 0x12f0, TEXT_HELP = 0x12f1;
+    const textPtr = new Map(); const stringLog = [];
+    if (candidate && opts.linkRow && opts.linkText) {
+      l.hook(native(GET_STRING), (h, r) => {
+        const id = r.d0 & 0xffff;
+        if (stringLog.length < 400) stringLog.push(id);
+        const p = textPtr.get(id);
+        if (p !== undefined) { h.finish(r, { d0: p, a0: p }); return; } // a pointer return: A0 (and D0)
+        l.passthrough(r);
+      }, 'EMULATOR-ONLY T36: GetString answers the two private Position Link text ids from the section-10 gap');
+    }
     const faceLog = [];
     if (candidate) {
       emit('behaviour', { step: 'hooks', label: 'EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook' });
@@ -399,19 +411,34 @@ export async function runZone(opts) {
       }, 'EMULATOR-ONLY behaviour: 0x3D6F face record 0x6031ea48');
       // T30: the Position Link row (T31 layout), runtime writes. EMULATOR-ONLY; label and help are placeholders (donor
       // eye-sensor strings 0x122b, 0x063d/0x0cb0) until the owner chooses the text.
-      var LR = { SRC: 0x60322730, ROWS: 0x60322738, DESC: 0x603227c8, ACT: 0x603227dc, FACE: 0x6032283c, HELP: 0x60322860, NODE: 0x60322878, BIND: 0x60322718 };
+      var LR = { TITLE: 0x60322880, SRC: 0x60322730, ROWS: 0x60322738, DESC: 0x603227c8, ACT: 0x603227dc, FACE: 0x6032283c, HELP: 0x60322860, NODE: 0x60322878, BIND: 0x60322718 };
       if (LINKROW) {
         const rd = (a, n) => Buffer.from(l.sim.read(a, n));
         const src = Buffer.alloc(8); [0x086a, 0x086b, 0x3d6f, 0x3d70].forEach((v, i) => src.writeUInt16LE(v, i * 2)); l.sim.write(LR.SRC, src);
         const rows = Buffer.concat([rd(0x6031e930, 108), Buffer.alloc(36)]);
         const r3 = rows.subarray(108); rd(0x6031e978, 36).copy(r3);
-        r3.writeUInt32LE(LINK_UI, 0); r3.writeUInt16LE(4, 4); r3.writeUInt16LE((opts.linkLabel ?? 0x122b) & 0xffff, 6); r3.writeUInt32LE(0x6158b0c8, 12); r3.writeUInt32LE(2, 16);
+        r3.writeUInt32LE(LINK_UI, 0); r3.writeUInt16LE(4, 4); r3.writeUInt16LE((opts.linkText ? TEXT_LABEL : (opts.linkLabel ?? 0x122b)) & 0xffff, 6); r3.writeUInt32LE(0x6158b0c8, 12); r3.writeUInt32LE(2, 16);
         l.sim.write(LR.ROWS, rows);
         const desc = rd(0x6061abd0, 20); desc.writeUInt16LE(LINK_UI, 0); l.sim.write(LR.DESC, desc);
         const act = Buffer.concat([rd(TABLE_RAM, 72), rd(TABLE_RAM + 48, 24)]);
         act.writeUInt16LE(LINK_UI, 72 + 4); const LINK_ED = (opts.linkEditor ?? 0x20a) >>> 0; act.writeUInt32LE(LINK_ED, 72 + 16); l.sim.write(LR.ACT, act);
-        const face = rd(0x6037bedc, 36); face.writeUInt32LE(LR.HELP, 16); l.sim.write(LR.FACE, face);
-        l.sim.write(LR.HELP, opts.linkHelp ? Buffer.from(opts.linkHelp) : rd(0x61575c50, 24));
+        const face = rd(0x6037bedc, 36); face.writeUInt32LE(LR.HELP, 16);
+        if (opts.linkText) { // T36: the chooser title is entry 0 of the array at face +4 (donor 0x61574874: 0x0cac 'EVF Auto Switch')
+          const titles = rd(face.readUInt32LE(4), 16); titles.writeUInt16LE(TEXT_LABEL, 2); l.sim.write(LR.TITLE, titles); face.writeUInt32LE(LR.TITLE, 4);
+        }
+        l.sim.write(LR.FACE, face);
+        if (opts.linkText) {
+          // T36 route: UTF-16LE strings (16-bit NUL) in the section-10 tail gap, answered by the GetString hook for two
+          // private ids above the table's last id 0x12ef. Help records: the donor's, with the text id replaced.
+          const enc = (t) => Buffer.concat([Buffer.from(String(t), 'utf16le'), Buffer.alloc(2)]);
+          const lab = enc(opts.linkText.label), hlp = enc(opts.linkText.help);
+          l.sim.write(TEXT_AT, lab); l.sim.write(TEXT_AT + lab.length, hlp);
+          textPtr.set(TEXT_LABEL, TEXT_AT); textPtr.set(TEXT_HELP, TEXT_AT + lab.length);
+          const help = rd(0x61575c50, 24); help.writeUInt16LE(TEXT_HELP, 6); help.writeUInt16LE(TEXT_HELP, 18);
+          l.sim.write(LR.HELP, help);
+        } else {
+          l.sim.write(LR.HELP, opts.linkHelp ? Buffer.from(opts.linkHelp) : rd(0x61575c50, 24));
+        }
         const bind = rd(REC_2154, 24); bind.writeUInt32LE(LINK_ED, 0); bind.writeUInt32LE(LINK_UI, 8); bind.writeUInt32LE(0, 16); l.sim.write(LR.BIND, bind); // T32: +12 stays 0x42 (generic chooser); face key 0 (On/Off)
         writeU16(DIR + 8, BIND_COUNT + 2);
         const pg = Buffer.alloc(8); pg.writeUInt32LE(LR.ROWS, 0); pg.writeUInt16LE(4, 4); l.sim.write(PAGE27 + 4, pg);
@@ -608,7 +635,7 @@ export async function runZone(opts) {
     const ctx = {
       candidate, help, rowLabel, page28, page28State, tag,
       press, idle, key, screen, shot, cells, emit, takeFaces, trace, walk,
-      bindAfon: (api) => { late.api = api; }, linkRowLog: () => late.log.slice(),
+      bindAfon: (api) => { late.api = api; }, linkRowLog: () => late.log.slice(), stringLog: () => stringLog.slice(),
       readByte, word, half, writeU32, writeU16, native, hex, l, s,
       PROFILE, PROFILE_CACHED, ZONE_VALUES, ownBase, readTarget, readOwn, bringUp, bringUpSteps, nvramSaves, outDir,
       saveEvents,
