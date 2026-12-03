@@ -14,6 +14,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - `dev/afon_hooks_qm-v4path.mjs` (from prototype r2 by `dev/qm_v4path.cjs`; `dev/r2-to-v4path.diff`): the hook imports codec v4; `loadProfile` sets the link from the record (Off without a profile and for v3 records); `storeProfile` encodes the link; API `getLink`/`setLink` for the row (setLink queues a store when persistence is armed). Regression: unlinked and linked sessions identical to T29 r1 (q31/q32, Opus scratch, 2026-12-02). Persistence of the link is not yet exercised: it needs the row routing.
 
+- `dev/row/` (session_v6dev.mjs from session_v5 by mk_session_v6dev.cjs; driver qm_row_v1.mjs): the Position Link row 0x3D70 in the emulator (T31 layout; placeholder label 0x122b shows "C-AF/C-AF+TR"; donor help). OBSERVED-EMU (Opus scratch, 2026-12-02): page 27 draws four rows, the new row shows Off through the getter branch, and the cursor reaches it. OK opens the screen of the action record's editor id: 0x20A Assign Folder to Copy to, 0x1E5 AF Area Pointer, 0x1E7 Subject Detection, 0x1E8 Eye Detection Frame, 0x1E6 the zone chooser (binding lookup finds 0x3D6F first). A free chooser editor id is T32.
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.
