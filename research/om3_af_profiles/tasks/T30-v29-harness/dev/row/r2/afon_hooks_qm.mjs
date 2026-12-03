@@ -807,7 +807,7 @@ export function installCombined(ctx, modelMod, menuMod, opts = {}) {
   // where the next step would leave the grid (as stock does, T25), and the AF-ON record is republished.
   const QM_DIR = { 0x100000a: [0, -1], 0x100000e: [0, 1], 0x1000012: [-1, 0], 0x1000016: [1, 0] };
   const QM_COLS = 39, QM_ROWS = 27;
-  const qm = { pending: [], log: [], link: Reflect.get(globalThis, 'process')?.env?.QM_LINK === '1', cache: null };
+  const qm = { pending: [], claimedDown: new Set(), log: [], link: Reflect.get(globalThis, 'process')?.env?.QM_LINK === '1', cache: null };
   // Position link (owner item 6): linked, and the standard zone is not All (live kind 0x84d1[0] != 2), the AF-ON
   // point is the standard live position 0x88b2[0] with AF-ON's own zone type; otherwise AF-ON's own saved point.
   const qmRefreshLink = () => {
@@ -826,16 +826,44 @@ export function installCombined(ctx, modelMod, menuMod, opts = {}) {
   for (const [site, first] of QM_CALLS) {
     l.hook(ctx.native(site), (h, r) => {
       const d0 = r.d0 >>> 0;
-      if (readByte(OWNER) !== 2 || readByte(MODE) === 1 || !QM_CODES.has(d0)) { l.passthrough(r); return; }
+      if (!QM_CODES.has(d0)) { l.passthrough(r); return; }
+      const isPress = !!QM_DIR[d0];
+      const key = site + ':' + (isPress ? d0 : d0 - 1);
+      if (isPress) {
+        if (readByte(OWNER) !== 2 || readByte(MODE) === 1) { l.passthrough(r); return; }
+        qm.claimedDown.add(key);
+      } else {
+        // T30: releases always pass to stock. A held press's release normally carries *A1 == 1 and stock drops it; when
+        // it carries a real 0x900b send (word 19), skipping it left the GUI waiting for a release and the next free
+        // arrow was ignored. An unpaired release reaching stock was observed harmless (edge case a).
+        qm.claimedDown.delete(key);
+        l.passthrough(r); return;
+      }
       const word = l.sim.u32(r.a1 >>> 0) >>> 0;
       const bq = bank();
       if (first && QM_DIR[d0]) qm.pending.push({ d0, dir: QM_DIR[d0], word, bank: bq, t: l.lab_time() });
-      const claim = { event: 'claim', site, d0, word, owner: 2, mode: readByte(MODE), bank: bq, queued: !!(first && QM_DIR[d0]) };
+      const claim = { event: 'claim', site, d0, word, owner: readByte(OWNER), mode: readByte(MODE), bank: bq, queued: !!(first && QM_DIR[d0]), kind: isPress ? 'press' : 'release' };
       qm.log.push(claim);
+      r.d0 = 0; // T30: the skipped call returns 0, as a completed send would
       ctx.emit('behaviour', { step: 'qm-claim', label: 'EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.', ...claim });
       h.skip_call(r);
-    }, 'EMULATOR-ONLY QM: while the owner byte is 2, a held arrow is claimed at the sendEvent wrapper call (skipped). Role: behaviour.');
+    }, 'EMULATOR-ONLY QM: a held arrow press (owner 2) is claimed at the sendEvent wrapper call (skipped); releases pass to stock. Role: behaviour.');
   }
+  // T33 option 1: the open-editor state is committed by FUN_610b43f9 before the wrapper claim. For a held arrow press
+  // (owner 2, MODE not 1) the call at 0x610a2553 (mode id 0x3b) is skipped, so the press stays in drop mode.
+  const QM_FULL = 0x600460ff;          // UI_IN full-key forwarder: D0 is the key code (0x02000008 = Right down)
+  const QM_MODE_CALL = 0x610a2553;     // the arrow call site of FUN_610b43f9 (return 0x610a255a), T33
+  const QM_ARROW_DOWN = new Set([0x02000005, 0x02000006, 0x02000007, 0x02000008]);
+  let qmLastKey = 0;
+  l.observe(ctx.native(QM_FULL), (_lab, r) => { qmLastKey = r.d0 >>> 0; }, 'EMULATOR-ONLY QM: latest UI_IN full key code');
+  l.hook(ctx.native(QM_MODE_CALL), (h, r) => {
+    if (readByte(OWNER) !== 2 || readByte(MODE) === 1 || !QM_ARROW_DOWN.has(qmLastKey)) { l.passthrough(r); return; }
+    const row = { event: 'mode-skip', key: qmLastKey, d0: r.d0 >>> 0 };
+    qm.log.push(row);
+    ctx.emit('behaviour', { step: 'qm-mode-skip', label: 'EMULATOR-ONLY QM: FUN_610b43f9 skipped for a held arrow press (T33 option 1). Role: behaviour.', ...row });
+    r.d0 = 0;
+    h.skip_call(r);
+  }, 'EMULATOR-ONLY QM: skip the open-editor mode function for a held arrow press. Role: behaviour.');
   const applyQuickMoves = () => {
     const moves = qm.pending.splice(0, qm.pending.length);
     const b = bank();

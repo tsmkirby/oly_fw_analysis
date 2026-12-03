@@ -20,6 +20,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - Reload check (dev/row/r2/out/k*): with a seeded profile, after the store the RAM link was cleared (test hook) and load() restored link true from the stored v4 record. Without a profile the RAM-only link is lost on reload, by design. **Design point for the owner list:** setting the link before any AF-ON profile exists does not survive a restart; option: create the profile at that moment.
 
+- Quick-move persistence (dev/row/r2/out/s1, s2; seeded profile, persistence armed): with the link On, a held Right moves the shared standard point 526→529 (linked move; no profile store; own point stays 400). With the link Off, a held Right moves the own point 400→403, a store follows, the stored v4 record has landscape 403, and a reload gives 403.
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.

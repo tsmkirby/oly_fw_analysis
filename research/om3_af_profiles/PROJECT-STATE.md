@@ -671,6 +671,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-12-02 | T30 dev: link round trip — stored v4 record restores link true on load (seeded profile); without a profile the link is RAM-only (design point noted). | Opus | T30 README |
 | 2026-12-02 | T30 dev edge cases: claiming a held press that arrives in open-editor mode (*A1 0x9f/0xaf: standard All, or after AF-ON over the open direct screen) desyncs the arrow-mode producer — the next free arrow sends 0x900a to the shooting screen and is ignored. Ordinary held presses (*A1 1) unaffected; regressions identical. T33 to find the producer. | Opus | T30 dev/edge/README.md |
 | 2026-12-02 | T33 closed: FUN_610b43f9 commits the open-editor arrow mode before the wrapper claim. T30 dev fix (option 1): skip its arrow call site 0x610a2553 while AF-ON is held — edge sequence fixed (free Right works after a claimed press), regressions identical. | Opus | T33 decision.md |
+| 2026-12-02 | T30 dev: a quick-moved AF-ON own point is stored (v4 record landscape 403) and reloads; with the link On the held arrow moves the shared standard point instead. | Opus | T30 README |
 
 ## 12. Session resumption checklist (Opus)
 

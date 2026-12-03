@@ -235,6 +235,23 @@ const result = await runZone({
     note('row-result', { label: 'EMULATOR-ONLY T30 Position Link row result. Role: behaviour.', link: afon.getLink(), persist: ps,
       decoded: dec ? { version: dec.version, link: dec.link } : null, linkLog: globalThis.__linkRowLog || [], qmLog: afon.qmLog() });
     console.log('ROW ' + JSON.stringify({ steps: steps.map((x) => [x.tag, x.highlight, x.link]), link: afon.getLink(), stores: ps.stores, storeOwed: ps.storeOwed, decoded: dec ? { version: dec.version, link: dec.link } : null, linkLog: (globalThis.__linkRowLog || []).length }));
+    if (process.env.QM_QMSAVE === '1') {
+      for (let n = 0; n < 5 && ctx.s.screen() !== 'shooting'; n++) ctx.press('menu');
+      if (process.env.QM_LINKOFF === '1') { afon.setLink(false); ctx.idle(200); ctx.press('menu'); for (let n = 0; n < 3 && ctx.s.screen() !== 'shooting'; n++) ctx.press('menu'); }
+      const before = afon.persistState();
+      ctx.key('afon', 'down'); ctx.idle(250);
+      ctx.press('right');
+      ctx.key('afon', 'up'); ctx.idle(450);
+      const after = afon.persistState();
+      const dec2 = after.lastRecord ? codec4.decode(Uint8Array.from(after.lastRecord)) : null;
+      let reloaded = null; try { reloaded = afon.load(); } catch (e) { reloaded = { error: String(e && e.message || e) }; }
+      const res = { screen: ctx.s.screen(), storesBefore: before.stores, storesAfter: after.stores,
+        stored: dec2 ? { version: dec2.version, link: dec2.link, landscape: dec2.position.landscape } : null,
+        reloaded: reloaded && !reloaded.error ? { landscape: reloaded.position.landscape, link: reloaded.link } : reloaded,
+        qm: afon.qmLog().filter((x) => x.event === 'move' || x.event === 'move-linked' || x.event === 'mode-skip').slice(-4) };
+      note('qm-save', { label: 'EMULATOR-ONLY T30 test: a quick move with persistence armed, then a reload. Role: test.', ...res });
+      console.log('QMSAVE ' + JSON.stringify(res));
+    }
     return;
     writeFileSync(resolve('work/out/page27-obs.json'), JSON.stringify({
       pagePtr: ctx.hex(pagePtr), pageCount, srcPtr: ctx.hex(srcPtr), srcCount, src, rows,
