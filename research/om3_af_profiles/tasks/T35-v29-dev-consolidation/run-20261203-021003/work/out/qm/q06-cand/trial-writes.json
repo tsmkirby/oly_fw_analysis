@@ -1,0 +1,141 @@
+[
+  {
+    "op": "pose-injection",
+    "site": "0x6006f28e ASYNC_READ and 0x6006f3a5 SYNC_READ",
+    "bytes": "14 at ASYNC_READ (the landscape sample when D1 low byte is 0x20, otherwise 14 zero bytes); up to 16 at SYNC_READ",
+    "destination": "the firmware buffer in A0 at that call",
+    "reason": "Inherited zone pose path. real_v24 constructionOf sets pose for every non-display role, and attachPose writes these buffers. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-landscape",
+    "action": "pose",
+    "pose": "landscape",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Boot stand-in, landscape sample (0, -16384, 0). EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "zone-link-1db1",
+    "action": "set",
+    "key": "0x1db1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1db1[0]=1 (area). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "zone-link-1dc1",
+    "action": "set",
+    "key": "0x1dc1",
+    "index": 0,
+    "value": 1,
+    "bytes": 1,
+    "reason": "orientation-link cell 0x1dc1[0]=1 (AF Target Point). One byte. Inherited zone-K1e boot."
+  },
+  {
+    "op": "mirror-step",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone C1 (6), kind 7, dim 3x3, profile step bytes 1,2 repeated at 0x37, position 526. Standard zone stays Single.",
+    "reason": "mirror seed for the unequal-step comparison. The profile step bytes are labelled. The live step is the standard zone's and is not written here."
+  },
+  {
+    "op": "mirror-step-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias)",
+    "bytes": 71,
+    "value": "AF-ON C1 position re-seeded to 526 before one held right",
+    "reason": "mirror seed. Resets the AF-ON point so each axis starts at the centre. Zone C1, standard zone left as selected."
+  },
+  {
+    "op": "mirror-step-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias)",
+    "bytes": 71,
+    "value": "AF-ON C1 position re-seeded to 526 before one held up",
+    "reason": "mirror seed. Resets the AF-ON point so each axis starts at the centre. Zone C1, standard zone left as selected."
+  },
+  {
+    "op": "qm-inset-v",
+    "action": "set",
+    "key": "0x5871",
+    "index": 0,
+    "value": 1,
+    "bytes": 2,
+    "reason": "step cell 0x5871[0]=1. Labelled, so quick move can be walked onto row 0."
+  },
+  {
+    "op": "qm-inset-h",
+    "action": "set",
+    "key": "0x5871",
+    "index": 1,
+    "value": 1,
+    "bytes": 2,
+    "reason": "step cell 0x5871[1]=1. Labelled, so quick move can be walked onto column 0."
+  },
+  {
+    "op": "mirror-inset-up",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single, position 97 two cells inside the outer ring, toward the up edge",
+    "reason": "mirror seed. Live step is 1,1. Compares the quick-move stop with the stock inset."
+  },
+  {
+    "op": "mirror-inset-left",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single, position 509 two cells inside the outer ring, toward the left edge",
+    "reason": "mirror seed. Live step is 1,1. Compares the quick-move stop with the stock inset."
+  },
+  {
+    "op": "mirror-inset-down",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single, position 955 two cells inside the outer ring, toward the down edge",
+    "reason": "mirror seed. Live step is 1,1. Compares the quick-move stop with the stock inset."
+  },
+  {
+    "op": "mirror-inset-right",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias 0x6031eeb0)",
+    "bytes": 71,
+    "value": "AF-ON zone Single, position 543 two cells inside the outer ring, toward the right edge",
+    "reason": "mirror seed. Live step is 1,1. Compares the quick-move stop with the stock inset."
+  },
+  {
+    "op": "mirror-portrait-exif6",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias)",
+    "bytes": 71,
+    "value": "AF-ON zone Single at every bank, distinct positions 400,500,600,700,800,900 for banks 0..5",
+    "reason": "mirror seed. Distinct saved positions so the published AF-ON point identifies bank() under pose exif6."
+  },
+  {
+    "op": "qm-pose-exif6",
+    "action": "pose",
+    "pose": "exif6",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Stand-in exif6 (EXIF 6) before quick move. EMULATOR-ONLY. Role: behaviour."
+  },
+  {
+    "op": "mirror-portrait-exif8",
+    "action": "mirror",
+    "address": "0xa031eeb0 (+alias)",
+    "bytes": 71,
+    "value": "AF-ON zone Single at every bank, distinct positions 410,510,610,710,810,910 for banks 0..5",
+    "reason": "mirror seed. Distinct saved positions so the published AF-ON point identifies bank() under pose exif8."
+  },
+  {
+    "op": "qm-pose-exif8",
+    "action": "pose",
+    "pose": "exif8",
+    "bytes": 14,
+    "destination": "A0 at ASYNC_READ 0x6006f28e when the register is 0x20",
+    "reason": "pose trial. Stand-in exif8 (EXIF 8) before quick move. EMULATOR-ONLY. Role: behaviour."
+  }
+]

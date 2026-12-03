@@ -1,0 +1,121 @@
+T28r2 import ok runZone-not-yet
+{"hook":"observe","role":"observe","tag":"t28r2-q01-cand","step":"helper-hashes","note":"SHA-256 taken at this run, before the session starts.","helpers":[{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/checks/lib/env.mjs","sha256":"dbbfd2ab839d8ceb784c7df5c12d0d9a17898eba549b84e848a9cfb05b0d609b","bytes":12178},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/src/fw/model.mjs","sha256":"f080e7e9c91bf3baa5136c7b8aeb6b0e0c4c8378d89f361a47e87aac4e902a44","bytes":4718},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/src/lab/player.mjs","sha256":"bfd861245f1a3d3b2d19a48966b410e979def2ae7cb62c5dde86e31eb03e1404","bytes":82293},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/src/lab/play.mjs","sha256":"ac4221021017ba3facacb5db7b1600f2704291136b72c24fefee3b9f8ed092a8","bytes":184297},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/scenarios/session_replay.mjs","sha256":"83d2afc6accf98d0cad951803af7f42319ec7858a9c9cc1a018622357c02b133","bytes":25927},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/src/lab/menuwalk.mjs","sha256":"d91eeba2e912d05d4a11081bd5846f53b60cbf1578e0733e3289bac8b47706f1","bytes":10985},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/checks/lib/png.mjs","sha256":"77d52d420a15ac8005ab9ac39e1d09d7df2a2650ece690813e511ac03ce6db99","bytes":5493},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/src/lab/display.mjs","sha256":"7b34ff5b05fef9c7ca1d33fe771e4158387298fd02b28372afd36bf5f0d501bb","bytes":91058},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/host/nvram.mjs","sha256":"352f7765f0426706553ab6c3453048ff37c0d3e1fd274ceda18c8a37fd7b2071","bytes":5126},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/src/core/cpu.mjs","sha256":"94f3caf73745b17dceca437299b6c711aee0efe51c9ab7c872d5b1e6c599521e","bytes":33769},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/emu/src/core/interp.mjs","sha256":"660e09091fc99db584104cd8e98d6050fe517e204fa2c747d0aa72e1423f9aa2","bytes":40485},{"path":"C:/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/session_v5.mjs","sha256":"ec848440ef8efba3d459eef00fb08f1f3888c54631b237bed9b089d47d4ad674","bytes":31417}],"resources":[{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk00000000.OE.0100.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin","sha256":"6d2bef74b4b2fa089f271529482f96505a170b91e79ab9b1a13f3ce8f7918226","bytes":60817344},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/inputs/00_0100_50000020.decoded.bin","sha256":"5e8d376e9111a44ac0352f26030d7c1b17026d42c45f3600cfa02a0e8c5b7d59","bytes":33554368},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/inputs/02_0106_458c0020.decoded.bin","sha256":"3d9fd4426b45fbe4b715599422af38c6d22392c08543a69f63c28291c5a0b059","bytes":143523776},{"path":"C:/Dev/OM3-tasks/T35-v29-dev-consolidation/ws/ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv","sha256":"ff14ccafef13d99eae88c5e742ddb304598c31bb01c1257fe71f922c4b3536d2","bytes":8107}],"flags":{"candidate":true,"help":false,"rowLabel":false,"page28":false}}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"overlay","label":"EMULATOR-ONLY image from ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv. Role: behaviour.","csv":"ref/tasks/T8-afon-integrated-acceptance/run-20261119-132229/work/out/overlay-combined-t8.csv","bytes":3262}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"harness-120b","label":"EMULATOR-ONLY harness override. UIIN_ENTRIES.set installs the 0x120b matrix entry. That code is only in UI_IN variant 1; the lab board reads variant 0.","code":"0x120b"}
+{"hook":"observe","role":"observe","tag":"t28r2-q01-cand","step":"nvram-save","kind":"store","name":"E","bytes":196608}
+{"hook":"observe","role":"observe","tag":"t28r2-q01-cand","step":"nvram-save","kind":"scpu"}
+{"hook":"observe","role":"observe","tag":"t28r2-q01-cand","step":"nvram-save","kind":"store","name":"M","bytes":262144}
+{"hook":"observe","role":"observe","tag":"t28r2-q01-cand","step":"nvram-save","kind":"scpu"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"hooks","label":"EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"h-installed","label":"EMULATOR-ONLY H face record, help pointer still 0x61576520","face":"0x6031ea48","helpAt":"0x61576520","rowLabel":false}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"explanation","label":"QM prototype r2: afon_hooks_v14 replaced by the resolver with afon_hooks_qm.mjs (quick move and position link). EMULATOR-ONLY. Role: behaviour.","change":"EMULATOR-ONLY combined AF-ON hook: the QM prototype (afon_hooks_qm.mjs), substituted for afon_hooks_v14 by the module resolver. Role: behaviour."}
+T28r2 observers installed
+T28r2 switches {"mode_dial":2,"creative_dial":1,"still_movie":2}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"bring-up","label":"EMULATOR-ONLY T8 bring-up and TAKE_FOCUS. Role: test setup."}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"s-af","label":"EMULATOR-ONLY test setup. S-AF through the public focus API. Role: test setup."}
+T28r2 sample boot screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 255 w 119 mode 0 pressed []
+QM {"id":"boot","consumer":526,"mirror0":400,"live":526,"owner":255,"screen":"shooting"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[144,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample afon-held screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+QM {"id":"afon-down","consumer":400,"mirror0":400,"live":526,"owner":2,"screen":"shooting"}
+T28r2 shot afon-held ok
+T28r2 sample held-right-2-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777238,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777238,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":400,"to":403,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[147,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-right-2-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-right-2 live 526 -> 526 screen shooting
+QM {"id":"held-right","consumer":403,"mirror0":403,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-right-3-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777238,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777238,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":403,"to":406,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[150,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-right-3-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-right-3 live 526 -> 526 screen shooting
+QM {"id":"held-right","consumer":406,"mirror0":406,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-down-4-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777230,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777230,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":406,"to":523,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[11,2,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-down-4-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-down-4 live 526 -> 526 screen shooting
+QM {"id":"held-down","consumer":523,"mirror0":523,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-up-5-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777226,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777226,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":523,"to":406,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[150,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-up-5-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-up-5 live 526 -> 526 screen shooting
+QM {"id":"held-up","consumer":406,"mirror0":406,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-left-6-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":406,"to":403,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[147,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-left-6-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-left-6 live 526 -> 526 screen shooting
+QM {"id":"held-left","consumer":403,"mirror0":403,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-left-7-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":403,"to":400,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[144,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-left-7-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-left-7 live 526 -> 526 screen shooting
+QM {"id":"held-left","consumer":400,"mirror0":400,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-left-8-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":400,"to":397,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[141,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-left-8-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-left-8 live 526 -> 526 screen shooting
+QM {"id":"held-left","consumer":397,"mirror0":397,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-left-9-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":397,"to":394,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[138,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-left-9-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-left-9 live 526 -> 526 screen shooting
+QM {"id":"held-left","consumer":394,"mirror0":394,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-left-10-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-move","label":"EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.","bank":0,"from":394,"to":391,"stepXY":[3,3]}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[135,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample held-left-10-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-left-10 live 526 -> 526 screen shooting
+QM {"id":"held-left","consumer":391,"mirror0":391,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-left-11-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+T28r2 sample held-left-11-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-left-11 live 526 -> 526 screen shooting
+QM {"id":"held-left","consumer":391,"mirror0":391,"live":526,"owner":2,"screen":"shooting"}
+T28r2 sample held-left-12-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627921985,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":true,"kind":"press"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"qm-claim","label":"EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.","event":"claim","site":1627922009,"d0":16777234,"word":1,"owner":2,"mode":255,"bank":0,"queued":false,"kind":"press"}
+T28r2 sample held-left-12-after screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+T28r2 press held-left-12 live 526 -> 526 screen shooting
+QM {"id":"held-left","consumer":391,"mirror0":391,"live":526,"owner":2,"screen":"shooting"}
+T28r2 shot after-moves ok
+T28r2 sample afon-up screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 0 w 119 mode 0 pressed []
+QM {"id":"afon-up","consumer":526,"mirror0":391,"live":526,"owner":0,"screen":"shooting"}
+{"hook":"EMULATOR-ONLY","role":"behaviour","tag":"t28r2-q01-cand","step":"writer","label":"EMULATOR-ONLY AF-ON record is the stock writer record. 0x88b2[0] is the mirror cell of bank() saved index. Role: behaviour.","bytes":[135,1,0,0,255,0,255,0,0,0],"bank":0,"entryD0":17104903}
+T28r2 sample afon-held2 screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 2 w 119 mode 0 pressed ["afon"]
+QM {"id":"afon-down2","consumer":391,"mirror0":391,"live":526,"owner":2,"screen":"shooting"}
+T28r2 shot afon-held2 ok
+T28r2 sample afon-up2 screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 0 w 119 mode 0 pressed []
+QM {"id":"afon-up2","consumer":526,"mirror0":391,"live":526,"owner":0,"screen":"shooting"}
+T28r2 sample free-right-before screen shooting gui 0x0108 SS_COMMON/ID_ST_CA_REQ_DISP live 526 owner 0 w 119 mode 0 pressed []
+T28r2 sample free-right-after screen direct gui 0x0405 SS_MENU_LV/ID_ST_MENU_DIRECT live 529 owner 0 w 119 mode 0 pressed []
+T28r2 press free-right live 526 -> 529 screen direct
+QM {"id":"free-right","consumer":526,"mirror0":391,"live":529,"owner":0,"screen":"direct"}
+T28r2 shot free-right ok
+{"hook":"observe","role":"observe","tag":"t28r2-q01-cand","step":"done","ok":true}
+T28r2 summary {"id":"cand","ok":true,"failed":null,"ms":27964,"hits":421,"samples":29}
