@@ -1,0 +1,72 @@
+label utf16-bytes 40 chars 19 with-nul 40
+help utf16-bytes 142 chars 70 with-nul 142
+enu record 0x4b800 array 0x46acc..0x4b68c record-end 0x4b800 after-array 0x174
+tail 372 bytes, first 160 hex:
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004f006c0079006d007000750073004c0061006e00670075006100670065005f0065006e007500740066007400000000000000000000000000000000000000000000003e01010000000000000000000000000000000000
+font-descriptor names:
+  desc 0 off 0x4b68c size-byte 0 name '' head 0000000000000000
+  desc 1 off 0x4b6d6 size-byte 62 name 'OlympusLanguage_enutft' head 4f006c0079006d00
+  desc 2 off 0x4b720 size-byte 0 name '' head 0000000000000000
+trailing-zero-bytes 0xe5 non-zero-tail-end 0x8f from-array-end
+per-language slack after two 74-byte descriptors, and trailing zeros:
+  entry 1 size 0x24400 after-array 0x204 trail0 0x175 after-two-descs 0x170
+  entry 2 size 0x24200 after-array 0x164 trail0 0xd5 after-two-descs 0xd0
+  entry 3 size 0x4c200 after-array 0x28c trail0 0x1fd after-two-descs 0x1f8
+  entry 4 size 0x53800 after-array 0x11c trail0 0x8d after-two-descs 0x88
+  entry 5 size 0x4b800 after-array 0x174 trail0 0xe5 after-two-descs 0xe0
+  entry 6 size 0x50c00 after-array 0x26c trail0 0x1dd after-two-descs 0x1d8
+  entry 7 size 0x4e400 after-array 0x238 trail0 0x1a9 after-two-descs 0x1a4
+  entry 8 size 0x53800 after-array 0x158 trail0 0xc9 after-two-descs 0xc4
+  entry 9 size 0x53200 after-array 0xf4 trail0 0x65 after-two-descs 0x60
+  entry 10 size 0x30e00 after-array 0x188 trail0 0xf9 after-two-descs 0xf4
+  entry 11 size 0x52200 after-array 0xe0 trail0 0x51 after-two-descs 0x4c
+  entry 12 size 0x4a200 after-array 0x278 trail0 0x1e9 after-two-descs 0x1e4
+  entry 13 size 0x50c00 after-array 0x228 trail0 0x199 after-two-descs 0x194
+  entry 14 size 0x51400 after-array 0xf4 trail0 0x65 after-two-descs 0x60
+  entry 15 size 0x4bc00 after-array 0x130 trail0 0xa1 after-two-descs 0x9c
+  entry 16 size 0x4da00 after-array 0x27c trail0 0x1ed after-two-descs 0x1e8
+  entry 17 size 0x4ca00 after-array 0x250 trail0 0x1c1 after-two-descs 0x1bc
+  entry 18 size 0x44a00 after-array 0xcc trail0 0x3d after-two-descs 0x38
+min after-two-descs 0x38
+index addresses are load addresses; file gap between consecutive index entries:
+  0->1 gap 0x0
+  1->2 gap 0x0
+  2->3 gap 0x0
+  3->4 gap 0x0
+  4->5 gap 0x0
+  5->6 gap 0x0
+  17->18 gap 0x0
+  18->19 gap 0x0
+  19->20 gap 0x0
+  20->21 gap 0x0
+  21->22 gap 0x0
+  22->23 gap 0x0
+  23->24 gap 0x0
+  24->25 gap 0x0
+  25->26 gap 0x0
+  26->27 gap 0x0
+  27->28 gap 0x0
+  28->29 gap 0x0
+  29->30 gap 0x0
+  30->31 gap 0x0
+  31->32 gap 0x0
+  32->33 gap 0x0
+  33->34 gap 0x0
+  34->35 gap 0x0
+  35->36 gap 0x0
+  36->37 gap 0x0
+immediates in main:
+  count-global count 1 first ['0x610cb9f7']
+  ptr-global count 2 first ['0x610f56b0', '0x6129ff02']
+  fonts-global count 3 first ['0x610f5602', '0x6129ff0b', '0x6129ff2a']
+  slot-byte count 1 first ['0x610f56bf']
+  imm-4847 count 49 first ['0x6037949c', '0x603e9a53', '0x604fe796', '0x607c8851', '0x607db26b', '0x607e3033', '0x607eaa03', '0x607efe3c', '0x607f2263', '0x60800500', '0x60807032', '0x608088c4']
+0x610f56a6 +23: 82cd160000001454fcdca0943760f3801e56f388df8008
+0x610f56bd +12: fca880f93660de0000fcac82
+0x610eaf25 +24: 8697921cdd7da700008008f1d1889d98cde3c8f010dfb010
+0x601d6cf5 +48: fccc00d605a5ddd9a2e9ff8004fc81eca52da3fca4f0a52da3fcc8007c0c00c525a000c821fca0bca52da3fca1eca52d
+0x601d6f57 +48: fccc005612a5dd77a0e9ff8004fc8100a62da3fca404a62da3fcc800fc0500c525a000c821fca0bca52da3fca100a62d
+0x6129fe16 +16: 430c3f83dd506b8eff00043d2110f008
+  loader-window ptr at 0x6129ff02
+  loader-window fonts at 0x6129ff0b
+  loader-window count at absent

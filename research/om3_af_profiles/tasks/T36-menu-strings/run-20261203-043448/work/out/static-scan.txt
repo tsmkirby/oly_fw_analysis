@@ -1,0 +1,183 @@
+0101 bytes 60817344 index-entries 38 origin 0x41ec0020 index-area 0x7e0
+0101 head-as-ascii b'\x00\x08\xecA\x00\xae\x11\x00' first-entry 0x41ec0800 size 0x11ae00
+record-gaps (file order, gap before next record):
+  entry 0 file 0x7e0 addr 0x41ec0800 size 0x11ae00 gap-after 0x0
+  entry 1 file 0x11b5e0 addr 0x41fdb600 size 0x24400 gap-after 0x0
+  entry 2 file 0x13f9e0 addr 0x41fffa00 size 0x24200 gap-after 0x0
+  entry 37 file 0x825fe0 addr 0x426e6000 size 0x193a00 gap-after 0x30465e0
+language records:
+  entry 1 size 0x24400 count 4848 aligned True poff 0x1f63c bad-ptrs 0 tag 'OlympusLanguage_chstft'
+  entry 2 size 0x24200 count 4848 aligned True poff 0x1f4dc bad-ptrs 0 tag 'OlympusLanguage_chttft'
+  entry 3 size 0x4c200 count 4848 aligned True poff 0x473b4 bad-ptrs 0 tag 'OlympusLanguage_csytft'
+  entry 4 size 0x53800 count 4848 aligned True poff 0x4eb24 bad-ptrs 0 tag 'OlympusLanguage_deutft'
+  entry 5 size 0x4b800 count 4848 aligned True poff 0x46acc bad-ptrs 0 tag 'OlympusLanguage_enutft'
+  entry 6 size 0x50c00 count 4848 aligned True poff 0x4bdd4 bad-ptrs 0 tag 'OlympusLanguage_esptft'
+  entry 7 size 0x4e400 count 4848 aligned True poff 0x49608 bad-ptrs 0 tag 'OlympusLanguage_fintft'
+  entry 8 size 0x53800 count 4848 aligned True poff 0x4eae8 bad-ptrs 0 tag 'OlympusLanguage_fratft'
+  entry 9 size 0x53200 count 4848 aligned True poff 0x4e54c bad-ptrs 0 tag 'OlympusLanguage_itatft'
+  entry 10 size 0x30e00 count 4848 aligned True poff 0x2c0b8 bad-ptrs 0 tag 'OlympusLanguage_jpntft'
+  entry 11 size 0x52200 count 4848 aligned True poff 0x4d560 bad-ptrs 0 tag 'OlympusLanguage_nldtft'
+  entry 12 size 0x4a200 count 4848 aligned True poff 0x453c8 bad-ptrs 0 tag 'OlympusLanguage_nortft'
+  entry 13 size 0x50c00 count 4848 aligned True poff 0x4be18 bad-ptrs 0 tag 'OlympusLanguage_plktft'
+  entry 14 size 0x51400 count 4848 aligned True poff 0x4c74c bad-ptrs 0 tag 'OlympusLanguage_ptgtft'
+  entry 15 size 0x4bc00 count 4848 aligned True poff 0x46f10 bad-ptrs 0 tag 'OlympusLanguage_rustft'
+  entry 16 size 0x4da00 count 4848 aligned True poff 0x48bc4 bad-ptrs 0 tag 'OlympusLanguage_trktft'
+  entry 17 size 0x4ca00 count 4848 aligned True poff 0x47bf0 bad-ptrs 0 tag 'OlympusLanguage_svetft'
+  entry 18 size 0x44a00 count 4848 aligned True poff 0x3fd74 bad-ptrs 0 tag 'OlympusLanguage_thatft'
+  entry 19 is not a string table first 0x16603d9 end 0x4000000 size 0x7f800
+languages 18 distinct-counts [4848]
+
+-- first-language size 0x24400 count 4848 ptr-array 0x1f63c..0x241fc header-end 0x241fc
+  bytes +8..ptr-array: 0x1f634
+  word at array-end 0x0 next-16 00000000000000000000000000000000
+  string-blobs 4848 outside 0 odd 0 first-off 0x8 last-end 0x1f63a
+  internal-gaps n 0 bytes 0x0 biggest 0x0 at 0x0 before-sid 0
+  trailing-after-last-string 0x4dc6 last-string-end 0x1f63a
+  trailing non-00-ff bytes 19351 of 0x4dc6
+  slot-limit 0x5fc00 minus record 0x3b800
+  ptr-array-end 0x241fc first-string 0x8 gap -0x241f4
+  id0 off 0x8 text ''
+  unique-pointers 4848 duplicated-targets 0
+  empty-ids 89 first [0, 8, 10, 11, 12, 13, 14, 15] last [4423, 4450, 4479, 4504, 4566, 4569, 4573, 4600]
+
+-- enu size 0x4b800 count 4848 ptr-array 0x46acc..0x4b68c header-end 0x4b68c
+  bytes +8..ptr-array: 0x46ac4
+  word at array-end 0x0 next-16 00000000000000000000000000000000
+  string-blobs 4848 outside 0 odd 0 first-off 0x8 last-end 0x46aca
+  internal-gaps n 0 bytes 0x0 biggest 0x0 at 0x0 before-sid 0
+  trailing-after-last-string 0x4d36 last-string-end 0x46aca
+  trailing non-00-ff bytes 19346 of 0x4d36
+  slot-limit 0x5fc00 minus record 0x14400
+  ptr-array-end 0x4b68c first-string 0x8 gap -0x4b684
+  id0 off 0x8 text ''
+  unique-pointers 4848 duplicated-targets 0
+  empty-ids 72 first [0, 8, 9, 10, 11, 12, 13, 15] last [4423, 4450, 4479, 4504, 4566, 4569, 4573, 4600]
+
+exact and substring search across language tables:
+enu decoded 4848
+  enu exact 'AF-ON Position Link' n 0 []
+  enu exact 'Use the AF target position for AF-ON. AF-ON keeps its own target mode.' n 0 []
+  enu combinations for label: []
+  enu combinations for help: []
+  enu contains 'AF-ON Position Link' n-shown 0 ids []
+  enu contains 'Use the AF target position for AF-ON. AF-ON keeps its own target mode.' n-shown 0 ids []
+  enu contains 'Position Link' n-shown 0 ids []
+  enu contains 'AF-ON' n-shown 1 ids ['0x122a']
+  enu contains 'AF Target Mode' n-shown 7 ids ['0xda4', '0xdd2', '0xdd3', '0xdd4', '0xff5', '0x111e', '0x11d3']
+  enu contains 'Choose the AF target area.' n-shown 1 ids ['0x1a8']
+  enu contains 'Orientation Linked' n-shown 1 ids ['0xdce']
+  enu contains 'target position' n-shown 8 ids ['0x10de', '0x10df', '0x10e0', '0x10e1', '0x10e2', '0x117a', '0x126e', '0x127c']
+  enu contains 'keeps its own' n-shown 0 ids []
+other-language exact (utf-16 scan of each record):
+  'AF-ON Position Link' records none
+  'Use the AF target position for AF-ON. AF-ON keeps its own target mode.' records none
+  'Position Link' records none
+  'AF-ON Position' records none
+  'keeps its own' records none
+
+block needles:
+  0101 utf16 'AF-ON Position Link' absent
+  0101 utf16 'Use the AF target position for AF-ON. AF-ON keeps its own target mode.' absent
+  0101 utf16 'Position Link' absent
+  0101 utf16 'AF-ON Position Link' absent
+  0101 utf16 'OlympusLanguage_enutft' first 0x24ecb6
+  0101 utf16 'OlympusLanguage_' first 0x13f826 count 18
+  0106 utf16 'AF-ON Position Link' absent
+  0106 utf16 'Use the AF target position for AF-ON. AF-ON keeps its own target mode.' absent
+  0106 utf16 'Position Link' absent
+  0106 utf16 'AF-ON Position Link' absent
+  0106 utf16 'OlympusLanguage_enutft' absent
+  0106 utf16 'OlympusLanguage_' absent
+  main utf16 'AF-ON Position Link' absent
+  main utf16 'Use the AF target position for AF-ON. AF-ON keeps its own target mode.' absent
+  main utf16 'Position Link' absent
+  main utf16 'AF-ON Position Link' absent
+  main utf16 'OlympusLanguage_enutft' absent
+  main utf16 'OlympusLanguage_' absent
+
+enu known ids:
+  0x5b4 off 0xf4ec ptr 0xa5134aec 'Off'
+  0xc6 off 0xff0 ptr 0xa51265f0 'On'
+  0x1a8 off 0x2d28 ptr 0xa5128328 'Choose the AF target area.'
+  0xdd2 off 0x2d394 ptr 0xa5152994 '@A040@AF Target Mode'
+  0x122b off 0x43412 ptr 0xa5168a12 'C-AF/C-AF+TR'
+  0x1279 off 0x4425e ptr 0xa516985e '@A02C@@A065@AF Button'
+  0x63d off 0x11bba ptr 0xa51371ba 'Enable the eye sensor.\\r\\n@A023@: live view On/Off.'
+  0xcb0 off 0x28712 ptr 0xa514dd12 'Disable the eye sensor.\\r\\n@A023@: to switch between monitor\\r\\ndisplay and EVF display.'
+  0x0 off 0x8 ptr 0xa5125608 ''
+  enu count 0x12f0 (4848) last-id 0x12ef
+
+string-map at 0x61600e54:
+  rows 18
+  setting 0x5 record 1 pad 0x0 OlympusLanguage_chstft
+  setting 0x6 record 2 pad 0x0 OlympusLanguage_chttft
+  setting 0xb record 3 pad 0x0 OlympusLanguage_csytft
+  setting 0x2 record 4 pad 0x0 OlympusLanguage_deutft
+  setting 0x1 record 5 pad 0x0 OlympusLanguage_enutft
+  setting 0x4 record 6 pad 0x0 OlympusLanguage_esptft
+  setting 0x10 record 7 pad 0x0 OlympusLanguage_fintft
+  setting 0x3 record 8 pad 0x0 OlympusLanguage_fratft
+  setting 0x9 record 9 pad 0x0 OlympusLanguage_itatft
+  setting 0x0 record 10 pad 0x0 OlympusLanguage_jpntft
+  setting 0xc record 11 pad 0x0 OlympusLanguage_nldtft
+  setting 0xf record 12 pad 0x0 OlympusLanguage_nortft
+  setting 0x14 record 13 pad 0x0 OlympusLanguage_plktft
+  setting 0x8 record 14 pad 0x0 OlympusLanguage_ptgtft
+  setting 0xa record 15 pad 0x0 OlympusLanguage_rustft
+  setting 0x17 record 16 pad 0x0 OlympusLanguage_trktft
+  setting 0xd record 17 pad 0x0 OlympusLanguage_svetft
+  setting 0x1d record 18 pad 0x0 OlympusLanguage_thatft
+bytes after string-map end key, next table guess:
+  end-key at file 0x15dfec4 runtime 0x61600ee4 following 01000000ffff0000050000000100130006000000010014000b00000001001500
+
+image bytes at the lookup globals:
+  0x603794a0 00000000000000000000000000000000
+  0x6036f980 00000000
+  0x6037949c ef12000000000000
+  0x603794ec 0000000000000000
+
+GetString 0x610f56a6 file 0x10d4686 bytes 82cd160000001454fcdca0943760f3801e56f388df8008fc
+DrawTextById 0x610eaf25 bytes 8697921cdd7da700008008f1d1889d98cde3c8f010dfb010
+DrawText 0x610e7818 bytes fafe10ff422c4314f1e700f8938af893
+
+calls to GetString 0x610f56a6: 67
+  distinct containing functions 40
+  in 0x611c0000..0x61230000: 7
+    0x611fb07a dd dd2ca6efff8008 fn 0x611faf0d
+    0x611fb090 dd dd16a6efff8008 fn 0x611faf0d
+    0x612026c1 dd dde52fefff8008 fn 0x6120247d
+    0x612026f8 dd ddae2fefff8008 fn 0x6120247d
+    0x61202af7 dd ddaf2befff8008 fn 0x61202825
+    0x61202b01 dd dda52befff8008 fn 0x61202825
+    0x61202b92 dd dd142befff8008 fn 0x61202825
+  top containing functions:
+    0x6128cf97 n 6
+    0x610fdd7c n 5
+    0x6128b0fd n 4
+    0x61202825 n 3
+    0x6128ce04 n 3
+    0x6128e178 n 3
+    0x610ca4fa n 2
+    0x610cc43e n 2
+    0x610d61cf n 2
+    0x610da912 n 2
+    0x610dbb2b n 2
+    0x611faf0d n 2
+    0x6120247d n 2
+    0x6128ca72 n 2
+    0x6128dd2b n 2
+    0x610cac8b n 1
+    0x610cad89 n 1
+    0x610cb4b5 n 1
+    0x610cb9e2 n 1
+    0x610ccb4f n 1
+calls to DrawTextById 0x610eaf25: 11
+  distinct containing functions 6
+  in 0x611c0000..0x61230000: 0
+
+resource slot loads (fc cc <imm32> .. dd .. fc c8 <limit>):
+  at 0x601d6cf5 slot 0xa505d600 limit 0xc7c00 call 0x60070fd4 fn 1611075540
+  at 0x601d6f57 slot 0xa5125600 limit 0x5fc00 call 0x60070fd4 fn 1611075540
+slot-load sites 2
+  copy 0x60070fd4 first-32 82fccd00000040f204a4c80588ca34a6c40c8501fcca00000048c415fcca0000 limit-imm-in-512 -1
+  copy 0x60070fd4 first-32 82fccd00000040f204a4c80588ca34a6c40c8501fcca00000048c415fcca0000 limit-imm-in-512 -1
