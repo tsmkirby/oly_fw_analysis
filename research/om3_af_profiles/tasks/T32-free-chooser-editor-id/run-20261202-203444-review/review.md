@@ -1,0 +1,52 @@
+# T32-free-chooser-editor-id review (Codex Sol, read-only)
+
+1. **Verdict:** ACCEPT-WITH-CORRECTIONS
+
+2. **Baseline checked:** `TASK.md`, `review-brief.md`, `brief.md` §§0–3, `work/result.md`, the manifests, the audit files, and the work outputs and scripts. I checked T31’s decision and row layout, the T3 zone-row README and T3f/T3h/T3i designs, the T3j result, `AFON-MENU-RESEARCH.md` §8, and the T30 row driver, session, hook, and codec sources. I compared the disassembly and table records against the decoded `0100` image and checked the emulator JSONL and screenshots. I ran neither the emulator nor Ghidra.
+
+3. **Hash verification:** All 90 file entries matched their recomputed SHA-256 values. All 63 output sizes matched, and the output list covered every file under `work/` apart from the manifest itself. The separate `brief_sha256` field also matched.
+
+   - **MATCH** for each input — `inputs/00_0100_50000020.decoded.bin`, `inputs/02_0106_458c0020.decoded.bin`, `om-emu/unpacked/E147/OLY_E_147_1100_0000_0000.BIN.blk02000000.OE.0101.bin`.
+   - **MATCH** for each root source — `brief.md`, `TASK.md`, `templates/result.md`.
+   - **MATCH** under `ref/tasks/T31-link-menu-row/` — `decision.md`, `run-20261202-172509/work/out/link-row.md`.
+   - **MATCH** under `ref/analysis/button-af/` — `AFON-MENU-RESEARCH.md`.
+   - **MATCH** under `ref/analysis/button-af/readiness/t3-afon-zone-row/` — `README.md`, `design/T3i-design.md`, `t3j/result.md`, `design/T3f-binding.md`, `design/T3h-faces.md`.
+   - **MATCH** under `ref/tasks/T30-v29-harness/dev/` — `row/session_v6dev.mjs`, `row/qm_row_v1.mjs`, `codec_v4.mjs`, `afon_hooks_qm-v4path.mjs`.
+   - **MATCH** under `ref/tasks/T3f-afon-editor-binding/run-20261118-095558/work/out/` — `disasm-f4e5-f1.txt`, `disasm-f11a-f1.txt`.
+   - **MATCH** under `ref/analysis/button-af/readiness/t9d-afon-display-size/out/` — `disasm-tpl-r4.txt`.
+   - **MATCH** under `ref/analysis/decompiled-main/functions/` — `611c7718.c`, `611f7ee1.c`, `61205433.c`, `6124f11a.c`, `6124f4e5.c`.
+   - **MATCH** — `C:/Dev/OM3-research/tooling/ghidra_12.2_PUBLIC/Ghidra/Extensions/MN10300/data/languages/mn103_base.sinc`.
+   - **MATCH** — `work/result.md`.
+   - **MATCH** under `work/out/` — `alternative.md`, `bind-keys.txt`, `candidates.md`, `dir-table.txt`, `disasm-ranges.txt`, `dispatch.md`, `exc-raw.txt`, `fnpair.txt`, `ghidra-ranges.log`, `regions.txt`, `scan-dispatch.txt`, `special-raw.txt`, `tables-raw.txt`, `test.md`, `vt-141c.txt`.
+   - **MATCH** under `work/out/cmd/` — `01-command.txt`, `01-exit.txt`, `01-shell.txt`, `01-stderr.txt`, `01-stdout.txt`, `02-command.txt`, `02-exit.txt`, `02-shell.txt`, `02-stderr.txt`, `02-stdout.txt`, `ledger.md`, `starts.log`.
+   - **MATCH** under `work/out/row/20b/` — `page27-20b-after-confirm.png`, `page27-20b-chooser.png`, `page27-20b-page27.png`, `page27-20b-row-on-link.png`, `session-20b.jsonl`.
+   - **MATCH** under `work/out/row/20f/` — `page27-20f-after-confirm.png`, `page27-20f-chooser.png`, `page27-20f-page27.png`, `page27-20f-row-on-link.png`, `session-20f.jsonl`.
+   - **MATCH** — `work/out/row/cmd/starts.log`.
+   - **MATCH** under `work/out/screens/` — `page27-20b-after-confirm.png`, `page27-20b-chooser.png`, `page27-20b-page27.png`, `page27-20b-row-on-link.png`, `page27-20f-after-confirm.png`, `page27-20f-chooser.png`, `page27-20f-page27.png`, `page27-20f-row-on-link.png`.
+   - **MATCH** under `work/scripts/` — `afon_hooks_qm.mjs`, `codec_v4.mjs`, `dir_t32.py`, `dump_tables_t32.py`, `exc_t32.py`, `fnpair_t32.py`, `OM3DisasmRanges.java`, `pack_raw.py`, `qm_row_v1.mjs`, `regions_t32.py`, `scan_bind_t32.py`, `scan_dispatch_t32.py`, `session_v6dev.mjs`, `special_t32.py`, `vt_t32.py`, `write_manifest.py`.
+
+4. **Claim-by-claim:**
+
+   1. `CONFIRMED` — The decoded stock page-27 action records supply selector `8` and the editor ID. I checked the directory bytes at `0x615cc934`, the 24-byte record lookup in `FUN_6124f4e5`, and the transfer of binding word `+12` through `FUN_6124f11a` to `FUN_611c7718`. The latter walks `0x6153ad38` in 8-byte steps, up to 125 entries.
+   2. `CONFIRMED` — The selector-8 array has no stock `0x1E6` entry. The session clones the `0x1E3` record with its class `0x42` and face key `0x2D` intact. The decoded entry at `0x6153b018` maps `0x42` to `FUN_611f7ee1`, the sole table entry with that handler. The constructor calls the generic chooser, which takes its face key from the binding and uses the bound UI through the parent object.
+   3. `CONFIRMED` — The template bytes at `0x615c6624` carry `+12 = 0x54` and `+16 = 0`. The session rewrites editor ID and UI. The decoded class entry at `0x6153af70` maps `0x54` to `FUN_61205433`.
+   4. `OVERSTATED` — The empty candidate list is confirmed for page 27’s selector-8 path. My scan found 97 class-`0x42` records and 96 distinct IDs in the 416-record array, with `0x216` at indices 62 and 151. A broader statement across selectors is false. Selector `0x12` has a class-`0x42` binding for editor `0x7B7` at `0x615c9f9c`, outside the 416. That record is outside page 27’s lookup. I also reproduced zero page-27-shaped action matches for the ten holes in `0x1C0`–`0x280` over `0x61000000`–`0x6169FFFF`. This is a bounded record-shape scan, with no exhaustive stock row or code-use result.
+   5. `SUPPORTED-NOT-INDEPENDENT` — The `20b` session records and chooser screenshot show “Assign Folder to Copy to” with neither Off nor On displayed. After Down and OK, `linkLog` contains five gets and zero sets, `link` is false, and the profile-store counter is zero. The 26 zero bytes decode to `null`. The reconstructed `ROW` line agrees with the JSONL.
+   6. `SUPPORTED-NOT-INDEPENDENT` — The `20f` JSONL reports the same screen, five gets, zero sets, `link:false`, `stores:0`, and `decoded:null`. Its chooser PNG is byte-identical to the `20b` PNG. Both run arguments are recorded. The driver retains an inherited `QM_LINKEDITOR` value if present, and the logs omit the effective value and installed editor words, so distinct effective IDs remain unverified.
+   7. `OVERSTATED` — The lookup compares the editor ID at `0x6124f523`, and a suitably scoped hook could substitute the binding pointer. At the compare, it must also ensure the match succeeds because D0 already contains the current record’s ID. At `0x6124f526`, the pointer store is reached only on a match. The class must change to `0x42` for the proposed chooser route. The existing face key `0` already matches a stock two-face Off/On record and reaches the existing `0x3D70` face-pointer hook. A second binding-word edit is unnecessary for this route.
+   8. `OVERSTATED` — The unchanged template selects class `0x54` for every appended ID that resolves to it. An appended class-`0x42` record with the current face key and an editor ID that resolves to the intended binding is a plausible route. Opening the chooser, committing through the `0x3D70` setter, and storing a valid v4 record remain untested for that route. The result leaves the implementation choice open.
+
+5. **Contradictions with established findings:** Claim 7 and `alternative.md` require an Off/On face-key edit. T31’s *Established*, “Two-choice donor,” and its `link-row.md` layout identify key `0` as the Off/On donor and specify the existing UI-specific face-pointer substitution. T3h’s *Chooser face source* establishes that `0x611f7f42` runs after a stock key match. The decoded first face record at `0x6037bedc` and `session_v6dev.mjs` confirm both conditions are already met if the generic constructor is reached. The dispatch finding itself is consistent with `AFON-MENU-RESEARCH.md` §8, “How a page-27 row opens its editor.”
+
+6. **Alternative explanations:** An inherited `QM_LINKEDITOR` could give both runs the same effective editor ID. The matching screenshots and run tags cannot distinguish this from two IDs reaching the same class-`0x54` constructor. The title was observed on screen, while its string selection inside `FUN_61205453` remains untraced. A class-`0x42` binding would reach a different constructor, with mapped-value handling, commit, and persistence still open for `0x3D70`.
+
+7. **Scope and safety:** The isolation audit reports zero violations, the current OM-Emu diff matches the audited baseline, and the copied T30 session, codec, and hook match their sources. The copied driver adds the editor-ID fallback. It redirects the original harness hook import to the T30 v4 hook, while the on-disk run-11 harness is unchanged. The launcher supplies `-readOnly -noanalysis`, and the Ghidra log confirms read-only processing. The start ledgers and two completed session logs support two starts within the four-start limit. Each command bundle has the four requested filenames and a well-formed `0`, but `pack_raw.py` inserts a literal `ROW` line, writes empty stderr, and writes literal exit statuses. These are reconstructed records. The outer audit’s exit code belongs to the task agent. The scripts apply the existing T8 overlay in memory for emulation. I found no installable image, hardware recommendation, or evidence of out-of-scope writes. This review was read-only.
+
+8. **Required corrections** and **optional improvements**.
+
+   1. Limit the empty candidate claim to selector `8`. State the ID interval, byte range, and action-record predicate in `candidates.md`, and report other row and code usage as unresolved for the holes.
+   2. Correct the alternative’s cost and conditions. The existing face key `0` can stay for the emulator route with the installed face-pointer hook. A lookup hook must be scoped to the intended action and account for the compare and branch. Keep chooser commit and v4 persistence open.
+   3. Label the command bundles as reconstructed and the recorded zeros as reported statuses. Attach original process captures if available. Identify `0x20B` and `0x20F` as requested IDs unless contemporaneous evidence establishes the effective IDs. Describe `stores:0` as zero Position Link profile stores after confirmation.
+   4. Add the actual T8 overlay CSV and the imported run-11 `plan_v15.mjs` to the evidence inventory. Correct the harness description to identify the T30 v4 hook that the driver loads.
+
+   **Optional improvements.** Cite the stock OK gate in `AFON-MENU-RESEARCH.md` §8 directly in `dispatch.md`. Include a live readback of the action editor word, binding editor word, and selected constructor in any follow-up emulator record.

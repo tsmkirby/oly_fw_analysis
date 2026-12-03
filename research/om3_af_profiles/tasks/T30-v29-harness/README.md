@@ -16,11 +16,13 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - `dev/row/` (session_v6dev.mjs from session_v5 by mk_session_v6dev.cjs; driver qm_row_v1.mjs): the Position Link row 0x3D70 in the emulator (T31 layout; placeholder label 0x122b shows "C-AF/C-AF+TR"; donor help). OBSERVED-EMU (Opus scratch, 2026-12-02): page 27 draws four rows, the new row shows Off through the getter branch, and the cursor reaches it. OK opens the screen of the action record's editor id: 0x20A Assign Folder to Copy to, 0x1E5 AF Area Pointer, 0x1E7 Subject Detection, 0x1E8 Eye Detection Frame, 0x1E6 the zone chooser (binding lookup finds 0x3D6F first). A free chooser editor id is T32.
 
+- `dev/row/r2/`: the working Position Link row. Binding from the 0x1E3 template (editor 0x20A, UI 0x3D70, +12 0x42 generic chooser, face key 0); setLink queues a store only with a valid profile. OBSERVED-EMU: OK opens the Off/On chooser (placeholder donor title/help), Right+OK sets the link, the row shows On; with a seeded profile one store, record decodes v4 link true; without a profile the link stays in RAM (T32 decision, "The route, built").
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.
 
-- **Link setting UI.** A link row on the AF-ON editor page; its store goes through codec v4.
+- **Link setting UI.** Built (dev/row/r2). Open: the owner's label and help text; reopen persistence; v3-record upgrade on first store.
 - **Portrait selector.** The `0x2c`/`0x3b69` bypass and the saved-versus-change bank.
 - **Linked move.** The stock working-copy write `0x8b54[1338]` and the write order.
 - **Steps and edges.**
