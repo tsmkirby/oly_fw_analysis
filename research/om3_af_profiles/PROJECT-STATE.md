@@ -678,6 +678,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-12-03 | T34 closed. T30 dev fixes: quick move now refreshes the portrait bank, uses the moved zone's own step (C1–C4 profile steps), and applies stock's preset outer-ring bound; checked with T34's driver and the regressions. | Opus | T34 decision.md |
 | 2026-12-03 | T35 started: the consolidated dev bundle (hook vs v14 225-line diff, session vs v5, codec v4 vs v3) reproduced by Grok and code-reviewed by Sol before the sealed v29 harness. | Opus | T35 brief.md |
 | 2026-12-03 | T35 closed: consolidated quick-move/link/row build reproduced and accepted as the development baseline. A1 (reload-settle conflict, hold epoch) fixed in dev; A2/A3 (open acceptance cases; replace dev-only wiring; owner label/help) carried to the sealed v29 harness. | Opus | T35 decision.md |
+| 2026-12-03 | T30: v29 modules with explicit wiring (afon_hooks_v15, session_v6, codec_v4) replace the dev env switches and globals (T35 A3); checked equal to the dev runs. Awaiting the owner's row label/help and the link-before-profile choice. | Opus | T30 README |
 
 ## 12. Session resumption checklist (Opus)
 

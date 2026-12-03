@@ -26,6 +26,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - T35: Grok reproduced the consolidated build; Sol accepted it as the development baseline with corrections. `dev/a1/`: A1 made (no quick-move side effect in a reload settle; hold epoch), regressions identical. A2 and A3 are carried to the seal (T35 decision).
 
+- `v29/` (from the dev modules by mk_v29_modules.cjs): **afon_hooks_v15.mjs** (opts.link, opts.testHooks; no environment switches), **session_v6.mjs** (opts.linkRow, linkEditor, linkMap, linkLabel, linkHelp; ctx.bindAfon / ctx.linkRowLog; no globalThis), codec_v4. Checked (v29/check): the row, reload and save runs equal dev s2/s1 (plus the zone/preset log keys); the unlinked quick-move regression on v15 is identical to q80. T35 A3 wiring done except the owner label/help and the mapped-getter policy.
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.
