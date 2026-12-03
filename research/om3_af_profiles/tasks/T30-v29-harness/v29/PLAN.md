@@ -6,9 +6,10 @@ Position Link row and codec v4. It uses the modules in this folder: `afon_hooks_
 Everything in T15 v28 stays as it is and must still pass: the identity, proof, display and persistence plans. v29 adds
 the plans below. Every session is EMULATOR-ONLY.
 
-**Open inputs (owner).**
-- The row's label and help text (placeholders until chosen).
-- Whether setting the link before any profile exists creates a profile (recommended), or stays RAM-only (current).
+**Owner inputs** (decided 2026-12-03; `tasks/OWNER-2026-12-03/decision-owner.md`).
+- Label **"AF-ON Position Link"**; help **"Use the AF target position for AF-ON. AF-ON keeps its own target mode."**
+  These need new resource strings or a runtime substitution; that is open (T36).
+- Turning the link On with no profile **creates the profile**. Built in v15 (check `v2c`).
 
 ## Requirements to sessions
 
@@ -24,7 +25,7 @@ the plans below. Every session is EMULATOR-ONLY.
 | R8 | The Position Link row (T31, T32) | `row` | Four rows; the cursor reaches the row; the chooser opens with Off/On and the owner's label and help; On and Off both commit; `0x3D6F` and the stock rows are unchanged |
 | R9 | Persistence through a new session (T35 A2) | `persist-v4` | Session 1 sets the link On and quick-moves; session 2 opens on the saved NVRAM; the decoded v4 record and the publication match |
 | R10 | v3 upgrade (T35 A2) | `persist-v3up` | A stored v3 profile loads with link Off; the first store writes v4 with every v3 field unchanged |
-| R11 | Link before any profile (owner choice) | `row-noprofile` | Behaviour per the owner's choice |
+| R11 | Link before any profile (owner 2026-12-03: create the profile) | `row-noprofile` | Link On with no profile creates the profile with the editor's factory fill, stores v4 with link true, and it survives a new session |
 | R12 | The T33 skip's side effects (T35 A2) | `qm-sdaf` | With Subject Detect on and C-AF, a held quick move followed by AF-ON up and S1 behaves as stock in detection and AF mode (bytes recorded) |
 | R13 | Stock unchanged without AF-ON (regression) | `stock-free` | Free arrows, the direct screen, S1 publication and the menu are identical to the stock image, apart from the extra row on page 27 |
 | R14 | The mapped-getter policy for `0x3D70` (T31 correction 3) | `row` (two runs) | Stock 0 and a non-zero key compared through open, commit and reopen; the policy is chosen on the result |

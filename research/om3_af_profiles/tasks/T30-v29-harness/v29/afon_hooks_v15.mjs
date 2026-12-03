@@ -933,11 +933,25 @@ export function installCombined(ctx, modelMod, menuMod, opts = {}) {
       const nv = !!v; const changed = nv !== !!qm.link; qm.link = nv; qm.cache = null;
       // Without a valid stored profile (mirror unset) there is no record to carry the bit: the link stays in RAM and
       // is written with the profile at its next store (editor exit or quick move).
-      let valid = true;
-      try { encode({ ...profileOf(Array.from(readBytes(EXT, 71))), link: nv }); } catch { valid = false; }
+      const validNow = () => { try { encode({ ...profileOf(Array.from(readBytes(EXT, 71))), link: nv }); return true; } catch { return false; } };
+      let valid = validNow();
+      let created = false;
+      if (!valid && nv) {
+        // owner decision 2026-12-03: create the profile now, with the factory fill the AF-ON editor applies on entry
+        for (const slot of FACTORY) {
+          const addr = slotAddr(slot.key, slot.index);
+          if (addr === null) continue;
+          if (slot.width === 2) { if (readU16(addr) === 0xffff) writeU16(addr, slot.value); }
+          else if (readByte(addr) === 0xff) writeByte(addr, slot.value);
+        }
+        writeMirror71(Array.from(readBytes(EXT, 71)));
+        valid = validNow();
+        created = valid;
+      }
       if (changed && persist.armed && valid) persist.storeOwed = true;
-      qm.log.push({ event: 'set-link', link: nv, changed, profileValid: valid });
-      return { link: nv, changed, profileValid: valid, storeOwed: persist.storeOwed };
+      if (created && persist.armed) persist.storeOwed = true;
+      qm.log.push({ event: 'set-link', link: nv, changed, profileValid: valid, created });
+      return { link: nv, changed, profileValid: valid, created, storeOwed: persist.storeOwed };
     },
     armWatches, drainWatches, refused, display: disp, poseGate,
     // T15
