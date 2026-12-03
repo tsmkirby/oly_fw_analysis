@@ -1,0 +1,75 @@
+--- /c/Users/tsmki/AppData/Local/Temp/claude/2b6aeffd07316f61/e4a351b7-42dd-4e10-9f84-fd1eeca64eb9/scratchpad/v5lf.mjs	2026-12-03 02:04:35.615377100 -0500
++++ /c/Dev/OM3-research/tasks/T35-v29-dev-consolidation/bundle/session_v6dev.mjs	2026-12-03 02:04:35.526477300 -0500
+@@ -1,3 +1,4 @@
++// session_v6dev (T30 dev, Opus): session_v5 plus the Position Link row (UI 0x3D70) when QM_LINKROW=1.
+ // session_v5 (T15 v27, tasks/T15-afon-persistence-stage/decision-run9.md): shot() also returns the frame's sha256, and the result's lines() returns the session
+ // JSONL rows as written, so the child never reads its own outputs back. Otherwise session_v4.
+ // session_v4 (T15, code review run-20261125-141019-review correction 5): the NVRAM host is the exported createNvramHost, exercised by the tests; the
+@@ -349,12 +350,26 @@
+     if (candidate) {
+       emit('behaviour', { step: 'hooks', label: 'EMULATOR-ONLY H: T3a value hooks, descriptor link, binding copy, section-7 redirects, face-record hook' });
+       const own = (r) => (r.d0 & 0xffff) === UI;
+-      l.hook(native(0x6041931e), (h, r) => { if (!own(r)) { l.passthrough(r); return; } h.finish(r, { d0: readByte(PROFILE) }); }, 'EMULATOR-ONLY afon value getter');
++      const LINKROW = Reflect.get(globalThis, 'process')?.env?.QM_LINKROW === '1';
++      const LINK_UI = 0x3d70;
++      const linkOwn = (r) => LINKROW && (r.d0 & 0xffff) === LINK_UI;
++      const linkApi = () => { const a = globalThis.__afonApi; if (!a) throw new Error('T30: link row without the combined hook API'); return a; };
++      const linkLog = [];
++      globalThis.__linkRowLog = linkLog;
++      l.hook(native(0x6041931e), (h, r) => {
++        if (linkOwn(r)) { const v = linkApi().getLink() ? 1 : 0; linkLog.push({ op: 'get', v }); h.finish(r, { d0: v }); return; }
++        if (!own(r)) { l.passthrough(r); return; } h.finish(r, { d0: readByte(PROFILE) });
++      }, 'EMULATOR-ONLY afon value getter (+ T30 Position Link 0x3D70)');
+       l.hook(native(0x6041937f), (h, r) => {
++        if (linkOwn(r)) { const res = linkApi().setLink((r.d1 & 0xff) === 1); linkLog.push({ op: 'set', d1: r.d1 & 0xffff, res }); h.finish(r, { d0: 0 }); return; }
+         if (!own(r)) { l.passthrough(r); return; }
+         const b = Buffer.alloc(1); b[0] = r.d1 & 0xff; l.sim.write(PROFILE, b); l.sim.write(PROFILE_CACHED, b); h.finish(r, { d0: 0 });
+       }, 'EMULATOR-ONLY afon setter');
+-      l.hook(native(0x60419446), (h, r) => { if (!own(r)) { l.passthrough(r); return; } h.finish(r, { d0: 0xA70F }); }, 'EMULATOR-ONLY afon mapped getter');
++      const LINKMAP = Reflect.get(globalThis, 'process')?.env?.QM_LINKMAP;
++      l.hook(native(0x60419446), (h, r) => {
++        if (linkOwn(r) && LINKMAP) { h.finish(r, { d0: parseInt(LINKMAP, 16) & 0xffff }); return; }
++        if (!own(r)) { l.passthrough(r); return; } h.finish(r, { d0: 0xA70F });
++      }, 'EMULATOR-ONLY afon mapped getter (+ T30 optional 0x3D70 answer)');
+       l.hook(native(0x60419696), (h, r) => { if (!own(r)) { l.passthrough(r); return; } h.finish(r, { d0: 0 }); }, 'EMULATOR-ONLY afon index getter');
+       const page = Buffer.alloc(8); page.writeUInt32LE(0x6031e930, 0); page.writeUInt16LE(3, 4); l.sim.write(PAGE27 + 4, page);
+       const src = Buffer.alloc(8); src.writeUInt32LE(0x6031e928, 0); src.writeUInt16LE(3, 4); l.sim.write(SOURCE + 4, src);
+@@ -371,11 +386,37 @@
+         if (!gate.reading) {
+           try {
+             const parent = word((r.a3 >>> 0) + 0x998);
+-            if ((half(parent + 0x54) & 0xffff) === UI) writeU32(r.a0 >>> 0, FACE);
++            const pid = half(parent + 0x54) & 0xffff;
++            if (pid === UI) writeU32(r.a0 >>> 0, FACE);
++            else if (LINKROW && pid === LINK_UI) writeU32(r.a0 >>> 0, LR.FACE);
+           } catch { /* not this chooser */ }
+         }
+         l.passthrough(r);
+       }, 'EMULATOR-ONLY behaviour: 0x3D6F face record 0x6031ea48');
++      // T30: the Position Link row (T31 layout), runtime writes. EMULATOR-ONLY; label and help are placeholders (donor
++      // eye-sensor strings 0x122b, 0x063d/0x0cb0) until the owner chooses the text.
++      var LR = { SRC: 0x60322730, ROWS: 0x60322738, DESC: 0x603227c8, ACT: 0x603227dc, FACE: 0x6032283c, HELP: 0x60322860, NODE: 0x60322878, BIND: 0x60322718 };
++      if (LINKROW) {
++        const rd = (a, n) => Buffer.from(l.sim.read(a, n));
++        const src = Buffer.alloc(8); [0x086a, 0x086b, 0x3d6f, 0x3d70].forEach((v, i) => src.writeUInt16LE(v, i * 2)); l.sim.write(LR.SRC, src);
++        const rows = Buffer.concat([rd(0x6031e930, 108), Buffer.alloc(36)]);
++        const r3 = rows.subarray(108); rd(0x6031e978, 36).copy(r3);
++        r3.writeUInt32LE(LINK_UI, 0); r3.writeUInt16LE(4, 4); r3.writeUInt16LE(0x122b, 6); r3.writeUInt32LE(0x6158b0c8, 12); r3.writeUInt32LE(2, 16);
++        l.sim.write(LR.ROWS, rows);
++        const desc = rd(0x6061abd0, 20); desc.writeUInt16LE(LINK_UI, 0); l.sim.write(LR.DESC, desc);
++        const act = Buffer.concat([rd(TABLE_RAM, 72), rd(TABLE_RAM + 48, 24)]);
++        act.writeUInt16LE(LINK_UI, 72 + 4); const LINK_ED = parseInt(Reflect.get(globalThis, 'process')?.env?.QM_LINKEDITOR || '20a', 16); act.writeUInt32LE(LINK_ED, 72 + 16); l.sim.write(LR.ACT, act);
++        const face = rd(0x6037bedc, 36); face.writeUInt32LE(LR.HELP, 16); l.sim.write(LR.FACE, face);
++        l.sim.write(LR.HELP, rd(0x61575c50, 24));
++        const bind = rd(REC_2154, 24); bind.writeUInt32LE(LINK_ED, 0); bind.writeUInt32LE(LINK_UI, 8); bind.writeUInt32LE(0, 16); l.sim.write(LR.BIND, bind); // T32: +12 stays 0x42 (generic chooser); face key 0 (On/Off)
++        writeU16(DIR + 8, BIND_COUNT + 2);
++        const pg = Buffer.alloc(8); pg.writeUInt32LE(LR.ROWS, 0); pg.writeUInt16LE(4, 4); l.sim.write(PAGE27 + 4, pg);
++        const sr = Buffer.alloc(8); sr.writeUInt32LE(LR.SRC, 0); sr.writeUInt16LE(4, 4); l.sim.write(SOURCE + 4, sr);
++        writeU32(TABLE_PTR, LR.ACT); writeU32(TABLE_PTR + 4, 4);
++        const bucket = BUCKET_BASE + (LINK_UI & 0x7f) * 4;
++        const node2 = Buffer.alloc(8); node2.writeUInt32LE(LR.DESC, 0); node2.writeUInt32LE(word(bucket) >>> 0, 4); l.sim.write(LR.NODE, node2); writeU32(bucket, LR.NODE);
++        emit('behaviour', { step: 'link-row', label: 'EMULATOR-ONLY T30 Position Link row 0x3D70 (T31 layout; placeholder label 0x122b and donor help). Role: behaviour.', layout: Object.fromEntries(Object.entries(LR).map(([k, v]) => [k, hex(v)])), mapped: LINKMAP || 'stock' });
++      }
+       emit('behaviour', {
+         step: 'h-installed',
+         label: help
