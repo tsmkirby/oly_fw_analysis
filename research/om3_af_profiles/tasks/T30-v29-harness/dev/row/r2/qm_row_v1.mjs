@@ -226,6 +226,9 @@ const result = await runZone({
     ctx.press('right'); steps.push(look('chooser-right')); ctx.shot('chooser-on');
     ctx.press('ok'); steps.push(look('ok-confirm')); ctx.shot('after-confirm');
     ctx.idle(400);
+    afon.forgetLinkForTest(); const linkForgotten = afon.getLink(); let reload = null; try { reload = afon.load(); } catch (e) { reload = { error: String(e && e.message || e) }; }
+    const linkAfterReload = afon.getLink(); note('reload', { label: 'EMULATOR-ONLY T30 test: RAM link cleared without a store, then load() from the stored record. Role: test.', linkForgotten, linkAfterReload, reload: reload && reload.error ? reload : !!reload });
+    console.log('RELOAD ' + JSON.stringify({ linkForgotten, linkAfterReload }));
     const ps = afon.persistState();
     const rec = ps.lastRecord ? Uint8Array.from(ps.lastRecord) : null;
     const dec = rec ? codec4.decode(rec) : null;

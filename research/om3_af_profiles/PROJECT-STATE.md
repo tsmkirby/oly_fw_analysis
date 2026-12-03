@@ -667,6 +667,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-12-02 | T31 closed (rerun reviewed): Position Link row recipe — UI 0x3D70 (unused in inspected maps), donor UI 0x50 Off/On faces, 328-byte layout at 0x60322730, link = codec v4 bit 180; corrections (368-byte full recipe incl. profile head; mapped-zero chooser risk; v4 link through every load/store) carried into T30. | Opus | T31 decision.md |
 | 2026-12-02 | T30 dev: Position Link row 0x3D70 built in the emulator (session_v6dev): four rows draw, Off via the getter branch; OK opens the editor id's screen (0x20A/0x1E5/0x1E7/0x1E8 are stock screens; 0x1E6 is the zone chooser). T32 started to find a free chooser editor id. | Opus | T30 README, T32 brief.md |
 | 2026-12-02 | T32 closed: the screen is chosen by binding word +12 (0x42 = generic chooser), not the editor id. T30 dev: the Position Link row works in the emulator (editor 0x20A, binding +12 0x42): Off/On chooser opens, On commits, row shows On, seeded store decodes codec v4 link true. Label/help remain owner text (placeholders). | Opus | T32 decision.md, T30 README |
+| 2026-12-02 | T30 dev: link round trip — stored v4 record restores link true on load (seeded profile); without a profile the link is RAM-only (design point noted). | Opus | T30 README |
 
 ## 12. Session resumption checklist (Opus)
 

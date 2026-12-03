@@ -878,6 +878,8 @@ export function installCombined(ctx, modelMod, menuMod, opts = {}) {
     refresh, counts, enter, readByte, reads, bank, applyWriter, pressLog, qmLog: () => qm.log.slice(),
     // T30: the Position Link value (UI 0x3D70 row). setLink queues a store when persistence is armed.
     getLink: () => !!qm.link,
+    // test only: drop the RAM link without a store, to show a later load() restores it from the record
+    forgetLinkForTest: () => { qm.link = false; qm.cache = null; },
     setLink: (v) => {
       depthGuard('setLink');
       const nv = !!v; const changed = nv !== !!qm.link; qm.link = nv; qm.cache = null;

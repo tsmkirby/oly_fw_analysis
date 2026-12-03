@@ -18,6 +18,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - `dev/row/r2/`: the working Position Link row. Binding from the 0x1E3 template (editor 0x20A, UI 0x3D70, +12 0x42 generic chooser, face key 0); setLink queues a store only with a valid profile. OBSERVED-EMU: OK opens the Off/On chooser (placeholder donor title/help), Right+OK sets the link, the row shows On; with a seeded profile one store, record decodes v4 link true; without a profile the link stays in RAM (T32 decision, "The route, built").
 
+- Reload check (dev/row/r2/out/k*): with a seeded profile, after the store the RAM link was cleared (test hook) and load() restored link true from the stored v4 record. Without a profile the RAM-only link is lost on reload, by design. **Design point for the owner list:** setting the link before any AF-ON profile exists does not survive a restart; option: create the profile at that moment.
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.
