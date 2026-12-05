@@ -238,6 +238,7 @@ const result = await runZone({
     note('row-result', { label: 'EMULATOR-ONLY T30 Position Link row result. Role: behaviour.', link: afon.getLink(), persist: ps,
       decoded: dec ? { version: dec.version, link: dec.link } : null, linkLog: ctx.linkRowLog(), qmLog: afon.qmLog() });
     console.log('STRINGS ' + JSON.stringify([...new Set(ctx.stringLog().map((x) => x.toString(16)))]));
+    console.log('TITLELOG ' + JSON.stringify(ctx.titleLog ? ctx.titleLog() : null));
     console.log('ROW ' + JSON.stringify({ steps: steps.map((x) => [x.tag, x.highlight, x.link]), link: afon.getLink(), stores: ps.stores, storeOwed: ps.storeOwed, decoded: dec ? { version: dec.version, link: dec.link } : null, linkLog: ctx.linkRowLog().length }));
     if (process.env.QM_QMSAVE === '1') {
       for (let n = 0; n < 5 && ctx.s.screen() !== 'shooting'; n++) ctx.press('menu');

@@ -352,7 +352,7 @@ export async function runZone(opts) {
     const late = { api: null, log: [] }; // T35 A3: the combined hook API, bound by the driver with ctx.bindAfon
     // T36: GetString FUN_610f56a6 returns (&DAT_603794a0)[slot][id]; private ids above 0x12ef are answered here.
     const GET_STRING = 0x610f56a6, TEXT_AT = 0x61aa4800, TEXT_LABEL = 0x12f0, TEXT_HELP = 0x12f1;
-    const textPtr = new Map(); const stringLog = [];
+    const textPtr = new Map(); const stringLog = []; const titleLog = [];
     if (candidate && opts.linkRow && opts.linkText) {
       l.hook(native(GET_STRING), (h, r) => {
         const id = r.d0 & 0xffff;
@@ -409,6 +409,21 @@ export async function runZone(opts) {
         }
         l.passthrough(r);
       }, 'EMULATOR-ONLY behaviour: 0x3D6F face record 0x6031ea48');
+      // T37: the chooser title is the face record's +4, loaded at 0x611f7f67 and stored to chooser +0x28 at 0x611f7f6a
+      // (D0). For the Position Link chooser only, D0 becomes the private title array (entry 0 = label id 0x12f0); no
+      // stock record or string changes, so EVF Auto Switch keeps its own title.
+      if (LINKROW && opts.linkText) {
+        // 0x611f7f6a is mov D0,(0x4,A1); at the next instruction 0x611f7f6d the stored word is rewritten (a register
+        // change before the store does not reach the stored value in this lab).
+        l.hook(native(0x611f7f6d), (h, r) => {
+          try {
+            const parent = word((r.a3 >>> 0) + 0x998);
+            const pid = half(parent + 0x54) & 0xffff;
+            if (pid === LINK_UI) { const at = ((r.a1 >>> 0) + 4) >>> 0; titleLog.push({ at: at.toString(16), was: word(at).toString(16) }); writeU32(at, LR.TITLE); }
+          } catch (e) { titleLog.push({ err: String(e && e.message || e).slice(0, 80) }); }
+          l.passthrough(r);
+        }, 'EMULATOR-ONLY T37: the Position Link chooser title (title-only override after the store at 0x611f7f6a)');
+      }
       // T30: the Position Link row (T31 layout), runtime writes. EMULATOR-ONLY; label and help are placeholders (donor
       // eye-sensor strings 0x122b, 0x063d/0x0cb0) until the owner chooses the text.
       var LR = { TITLE: 0x60322880, SRC: 0x60322730, ROWS: 0x60322738, DESC: 0x603227c8, ACT: 0x603227dc, FACE: 0x6032283c, HELP: 0x60322860, NODE: 0x60322878, BIND: 0x60322718 };
@@ -635,7 +650,7 @@ export async function runZone(opts) {
     const ctx = {
       candidate, help, rowLabel, page28, page28State, tag,
       press, idle, key, screen, shot, cells, emit, takeFaces, trace, walk,
-      bindAfon: (api) => { late.api = api; }, linkRowLog: () => late.log.slice(), stringLog: () => stringLog.slice(),
+      bindAfon: (api) => { late.api = api; }, linkRowLog: () => late.log.slice(), stringLog: () => stringLog.slice(), titleLog: () => titleLog.slice(),
       readByte, word, half, writeU32, writeU16, native, hex, l, s,
       PROFILE, PROFILE_CACHED, ZONE_VALUES, ownBase, readTarget, readOwn, bringUp, bringUpSteps, nvramSaves, outDir,
       saveEvents,

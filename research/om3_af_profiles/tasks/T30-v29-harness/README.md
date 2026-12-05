@@ -32,6 +32,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - Owner text (T36 route, `v29/session_v6.mjs` opts.linkText; check t4): GetString FUN_610f56a6 answers private ids 0x12f0/0x12f1 with UTF-16LE strings in the section-10 gap (pointer returned in A0). OBSERVED-EMU: the row reads "AF-ON Position Link"; the chooser help reads the owner's two lines. **Open:** the chooser title still reads "EVF Auto Switch" (id 0x0cac): it comes from the stock face table by key, not the substituted face record; a private face-table entry is needed (T37).
 
+- Chooser title (T37 route; v29/session_v6.mjs, check t7): after the stock store at 0x611f7f6a (mov D0,(0x4,A1)), the hook at 0x611f7f6d rewrites the chooser object's title word to the private title array, only for parent UI 0x3D70. OBSERVED-EMU: the chooser title reads "AF-ON Position Link"; the label and help are the owner's text; no stock record or string changed. Regression to add: the EVF Auto Switch chooser keeps "EVF Auto Switch" (v29 R8).
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.
