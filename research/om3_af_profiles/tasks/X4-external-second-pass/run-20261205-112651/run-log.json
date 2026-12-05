@@ -1,0 +1,85 @@
+﻿{
+    "task":  "X4-external-second-pass",
+    "batch":  [
+                  "X4-external-second-pass"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "42a8b2c7b6dfb1306164946dae177d69da28f44f06664c51560f158e28313929",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\X4-external-second-pass\\launch-20261205-112651.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\X4-external-second-pass\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-05T11:32:01.8778565-05:00",
+    "ended":  "2026-12-05T11:48:58.4486336-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 100.7 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  19229,
+                          "sha256":  "d438fa7986ba801f705e576355c8b0f198cc05fd04a90c1b9c9c3a50d9497234",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  10548,
+                          "sha256":  "7bb3a03fad1fd70b3667c0342124b3964390f0fdf5504297f6dc9620b42c7349",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\areas.md",
+                          "bytes":  5790,
+                          "sha256":  "9a0bdd491c70741cd2e9876515727f43b7684abb53e39996863c02fe4d6e2b2b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\discoveries.md",
+                          "bytes":  39802,
+                          "sha256":  "b74a3a085e040455ffd4426e4019cf1e0fcb21c591b3ba11ae67faea697b8e86",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\omc-release-notes.txt",
+                          "bytes":  30270,
+                          "sha256":  "415f6d74f3b07e33973c4dbbf3c6f3eb7a6fcbb6a5b449a8d769f4e6a997c806",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\projects.md",
+                          "bytes":  12030,
+                          "sha256":  "b0f59fbc3b2c8db21ce04d8d443b46f2229a07f821b3b931ff53cc476fce88ec",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\task-impact.md",
+                          "bytes":  5788,
+                          "sha256":  "ca8a55285712d5ffda3f57c0ab1f7b91ef9b334c56931e89e9dc2ad7c887d9f2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\to-fetch.md",
+                          "bytes":  915,
+                          "sha256":  "d6b1e72b0658e0f0b30a9829be4f9b39d71d976ab089367dd1e2ed8fcdd370fd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\make_manifest.py",
+                          "bytes":  8602,
+                          "sha256":  "54f5e828d06847a5dc4fa0d270c4f5773c0b0fadbc6fb78bf10b611a75cb693e",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  231679,
+                  "outputTokens":  63290,
+                  "cacheReadTokens":  6232320,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  29181
+              },
+    "ok":  true
+}

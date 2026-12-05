@@ -1,0 +1,484 @@
+{
+  "task": "X4-external-second-pass",
+  "brief_version": "2026-12-05",
+  "brief_sha256": "42a8b2c7b6dfb1306164946dae177d69da28f44f06664c51560f158e28313929",
+  "inputs": [
+    {
+      "path": "brief.md",
+      "sha256": "42a8b2c7b6dfb1306164946dae177d69da28f44f06664c51560f158e28313929",
+      "note": "task brief; firmware container, decoded main, resource 0106, and the OM-Emu patch were not opened"
+    },
+    {
+      "path": "external/MANIFEST-pass2.tsv",
+      "sha256": "406bbf9224a62c6f94220457e6d63f50c6737cb4e585caa854d80c1875210f91",
+      "bytes": 515
+    },
+    {
+      "path": "external/MANIFEST.tsv",
+      "sha256": "2ea60388753e9e511d30b06446129cfd1490c692a73bff82d79c8bbf79e14859",
+      "bytes": 3558
+    },
+    {
+      "path": "external/releases/azqeurio__om-c-firmware.json",
+      "sha256": "614614a87219d8e7ddee0d5a2ea5e0cb6619578f9709fc50dbff49b9da06b316",
+      "bytes": 152944
+    }
+  ],
+  "sources": [
+    {
+      "path": "brief.md",
+      "sha256": "42a8b2c7b6dfb1306164946dae177d69da28f44f06664c51560f158e28313929",
+      "bytes": 7604
+    },
+    {
+      "path": "TASK.md",
+      "sha256": "ead7cee81d233695c43a76863f331a56b54862d702efaa8bd5c5d70184ae66d8",
+      "bytes": 2500
+    },
+    {
+      "path": "templates/result.md",
+      "sha256": "18d605fc1f70369c40245130cdd499288bd3ae1a8fe1bdb84575cb58532d0110",
+      "bytes": 1230
+    },
+    {
+      "path": "external/MANIFEST.tsv",
+      "sha256": "2ea60388753e9e511d30b06446129cfd1490c692a73bff82d79c8bbf79e14859",
+      "bytes": 3558
+    },
+    {
+      "path": "external/MANIFEST-pass2.tsv",
+      "sha256": "406bbf9224a62c6f94220457e6d63f50c6737cb4e585caa854d80c1875210f91",
+      "bytes": 515
+    },
+    {
+      "path": "external/releases/azqeurio__om-c-firmware.json",
+      "sha256": "614614a87219d8e7ddee0d5a2ea5e0cb6619578f9709fc50dbff49b9da06b316",
+      "bytes": 152944
+    },
+    {
+      "path": "external/gitinfo/necrostaz__omkit/log-oneline.txt",
+      "sha256": "4686424ab7f795889e8004809f74d0a580fd5a78778388eda8b66e1c5444754e",
+      "bytes": 16603
+    },
+    {
+      "path": "external/gitinfo/nsud-dev__ghidra-mn103/log-oneline.txt",
+      "sha256": "48a13d56270f73a3671d88fb7e6eac6fbf2f6ce6fca14e9495ff24921d525331",
+      "bytes": 965
+    },
+    {
+      "path": "external/gitinfo/fernandezk26__camera-stuff/log-oneline.txt",
+      "sha256": "bd20f26a231f783dda5a32039e56ee705dc26d5a0b005e73057e1385161f1ff1",
+      "bytes": 22527
+    },
+    {
+      "path": "external/gitinfo/tadejs__caduceus-om5/log-oneline.txt",
+      "sha256": "b2ee85db53e76b789b7d819cdfb96cbb90e7ff600113d38278bd163b6175d20b",
+      "bytes": 21990
+    },
+    {
+      "path": "external/gitinfo/aabramovsky__om5-ii-jp-english-research/log-oneline.txt",
+      "sha256": "577f5a69b81d1f29c6599cee78d5fe9f568ceeb76fe9d7ccea5558d787e3373c",
+      "bytes": 258
+    },
+    {
+      "path": "ref/PROJECT-STATE.md",
+      "sha256": "bf1e650667e81f8428c53beab08c06ad255854ca308ec08b4a5048cb984ce64a",
+      "bytes": 133363
+    },
+    {
+      "path": "ref/analysis/button-af/FEATURE-SPEC.md",
+      "sha256": "079fcea48944f33565954370c2057abb5309feeaa83b9d8642a5fd5029a5a45f",
+      "bytes": 29962
+    },
+    {
+      "path": "ref/tasks/T30-v29-harness/README.md",
+      "sha256": "650d0731642ec9c00efb7458ea53d4115eac2e1064458ad2106e1ba77650393f",
+      "bytes": 5737
+    },
+    {
+      "path": "ref/tasks/T30-v29-harness/v29/PLAN.md",
+      "sha256": "312d880550d925ae41e57414b777a43c35dddedcc86232f1cec41f1edc80447d",
+      "bytes": 4738
+    },
+    {
+      "path": "ref/tasks/X0-external-audit/owner-instructions.md",
+      "sha256": "4263ae8929bca974cf4063e13af8a1fde31beb8ea79d13ea50144365de4290b5",
+      "bytes": 17626
+    },
+    {
+      "path": "ref/tasks/X1-external-same-camera/decision.md",
+      "sha256": "0c7f52f0be6f133129a261b8c783bd16b9ea13e8bc7f50bb1d2ba723b62dd5d3",
+      "bytes": 955
+    },
+    {
+      "path": "ref/tasks/X2-external-om-family/decision.md",
+      "sha256": "b01b7612a9ca8f039b30dc77d2f082baa53a128420e429bcae003dfc0e9269e9",
+      "bytes": 955
+    },
+    {
+      "path": "ref/tasks/X3-external-other-bodies/decision.md",
+      "sha256": "1d6c76005cb7285b384721aa0163d93c3d7375300e190354a4bc31f06ddd9ff5",
+      "bytes": 955
+    },
+    {
+      "path": "ref/tasks/X1-external-same-camera/run-20261205-102050/work/out/task-impact.md",
+      "sha256": "46b1bfe7f3e51aa29c8a5817212b12915cd62c019b3989ccb88b8f3106568110",
+      "bytes": 3672
+    },
+    {
+      "path": "ref/tasks/X2-external-om-family/run-20261205-102050/work/out/task-impact.md",
+      "sha256": "b6b3b448c125353868f2764f6faff3de3bac1858e5ce33bd0a90714817aa2079",
+      "bytes": 5571
+    },
+    {
+      "path": "ref/tasks/X3-external-other-bodies/run-20261205-102050/work/out/task-impact.md",
+      "sha256": "003f0d437c72b7e529e085cc635ed98632c2ef1ffea045a3428a2f43fa0d3b0c",
+      "bytes": 4505
+    },
+    {
+      "path": "ref/tooling/MN10300-NOTES.md",
+      "sha256": "a6fcea5f4e180b0ffeced2ee0f35b8ea3c30c9c647ceaf3c57f6cd8a96d3a08b",
+      "bytes": 3280
+    },
+    {
+      "path": "ref/tooling/Ghidra-Rare/community/MN10300/README.md",
+      "sha256": "5e75442f68c1e575d8d76bc7b185dec38439c924efcc3f5318d83e9601f47d30",
+      "bytes": 13439
+    },
+    {
+      "path": "ref/tooling/Ghidra-Rare/community/MN10300/GHIDRA-RARE.md",
+      "sha256": "7ef5b110db7f5d7cc8af45e87a7e45ff7e3f681be2b589a39d4f6fbdfc5e224c",
+      "bytes": 16898
+    },
+    {
+      "path": "ref/tooling/Ghidra-Rare/community/MN10300/data/languages/mn103.ldefs",
+      "sha256": "dbedbc060f67d7fbaf01a3789e3fce2af513da28e580d64564f781f59ca4610d",
+      "bytes": 1672
+    },
+    {
+      "path": "ref/tooling/Ghidra-Rare/community/MN10300/data/languages/mn103.cspec",
+      "sha256": "c15aa7b732a2dd3370ef0b0f3d5e2fc7dbaaea93e29428958063bfd212c75e93",
+      "bytes": 4174
+    },
+    {
+      "path": "ref/tooling/om-emu/analysis/caduceus-om3/README.md",
+      "sha256": "d832836a42e511c57b519834da1d7152c1ec35a1ccb1d4d28cb04bc5560827e8",
+      "bytes": 85509
+    },
+    {
+      "path": "ref/tooling/om-emu/analysis/oly-fw-analysis/README.md",
+      "sha256": "0e56f85dc0376ac1d65859f007122f54ed32fdf31b7b2f5a203df1c299ad5fb9",
+      "bytes": 35353
+    },
+    {
+      "path": "ref/tooling/om-emu/analysis/om-c-firmware/README.md",
+      "sha256": "4bc19eb8ef038222c728f0e598d1fd2caf2128a91a060ce4e00011ae77b6c3f0",
+      "bytes": 32050
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/README.md",
+      "sha256": "bdf18af35168dd1c3a0d74710187c23525db6c7a71f172bbea3d3180ab7883dc",
+      "bytes": 9663,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/NOTICE",
+      "sha256": "47ff372345af3780d96d3058c65559877803f1d5eca47bf54b830198f488a089",
+      "bytes": 3831,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/docs/platform/om5m2/fw1100/patch.md",
+      "sha256": "2f86b6f3b68f53832513893502b72fabd195a38686ca96e05783915678d5dfb3",
+      "bytes": 12290,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/docs/platform/om5m2/hardware.md",
+      "sha256": "f5b6d8f12529a2fb4ff3268192867ffc23b3dd7e894a578377a4ccdcfda3d37a",
+      "bytes": 14389,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/docs/platform/om5m2/memory.md",
+      "sha256": "002fcdbfe9657c804ecff2cc8a2db97ea3afecfc268ce26e3cbdd285afb624a3",
+      "bytes": 10343,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/docs/platform/om5m2/ui.md",
+      "sha256": "b82890088e92a5261c10aab0be3f804c91bd06db024df0b36a50ab27385dfcc0",
+      "bytes": 37231,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/docs/platform/om5m2/picture-modes.md",
+      "sha256": "87c079e530cbf75c6bb6c18585f5fbeb399543d3103ed141a748e62a14845f80",
+      "bytes": 31656,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/src/stub/platform/om5m2/fw1100/spec.json",
+      "sha256": "b0085d46385c2382713eeaab60b52b5f9f2c8ed3fc7e17390ca3a95fa435d378",
+      "bytes": 1021,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/src/stub/platform/om5m2/fw1100/gen.py",
+      "sha256": "0f3646d3a3fb8596ff829fe69adc29dfa587ac93a152e9abf0ea6ba837b1e2ba",
+      "bytes": 2438,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/necrostaz__omkit/src/stub/platform/om5m2/fw1100/stub.s",
+      "sha256": "33d7aee933c76e840c79f3cffaf2921f89e47aef8bc49bb604b5ac37d2f5a765",
+      "bytes": 1822,
+      "commit": "cc55893a23cefe05b9b0203cc52c7625a0e51114"
+    },
+    {
+      "path": "external/repos/nsud-dev__ghidra-mn103/README.md",
+      "sha256": "82bff7fa7a76f9b6f12ad9961cc5fe0954aefa9f1f210dc71aeef4fc1bb2b88d",
+      "bytes": 16790,
+      "commit": "3d6713142bc12f981b39a0043013fe727eb60232"
+    },
+    {
+      "path": "external/repos/nsud-dev__ghidra-mn103/LICENSE.md",
+      "sha256": "8416e80f13a17c42e7f8d98540e44ae61c2d3cd4410f32f88aa69cb413b72132",
+      "bytes": 981,
+      "commit": "3d6713142bc12f981b39a0043013fe727eb60232"
+    },
+    {
+      "path": "external/repos/nsud-dev__ghidra-mn103/MN103/data/languages/mn103.ldefs",
+      "sha256": "653a2d7f7426b8472d1ded9df1a6cb84c35f3ef76774d085b7259cd5c21dcc61",
+      "bytes": 715,
+      "commit": "3d6713142bc12f981b39a0043013fe727eb60232"
+    },
+    {
+      "path": "external/repos/nsud-dev__ghidra-mn103/MN103/data/languages/mn103.slaspec",
+      "sha256": "657bafb555672ead81d44a96d673cf837aba41a1b7026c30d63e83700b9cec1e",
+      "bytes": 1015814,
+      "commit": "3d6713142bc12f981b39a0043013fe727eb60232"
+    },
+    {
+      "path": "external/repos/nsud-dev__ghidra-mn103/MN103/data/languages/mn103.cspec",
+      "sha256": "d2c592d7f7218ce2fa83c781341d6564a8ca98ef856399cc771505680d8f2dda",
+      "bytes": 17736,
+      "commit": "3d6713142bc12f981b39a0043013fe727eb60232"
+    },
+    {
+      "path": "external/repos/nsud-dev__ghidra-mn103/MN103/ghidra_scripts/MN103FixCallFrames.java",
+      "sha256": "ab92f37ca64d7328c3a1be4a50796839126c75467d9c6d54b64f7e072ee5f508",
+      "bytes": 4885,
+      "commit": "3d6713142bc12f981b39a0043013fe727eb60232"
+    },
+    {
+      "path": "external/repos/nsud-dev__ghidra-mn103/MN103/ghidra_scripts/MN103SectionBlocks.java",
+      "sha256": "49c79d15b5e451406322956b424beddd78a0c033033a556cb6a6cd0e197178ae",
+      "bytes": 3393,
+      "commit": "3d6713142bc12f981b39a0043013fe727eb60232"
+    },
+    {
+      "path": "external/repos/fernandezk26__camera-stuff/research/NOTES.md",
+      "sha256": "4ab777b6785bf8f5bec2599658b13b30cefd8eb6699d5808db1271d2058b8f6c",
+      "bytes": 214118,
+      "commit": "47903fddb08731d8bb662093138de92d15f66743"
+    },
+    {
+      "path": "external/repos/fernandezk26__camera-stuff/FORK.md",
+      "sha256": "c136a9cf87e1e549fd489cb9b5dbaaab98c9610fdb69d0550cb043173c6fd811",
+      "bytes": 825,
+      "commit": "47903fddb08731d8bb662093138de92d15f66743"
+    },
+    {
+      "path": "external/repos/fernandezk26__camera-stuff/NOTICE",
+      "sha256": "f9cc00f2d903a4de67b5866a4e162e3e6a40389d34969153b62be2652415a339",
+      "bytes": 1753,
+      "commit": "47903fddb08731d8bb662093138de92d15f66743"
+    },
+    {
+      "path": "external/repos/fernandezk26__camera-stuff/LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "bytes": 11560,
+      "commit": "47903fddb08731d8bb662093138de92d15f66743"
+    },
+    {
+      "path": "external/repos/fernandezk26__camera-stuff/docs/FILM_SIMULATION_ROADMAP.md",
+      "sha256": "8ad4e3821a1b85105d82ee054af2a57ecd56e04de946879e7f9eb9c89891cf22",
+      "bytes": 11698,
+      "commit": "47903fddb08731d8bb662093138de92d15f66743"
+    },
+    {
+      "path": "external/repos/androidfanman__caduceus-om3/research/NOTES.md",
+      "sha256": "b865e095de965e96bfc066f8350689c321877c528bf2edc8e99f4a5b096b251a",
+      "bytes": 1018802,
+      "commit": "e08b9f6c4d7ddd8eab2d53c70287648dcd20db62"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/README.md",
+      "sha256": "fc02fc0194e342c606410e30acbeef7b063799e8e13b0f84f5f4ed064996c9ad",
+      "bytes": 28834,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/CHANGELOG.md",
+      "sha256": "5b6fa37dd9088a1d208dc65708e217acf684204f59b438ac175d15c0ff96466b",
+      "bytes": 18947,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "bytes": 11560,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/docs/FIRMWARE_GUIDE.md",
+      "sha256": "c6c05d31eb774930f49fc8ffbf4d0dce10808cb1fb63b918cccaa73b7fc94726",
+      "bytes": 49532,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/docs/BUTTONS.md",
+      "sha256": "ee48b102fe3965603941968efb838f90f51c0dfa29380e56fe8ea8c5dc007d4e",
+      "bytes": 17855,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/docs/ASPECT.md",
+      "sha256": "c14be0ccaf3b98868c54b994b243800aaa7537fe91d156e8670c86f76048b7f0",
+      "bytes": 64651,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/docs/BODIES.md",
+      "sha256": "a3fdf7a2218ff0f52a95bb66cd3bdf68eb4fe67bbaaffb22c065c0aaa4ceb6fe",
+      "bytes": 3354,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/docs/OMC_FEATURES.md",
+      "sha256": "9ba26d05158060c2428fe25f25bfb3cdc0f888742cfa491eec86a6999b0624b0",
+      "bytes": 5527,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/docs/SD_BUNDLES_V2.md",
+      "sha256": "453ab423d45ffe520841408cd0386cfca858a62dceb61257ca3e2b65a135870b",
+      "bytes": 17704,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/tadejs__caduceus-om5/docs/SD_V2_CRASH.md",
+      "sha256": "7a4b5d5c3ebccc41c6fe243ecf3b7e7e8392aaa34943994986b792913a8598f3",
+      "bytes": 20093,
+      "commit": "825f8e62a9650f7802dade669edce5eb882e112c"
+    },
+    {
+      "path": "external/repos/aabramovsky__om5-ii-jp-english-research/README.md",
+      "sha256": "f54ccaede86cfd55d44b2935b430001ecb05559d26746eb507b777384e86d8ae",
+      "bytes": 14138,
+      "commit": "2ee2d5964b60f03fede1cb75dfe0e78719856804"
+    },
+    {
+      "path": "external/repos/aabramovsky__om5-ii-jp-english-research/LICENSE",
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "bytes": 11324,
+      "commit": "2ee2d5964b60f03fede1cb75dfe0e78719856804"
+    },
+    {
+      "path": "external/repos/aabramovsky__om5-ii-jp-english-research/NOTICE",
+      "sha256": "0db0e1f86d95d62c7223ad7c0c3ba41d1c9d712045cb7886568a45e727d493b9",
+      "bytes": 1108,
+      "commit": "2ee2d5964b60f03fede1cb75dfe0e78719856804"
+    },
+    {
+      "path": "external/repos/aabramovsky__om5-ii-jp-english-research/docs/design.md",
+      "sha256": "db18bf5eedc323b0936e29125beb62259e4247522aa38bf2d86d14a7ebd0d4bd",
+      "bytes": 2905,
+      "commit": "2ee2d5964b60f03fede1cb75dfe0e78719856804"
+    },
+    {
+      "path": "external/repos/aabramovsky__om5-ii-jp-english-research/docs/hardware-result.md",
+      "sha256": "8ac2d769706b9412c52201f3e695968454584f88231f2ad276f19ab50fa98b89",
+      "bytes": 7041,
+      "commit": "2ee2d5964b60f03fede1cb75dfe0e78719856804"
+    },
+    {
+      "path": "external/repos/aabramovsky__om5-ii-jp-english-research/docs/credits.md",
+      "sha256": "4b152ba3e2b1e1b22afe7203fa379ab77b9ad34e6612d76a7ba67d282171eb37",
+      "bytes": 2494,
+      "commit": "2ee2d5964b60f03fede1cb75dfe0e78719856804"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/result.md",
+      "sha256": "7bb3a03fad1fd70b3667c0342124b3964390f0fdf5504297f6dc9620b42c7349",
+      "bytes": 10548
+    },
+    {
+      "path": "work/out/projects.md",
+      "sha256": "b0f59fbc3b2c8db21ce04d8d443b46f2229a07f821b3b931ff53cc476fce88ec",
+      "bytes": 12030
+    },
+    {
+      "path": "work/out/discoveries.md",
+      "sha256": "b74a3a085e040455ffd4426e4019cf1e0fcb21c591b3ba11ae67faea697b8e86",
+      "bytes": 39802
+    },
+    {
+      "path": "work/out/areas.md",
+      "sha256": "9a0bdd491c70741cd2e9876515727f43b7684abb53e39996863c02fe4d6e2b2b",
+      "bytes": 5790
+    },
+    {
+      "path": "work/out/task-impact.md",
+      "sha256": "ca8a55285712d5ffda3f57c0ab1f7b91ef9b334c56931e89e9dc2ad7c887d9f2",
+      "bytes": 5788
+    },
+    {
+      "path": "work/out/to-fetch.md",
+      "sha256": "d6b1e72b0658e0f0b30a9829be4f9b39d71d976ab089367dd1e2ed8fcdd370fd",
+      "bytes": 915
+    },
+    {
+      "path": "work/out/omc-release-notes.txt",
+      "sha256": "415f6d74f3b07e33973c4dbbf3c6f3eb7a6fcbb6a5b449a8d769f4e6a997c806",
+      "bytes": 30270
+    },
+    {
+      "path": "work/scripts/make_manifest.py",
+      "sha256": "54f5e828d06847a5dc4fa0d270c4f5773c0b0fadbc6fb78bf10b611a75cb693e",
+      "bytes": 8602
+    }
+  ],
+  "commands": [
+    "python -I -c \"extract release body text from external/releases/azqeurio__om-c-firmware.json into work/out/omc-release-notes.txt\"",
+    "python -I work/scripts/make_manifest.py"
+  ],
+  "tool_versions": {
+    "python": "3.12.7"
+  },
+  "external_programs_executed": false,
+  "pins": {
+    "necrostaz/omkit": "cc55893a23cefe05b9b0203cc52c7625a0e51114",
+    "nsud-dev/ghidra-mn103": "3d6713142bc12f981b39a0043013fe727eb60232",
+    "fernandezk26/camera-stuff": "47903fddb08731d8bb662093138de92d15f66743",
+    "tadejs/caduceus-om5": "825f8e62a9650f7802dade669edce5eb882e112c",
+    "aabramovsky/om5-ii-jp-english-research": "2ee2d5964b60f03fede1cb75dfe0e78719856804",
+    "androidfanman/caduceus-om3": "e08b9f6c4d7ddd8eab2d53c70287648dcd20db62",
+    "azqeurio/om-c-firmware": "036763267140bb418286d88b6dccb6246d91d7f7"
+  },
+  "notes": [
+    "azqeurio/om-c-firmware git pin 0367632 is the pass-1 tree of two READMEs. The release text hashed here is external/releases/azqeurio__om-c-firmware.json, which is not that commit.",
+    "androidfanman/caduceus-om3 is the pass-1 pin, cited only to show the gap sentence also lives in the upstream notebook.",
+    "evidence-manifest.json is this file and is not listed under outputs, because storing its own digest inside the file would change the digest.",
+    "No external script, binary, or test runner was executed."
+  ]
+}
