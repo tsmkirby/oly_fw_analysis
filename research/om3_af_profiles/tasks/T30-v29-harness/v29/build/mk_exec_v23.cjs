@@ -1,6 +1,6 @@
 // exec_v23 from the sealed exec_v22 (Opus, v29 build; PLAN v2 "Evidence rules": v29-only qmrec records).
 const fs = require('fs');
-const B = 'C:/Users/tsmki/AppData/Local/Temp/claude/2b6aeffd07316f61/e4a351b7-42dd-4e10-9f84-fd1eeca64eb9/scratchpad/h29/';
+const B = 'C:/Users/tsmki/AppData/Local/Temp/claude/2b6aeffd07316f61/e4a351b7-42dd-4e10-9f84-fd1eeca64eb9/scratchpad/w29/work/harness/';
 let s = fs.readFileSync(B + 'exec_v22.mjs', 'utf8').split('\r\n').join('\n');
 const rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, b); };
 s = '// exec_v23 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): relations_t29_v1. Each\n'

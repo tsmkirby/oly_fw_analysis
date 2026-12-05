@@ -1,0 +1,68 @@
+bank7 1215 zero 0x6011fe20
+reg 0xc021 rom 0x6011efdc count 6 width 1 live 0x6295951f defaults 000000000000
+reg 0x1e71 rom 0x600e4fb8 count 1 width 1 live 0x629209ac defaults 00
+reg 0x90a1 rom 0x6011e790 count 2 width 1 live 0x62959350 defaults 0000
+reg 0x8de1 rom 0x6011e694 count 6 width 1 live 0x6295931e defaults 000000000000
+ui-key 0xc021 id 25 MODE_FOCUS index 0 at 0x606255c0
+ui-key 0xc021 id 289 MODE_FOCUS_STILL index 1 at 0x606259e0
+ui-key 0xc021 id 290 MODE_FOCUS_MOVIE index 3 at 0x606259e4
+ui-key 0xc021 id 536 MODE_FOCUS_AF_CHANGE_STILL index 2 at 0x60625dbc
+ui-key 0xc021 id 539 MODE_FOCUS_AF_CHANGE_MOVIE index 4 at 0x60625dc8
+ui-key 0x1e71 id 1712 MODE_SUBJECT_DETECT index 0 at 0x6062701c
+ui-key 0x90a1 id 2154 MODE_AF_SUBJECT_PRIORITY_RELEASE index 0 at 0x60627704
+ui-key 0x90a1 id 2155 MODE_AF_SUBJECT_PRIORITY_CUSTOM_SW index 1 at 0x60627708
+ui-key 0x8de1 id 78 MODE_SAF_MF index 0 at 0x60625694
+ui-key 0x8de1 id 537 MODE_SAF_MF_AF_CHANGE_STILL index 2 at 0x60625dc0
+ui-key 0x8de1 id 540 MODE_SAF_MF_AF_CHANGE_MOVIE index 4 at 0x60625dcc
+ui-key 0x8de1 id 1835 MODE_SAF_MF_STILL index 1 at 0x60627208
+ui-key 0x8de1 id 1836 MODE_SAF_MF_MOVIE index 3 at 0x6062720c
+desc id 25 MODE_FOCUS at 0x60619258 type 6 n 0 values null second 0x60600bb4 tail 0x600
+desc id 289 MODE_FOCUS_STILL at 0x6061926c type 6 n 0 values null second 0x60600bdc tail 0x600
+desc id 290 MODE_FOCUS_MOVIE at 0x60619280 type 6 n 0 values null second 0x60600c04 tail 0x600
+desc id 66 MODE_LOCK_SAF at 0x606192f8 type 6 n 0 values null second 0x60600e38 tail 0x600
+desc id 67 MODE_LOCK_CAF at 0x6061930c type 6 n 0 values null second 0x60600e44 tail 0x600
+desc id 536 MODE_FOCUS_AF_CHANGE_STILL at 0x60619654 type 6 n 0 values null second 0x60601498 tail 0x600
+desc id 539 MODE_FOCUS_AF_CHANGE_MOVIE at 0x60619668 type 6 n 0 values null second 0x606014c0 tail 0x600
+desc id 1712 MODE_SUBJECT_DETECT at 0x60620184 type 1 n 7 values [0,6,1,2,3,4,5] second 0x0 tail 0x100
+desc id 2154 MODE_AF_SUBJECT_PRIORITY_RELEASE at 0x6062132c type 1 n 2 values [0,1] second 0x0 tail 0x100
+desc id 2155 MODE_AF_SUBJECT_PRIORITY_CUSTOM_SW at 0x60621340 type 1 n 2 values [0,1] second 0x0 tail 0x100
+row 0x6158dc44 id 2154 MODE_AF_SUBJECT_PRIORITY_RELEASE kind 12 label 6b1 "@A0BF@/Value"
+  opt 1 kind 4 sid 0x127b "@A066@ Priority"
+  opt 0 kind 4 sid 0x124f "@A02F@ Priority"
+row 0x6158dc68 id 2155 MODE_AF_SUBJECT_PRIORITY_CUSTOM_SW kind 12 label 282c null
+  opt 1 kind 4 sid 0x127b "@A066@ Priority"
+  opt 0 kind 4 sid 0x124f "@A02F@ Priority"
+string hits 180 option sites 394
+str 0x3 "MF"
+str 0xac "MF Assist"
+str 0xdd "C-AF Release Priority"
+str 0xde "S-AF Release Priority"
+str 0x12c "MF"
+str 0x142 "S-AF"
+str 0x143 "C-AF"
+str 0x22d "S-AF+MF"
+str 0x22e "C-AF+TR"
+str 0x2d3 "MF AEL/AFL"
+str 0x2f6 "S-AF AEL/AFL"
+str 0x2f7 "C-AF AEL/AFL"
+str 0x4b2 "C-AF Lock"
+str 0x659 "MF"
+str 0x6a1 "S-AF"
+str 0x6a2 "C-AF"
+str 0x6a3 "S-AF+MF"
+str 0x6a4 "C-AF+TR"
+str 0xa78 "MF Clutch"
+str 0xb8a "C-AF Sensitivity"
+str 0xdc0 "@A003@Tracking Subject"
+str 0xdc4 "Subject not specified."
+str 0xead "S-AF@A07B@"
+str 0xeae "C-AF@A07B@"
+str 0xeaf "C-AF+TR@A07B@"
+str 0x1126 "Subject Detection"
+str 0x1128 "Subject Detection Off"
+str 0x112c "S-AF Only"
+str 0x113e "MF"
+str 0x122b "C-AF/C-AF+TR"
+str 0x1286 "Subject Detection AF"
+str 0x128d "Subject Selection"
+str 0x12bb "C-AF when @A06B@"

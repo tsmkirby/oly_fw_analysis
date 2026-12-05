@@ -2,7 +2,7 @@
 // operation's v29 evidence (the hook's qm.log entries since the operation began, and the named cells the adapter reads)
 // goes to qmrec.jsonl, a separate file. log.jsonl rows and the identity rows are built exactly as in exec_v22, so the
 // run-4 comparison is over unchanged rows. An adapter without qmMark/qmRec (the T15 fake) writes no qmrec rows.
-// Otherwise exec_v22.
+// plan_v16. Otherwise exec_v22.
 // exec_v22 (T15 v28): relations_t15_v10; the session-checks row lists the BOUNDARY observations. Otherwise exec_v21.
 // exec_v21 (T15 v27): the art frame hash and the run-4 regression's session rows and refresh bytes come from memory,
 // not from reading work/out back. Otherwise exec_v20.
@@ -40,7 +40,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { expectedOps, commitOps, sessionsOf, table } from './plan_v15.mjs';
+import { expectedOps, commitOps, sessionsOf, table } from './plan_v16.mjs';
 import { fileURLToPath } from 'node:url';
 import { reproduce, rowKey, shapeProblems } from './expect_v3.mjs';
 import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t29_v1.mjs';

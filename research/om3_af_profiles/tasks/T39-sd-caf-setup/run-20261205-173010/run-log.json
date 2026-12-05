@@ -1,0 +1,373 @@
+﻿{
+    "task":  "T39-sd-caf-setup",
+    "batch":  [
+                  "T39-sd-caf-setup"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "f33399858404c93302224ed4e70aa8f59859403b4b4ffc7e076551255f2943aa",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T39-sd-caf-setup\\launch-20261205-173010.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T39-sd-caf-setup\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-05T17:35:27.3525265-05:00",
+    "ended":  "2026-12-05T18:02:23.9671772-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 12 targets in 91.1 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  13348,
+                          "sha256":  "650f25c2bacddb0dd85c266392becd6b57200125ac02f84c6fc1c598ee50c1ed",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  15334,
+                          "sha256":  "0aa05f3053be2d77b668210a111eac7940e0d4c7ddb7b96e2d64cd28af56fc88",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-af-ok.png",
+                          "bytes":  16721,
+                          "sha256":  "890a4a6a6e8e3973c874302c9e610b3c55492fdc1b398db7bc6515b944ed2910",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-af-opened.png",
+                          "bytes":  19870,
+                          "sha256":  "771722c42325f446d81728ebc4e7fb0332ff02ea93fff13e42e2878ca4598a7f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-af-up.png",
+                          "bytes":  19889,
+                          "sha256":  "8f8c9781499f9718920be61966e74490fce0598ead7e46e8506a23fe7decc468",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-after-caf.png",
+                          "bytes":  15178,
+                          "sha256":  "460d75b288bab3764e6124047fc29aab87df4600aee60f99cc301dd6771f935e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-after-human.png",
+                          "bytes":  15598,
+                          "sha256":  "efc6cce47d601befc6cd86bc592584ed7e7c116f716d7251b4b5bd7e3c9fe3ad",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-fresh.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-subject-ok.png",
+                          "bytes":  13124,
+                          "sha256":  "396ae96f8d6cbd710cc421c4bc7a7335dee257964f5ce39b518cb8be97fbd765",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-subject-opened.png",
+                          "bytes":  11398,
+                          "sha256":  "3d0f2bd9887e088b4b10a2ccbdf06b55ea22d78d810030c6071e870b2b08f647",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\both-subject-right.png",
+                          "bytes":  16515,
+                          "sha256":  "25eb45384e079a4fb0aa7f6a648dc519e909d9816bbb65ac138682be0279fd36",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\crop-caf.png",
+                          "bytes":  5534,
+                          "sha256":  "c8a29d907dc6a578382438042a7297ab4af55a51210f06ebe2516583c0395705",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\crop-human.png",
+                          "bytes":  9803,
+                          "sha256":  "1bcf7b3b3f7a7593053b8499d69ca15130dca9a61c9a6ac96546f86ffa88ee40",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\crop-moto.png",
+                          "bytes":  9914,
+                          "sha256":  "dafb50b1ea271d040803d9548466c7ac4b47e84ed1ebf8813f562474cc635b44",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\crop-saf.png",
+                          "bytes":  5534,
+                          "sha256":  "c8a29d907dc6a578382438042a7297ab4af55a51210f06ebe2516583c0395705",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-1e71-back-0.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-1e71-is-1.png",
+                          "bytes":  12377,
+                          "sha256":  "d505dad1335f71bb9e4dd2cb34b2e1412fcc6f3290fa7cc11b20deab6bcd590e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-1e71-is-6.png",
+                          "bytes":  12344,
+                          "sha256":  "d2315e4a219e824e3e20cd4c14dd801bfd5a6989e91d6ab5c244bf027a2a8acd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-c021-0-back-0.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-c021-0-back-0b.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-c021-0-is-1.png",
+                          "bytes":  6799,
+                          "sha256":  "ff0a276eb6db88237146b9b048a0faecf263ac295aaa0d1a8a1ef4697177a9de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-c021-0-is-2.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-c021-1-back-0.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-c021-1-is-1.png",
+                          "bytes":  14926,
+                          "sha256":  "a27f7259f5fc911ec6dc03675e5100c88163d55b671eba4c27b9d2dcb581e591",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\direct-fresh.png",
+                          "bytes":  6799,
+                          "sha256":  "ff0a276eb6db88237146b9b048a0faecf263ac295aaa0d1a8a1ef4697177a9de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\follow-after-human-menu.png",
+                          "bytes":  16289,
+                          "sha256":  "e887814558e18d205fef1ea4f3211963c37e6f521f192b6be08e6efe96d22817",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\follow-fresh.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\follow-set-idx0-and-2.png",
+                          "bytes":  13096,
+                          "sha256":  "f5d9e2ee8b4161f1cdd07edca27ce799586800c4f082b22ad9d599b1e0e3e522",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\follow-set-idx2.png",
+                          "bytes":  12163,
+                          "sha256":  "47b01ea975747293e6d309412a9025b6d1ab361040f38c277fb4c4a0b429787a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\follow-subject-human-ok.png",
+                          "bytes":  13124,
+                          "sha256":  "396ae96f8d6cbd710cc421c4bc7a7335dee257964f5ce39b518cb8be97fbd765",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\follow-subject-opened.png",
+                          "bytes":  11398,
+                          "sha256":  "3d0f2bd9887e088b4b10a2ccbdf06b55ea22d78d810030c6071e870b2b08f647",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\follow-subject-right.png",
+                          "bytes":  16515,
+                          "sha256":  "25eb45384e079a4fb0aa7f6a648dc519e909d9816bbb65ac138682be0279fd36",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-af-ok.png",
+                          "bytes":  16721,
+                          "sha256":  "890a4a6a6e8e3973c874302c9e610b3c55492fdc1b398db7bc6515b944ed2910",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-af-opened.png",
+                          "bytes":  19870,
+                          "sha256":  "771722c42325f446d81728ebc4e7fb0332ff02ea93fff13e42e2878ca4598a7f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-af-up.png",
+                          "bytes":  19889,
+                          "sha256":  "8f8c9781499f9718920be61966e74490fce0598ead7e46e8506a23fe7decc468",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-after-caf.png",
+                          "bytes":  15178,
+                          "sha256":  "460d75b288bab3764e6124047fc29aab87df4600aee60f99cc301dd6771f935e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-after-human.png",
+                          "bytes":  15517,
+                          "sha256":  "4f576d006f2a323ec34d5190bc5cdd4b98ec642766721e25d24ea130c0b0add7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-fresh.png",
+                          "bytes":  11910,
+                          "sha256":  "fd5524aedeb50ef48f10b2e2a5d395153ea4b0e5c686cfdaa4a16d7476ee7171",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-subject-down.png",
+                          "bytes":  16022,
+                          "sha256":  "575e91dbab48741a3614696dc098e85a978b0d1b0e68e3036dd2401017a0f81a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-subject-ok.png",
+                          "bytes":  13073,
+                          "sha256":  "df230a933fa915d2fea709b690099d2ef971dbf48983200004092d21f3fbdf8b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\menu-subject-opened.png",
+                          "bytes":  11398,
+                          "sha256":  "3d0f2bd9887e088b4b10a2ccbdf06b55ea22d78d810030c6071e870b2b08f647",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\session-both.jsonl",
+                          "bytes":  10251,
+                          "sha256":  "86d2c2c6e66e4a4a2c95dbea58a3eda38603ae2c7c82f517c2331e92e465ca61",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\session-direct.jsonl",
+                          "bytes":  6004,
+                          "sha256":  "7a028835fd438c905c35328506cb905ac0971abe822777da3d129f61bb34c9df",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\session-follow.jsonl",
+                          "bytes":  6469,
+                          "sha256":  "da69dec1414cce6950d77626bca703ce0e808583e4e09476638a2d259807d309",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\session-menu.jsonl",
+                          "bytes":  10225,
+                          "sha256":  "e9fda9d896284153b98afd2f2ac14adaffda1a00405a5692cbba521d81d42bf9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static-cells.json",
+                          "bytes":  83790,
+                          "sha256":  "77ea85c27cbfdbb20ff16692867265d9ba134ea19646fa71f123112f81858db7",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static-cells.txt",
+                          "bytes":  3341,
+                          "sha256":  "824a4401d0ef2e0ebfdac6bd187c9f99abdab64d4a704f63d33faa37eac45b65",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static-lists.txt",
+                          "bytes":  24262,
+                          "sha256":  "c24f3a1b3490a7134865f613dc72fcd68b4494a22b6e275dfca53f815cf11f1f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static-names.txt",
+                          "bytes":  645,
+                          "sha256":  "8af58438f5f35b26d308cb2fd365dae5453dd1919bcd2bf7f4e7d0ad15081ad4",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\static-slots.txt",
+                          "bytes":  5581,
+                          "sha256":  "d6c4dbca891ebead6d568cf418f9201c23b80b31dd1fe2fe0c59444110ef41f6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\diff_png.mjs",
+                          "bytes":  5101,
+                          "sha256":  "351a934f85085ca51f548c60d17e7b78d9fcfe9d5f1a31f46f871697f342bfed",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\hash_manifest.mjs",
+                          "bytes":  3433,
+                          "sha256":  "60321521bb93d2d1960aba4123a684f2270015d0970ea53246272709b3fdb6a2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\session_t39.mjs",
+                          "bytes":  12065,
+                          "sha256":  "8f2914042f173298903128c2cd182ecbd61665bd0f9c548857b40281c6459997",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\static_cells.mjs",
+                          "bytes":  11686,
+                          "sha256":  "3cdf905835b287f13f83853faa128e4cadbe52ffabe984f59edee1083363b80f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\static_lists.mjs",
+                          "bytes":  2421,
+                          "sha256":  "e0bc2ffb9841eb1d0cdccac6e713735283b165787cc8e13e0e3a83e3014f8c0f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\static_names.mjs",
+                          "bytes":  2768,
+                          "sha256":  "1ff1f735d883d9cf7031bf35446f4f7bbcc3de7d9123807be6c01375b8af8557",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\static_slots.mjs",
+                          "bytes":  3807,
+                          "sha256":  "4f96081540538335cfd292f64ea5b4de63741040c8e2d8c96262cdce2e09c91e",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  34748,
+                  "outputTokens":  17787,
+                  "cacheReadTokens":  3017728,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  8195
+              },
+    "ok":  true
+}

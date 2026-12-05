@@ -3,7 +3,9 @@
 // combined hook API with ctx.bindAfon right after installCombined, and exposes observe.qmMark/qmRec: the hook's
 // qm.log entries since the mark and the named cells 0x5871[0..1], 0x8b54[1338], 0x2c[0], 0x3b69[0]. A session
 // without spec.v29 gets no qmRec and no extra getter calls, so the T15 sessions run exactly as under real_v24.
-// The test-only hook API (opts.testHooks) is never passed here. Otherwise real_v24.
+// The test-only hook API (opts.testHooks) is never passed here. gate_v17: plantRecord writes the 13 unnamed 0x5b82
+// cells through the same setter as set (persistence sessions with the hook, editor closed); settle runs one
+// ctx.s.settle with no input. Otherwise real_v24.
 // real_v24 (T15 v27): session_v5; the session JSONL rows are handed to the executor. Otherwise real_v23.
 // real_v23 (T15 v26): gate_v16. Otherwise real_v22.
 // real_v22 (T15 v25): afon_hooks_v14, gate_v15. Otherwise real_v21.
@@ -74,8 +76,8 @@ import { pathToFileURL } from 'node:url';
 import { titleBand } from '../../ref/analysis/button-af/readiness/t3m-afon-editor-state-leak/scripts/accept_lib_v4.mjs';
 import { attachPose } from '../../ref/tasks/T7-orientation-producer/run-20261119-072701/work/scripts/pose.mjs';
 import { boxesOf, greyMarks } from '../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs';
-import { installCombined, readGetter, setKey, writeMirrorBytes, writeMode } from './afon_hooks_v15.mjs';
-import { createGate, guardDelivery } from './gate_v16.mjs';
+import { T15_UNNAMED, installCombined, readGetter, setKey, writeMirrorBytes, writeMode } from './afon_hooks_v15.mjs';
+import { createGate, guardDelivery } from './gate_v17.mjs';
 import { GETTER } from './afon_hooks_v15.mjs';
 
 // HLE.call plants its caller trampoline at A(0xA2100000) and returns at +7; E147 maps that address to itself
@@ -357,6 +359,14 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
       installInstrumentation();
       return { recorder: !!refresh, hook: !!hooks };
     },
+    // v25 (plan_v16): the planted record and the bare settle.
+    plantRecord: (cells) => {
+      if (!persist || !hooks) throw new Error('plantRecord outside a persistence session with the hook');
+      if (hooks.readByte(0xa031eef7) === 1) throw new Error('plantRecord while the editor is open');
+      T15_UNNAMED.forEach((cell, i) => setKey(ctx, 0x5b82, cell, cells[i]));
+      return { planted: cells.length };
+    },
+    settleNow: () => { ctx.s.settle('v29-settle'); return null; },
     // T15 deliveries (persistence sessions only).
     load: () => { if (!persist || !hooks) throw new Error('load outside a persistence session with the hook'); const p = hooks.load(); return { decoded: !!p }; },
     walk: (pattern, optional) => {

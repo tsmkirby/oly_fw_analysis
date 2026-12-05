@@ -1,5 +1,5 @@
 const fs = require('fs');
-const f = 'C:/Users/tsmki/AppData/Local/Temp/claude/2b6aeffd07316f61/e4a351b7-42dd-4e10-9f84-fd1eeca64eb9/scratchpad/h29/relations_t29_v1.mjs';
+const f = 'C:/Users/tsmki/AppData/Local/Temp/claude/2b6aeffd07316f61/e4a351b7-42dd-4e10-9f84-fd1eeca64eb9/scratchpad/w29/work/harness/relations_t29_v1.mjs';
 let s = fs.readFileSync(f, 'utf8');
 const rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 70)); s = s.replace(a, b); };
 rep("import { decode } from './codec_v4.mjs';",
