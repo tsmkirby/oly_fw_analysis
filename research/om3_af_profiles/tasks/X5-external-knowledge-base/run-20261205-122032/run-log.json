@@ -1,0 +1,97 @@
+﻿{
+    "task":  "X5-external-knowledge-base",
+    "batch":  [
+                  "X5-external-knowledge-base"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "46efdaf4fba31c11450cb4dfd5f342b6de6dbecaaf696e8e8f9c785936151176",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\X5-external-knowledge-base\\launch-20261205-122032.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\X5-external-knowledge-base\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-05T12:25:24.7361871-05:00",
+    "ended":  "2026-12-05T12:41:19.3842061-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 96.2 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  14215,
+                          "sha256":  "df61b8dd064ce4f8b1430c9a1ded27deb51165074c9f514e4c6563cf373d6b8c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  10462,
+                          "sha256":  "7ccf6e18cbd659b4854742c010cd04030db9a678c367e0500ef645d6bfa5b14f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\ASSESSMENT.md",
+                          "bytes":  11015,
+                          "sha256":  "8ab817d3547d25e32c611b754d75014a8aae255610ddefba40db471ba57a8a3b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\DISCOVERY-REGISTER.md",
+                          "bytes":  67046,
+                          "sha256":  "91c5c1183707f1114ec6323bed980b065bb9d150360dd48de8ff5d914f21c348",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\EVIDENCE-MATRIX.md",
+                          "bytes":  22449,
+                          "sha256":  "55b94ef31527756939ca0d8acc45f6dbfcd409028d27b91711084a17b278603c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\PROJECT-INDEX.md",
+                          "bytes":  15685,
+                          "sha256":  "479a88ad0b58e5b06d095a64521714a796ee9eae3286e55fd1dd34c0471fd28d",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\RESEARCH-GAPS.md",
+                          "bytes":  6655,
+                          "sha256":  "b1e6559cbb3a6b274d11a90ea821cfbd5f45cbe83856b4f149078587d1396c17",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\ROADMAP-IMPACT.md",
+                          "bytes":  6854,
+                          "sha256":  "f07ae9e6f93e18dd61c83452d2a8860a230e22601455b5fdeeeea41573a05456",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\SOURCE-MANIFEST.md",
+                          "bytes":  7092,
+                          "sha256":  "d3c6fdef4c4fc15c324a4b8229586a4990e20c2bbacd363e27c30c1037a7d3cc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "kb\\TRANSFER-MATRIX.md",
+                          "bytes":  13094,
+                          "sha256":  "f34bdb6a1e28418040f39bf0281cab8fafb9f69a5b7148c992052ce2f0fbd822",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\make_manifest.py",
+                          "bytes":  6188,
+                          "sha256":  "049c3d81842442af067d1462c762923703255e0165d2707ae566f3137edfc09b",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  403977,
+                  "outputTokens":  82653,
+                  "cacheReadTokens":  4615808,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  24132
+              },
+    "ok":  true
+}
