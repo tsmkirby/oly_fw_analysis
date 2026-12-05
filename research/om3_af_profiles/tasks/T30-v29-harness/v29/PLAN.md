@@ -119,8 +119,13 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
   - a fresh session reloads it.
 
 **R12 — The T33 skip's side effects.**
-- Subject Detect and C-AF are set (new setup op; the `0x1e71[0] === 0` invariant is relaxed for this session only,
-  and that is recorded) and verified before the action.
+- Subject Detect (Human) and C-AF are set through the stock menus, as T39 established (a direct cell write is not
+  equivalent). Preconditions: a blank stills screen, the landscape bank, lever 0.
+  1. Menu, then `@A02C@AF Mode` (not `@A027@`), Up onto C-AF, then OK, with a raised confirmation budget (documented).
+  2. Page `2. AF`, `Subject Detection`, Right onto the face, then OK.
+  Both commits must complete. The `0x1e71[0] === 0` invariant is relaxed for R12 sessions only, and that is recorded.
+- In each arm, immediately before the action, assert `0xc021[0] = 2`, `0xc021[2] = 2`, public 25 = 1, public 536 = 1,
+  `0x1e71[0] = 6` and public 1712 = 6. Every one of these is false on a blank boot.
 - Pass: through the held quick move, AF-ON up and S1, the named detection, AF-mode and producer observations equal a
   matched stock control.
 
