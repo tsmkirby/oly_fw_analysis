@@ -51,3 +51,37 @@ Also write `work\result.md` (structure of `templates\result.md`) and `work\evide
 ## 2. Out of scope
 
 New external research; building or running anything; changing our files; hardware.
+
+## 4. Correction round (Opus, after Sol's review `run-20261205-124924-review`: ACCEPT-WITH-CORRECTIONS)
+
+Read Sol's review `ref/tasks/X5-external-knowledge-base/run-20261205-124924-review/review.md` first. Keep run 1's
+records. Write the corrected knowledge base to `work/kb/` again (it replaces run 1's copy in this workspace) and record
+every change in `work/out/r2-changes.md`. The §0 rules still hold.
+
+Apply every required correction in its §8, items 1–5:
+1. **GX1/GX2/GX4 and AF-ON scope.** Separate GX4 from GX1/GX2 (date, build, reporter, source for each). Narrow X1-D09
+   to the AF-ON feature search. Align X5-A04's transfer class everywhere it appears.
+2. **High-grade evidence rows.**
+   - X4-D04: the installed build hash and the exact camera observations.
+   - X4-D08: the b4 and wheel observations.
+   - X4-D09: the reported t1 outcomes.
+   - X3-D02 and X3-D12: bind each to its dated record and build.
+   - X5-A01 and X5-A03: label as scoped E5, consistently.
+3. **Roadmap record.**
+   - T27b: the last-collected-watch-sample cutoff and the faulted-session limit.
+   - T37: the open title options and the EVF chooser regression.
+   - Cite the existing E147 reset precedent.
+   - Keep E147 readiness and image-store behaviour framed as verification questions everywhere.
+4. **The file-level evidence ledger** (X1 §8.4, X2 §8.4, X3 §8.4, X4 §8.5).
+   - Cover: loader and E144 records; versioned E-P7 tests and failures; fork logs and diffs with line anchors; the xulfr
+     comparison and the nsud gap attribution; licence and NOTICE files; our internal decisions and the v29 plan.
+   - Record unavailable material in `RESEARCH-GAPS.md`, including fenykl's uninspected `feat-dsp` branch.
+   - Refresh the hashes.
+5. **Pins and licences.**
+   - Add the historical pins and exact artifact locations the §13 gate needs, including Caduceus `e32363a`.
+   - Correct the release-tag cross-reference.
+   - Mark X4's inherited extraction command as abbreviated.
+   - Record the CC0-1.0 dedication for RoyKittrell's contributor additions, alongside upstream Apache-2.0.
+
+Optionally, use one build identifier for each row across the matrices, and distinguish an installed-image digest from a
+later workspace hash.
