@@ -1,51 +1,167 @@
-# v29 acceptance plan (draft, Opus, 2026-12-03)
+# v29 acceptance plan — v2 (Opus, 2026-12-05; T38 corrections A1–A5 applied)
 
-**Scope.** The v29 harness extends the sealed T15 v28 harness (run 11) with quick move, the position link, the
-Position Link row and codec v4. It uses the modules in this folder: `afon_hooks_v15`, `session_v6`, `codec_v4`.
+The v1 draft is in git history (archive). This version supersedes it.
 
-Everything in T15 v28 stays as it is and must still pass: the identity, proof, display and persistence plans. v29 adds
-the plans below. Every session is EMULATOR-ONLY.
+## Scope
 
-**Owner inputs** (decided 2026-12-03; `tasks/OWNER-2026-12-03/decision-owner.md`).
-- Label **"AF-ON Position Link"**; help **"Use the AF target position for AF-ON. AF-ON keeps its own target mode."**
-  These need new resource strings or a runtime substitution; that is open (T36).
-- Turning the link On with no profile **creates the profile**. Built in v15 (check `v2c`).
+The v29 harness extends the sealed T15 v28 harness (run 11) with quick move, the position link, the Position Link row
+and codec v4. It uses `afon_hooks_v15`, `session_v6` and `codec_v4`. Every T15 v28 plan (identity, proof, display,
+persist) must still pass, under the v4 cascade below. Every session is EMULATOR-ONLY.
 
-## Requirements to sessions
+## Owner inputs (decided 2026-12-03)
 
-| # | Requirement or open item (source) | v29 session | Pass condition |
-|---|---|---|---|
-| R1 | Quick move, unlinked, each direction (owner item 7; T29) | `qm-unlinked` | Each held arrow moves the AF-ON point by the zone's step; the live point is unchanged; the screen stays on shooting; AF-ON up restores the standard publication |
-| R2 | Preset outer-ring bound and grid edge (T34) | `qm-edges` | For Single, Small, Cross, Mid and Large, the stops equal stock's columns 1/37 and rows 1/25; C1 reaches the grid edge |
-| R3 | The moved zone's own step, including unequal C1–C4 (T34) | `qm-steps` | AF-ON on C1 with step V,H moves V rows and H columns; a preset AF-ON zone uses the live step |
-| R4 | Portrait banks (T25, T34) | `qm-portrait` | Under EXIF 6 and EXIF 8 the moved bank is 4 or 2, and the publication shows it. Bypass-on (`0x2c`/`0x3b69` = 1) and the change bank are recorded as observed, or left open |
-| R5 | Hold boundaries (T30 edge, T33, T35 A1) | `qm-boundary` | (a) and (b) sequences; a free Right afterwards opens the direct screen. A release and re-press within one settle moves only in the new hold. A settle with a changed record applies no queued move |
-| R6 | Link: AF-ON at the standard point with its own zone; own point when standard is All; resumption (owner item 6; T29) | `link-cycle` | Linked publication equals the standard index with AF-ON's zone; with standard All, AF-ON's own point; back on a point zone, linked again with nothing lost |
-| R7 | Linked quick move (T29 default 1) | `link-qm` | A held arrow moves the shared standard point (`0x88b2[0]`, `0x5962[bank]`). The working copy `0x8b54[1338]` and the write order are recorded against stock's free move |
-| R8 | The Position Link row (T31, T32) | `row` | Four rows; the cursor reaches the row; the chooser opens with Off/On and the owner's label, title and help; On and Off both commit; `0x3D6F`, the stock rows and the EVF Auto Switch chooser (title "EVF Auto Switch", id 0x0cac) are unchanged |
-| R9 | Persistence through a new session (T35 A2) | `persist-v4` | Session 1 sets the link On and quick-moves; session 2 opens on the saved NVRAM; the decoded v4 record and the publication match |
-| R10 | v3 upgrade (T35 A2) | `persist-v3up` | A stored v3 profile loads with link Off; the first store writes v4 with every v3 field unchanged |
-| R11 | Link before any profile (owner 2026-12-03: create the profile) | `row-noprofile` | Link On with no profile creates the profile with the editor's factory fill, stores v4 with link true, and it survives a new session |
-| R12 | The T33 skip's side effects (T35 A2) | `qm-sdaf` | With Subject Detect on and C-AF, a held quick move followed by AF-ON up and S1 behaves as stock in detection and AF mode (bytes recorded) |
-| R13 | Stock unchanged without AF-ON (regression) | `stock-free` | Free arrows, the direct screen, S1 publication and the menu are identical to the stock image, apart from the extra row on page 27 |
-| R14 | The mapped-getter policy for `0x3D70` (T31 correction 3) | `row` (two runs) | Stock 0 and a non-zero key compared through open, commit and reopen; the policy is chosen on the result |
+- Label "AF-ON Position Link"; help "Use the AF target position for AF-ON. AF-ON keeps its own target mode." Shown by
+  GetString substitution plus the T37 title override.
+- Turning the link On with no profile creates the profile.
 
-## Construction
+## Policy decided by Opus (T38 decision)
 
-- **Plan.** `plan_v16` adds the sessions above to `plan_v15`.
-- **Runner and launcher.** `real_v25` replaces the module resolution (no redirection) and passes the explicit options:
-  - `link` and `testHooks` to `installCombined`;
-  - `linkRow`, `linkLabel`, `linkHelp` and `linkMap` to `runZone`;
-  - `ctx.bindAfon` after install.
-  The launcher, freeze, exit check and tests become the v29 versions.
-- **Freeze.** It covers the v15, v6 and v4 modules and the owner's text.
-- **Tests.** `test_v30` adds pure tests: codec v4, the quick-move arithmetic (step, ring, grid), the epoch and reload
-  drop, and the claim predicate on recorded register sets.
+- A linked held arrow moves the shared standard point by the standard zone's step and bound.
+- The link cache refreshes at every owed publication.
+- The `0x3D70` mapped getter is stock 0. A non-zero key is the recorded control (R14).
+
+## Evidence rules (all sessions)
+
+- **v29-only records.** New evidence goes in v29-only per-operation records (`qmrec`), written by the v15 hook and the
+  v6 session. The shared run-4 capture rows stay byte-identical, so the nine-session run-4 comparison stays
+  authenticated. `qmrec` carries:
+  - each claim (site, D0, `*A1`, owner, MODE, bank);
+  - each T33 skip;
+  - the queue, each move (bank, from, to, `stepXY`, zone, preset), and each drop with its reason (hold-ended,
+    record-reloaded, earlier-hold);
+  - the hold epoch;
+  - the link cache, `set-link` (with `created`), every store (version, link), and every load;
+  - the `0x5871` pair, `0x8b54[1338]`, `0x2c` and `0x3b69` at named points.
+- **No vacuous pass.** A move witness requires a move record **and** the published consumer change. A store witness
+  requires a completed store record after the move, the native save, and the final NVRAM document. A trailing check is
+  preceded by a settle operation.
+- **Matched stock controls.** Every behaviour compared with stock has one, on the stock image, with the same
+  operations and named outcomes.
+
+## Requirements and pass conditions
+
+**R1 — Quick move, unlinked, four directions.**
+- Pass: each held Up, Down, Left and Right moves the AF-ON point by exactly the zone's step on its axis (per-edge
+  delta asserted). The standard live point, and every bank other than `bank()`, are unchanged. The screen stays on
+  shooting. AF-ON up restores the standard publication exactly.
+
+**R2 — Edges.** Starts reach the outer ring.
+- Pass: for each preset (Single, Small, Cross, Mid, Large) the stops equal the matched stock control. This includes
+  the per-preset snaps carried from T34 (Small's four rewrites, Large's row rewrites). C1 reaches exactly columns 0 and
+  38 and rows 0 and 26.
+
+**R3 — Steps.**
+- Pass: for each of C1–C4 with an unequal V/H pair, AF-ON on that zone moves V rows and H columns. A live (standard)
+  pair distinct from all of them is in effect, which proves the AF-ON zone's own pair is the one used. A preset AF-ON
+  zone uses the live pair.
+
+**R4 — Portrait.**
+- Pass: EXIF 6 moves bank 4 and EXIF 8 moves bank 2 **on the first move without a prior refresh**, with distinct seeds
+  per bank, and the publication shows that bank.
+- Bypass-on (`0x2c`/`0x3b69` = 1) and saved-versus-change selection get matched stock controls, and the candidate
+  must equal stock. If stock cannot be driven into a case, that case is recorded as open, not passed.
+
+**R5 — Hold boundaries.**
+- Pass, for each of (a) AF-ON up before the arrow release, (b) AF-ON over the open direct screen, and an orphan
+  release:
+  - `qmrec` shows the T33 skip and the claims;
+  - the first free Right afterwards opens the direct screen and moves the standard point, with no recovery operation
+    in between.
+- **One-settle case:** old-hold and new-hold work are forced into one settle; the epoch advances and only the new move
+  applies.
+- **Reload case:** a stored record changes while the queue is non-empty; the drop is recorded and the dropped move has
+  no side effect (mirror, live cells and consumer unchanged).
+
+**R6 — Link cycle.**
+- Pass, in all four directions:
+  - linked publication equals the standard live index with AF-ON's own zone;
+  - standard All gives AF-ON's own saved point;
+  - a linked-All held move changes only the AF-ON saved point;
+  - back on a point zone, the link resumes at the retained standard point;
+  - the first publication after a standard point or zone change uses the new point.
+
+**R7 — Linked quick move.**
+- Pass: a held arrow moves the shared standard point (`0x88b2[0]` and `0x5962[bank]`) by the standard zone's step and
+  bound. `0x8b54[1338]` and the ordered writes are compared with a stock free move of the same delta.
+- Pass rule: the final values are equal. A difference in write order or in the working copy is recorded and must be
+  explained (accepted only if stock's own later commit makes them equal).
+
+**R8 — Row.**
+- `linkText` is frozen and passed.
+- Pass:
+  - four rows, with ids `0x086A`, `0x086B`, `0x3D6F`, `0x3D70`;
+  - the cursor reaches the row;
+  - the chooser title, the row label and the full two-line help are the owner's text;
+  - On and Off both commit, and each survives a reopen.
+- The sealed three-row candidate page is the baseline for `0x3D6F` and the two original rows.
+- EVF Auto Switch, reached by a menu walk, keeps title `0x0cac` "EVF Auto Switch" and its Off/On behaviour.
+
+**R9 — Persistence through a new session.**
+- One witness: with the link On and standard All, a held move changes the AF-ON own point (exact pre- and post-move
+  values).
+- Pass:
+  - a completed v4 store after the move;
+  - the native save and the final document;
+  - a fresh session on that document decodes `link` true and the moved point, and publishes it.
+
+**R10 — v3 upgrade.**
+- Setup: a known-good frozen v3 seed is planted (new op `plantRecord`, labelled).
+- Pass:
+  - load gives link Off and every legacy field;
+  - the first v4 store preserves every legacy field (compared field by field);
+  - a fresh session decodes v4.
+
+**R11 — Link before any profile.**
+- Pass:
+  - the profile is initially absent (`null` decode);
+  - link On fills the mirror with exactly the editor's factory slots;
+  - a v4 store with `link` true follows;
+  - a fresh session reloads it.
+
+**R12 — The T33 skip's side effects.**
+- Subject Detect and C-AF are set (new setup op; the `0x1e71[0] === 0` invariant is relaxed for this session only,
+  and that is recorded) and verified before the action.
+- Pass: through the held quick move, AF-ON up and S1, the named detection, AF-mode and producer observations equal a
+  matched stock control.
+
+**R13 — Stock regression.**
+- The genuine stock image (no hook, no row) is compared with the candidate.
+- Pass: free arrows, the direct screen, S1 publication and the menus are identical, apart from page 27's added row
+  (the comparison ignores that row by id).
+
+**R14 — Mapped-key policy.**
+- Two sessions with distinct ids: stock 0 (policy) and a non-zero control.
+- Pass: the policy session passes R8's open, commit (both values) and reopen. If it fails and the control passes, the
+  plan is amended to the control before sealing.
+
+## Construction (T15 cascade, versioned)
+
+- **Entry points.**
+  - `plan_v16`: the new operations `plantRecord`, `settle`, `menuWalkTo(page, row text)` and `setupSDCAF`, and the
+    sessions above on the **identity** plan.
+  - `real_v25`: local frozen imports only, with no machine paths; `afon_hooks_v15` and `session_v6` imported
+    relatively.
+  - `gate_v17`, `exec_v23`, `relations_t29_v1` (the v4 store relation), the v4 fake and capture adapter,
+    `exitcheck_v29`, `launch_v29`, `make_freeze_v29`, `test_v30`.
+- **Wiring.**
+  - The session options (`linkRow`, `linkText`, `linkMap`) and the hook options (`link`, `testHooks`) are validated.
+  - `ctx.bindAfon(api)` is called after `installCombined` and before `body`.
+  - The display-getter split is kept.
+- **The v4 cascade.**
+  - Every T15 lifecycle check moves to v4 expectations: identity, proof, display, persist, named-cell guards,
+    stock-store comparisons, and the independent fixtures.
+  - The nine-session run-4 comparison stays authenticated on unchanged rows.
+- **Test-only constructs.** `forgetLinkForTest` stays in test code; the stale release, codec and move text is
+  corrected.
+- **Seal.** A fresh identity seal covers the new sessions, and they are reproduced through the pinned launcher.
+- **`test_v30`.**
+  - Production-path tests: codec, step/ring/grid arithmetic, epoch and reload drops, claim predicate, link policy.
+  - Negative cases: a missing move or store event, wrong axes, a wrong bank, title leakage onto EVF Auto Switch,
+    malformed operations, and commit refusal.
 
 ## Review path
 
-1. Sol reviews this plan.
-2. Opus builds.
-3. Sol reviews the code, against the T15 bar.
-4. Grok runs.
-5. Sol reviews the run.
+1. Opus builds.
+2. Sol reviews the code against the T15 bar.
+3. Grok runs.
+4. Sol reviews the run.
