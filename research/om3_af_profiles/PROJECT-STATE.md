@@ -325,6 +325,7 @@ The autonomous programme ends at either of these:
 | T36 | Static + emulator (≤4 starts): how to show the owner's Position Link text — string lookup, resource string addition, runtime substitution | Closed: ACCEPT-WITH-CORRECTIONS; substitution built for label and help ([decision](tasks/T36-menu-strings/decision.md)) | [brief](tasks/T36-menu-strings/brief.md) |
 | T37 | Static + emulator (≤4 starts): where the Position Link chooser title comes from; how to give it the owner's label | Closed: ACCEPT-WITH-CORRECTIONS; title-only override built ([decision](tasks/T37-chooser-title/decision.md)) | [brief](tasks/T37-chooser-title/brief.md) |
 | T38 | Static: map the v29 acceptance plan (R1–R14) onto the sealed T15 v28 harness; Sol reviews the plan and the mapping | Closed: plan and mapping ACCEPT-WITH-CORRECTIONS; PLAN v2 written ([decision](tasks/T38-v29-plan-check/decision.md)) | [brief](tasks/T38-v29-plan-check/brief.md) |
+| T39 | Find the S-AF/C-AF cell and a Subject Detect + C-AF setup and verification for v29 R12 (Ghidra, emulator) | **Running** (Grok) | [brief](tasks/T39-sd-caf-setup/brief.md) |
 | X0 | Owner-requested external prior-art audit and technology transfer (instructions verbatim; plan; knowledge base external-research/) | Concluded ([decision](tasks/X0-external-audit/decision.md); knowledge base [external-research/](external-research/README.md)) | — |
 | X1 | Grok: OM-3 projects (Caduceus-OM3 + forks, om3-minigame), OM-Emu upstream since our pin + forks, the Atlas index | Closed: ACCEPT-WITH-CORRECTIONS ([decision](tasks/X1-external-same-camera/decision.md)) | [brief](tasks/X1-external-same-camera/brief.md) |
 | X2 | Grok: OM-1/OM-5 family, oly_fw_analysis changes and forks | Closed: ACCEPT-WITH-CORRECTIONS ([decision](tasks/X2-external-om-family/decision.md)) | [brief](tasks/X2-external-om-family/brief.md) |
@@ -700,6 +701,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-12-05 | T37 closed (Sol ACCEPT-WITH-CORRECTIONS): the chooser title is the face record +4 stored to the chooser at 0x611f7f6a. T30 dev: a title-only override (rewrite after the store, parent UI 0x3D70 only) shows "AF-ON Position Link"; the row now shows the owner's label, title and help. EVF Auto Switch regression added to v29 R8. | Opus | T37 decision, T30 README |
 | 2026-12-05 | T38 started: v29 plan-to-harness mapping (Grok, static) for Sol's plan review before the harness code is built. | Opus | T38 brief.md |
 | 2026-12-05 | T38 closed: v29 plan rewritten as v2 (exact deltas, matched stock controls, no-vacuous-pass witnesses, v29-only qmrec records keeping run-4 rows identical, v4 relation cascade, new ops plantRecord/settle/menuWalkTo/setupSDCAF, R14 policy). Policies: linked move uses the standard zone step; link cache refreshes per publication; 0x3D70 mapped key stock 0. Next: build v29. | Opus | T38 decision, PLAN v2 |
+| 2026-12-05 | v29 build: relations_t29_v1, exec_v23 (qmrec), real_v25 archived. T39 started: the C-AF cell and a Subject Detect + C-AF setup for R12 (no recorded AF-mode cell). | Opus | T39 brief.md |
 
 ## 12. Session resumption checklist (Opus)
 
