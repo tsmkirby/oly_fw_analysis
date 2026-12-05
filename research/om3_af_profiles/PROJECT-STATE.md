@@ -685,6 +685,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-12-03 | Owner decisions ([OWNER-2026-12-03](tasks/OWNER-2026-12-03/decision-owner.md)): row label "AF-ON Position Link" and help text accepted; link On with no profile creates the profile — built in afon_hooks_v15 (no-profile run stores v4 link true, reload true). The strings need resource work (T36). | Owner / Opus | OWNER-2026-12-03 |
 | 2026-12-03 | T30: the owner's row label and help show in the emulator by GetString substitution (strings in the section-10 gap); chooser title still the donor's (needs a face-table entry). T36 review run interrupted (empty record, noted) and rerun. | Opus | T30 README |
 | 2026-12-03 | T36 closed (review rerun after an interruption): GetString lookup and both string routes established as candidates; substitution built for the row label and help. T37 started for the chooser title. | Opus | T36 decision.md |
+| 2026-12-05 | T37 run 20261203-055855 interrupted by a session end before any output. Recovered: unlock clean, recovery isolation audit 0 violations; workspace set aside; T37 rerun. | Opus | T37 run NOTE-INTERRUPTED.txt |
 
 ## 12. Session resumption checklist (Opus)
 
