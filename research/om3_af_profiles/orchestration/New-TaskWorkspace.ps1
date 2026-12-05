@@ -22,7 +22,8 @@ param(
   [Parameter(Mandatory)] [string] $Task,
   [switch] $Ghidra,
   [switch] $OmEmu,
-  [switch] $OmEmuTouch,  # also supply tooling\om-emu-touch (E147 touch variant, T24/T27), checked against its own pin
+  [switch] $OmEmuTouch,
+  [switch] $External,    # junction external\ -> C:\Dev\OM3-external (pinned external clones, read-only data; X audit 2026-12-05)  # also supply tooling\om-emu-touch (E147 touch variant, T24/T27), checked against its own pin
   [switch] $Rebuild,     # set an existing workspace aside as ws-superseded-<stamp> (never deleted) and build a new one
   [string] $Root = 'C:\Dev\OM3-research',
   [string] $TasksRoot = 'C:\Dev\OM3-tasks'
@@ -107,6 +108,14 @@ if ($OmEmu) {
     throw "OM-Emu copy does not match the pinned state (head $head, diff $dh)" }
   $emuInfo = [pscustomobject]@{ path = 'om-emu'; head = $head; local_diff_sha256 = $dh }
 }
+$extInfo = $null
+if ($External) {
+  $src = 'C:\Dev\OM3-external'
+  if (-not (Test-Path "$src\MANIFEST.tsv")) { throw "external clones missing: $src\MANIFEST.tsv" }
+  cmd /c mklink /J "$ws\external" $src | Out-Null
+  if (-not (Test-Path "$ws\external\MANIFEST.tsv")) { throw 'external junction failed' }
+  $extInfo = [pscustomobject]@{ path = 'external'; target = $src; manifest_sha256 = (Get-FileHash -Algorithm SHA256 "$src\MANIFEST.tsv").Hash.ToLower() }
+}
 $emuTouchInfo = $null
 if ($OmEmuTouch) {
   & robocopy.exe "$Root\tooling\om-emu-touch" "$ws\om-emu-touch" /E /NFL /NDL /NJH /NJS /NP | Out-Null
@@ -146,6 +155,7 @@ New-Item -ItemType Directory -Force "$ws\tools\bin" | Out-Null
     ],
     "deny": [
       "Write(ref/**)",
+      "Write(external/**)",
       "Write(inputs/**)",
       "Write(tools/**)",
       "Write(.cursor/**)",
@@ -224,7 +234,7 @@ Set-Content -Encoding utf8 "$ws\TASK.md" $taskMd
 
 [pscustomobject]@{
   task = $Task; created_utc = (Get-Date).ToUniversalTime().ToString('o'); workspace = $ws
-  brief_sha256 = (Sha "$ws\brief.md"); inputs = $inputs; ghidra = $ghidraInfo; om_emu = $emuInfo; om_emu_touch = $emuTouchInfo
+  brief_sha256 = (Sha "$ws\brief.md"); inputs = $inputs; ghidra = $ghidraInfo; om_emu = $emuInfo; om_emu_touch = $emuTouchInfo; external = $extInfo
   ref = $Root; jdk = $jdk; node = $node
 } | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 "$tr\manifest-in.json"
 "task workspace ready: $ws"
