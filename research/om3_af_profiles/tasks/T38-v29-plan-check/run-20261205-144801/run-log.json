@@ -1,0 +1,73 @@
+﻿{
+    "task":  "T38-v29-plan-check",
+    "batch":  [
+                  "T38-v29-plan-check"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "bdfb1a911ac40f0a6836767688a1471ba3ef573d39a03ec79f5703f8c5817fde",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T38-v29-plan-check\\launch-20261205-144801.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T38-v29-plan-check\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-05T14:51:18.6624561-05:00",
+    "ended":  "2026-12-05T15:06:16.4995264-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 11 targets in 62.5 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  9191,
+                          "sha256":  "7c695f209104155e6ac7a926380c59830150c00e01f05944165a7696b420bb11",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  10139,
+                          "sha256":  "06cf8651fe239594b475fb6e172637917f5d0b48d9acee03ae48167f4a7d3124",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\mapping.md",
+                          "bytes":  23269,
+                          "sha256":  "aed97460a16d384f44bfcb48aea2ee9d147d4685d6d5fa3ef42d2b131237b3ab",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\risks.md",
+                          "bytes":  8965,
+                          "sha256":  "f52c7e4472d04fbaed5f067adc56246d83c3c9220cc77db20fc345d73d1c2a21",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\vocabulary.md",
+                          "bytes":  12459,
+                          "sha256":  "f105d0a8c15923f698bc23d8188a224eb2a79f89bed0ac9dcb0de48c492e936c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\wiring.md",
+                          "bytes":  13752,
+                          "sha256":  "21517b24c293eb5008a71410601b4f09af6912229ed41048988c32e41ba85bf2",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\hash-manifest.mjs",
+                          "bytes":  3708,
+                          "sha256":  "e5916e1f36c38268d7f11a5fc6d108a8911d4a4ad4dcba8dfdb7eec52a0f7f59",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  248753,
+                  "outputTokens":  61586,
+                  "cacheReadTokens":  3925888,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  31842
+              },
+    "ok":  true
+}
