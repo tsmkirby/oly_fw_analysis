@@ -498,13 +498,24 @@ export const PERSIST_ORDER = ['p-k1e-x8', 'p-k2-save', 'p-fresh', 'p-a-save', 'p
 export const V29_LINK_TEXT = Object.freeze({ label: 'AF-ON Position Link', help: 'Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.' });
 // A 71-byte AF-ON mirror: all 0xff, then the given zone in banks 0, 2 and 4, the given point in those banks and at
 // 0x22, size 0, kind 0 (the T30 edge seed).
+// T8b lib_map_c1 FACTORY_HALF in the afon_hooks_v15 mirror LAYOUT (offset, count, width)
+const V29_FACTORY_LAYOUT = [
+  [0x00, [2, 0, 2, 0, 2, 0, 5, 5], 1], [0x08, [0, 1], 1], [0x0a, [526, 526, 526, 526, 526, 526], 2],
+  [0x16, [3, 3, 3, 3, 3, 3, 3, 3, 3, 3], 1], [0x20, [3], 1], [0x22, [526], 2], [0x24, [2, 2, 2, 2, 2, 2, 5, 5], 1],
+  [0x2c, [1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1], 1], [0x37, [1, 1, 1, 1, 1, 1, 1, 1], 1], [0x3f, [1, 1, 1, 1, 0, 0, 0, 0], 1],
+];
+// AF-ON zone id -> kind (T42 dial: Single 0, Small/Mid/Large 3, Cross 6, C1-C4 7)
+const V29_KIND = Object.freeze({ 1: 0, 2: 3, 3: 6, 5: 3, 10: 3, 6: 7, 7: 7, 8: 7, 9: 7 });
 function v29Mirror(zone, pos, steps = null) {
   const m = new Array(71).fill(0xff);
+  const put = (o, v) => { m[o] = v & 0xff; m[o + 1] = (v >> 8) & 0xff; };
+  for (const [off, vals, w] of V29_FACTORY_LAYOUT) vals.forEach((v, i) => (w === 2 ? put(off + 2 * i, v) : (m[off + i] = v)));
   // steps: [[V, H] x 4] for C1-C4 at 0x37 + 2n (V) and 0x38 + 2n (H)
   if (steps) steps.forEach(([v, h], n) => { m[0x37 + 2 * n] = v; m[0x38 + 2 * n] = h; });
-  const put = (o, v) => { m[o] = v & 0xff; m[o + 1] = (v >> 8) & 0xff; };
   for (const bank of [0, 2, 4]) { m[bank] = zone; put(0x0a + 2 * bank, pos); }
-  m[0x08] = 0; m[0x20] = 0; put(0x22, pos);
+  m[0x08] = 0;
+  m[0x20] = V29_KIND[zone] ?? 3;
+  put(0x22, pos);
   return m;
 }
 const k2 = (id, key, dir, idleMs, extra = {}) => ({ id, action: 'key', key, dir, idleMs, ...extra });
@@ -594,6 +605,76 @@ function poseSession() {
   return v29Candidate('v-q-pose', 'v29 R4: the first held move after a portrait pose moves that pose bank (EXIF 6 bank 4, EXIF 8 bank 2).', ops);
 }
 
+function v29Persist(id, explanation, ops, extra = {}) {
+  return { ...v29Candidate(id, explanation, ops, extra), kind: 'persist', persist: true, clock: T15_CLOCK };
+}
+// The Position Link row walk from the shooting screen: menu, the 2.AF page, the AF Button page, the row (walk enters
+// its chooser), then Right (On) or Left (Off) and OK, and back to shooting.
+function rowSet(p, value) {
+  return [
+    ...pair(p + '-menu', 'menu'),
+    { id: p + '-seek', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 },
+    { id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300 },
+    { id: p + '-row-text', action: 'seek', key: 'down', pattern: '^AF-ON Position Link$', max: 0, idleMs: 0 },
+    ...pair(p + '-down1', 'down'), ...pair(p + '-down2', 'down'), ...pair(p + '-down3', 'down'),
+    ...pair(p + '-open', 'ok'),
+    ...pair(p + '-pick', value ? 'right' : 'left'),
+    ...pair(p + '-commit', 'ok'),
+    { id: p + '-home', action: 'home', max: 6, idleMs: 300 },
+  ];
+}
+const setStd = (p, zone, kind, pos) => [
+  { id: p + '-zone', action: 'set', setterKey: 0x99a1, index: 0, value: zone, idleMs: 0 },
+  { id: p + '-kind', action: 'set', setterKey: 0x84d1, index: 0, value: kind, idleMs: 0 },
+  ...(pos === undefined ? [] : [
+    { id: p + '-pos', action: 'set', setterKey: 0x88b2, index: 0, value: pos, idleMs: 0 },
+    { id: p + '-bank', action: 'set', setterKey: 0x5962, index: 0, value: pos, idleMs: 0 }]),
+];
+export const V29_LINK = Object.freeze({ own: 400, p1: 330, p2: 333 });
+function linkSession() {
+  const p = 'vpl';
+  const C2 = 7, step = [V29_STEPS[1][1], V29_STEPS[1][0]];
+  const { own, p1, p2 } = V29_LINK;
+  const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0 }];
+  ops.push(...rowSet(p + '-on', true));
+  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(C2, own, V29_STEPS), idleMs: 0 });
+  // standard All first: AF-ON publishes its own point; this op is the zone-field reference for AF-ON's zone
+  ops.push(...setStd(p + '-all', 0, 2, p1));
+  ops.push(k2(p + '-all-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkAll', standard: { kind: 2, pos: p1 }, own: { pos: own } } }));
+  ops.push(k2(p + '-all-afon-up', 'afon', 'up', 300));
+  const zoneRef = { session: 'v-p-link', op: p + '-all-afon-down' };
+  // standard Small at P1: AF-ON publishes P1 with its own zone
+  ops.push(...setStd(p + '-small', 2, 3));
+  ops.push(k2(p + '-small-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkPub', standard: { kind: 3, pos: p1 }, own: { pos: own }, zoneRef } }));
+  ops.push(k2(p + '-small-afon-up', 'afon', 'up', 300));
+  // a linked-All hold in four directions moves only the own point (standard point unchanged)
+  ops.push(...setStd(p + '-all2', 0, 2));
+  let at = own;
+  for (const dir of ['right', 'down', 'left', 'up']) {
+    const q = p + '-allmove-' + dir;
+    ops.push(k2(q + '-afon-down', 'afon', 'down', 200));
+    ops.push(k2(q + '-arrow-down', dir, 'down', 120, { v29Check: { kind: 'move', dir, bank: 0, from: at, step, zone: C2, preset: false } }));
+    ops.push(k2(q + '-arrow-up', dir, 'up', 300));
+    ops.push(k2(q + '-afon-up', 'afon', 'up', 300));
+    at = { right: at + step[0], down: at + 39 * step[1], left: at - step[0], up: at - 39 * step[1] }[dir];
+  }
+  // back to a point zone: the retained standard point P1
+  ops.push(...setStd(p + '-small2', 2, 3));
+  ops.push(k2(p + '-back-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkPub', standard: { kind: 3, pos: p1 }, own: { pos: at }, zoneRef } }));
+  ops.push(k2(p + '-back-afon-up', 'afon', 'up', 300));
+  // the standard point changes to P2: the first publication after it uses P2
+  ops.push(...setStd(p + '-p2', 2, 3, p2));
+  ops.push(k2(p + '-p2-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkPub', standard: { kind: 3, pos: p2 }, own: { pos: at }, zoneRef } }));
+  ops.push(k2(p + '-p2-afon-up', 'afon', 'up', 300));
+  // R7: standard Single; a linked held Right moves the shared standard point by the live step 3,3 (preset bound)
+  ops.push(...setStd(p + '-single', 1, 0));
+  ops.push(k2(p + '-r7-afon-down', 'afon', 'down', 200));
+  ops.push(k2(p + '-r7-right-down', 'right', 'down', 120, { v29Check: { kind: 'moveLinked', dir: 'right', bank: 0, from: p2, step: [3, 3], zone: 1, preset: true } }));
+  ops.push(k2(p + '-r7-right-up', 'right', 'up', 300));
+  ops.push(k2(p + '-r7-afon-up', 'afon', 'up', 300));
+  return v29Persist('v-p-link', 'v29 R6/R7: link On through the row; standard All and point zones; linked-All own-point moves; the retained and changed standard point; a linked held move of the shared point.', ops);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -608,6 +689,7 @@ const SESSIONS = {
   'v-q-holds': holdsSession(),
   'v-q-steps': stepsSession(),
   'v-q-pose': poseSession(),
+  'v-p-link': linkSession(),
 };
 
 const PLAN_SESSIONS = {
@@ -621,6 +703,7 @@ const PLAN_SESSIONS = {
   'v29-holds': ['v-q-holds'],
   'v29-steps': ['v-q-steps'],
   'v29-pose': ['v-q-pose'],
+  'v29-link': ['v-p-link'],
 };
 
 function deepFreeze(x) {

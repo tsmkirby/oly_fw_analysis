@@ -11,7 +11,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll']);
 // The claim sites (afon_hooks_v15 QM_CALLS), literals of the accepted T30 design.
 const SITE_FIRST = 0x61081e41;
 const SITE_SECOND = 0x61081e59;
@@ -82,6 +82,26 @@ export function judgeV29(judge, opId, check, before, after, q, refState) {
       ok('v29', 'literal: live 0x88b2[0] after = to', live(after, '88b2') && live(after, '88b2')[0] === check.to, { got: live(after, '88b2') });
       ok('v29', 'literal: screen ' + check.screen, after && after.screen === check.screen, { got: after && after.screen });
       ok('v29', 'mirror unchanged', before && after && same(after.mirror71, before.mirror71), null);
+      break;
+    }
+    case 'linkPub':
+    case 'linkAll': {
+      // standard { kind, pos } and own { pos } are literals with different points; the setup is read back from the
+      // live cells before the op; the consumer position is the standard point (linkPub) or the own point (linkAll,
+      // and linkPub with negate: link Off); the zone fields equal those of zoneRef, an AF-ON publication of the
+      // same AF-ON zone (T42 layout)
+      const all = check.kind === 'linkAll';
+      ok('v29', 'literal: standard point differs from the own point', check.standard.pos !== check.own.pos, null);
+      ok('v29', 'literal: standard kind ' + check.standard.kind + (all ? ' (All)' : ''), live(before, '84d1') && live(before, '84d1')[0] === check.standard.kind && (all ? check.standard.kind === 2 : check.standard.kind !== 2), { got: live(before, '84d1') });
+      ok('v29', 'literal: standard point ' + check.standard.pos, live(before, '88b2') && live(before, '88b2')[0] === check.standard.pos, { got: live(before, '88b2') });
+      ok('v29', 'literal: own point (mirror bank 0) ' + check.own.pos, posOf(before, 0) === check.own.pos, { got: posOf(before, 0) });
+      const want = all || check.negate ? check.own.pos : check.standard.pos;
+      const tg = after && after.target;
+      ok('v29', 'layout(T42): consumer position = ' + (all || check.negate ? 'own' : 'standard') + ' point ' + want, tg && (tg[0] | (tg[1] << 8)) === want, { got: tg && (tg[0] | (tg[1] << 8)) });
+      if (check.zoneRef) { const z = refState(check.zoneRef.session, check.zoneRef.op); ok('v29', 'ref:' + check.zoneRef.session + ':' + check.zoneRef.op + ':target zone fields (+2..+9)', z && tg && same(tg.slice(2), z.target.slice(2)), { got: tg && tg.slice(2), want: z && z.target.slice(2) }); }
+      const lc = events(q, 'link-cache') || [];
+      if (!check.negate) ok('v29', 'evidence: link-cache carries the standard point', lc.length >= 1 && lc[lc.length - 1].pos === check.standard.pos && lc[lc.length - 1].kind === check.standard.kind, { cache: lc[lc.length - 1] || null });
+      else ok('v29', 'evidence: no link-cache (link Off)', lc.length === 0, { n: lc.length });
       break;
     }
     case 'cells': {
