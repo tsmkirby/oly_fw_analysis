@@ -40,7 +40,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { expectedOps, commitOps, sessionsOf, table } from './plan_v16.mjs';
+import { expectedOps, expectedOpsFor, commitOps, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
 import { fileURLToPath } from 'node:url';
 import { reproduce, rowKey, shapeProblems } from './expect_v3.mjs';
 import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t29_v1.mjs';
@@ -137,9 +137,9 @@ function judgeOpRelation(judge, op, opId, before, after) {
 export async function runPlan(env) {
   const { planName, mode, planSha, freezeSha, adapter, refs, outDir } = env;
   // v23: v29 sessions are real-only (the fake is a toy without the v29 records); fake and capture runs list them
-  const realOnlySkipped = mode === 'real' ? [] : sessionsOf(planName).filter((s) => s.v29).map((s) => s.id);
-  const sessions = sessionsOf(planName).filter((s) => mode === 'real' || !s.v29);
-  const expectedHere = () => expectedOps(planName).filter((k) => !realOnlySkipped.includes(k.split(':')[0]));
+  const realOnlySkipped = sessionsOf(planName).filter((s) => !sessionsFor(planName, mode).includes(s)).map((s) => s.id);
+  const sessions = sessionsFor(planName, mode);
+  const expectedHere = () => expectedOpsFor(planName, mode);
   const isIdentity = planName === 'identity';
   const logPath = path.join(outDir, 'log.jsonl');
   const logRows = [];
@@ -164,7 +164,7 @@ export async function runPlan(env) {
       const row = sealedRows[rowKey(planSha, sid, rest.join(':'))];
       if (!row || !row.ident) missing.push(key);
     }
-    for (const key of expectedOps(planName)) {
+    for (const key of expectedOpsFor(planName, mode)) {
       const [sid, ...rest] = key.split(':');
       if (!sealedRows[rowKey(planSha, sid, rest.join(':'))]) missing.push('state ' + key);
     }

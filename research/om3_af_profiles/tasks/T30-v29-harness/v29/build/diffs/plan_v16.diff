@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/plan_v15.mjs	2026-11-29 08:03:11.037223100 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 06:38:29.467912700 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 06:47:23.851050500 -0500
 @@ -1,3 +1,10 @@
 +// plan_v16 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): two actions.
 +// - plantRecord (persistence sessions only): writes the 13 unnamed 0x5b82 cells given literally in op.cells, named by
@@ -631,3 +631,14 @@
        if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
        if (typeof op.idleMs !== 'number') problems.push('op ' + op.id + ' idleMs');
        for (const [k, allowed] of Object.entries(NESTED)) if (op[k] !== undefined) plainKeys(op[k], allowed, 'op ' + op.id + '.' + k, problems);
+@@ -624,6 +1191,10 @@
+ }
+ 
+ // The exact operation ids a plan executes, in order (the completion check compares with this list).
++// v16 (T43 W1): v29 sessions are real-only. Every mode-dependent list comes from these three functions.
++export function sessionsFor(planName, mode, plan = PLAN) { return sessionsOf(planName, plan).filter((s) => mode === 'real' || !s.v29); }
++export function expectedOpsFor(planName, mode, plan = PLAN) { return sessionsFor(planName, mode, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id)); }
++export function realOnlyPlan(planName, plan = PLAN) { const all = sessionsOf(planName, plan); return all.length > 0 && all.every((s) => s.v29); }
+ export function expectedOps(planName, plan = PLAN) {
+   return sessionsOf(planName, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id));
+ }

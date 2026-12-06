@@ -78,7 +78,8 @@ function fileEntry(logical, why) {
 
 function capture(prefix) {
   const tags = {};
-  for (const plan of PLANS) {
+  // v29 (T43 W1): only plans that run in fake mode are captured; the v29 plans are real-only
+  for (const plan of PLANS.filter((p) => !p.startsWith('v29-'))) {
     const tag = validateTag(prefix + '-' + plan);
     const args = [path.join(HERE, 'launch_v29.mjs'), plan, tag, '--capture'];
     if (plan !== 'identity') args.push('--identity', tags.identity);

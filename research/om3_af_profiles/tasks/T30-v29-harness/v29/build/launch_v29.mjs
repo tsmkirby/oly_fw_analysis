@@ -33,6 +33,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { NODE_VERSION, PLANS as PLANS_V1, RUNTIME_LOGICAL, outPaths, pathKey, sha256, slash, validateTag } from './common_v1.mjs';
+const V29_REAL_ONLY = ['v29-holds', 'v29-edges', 'v29-steps', 'v29-pose', 'v29-link', 'v29-persist', 'v29-row', 'v29-caf', 'v29-reg'];
 const PLANS = [...PLANS_V1, 'persist', ...['v29-holds', 'v29-edges', 'v29-steps', 'v29-pose', 'v29-link', 'v29-persist', 'v29-row', 'v29-caf', 'v29-reg']]; // T15, v29
 import { checkCompletion, checkEntries, readInventory } from './exitcheck_v29.mjs';
 import { allowedReads, loadFreeze, physicalOf, readGrants, reverify, verifyFreeze } from './freeze_v1.mjs';
@@ -124,6 +125,8 @@ export function checkOutputRoot(ws) {
 async function main() {
   const opt = parse(process.argv.slice(2));
   if (!PLANS.includes(opt.plan)) throw new Error('unknown plan ' + opt.plan);
+  // v29 (T43 W1): a plan of v29 sessions only is real-only; fake and capture are refused before the child starts
+  if ((opt.capture || opt.fake) && V29_REAL_ONLY.includes(opt.plan)) { process.stderr.write('refused: plan ' + opt.plan + ' is real-only (v29 sessions need the emulator records)\n'); process.exit(2); }
   validateTag(opt.tag);
   const paths = outPaths(WS, opt.tag);
   try { checkOutputRoot(WS); } catch (e) { process.stderr.write('refused: ' + e.message + '\n'); process.exit(2); }
@@ -261,11 +264,11 @@ async function main() {
   if (mode === 'capture') record.reads = entryCheck.reads;
 
   // Affirmative completion.
-  const { expectedOps, sessionsOf } = await import(pathToFileURL(planFile).href);
+  const { expectedOpsFor, sessionsFor } = await import(pathToFileURL(planFile).href);
   record.outputs = listOutputs(paths.child);
-  const recorderSessions = sessionsOf(opt.plan).filter((s) => s.recorder).map((s) => s.id);
-  const persistSessions = sessionsOf(opt.plan).filter((s) => s.persist).map((s) => s.id);
-  const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOps(opt.plan), recorderSessions, persistSessions, run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
+  const recorderSessions = sessionsFor(opt.plan, mode).filter((s) => s.recorder).map((s) => s.id);
+  const persistSessions = sessionsFor(opt.plan, mode).filter((s) => s.persist).map((s) => s.id);
+  const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOpsFor(opt.plan, mode), recorderSessions, persistSessions, run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
   record.problems.push(...comp.problems);
   record.completion = comp.summary;
   if (comp.summary && comp.summary.identity) {

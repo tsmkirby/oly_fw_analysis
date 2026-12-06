@@ -1,0 +1,1 @@
+DEV ONLY (Opus scratch workspace with real om-emu and inputs copies): make_freeze_v29 captured the seven T15 plans (identity drops the 20 v29 sessions), freeze 84fb2f2a...; launch_v29 --fake identity (1132/1132), persist (843/843), proof (324/324) ok; v29-row --fake and v29-caf --capture refused with exit 2.

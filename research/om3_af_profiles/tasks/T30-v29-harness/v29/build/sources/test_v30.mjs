@@ -220,6 +220,24 @@ t('plan_v16: the v29 vocabulary is validated (malformed plantRecord, budget, v29
   return { sessions: Object.keys(clone.sessions).length, v29: Object.values(clone.sessions).filter((x) => x.v29).length, holdsOps: s.ops.length };
 });
 
+t('W1: one mode-aware source: fake and capture drop exactly the v29 sessions; the launcher refuses exactly the plans plan_v16 calls real-only', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const src = fs.readFileSync(path.join(WS, 'work', 'harness', 'launch_v29.mjs'), 'utf8');
+  const m = /const V29_REAL_ONLY = (\[[^\]]*\]);/.exec(src);
+  assert(m, 'launcher real-only list absent');
+  const listed = JSON.parse(m[1].split("'").join('"'));
+  const realOnly = Object.keys(P.PLAN.plans).filter((p) => P.realOnlyPlan(p));
+  assert(same([...listed].sort(), [...realOnly].sort()), 'launcher ' + JSON.stringify(listed) + ' plan ' + JSON.stringify(realOnly));
+  for (const p of Object.keys(P.PLAN.plans)) {
+    const fake = P.expectedOpsFor(p, 'fake'), real = P.expectedOpsFor(p, 'real');
+    assert(same(real, P.expectedOps(p)), 'real mode drops operations in ' + p);
+    assert(fake.every((k) => !P.PLAN.sessions[k.split(':')[0]].v29), 'fake mode keeps a v29 operation in ' + p);
+    assert(same(fake, real.filter((k) => !P.PLAN.sessions[k.split(':')[0]].v29)), 'fake mode drops a T15 operation in ' + p);
+    if (!P.realOnlyPlan(p)) assert(fake.length > 0, 'plan ' + p + ' has no fake operations but is not real-only');
+  }
+  return { realOnly, identityFake: P.expectedOpsFor('identity', 'fake').length, identityReal: P.expectedOpsFor('identity', 'real').length };
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try { const r = await fn(); console.log('PASS ' + name + (r !== undefined ? ' ' + JSON.stringify(r).slice(0, 160) : '')); }

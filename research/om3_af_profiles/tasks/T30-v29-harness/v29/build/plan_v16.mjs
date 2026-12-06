@@ -1191,6 +1191,10 @@ export function sessionsOf(planName, plan = PLAN) {
 }
 
 // The exact operation ids a plan executes, in order (the completion check compares with this list).
+// v16 (T43 W1): v29 sessions are real-only. Every mode-dependent list comes from these three functions.
+export function sessionsFor(planName, mode, plan = PLAN) { return sessionsOf(planName, plan).filter((s) => mode === 'real' || !s.v29); }
+export function expectedOpsFor(planName, mode, plan = PLAN) { return sessionsFor(planName, mode, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id)); }
+export function realOnlyPlan(planName, plan = PLAN) { const all = sessionsOf(planName, plan); return all.length > 0 && all.every((s) => s.v29); }
 export function expectedOps(planName, plan = PLAN) {
   return sessionsOf(planName, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id));
 }
