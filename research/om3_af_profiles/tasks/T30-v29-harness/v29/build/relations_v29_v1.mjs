@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // The claim sites (afon_hooks_v15 QM_CALLS), literals of the accepted T30 design.
 const SITE_FIRST = 0x61081e41;
@@ -165,6 +165,16 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
           ok('v29', 'rows: candidate = stock rows + 0x3D6F, 0x3D70', !!rows && !!rrows && !!rrows.ui && same(rows, [...rrows.ui.rows, 0x3d6f, 0x3d70]), { rows, stock: rrows && rrows.ui && rrows.ui.rows });
         }
       }
+      break;
+    }
+    case 'bankMatch': {
+      const a = refState(check.refBefore.session, check.refBefore.op), b = refState(check.refAfter.session, check.refAfter.op);
+      const ka = a && a.half ? a.half.k5962 : null, kb = b && b.half ? b.half.k5962 : null;
+      const changed = ka && kb ? ka.map((v, i) => (v !== kb[i] ? i : -1)).filter((i) => i >= 0) : null;
+      ok('v29', 'ref: the control changed exactly one 0x5962 index', !!changed && changed.length === 1, { changed, before: ka, after: kb });
+      const mv = events(q, 'move') || [];
+      ok('v29', 'evidence: one move event', mv.length === 1, { n: mv.length });
+      ok('v29', 'the candidate moved the control bank', !!changed && changed.length === 1 && mv.length === 1 && mv[0].bank === changed[0], { candidate: mv[0] ? mv[0].bank : null, control: changed });
       break;
     }
     case 'pick': {

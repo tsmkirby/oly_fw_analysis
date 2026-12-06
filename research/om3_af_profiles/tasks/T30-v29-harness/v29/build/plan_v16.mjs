@@ -955,6 +955,40 @@ function regCandSession() {
   return v29Persist('v-q-reg', 'v29 R13 candidate, link Off and AF-ON never pressed: the same operations as v-k-reg, each op equal to stock except the added AF Button rows.', [...bootFor(p, true), ...regOps(p, 'v-k-reg', 'v-k2-reg')]);
 }
 
+// R4 bypass: 0x3b69 at 0 and at 1 under EXIF 6 (0x2c does not take a write, T41: OPEN)
+function bypassOps(p, candidate) {
+  const ops = [];
+  for (const v of [0, 1]) {
+    const q = p + '-b' + v;
+    ops.push({ id: q + '-set', action: 'set', setterKey: 0x3b69, index: 0, value: v, idleMs: 0, v29Check: { kind: 'cells', want: { c3b69: v } } });
+    if (candidate) ops.push({ id: q + '-seed', action: 'mirror', bytes: v29MirrorBanks(7, V29_POSE_BANKS, V29_STEPS), idleMs: 0 });
+    ops.push({ id: q + '-pose', action: 'pose', poseName: 'exif6', idleMs: 600 });
+    if (candidate) {
+      ops.push(k2(q + '-afon-down', 'afon', 'down', 200));
+      ops.push(k2(q + '-right-down', 'right', 'down', 120, { v29Check: { kind: 'bankMatch', refBefore: { session: 'v-k-bypass', op: 'vkb-b' + v + '-pose' }, refAfter: { session: 'v-k-bypass', op: 'vkb-b' + v + '-right-down' } } }));
+      ops.push(k2(q + '-right-up', 'right', 'up', 300), k2(q + '-afon-up', 'afon', 'up', 300));
+    } else {
+      ops.push(k2(q + '-right-down', 'right', 'down', 120), k2(q + '-right-up', 'right', 'up', 450));
+      ops.push(k2(q + '-close-down', 'ok', 'down', 80), k2(q + '-close-up', 'ok', 'up', 450));
+    }
+    ops.push({ id: q + '-back', action: 'pose', poseName: 'landscape', idleMs: 600 });
+  }
+  return ops;
+}
+function bypassControlSession() {
+  const p = 'vkb';
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape'), ...bypassOps(p, false)];
+  return { id: 'v-k-bypass', kind: 'v29', role: 'k2', hooks: false, overlay: T8_OVERLAY, image: 'candidate', help: true, rowLabel: true, writerCalls: null, v29: true,
+    explanation: 'v29 R4 control (K2: overlay, no hooks): 0x3b69 at 0 and 1, EXIF 6, a free Right; the changed 0x5962 index is the reference bank. EMULATOR-ONLY. Role: behaviour.', change: 'none', ops };
+}
+function bypassSession() {
+  const p = 'vqb';
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
+  ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  ops.push(...bypassOps(p, true));
+  return v29Candidate('v-q-bypass', 'v29 R4: with 0x3b69 at 0 and at 1 under EXIF 6, the held move uses the bank the control moves.', ops);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -970,6 +1004,8 @@ const SESSIONS = {
   'v-q-edges': edgesSession(),
   'v-q-steps': stepsSession(),
   'v-q-pose': poseSession(),
+  'v-k-bypass': bypassControlSession(),
+  'v-q-bypass': bypassSession(),
   'v-p-link': linkSession(),
   'v-p-save': persistSaveSession(),
   'v-p-open': persistOpenSession(),
@@ -987,7 +1023,7 @@ const SESSIONS = {
 };
 
 // v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
-export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
+export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
 const PLAN_SESSIONS = {
   identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
   proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
@@ -999,7 +1035,7 @@ const PLAN_SESSIONS = {
   'v29-holds': ['v-q-holds'],
   'v29-edges': ['v-q-edges'],
   'v29-steps': ['v-q-steps'],
-  'v29-pose': ['v-q-pose'],
+  'v29-pose': ['v-q-pose', 'v-k-bypass', 'v-q-bypass'],
   'v29-link': ['v-p-link'],
   'v29-row': ['v-p-row', 'v-p-row-map'],
   'v29-caf': ['v-k-caf', 'v-p-caf'],

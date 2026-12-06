@@ -1,0 +1,1 @@
+DEV ONLY: R4 bypass, v-k-bypass (K2) and v-q-bypass: 76 relations, 0 failed. With 0x3b69 = 0 and = 1 under EXIF 6, the control's free Right changed 0x5962[4] and the candidate's held Right moved bank 4. 0x2c does not take a write (T41): its cases are OPEN.

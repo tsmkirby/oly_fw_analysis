@@ -60,6 +60,10 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
   per bank, and the publication shows that bank.
 - Bypass-on (`0x2c`/`0x3b69` = 1) and saved-versus-change selection get matched stock controls, and the candidate
   must equal stock. If stock cannot be driven into a case, that case is recorded as open, not passed.
+- **Built (Opus, 2026-12-06; `dev/v29-d17`).**
+  - `0x3b69` takes a write. At 0 and at 1 under EXIF 6, the K2 control's free Right changes `0x5962[4]`, and the
+    candidate's held Right moves bank 4 (`bankMatch`).
+  - `0x2c` does not take a setter write (T41). The `0x2c` cases and the change-bank selection are **OPEN**.
 
 **R5 — Hold boundaries.**
 - Pass, for each of (a) AF-ON up before the arrow release, (b) AF-ON over the open direct screen, and an orphan
