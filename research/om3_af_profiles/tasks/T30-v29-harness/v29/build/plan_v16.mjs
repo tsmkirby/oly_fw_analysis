@@ -548,7 +548,7 @@ function holdsSession() {
   ops.push(k2(p + '-b-right-down', 'right', 'down', 80, { v29Check: { kind: 'free', from: 526, to: 529, screen: 'direct' } }));
   ops.push(k2(p + '-b-right-up', 'right', 'up', 450));
   ops.push(k2(p + '-b-afon-down', 'afon', 'down', 200));
-  ops.push(k2(p + '-b-orphan-up', 'right', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'releaseClaimless' } }));
+  ops.push(k2(p + '-b-orphan-up', 'right', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'orphan' } }));
   ops.push(k2(p + '-b-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
   // (c) after (b): AF-ON down and a held Right: the T33 skip is active (mode-skip and both claims) and the AF-ON point moves
   ops.push(k2(p + '-c-afon-down', 'afon', 'down', 200));
@@ -761,7 +761,7 @@ function rowSession(id, p, extra) {
   const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }];
   ops.push(...pair(p + '-menu', 'menu'));
   ops.push({ id: p + '-seek', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 });
-  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, v29Check: { kind: 'rowIds', want: [...V29_ROWS] } });
+  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, screenText: true, v29Check: [{ kind: 'rowIds', want: [...V29_ROWS] }, { kind: 'rowLabel', label: 0x12f0, text: 'AF-ON Position Link' }] });
   ops.push({ id: p + '-row-text', action: 'seek', key: 'down', pattern: '^AF-ON Position Link$', max: 0, idleMs: 0 });
   ops.push(...pair(p + '-down1', 'down'), ...pair(p + '-down2', 'down'), ...pair(p + '-down3', 'down'));
   const open = (tag, want) => [
@@ -1002,7 +1002,7 @@ function bypassSession() {
 function r7Control() {
   const p = 'vk7';
   const ops = [...bootFor(p, false)];
-  ops.push(k2(p + '-free1-down', 'right', 'down', 120, { v29Check: { kind: 'cells', want: { work1338: 529 } } }), k2(p + '-free1-up', 'right', 'up', 450));
+  ops.push(k2(p + '-free1-down', 'right', 'down', 120, { v29Check: [{ kind: 'cells', want: { work1338: 529 } }, { kind: 'writeOrder', want: [[0x8b54, 1338], [0x5962, 0], [0x88b2, 0]] }] }), k2(p + '-free1-up', 'right', 'up', 450));
   ops.push(k2(p + '-close1-down', 'ok', 'down', 80), k2(p + '-close1-up', 'ok', 'up', 450));
   ops.push(k2(p + '-free2-down', 'right', 'down', 120, { v29Check: { kind: 'cells', want: { work1338: 532 } } }), k2(p + '-free2-up', 'right', 'up', 450));
   ops.push(k2(p + '-close2-down', 'ok', 'down', 80), k2(p + '-close2-up', 'ok', 'up', 450));
@@ -1017,7 +1017,7 @@ function r7Session() {
   ops.push({ id: p + '-start', action: 'check', idleMs: 0, v29Check: { kind: 'cells', want: { work1338: 526, live5871: [3, 3] } } });
   ops.push(k2(p + '-afon-down', 'afon', 'down', 200));
   // the linked held Right moves the shared standard point; the working copy is not written (the recorded R7 difference)
-  ops.push(k2(p + '-right-down', 'right', 'down', 120, { v29Check: [{ kind: 'moveLinked', dir: 'right', bank: 0, from: 526, step: [3, 3], zone: 2, preset: true }, { kind: 'cells', want: { work1338: 526 } }, { kind: 'liveMatch', ref: ref('free1-down'), keys: ['k88b2', 'k5962'] }] }));
+  ops.push(k2(p + '-right-down', 'right', 'down', 120, { v29Check: [{ kind: 'moveLinked', dir: 'right', bank: 0, from: 526, step: [3, 3], zone: 2, preset: true }, { kind: 'cells', want: { work1338: 526 } }, { kind: 'liveMatch', ref: ref('free1-down'), keys: ['k88b2', 'k5962'] }, { kind: 'writeOrder', want: [[0x88b2, 0], [0x5962, 0]] }] }));
   ops.push(k2(p + '-right-up', 'right', 'up', 300), k2(p + '-afon-up', 'afon', 'up', 300));
   // the next native commit: a free Right continues from the moved point; the working copy and the S1 publication equal the control's
   ops.push(k2(p + '-free2-down', 'right', 'down', 120, { v29Check: [{ kind: 'cells', want: { work1338: 532 } }, { kind: 'free', from: 529, to: 532, screen: 'direct' }] }), k2(p + '-free2-up', 'right', 'up', 450));
@@ -1031,7 +1031,7 @@ export const V29_EDGE_WALK = Object.freeze([['right', 7], ['left', 13], ['up', 5
 function edgeWalk(p) { const out = []; let n = 0; for (const [dir, count] of V29_EDGE_WALK) for (let i = 0; i < count; i++) out.push([dir, p + '-' + dir + (n++)]); return out; }
 function edgeControl() {
   const p = 'vke';
-  const ops = [...bootFor(p, false)];
+  const ops = [...bootFor(p, false), { id: p + '-start', action: 'check', idleMs: 0, v29Check: [{ kind: 'live', key: 'k99a1', index: 0, value: 2 }, { kind: 'live', key: 'k88b2', index: 0, value: 526 }] }];
   for (const [dir, id] of edgeWalk(p)) ops.push(k2(id + '-down', dir, 'down', 120), k2(id + '-up', dir, 'up', 450));
   ops.push(k2(p + '-close-down', 'ok', 'down', 80), k2(p + '-close-up', 'ok', 'up', 450));
   return v29K2Persist('v-k-edges', 'v29 R2 control (K2): free arrows from the bring-up standard point (Small, 526) to each edge and one press past it.', ops);
@@ -1065,8 +1065,8 @@ function withEvfMatch(sess, p) {
   }) };
 }
 function withK2Page(sess) {
-  // the sealed T15 run-11 title band of the AF Button page (p-k2-save pk2-sv-ok2-up ident.title)
-  return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqr-afbutton' ? o : { ...o, v29Check: [...o.v29Check, { kind: 'pair', ref: { session: 'v-k2-reg', op: 'vkk-afbutton' }, fields: ['screen'], texts: 'stockSubset', extra: ['AF-ON Position Link', 'Off'], added: [0x3d70] }, { kind: 'titleBand', want: V29_SEALED_PAGE_TITLE }] })) };
+  // the sealed T15 run-11 title band of the AF Button page (V29_SEALED_PAGE_TITLE: p-k2-save pk2-sv-nav2-up ident.title)
+  return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqr-afbutton' ? o : { ...o, v29Check: [...o.v29Check, { kind: 'pair', ref: { session: 'v-k2-reg', op: 'vkk-afbutton' }, fields: ['screen'], texts: 'stockSubset', extra: ['AF-ON Position Link', 'Off'], added: [0x3d70] }, { kind: 'titleBand', want: V29_SEALED_PAGE_TITLE }, { kind: 'rowLabel', label: 0x12f0, text: 'AF-ON Position Link' }] })) };
 }
 // W7b: the K2 arm of the holds keys, and the orphan release pair
 function holdsControl() {
@@ -1076,12 +1076,14 @@ function holdsControl() {
     explanation: 'v29 R5 control (K2: overlay, no hooks): the same keys as v-q-holds. EMULATOR-ONLY. Role: behaviour.', change: 'none', ops };
 }
 function withHoldsMatch(sess) {
+  const fd = { kind: 'freeDelta', refBefore: { session: 'v-k-holds', op: 'vkh-c-afon-up' }, refAfter: { session: 'v-k-holds', op: 'vkh-c-free-down' }, screen: 'direct' };
+  sess = { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqh-c-free-down' ? o : { ...o, v29Check: [...(Array.isArray(o.v29Check) ? o.v29Check : [o.v29Check]), fd] })) };
   return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqh-b-right-down' ? o : { ...o, v29Check: [...(Array.isArray(o.v29Check) ? o.v29Check : [o.v29Check]), { kind: 'liveMatch', ref: { session: 'v-k-holds', op: 'vkh-b-right-down' }, keys: ['k88b2', 'k5962'] }, { kind: 'pair', ref: { session: 'v-k-holds', op: 'vkh-b-right-down' }, fields: ['screen'] }] })) };
 }
 function orphanOps(p, candidate) {
   const m = (op) => (candidate ? [{ kind: 'liveMatch', ref: { session: 'v-k-orphan', op: 'vko-' + op }, keys: ['k88b2', 'k5962'] }, { kind: 'pair', ref: { session: 'v-k-orphan', op: 'vko-' + op }, fields: ['screen'] }] : []);
   return [
-    k2(p + '-orphan-up', 'right', 'up', 300, candidate ? { v29Check: [{ kind: 'noMove', trigger: 'releaseClaimless' }, ...m('orphan-up')] } : {}),
+    k2(p + '-orphan-up', 'right', 'up', 300, candidate ? { v29Check: [{ kind: 'noMove', trigger: 'orphan' }, ...m('orphan-up')] } : {}),
     k2(p + '-free-down', 'right', 'down', 120, candidate ? { v29Check: [{ kind: 'free', from: 526, to: 529, screen: 'direct' }, ...m('free-down')] } : {}),
     k2(p + '-free-up', 'right', 'up', 450), k2(p + '-close-down', 'ok', 'down', 80), k2(p + '-close-up', 'ok', 'up', 450),
   ];
@@ -1110,7 +1112,7 @@ function edgeArmControl([name, zone, dials, custom]) {
   const ops = [...bootFor(p, false), ...(custom ? enableCustom(p) : [])];
   ops.push(k2(p + '-open-down', 'right', 'down', 120), k2(p + '-open-up', 'right', 'up', 450));
   for (let i = 0; i < dials; i++) ops.push({ id: p + '-dial' + i, action: 'dial', idleMs: 400 });
-  ops.push({ id: p + '-start', action: 'check', idleMs: 0, v29Check: { kind: 'cells', want: { live5871: custom ? [1, 1] : [3, 3] } } });
+  ops.push({ id: p + '-start', action: 'check', idleMs: 0, v29Check: [{ kind: 'cells', want: { live5871: custom ? [1, 1] : [3, 3] } }, { kind: 'live', key: 'k99a1', index: 0, value: zone }] });
   for (const [dir, id] of armIds(p, custom)) ops.push(k2(id + '-down', dir, 'down', 120), k2(id + '-up', dir, 'up', 450));
   ops.push(k2(p + '-close-down', 'ok', 'down', 80), k2(p + '-close-up', 'ok', 'up', 450));
   return v29K2Persist('v-k-edge-' + name, 'v29 R2 control (K2): the ' + name + ' zone by the main dial on the direct screen, then free arrows to each edge and one press past it.', ops);
@@ -1173,6 +1175,7 @@ const SESSIONS = {
 export const V29_BOUNDARIES = Object.freeze([
   'BOUNDARY R5: the hold-ended, earlier-hold and record-reloaded drops are not produced by key delivery (every key edge settles); tested in test_v30 through the production settle wrapper',
   'BOUNDARY R12: Subject Detect Human stops both arms at the first AF-ON release (OM-Emu S-CPU3, dev d11/d12); R12 runs with C-AF and Subject Detect Off',
+  'BOUNDARY R5: an orphan release (an arrow up with the arrow not pressed) is not producible: OM-Emu posts nothing for an edge already in that state (play.mjs PlaySession.key); the check records that nothing reached the sendEvent wrapper',
   'OPEN R4: 0x2c takes no setter write; its cases and the change-bank selection are not measured',
   'OPEN R7: a direct-editor entry that reads the working copy before any free arrow is left for the owner hardware stage',
 ]);

@@ -219,7 +219,8 @@ t('skip and noMove: a missing mode-skip, a missing second claim, and a move unde
   assert((await judge({ kind: 'skip', dir: 'right' }, {}, {}, { qm: [ms, ...claims, claims[0]] })).length > 0, 'a duplicate claim passed');
   assert((await judge({ kind: 'skip', dir: 'right' }, {}, {}, { qm: [ms, ms, ...claims] })).length > 0, 'two mode-skips passed');
   const up = { action: 'key', key: 'right', dir: 'up' };
-  assert((await judge({ kind: 'noMove', trigger: 'releaseClaimless' }, st(400, 400), st(400, 400), { qm: [] }, {}, up)).length === 0, 'release positive');
+  assert((await judge({ kind: 'noMove', trigger: 'releaseClaimless' }, st(400, 400), st(400, 400), { qm: [], wrapper: [RIGHT + 1] }, {}, up)).length === 0, 'release positive');
+  assert((await judge({ kind: 'noMove', trigger: 'releaseClaimless' }, st(400, 400), st(400, 400), { qm: [], wrapper: [] }, {}, up)).length > 0, 'a release the native wrapper never handled passed');
   assert((await judge({ kind: 'noMove', trigger: 'releaseClaimless' }, st(400, 400), st(400, 400), { qm: [] }, {}, { action: 'check' })).length > 0, 'a release witness on a non-key op passed');
   assert((await judge({ kind: 'noMove', trigger: 'releaseClaimless' }, st(400, 400), st(400, 400), { qm: [] }, {}, { action: 'key', key: 'right', dir: 'down' })).length > 0, 'a release witness on a down edge passed');
   assert((await judge({ kind: 'noMove', trigger: 'releaseClaimless' }, st(400, 400), st(400, 400), { qm: [{ event: 'move' }] })).length > 0, 'a move under noMove passed');
@@ -242,12 +243,7 @@ t('plan_v16: the v29 vocabulary is validated (malformed plantRecord, budget, v29
 
 t('W1: one mode-aware source: fake and capture drop exactly the v29 sessions; the launcher refuses exactly the plans plan_v16 calls real-only', async () => {
   const P = await import(H('plan_v16.mjs'));
-  const src = fs.readFileSync(path.join(WS, 'work', 'harness', 'launch_v29.mjs'), 'utf8');
-  const m = /const V29_REAL_ONLY = (\[[^\]]*\]);/.exec(src);
-  assert(m, 'launcher real-only list absent');
-  const listed = JSON.parse(m[1].split("'").join('"'));
   const realOnly = Object.keys(P.PLAN.plans).filter((p) => P.realOnlyPlan(p));
-  assert(same([...listed].sort(), [...realOnly].sort()), 'launcher ' + JSON.stringify(listed) + ' plan ' + JSON.stringify(realOnly));
   for (const p of Object.keys(P.PLAN.plans)) {
     const fake = P.expectedOpsFor(p, 'fake'), real = P.expectedOpsFor(p, 'real');
     assert(same(real, P.expectedOps(p)), 'real mode drops operations in ' + p);
@@ -306,10 +302,12 @@ t('W2 kinds: strings, uiMatch, linkSet, mirror, planted, edgeMatch and s1Std fai
   const ui = { texts: [{ id: 0x12f1, text: 'Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.' }] };
   assert(await pos({ kind: 'strings', want: [{ id: 0x12f1, text: ui.texts[0].text }] }, {}, {}, { ui }), 'strings positive');
   assert(await neg({ kind: 'strings', want: [{ id: 0x12f1, text: ui.texts[0].text + 'x' }] }, {}, {}, { ui }), 'a truncated or different text passed');
-  const qa = { ui: { chooser: { title: 0x0cac, help: 0x063d, parentUi: 0x7b7 }, pick: 'on' }, cells: { c4671: 1 } };
+  const qa = { ui: { chooser: { title: 0x0cac, help: 0x063d, parentUi: 0x7b7 }, pick: 'on', texts: [{ id: 0x0cac, text: 'EVF Auto Switch' }, { id: 0x063d, text: 'Enable the eye sensor.' }] }, cells: { c4671: 1 } };
+  const qbad = { ...qa, ui: { ...qa.ui, texts: [{ id: 0x0cac, text: null, error: 'x' }, { id: 0x063d, text: 'Enable the eye sensor.' }] } };
   assert(await pos({ kind: 'uiMatch', ref: { session: 's', op: 'o' } }, {}, {}, qa, { 'q:s:o': qa }), 'uiMatch positive');
   assert(await neg({ kind: 'uiMatch', ref: { session: 's', op: 'o' } }, {}, {}, qa, { 'q:s:o': { ...qa, cells: { c4671: 0 } } }), 'a different EVF value passed');
   assert(await neg({ kind: 'uiMatch', ref: { session: 's', op: 'o' } }, {}, {}, qa, {}), 'an absent stock reference passed');
+  assert(await neg({ kind: 'uiMatch', ref: { session: 's', op: 'o' } }, {}, {}, qbad, { 'q:s:o': qbad }), 'a failed string read passed');
   assert(await pos({ kind: 'linkSet', link: true, created: true }, {}, {}, { qm: [{ event: 'set-link', link: true, created: true }] }), 'linkSet positive');
   assert(await neg({ kind: 'linkSet', link: true, created: true }, {}, {}, { qm: [{ event: 'set-link', link: true, created: false }] }), 'created false passed');
   assert(await neg({ kind: 'linkSet', link: true, created: true }, {}, {}, { qm: [] }), 'no set-link passed');
@@ -375,6 +373,18 @@ t('W7: the sealed page baseline literal is the T15 run-11 AF Button page title b
   const rows = fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
   const r = rows.find((x) => x.session === 'p-k2-save' && x.id === 'pk2-sv-nav2-up');
   assert(r && r.ident && r.ident.highlight === '@A066@ Priority' && r.ident.title === P.V29_SEALED_PAGE_TITLE, 'sealed baseline differs: ' + JSON.stringify(r && r.ident));
+});
+
+t('W9: the launcher refuses fake and capture for every real-only plan, including v29-persist (real-only through its control), from plan_v16', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const P = await import(H('plan_v16.mjs'));
+  assert(P.realOnlyPlan('v29-persist') && P.PLAN.plans['v29-persist'].includes('p-k2-save'), 'v29-persist is not real-only with its control');
+  const launch = path.join(WS, 'work', 'harness', 'launch_v29.mjs');
+  for (const [plan, flag] of [['v29-persist', '--fake'], ['v29-persist', '--capture'], ['v29-row', '--fake']]) {
+    const r = spawnSync(process.execPath, [launch, plan, 'w9refuse', flag, ...(flag === '--fake' ? ['--freeze-sha', '0'.repeat(64)] : [])], { cwd: WS, encoding: 'utf8' });
+    assert(r.status === 2 && /refused: plan .* is real-only/.test(r.stderr), plan + ' ' + flag + ': exit ' + r.status + ' ' + String(r.stderr).slice(0, 200));
+  }
+  assert(!/V29_REAL_ONLY/.test(fs.readFileSync(launch, 'utf8')), 'the launcher still carries a literal real-only list');
 });
 
 let failed = 0;

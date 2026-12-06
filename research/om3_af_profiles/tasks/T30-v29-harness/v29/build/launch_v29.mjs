@@ -33,7 +33,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { NODE_VERSION, PLANS as PLANS_V1, RUNTIME_LOGICAL, outPaths, pathKey, sha256, slash, validateTag } from './common_v1.mjs';
-const V29_REAL_ONLY = ['v29-holds', 'v29-edges', 'v29-steps', 'v29-pose', 'v29-link', 'v29-persist', 'v29-row', 'v29-caf', 'v29-reg'];
 const PLANS = [...PLANS_V1, 'persist', ...['v29-holds', 'v29-edges', 'v29-steps', 'v29-pose', 'v29-link', 'v29-persist', 'v29-row', 'v29-caf', 'v29-reg']]; // T15, v29
 import { checkCompletion, checkEntries, readInventory } from './exitcheck_v29.mjs';
 import { allowedReads, loadFreeze, physicalOf, readGrants, reverify, verifyFreeze } from './freeze_v1.mjs';
@@ -126,7 +125,9 @@ async function main() {
   const opt = parse(process.argv.slice(2));
   if (!PLANS.includes(opt.plan)) throw new Error('unknown plan ' + opt.plan);
   // v29 (T43 W1): a plan of v29 sessions only is real-only; fake and capture are refused before the child starts
-  if ((opt.capture || opt.fake) && V29_REAL_ONLY.includes(opt.plan)) { process.stderr.write('refused: plan ' + opt.plan + ' is real-only (v29 sessions need the emulator records)\n'); process.exit(2); }
+  // v29 (T45 W9): the real-only policy comes from plan_v16 itself
+  const { realOnlyPlan: realOnly } = await import(pathToFileURL(path.join(HERE, 'plan_v16.mjs')).href);
+  if ((opt.capture || opt.fake) && realOnly(opt.plan)) { process.stderr.write('refused: plan ' + opt.plan + ' is real-only (v29 sessions need the emulator records)\n'); process.exit(2); }
   validateTag(opt.tag);
   const paths = outPaths(WS, opt.tag);
   try { checkOutputRoot(WS); } catch (e) { process.stderr.write('refused: ' + e.message + '\n'); process.exit(2); }
@@ -264,10 +265,8 @@ async function main() {
   if (mode === 'capture') record.reads = entryCheck.reads;
 
   // Affirmative completion.
-  const { expectedOpsFor, sessionsFor, V29_BOUNDARIES, realOnlyPlan, PLAN: PLAN_V16 } = await import(pathToFileURL(planFile).href);
-  // v29 (T44 W6): the pre-run refusal list must be exactly the plan's real-only plans
-  const fromPlan = Object.keys(PLAN_V16.plans).filter((p) => realOnlyPlan(p)).sort();
-  if (JSON.stringify(fromPlan) !== JSON.stringify([...V29_REAL_ONLY].sort())) record.problems.push('launcher real-only list differs from plan_v16.realOnlyPlan');
+  const { expectedOpsFor, sessionsFor, V29_BOUNDARIES } = await import(pathToFileURL(planFile).href);
+
   record.outputs = listOutputs(paths.child);
   const recorderSessions = sessionsFor(opt.plan, mode).filter((s) => s.recorder).map((s) => s.id);
   const persistSessions = sessionsFor(opt.plan, mode).filter((s) => s.persist).map((s) => s.id);

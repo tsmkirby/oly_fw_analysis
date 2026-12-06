@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch', 'edgeMatch', 'strings', 'uiMatch', 'linkSet', 'mirror', 'planted', 's1Std', 'liveMatch', 'titleBand']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch', 'edgeMatch', 'strings', 'uiMatch', 'linkSet', 'mirror', 'planted', 's1Std', 'liveMatch', 'titleBand', 'live', 'writeOrder', 'freeDelta', 'rowLabel']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // W3: the schema. Types: int, bool, str, dir, step ([int>=1, int>=1]), ref ({ session, op }), intArr, strArr (non-empty),
 // obj (non-empty plain object), mirror (71 bytes), legacy ({ mirror } | { ref }), position ({ bank, value }).
@@ -43,6 +43,10 @@ export const V29_SCHEMA = Object.freeze({
   s1Std: { req: { ref: 'ref', delta: 'int' }, opt: {} },
   liveMatch: { req: { ref: 'ref', keys: 'strArr' }, opt: {} },
   titleBand: { req: { want: 'str' }, opt: {} },
+  live: { req: { key: 'str', index: 'int', value: 'int' }, opt: {} },
+  writeOrder: { req: { want: 'writes' }, opt: {} },
+  freeDelta: { req: { refBefore: 'ref', refAfter: 'ref', screen: 'str' }, opt: {} },
+  rowLabel: { req: { label: 'int', text: 'str' }, opt: {} },
 });
 const isInt = (v) => Number.isInteger(v);
 const isRef = (v) => v && typeof v === 'object' && typeof v.session === 'string' && v.session && typeof v.op === 'string' && v.op && Object.keys(v).length === 2;
@@ -52,10 +56,11 @@ const TYPES = {
   step: (v) => Array.isArray(v) && v.length === 2 && v.every((x) => isInt(x) && x >= 1),
   ref: isRef, intArr: (v) => Array.isArray(v) && v.length > 0 && v.every(isInt), strArr: (v) => Array.isArray(v) && v.length > 0 && v.every((x) => typeof x === 'string' && x.length > 0),
   obj: (v) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length > 0,
-  trigger: (v) => ['releaseClaimless', 'afonUp', 'free'].includes(v), pickWant: (v) => v === 'on' || v === 'off', texts: (v) => v === 'equal' || v === 'stockSubset',
+  trigger: (v) => ['releaseClaimless', 'afonUp', 'free', 'orphan'].includes(v), pickWant: (v) => v === 'on' || v === 'off', texts: (v) => v === 'equal' || v === 'stockSubset',
   std: (v) => v && isInt(v.kind) && isInt(v.pos) && Object.keys(v).length === 2, own: (v) => v && isInt(v.pos) && Object.keys(v).length === 1,
   legacy: (v) => v && Object.keys(v).length === 1 && ((Array.isArray(v.mirror) && v.mirror.length === 71 && v.mirror.every((x) => isInt(x) && x >= 0 && x <= 255)) || isRef(v.ref)),
   position: (v) => v && [0, 2, 4].includes(v.bank) && isInt(v.value) && Object.keys(v).length === 2,
+  writes: (v) => Array.isArray(v) && v.length > 0 && v.every((x) => Array.isArray(x) && x.length === 2 && x.every(isInt)),
   intPair: (v) => Array.isArray(v) && v.length === 2 && v.every(isInt),
   cellsWant: (v) => v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length > 0 && Object.entries(v).every(([k, x]) => (
     ['work1338', 'c2c', 'c3b69', 'c4671', 'c1e71', 'c1e01'].includes(k) ? isInt(x)
@@ -142,11 +147,13 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       const moved = (events(q, 'move') || []).length + (events(q, 'move-linked') || []).length;
       ok('v29', 'evidence: no move event', q && Array.isArray(q.qm) && moved === 0, { moved });
       const claims = events(q, 'claim') || [];
-      if (check.trigger === 'releaseClaimless' || check.trigger === 'free') ok('v29', 'evidence: no claim (' + check.trigger + ')', q && Array.isArray(q.qm) && claims.length === 0, { claims: claims.length });
+      if (check.trigger === 'orphan') { const code = op ? ({ up: 0x100000a, down: 0x100000e, left: 0x1000012, right: 0x1000016 })[op.key] : null; ok('v29', 'OM-Emu: an up edge of an unpressed key posts nothing; no release code reached the wrapper', !!code && !!q && Array.isArray(q.wrapper) && !q.wrapper.includes(code + 1) && !!op && op.action === 'key' && op.dir === 'up', { wrapper: q && q.wrapper }); }
+      if (check.trigger === 'releaseClaimless' || check.trigger === 'free' || check.trigger === 'orphan') ok('v29', 'evidence: no claim (' + check.trigger + ')', q && Array.isArray(q.qm) && claims.length === 0, { claims: claims.length });
+      if (check.trigger === 'releaseClaimless') { const code = op ? ({ up: 0x100000a, down: 0x100000e, left: 0x1000012, right: 0x1000016 })[op.key] : null; ok('v29', 'evidence: the native sendEvent wrapper handled the release code', !!code && !!q && Array.isArray(q.wrapper) && q.wrapper.includes(code + 1), { wrapper: q && q.wrapper }); }
       if (check.trigger === 'releaseClaimless') ok('v29', 'op: an arrow key up edge (the release delivered to stock)', !!op && op.action === 'key' && op.dir === 'up' && ['up', 'down', 'left', 'right'].includes(op.key), { op: op && { action: op.action, key: op.key, dir: op.dir } });
       if (check.trigger === 'afonUp') ok('v29', 'op: the AF-ON up edge', !!op && op.action === 'key' && op.key === 'afon' && op.dir === 'up', null);
       if (check.trigger === 'afonUp') ok('v29', 'owner 2 -> not 2', before && after && before.owner === 2 && after.owner !== 2, { before: before && before.owner, after: after && after.owner });
-      if (!['releaseClaimless', 'free', 'afonUp'].includes(check.trigger)) ok('v29', 'trigger', false, { trigger: check.trigger });
+      if (!['releaseClaimless', 'free', 'afonUp', 'orphan'].includes(check.trigger)) ok('v29', 'trigger', false, { trigger: check.trigger });
       ok('v29', 'mirror unchanged', before && after && same(after.mirror71, before.mirror71), null);
       ok('v29', 'live cells unchanged', before && after && before.half && same(after.half, before.half), null);
       if (check.trigger === 'afonUp') {
@@ -173,6 +180,7 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       const claims = events(q, 'claim');
       const ms = events(q, 'mode-skip');
       ok('v29', 'evidence: no claim and no mode-skip', claims && ms && claims.length === 0 && ms.length === 0, { claims: claims && claims.length, modeSkips: ms && ms.length });
+      ok('v29', 'evidence: no move event of either type', !!events(q, 'move') && events(q, 'move').length === 0 && events(q, 'move-linked').length === 0, null);
       ok('v29', 'literal: live 0x88b2[0] before = from', live(before, '88b2') && live(before, '88b2')[0] === check.from, { got: live(before, '88b2') });
       ok('v29', 'literal: live 0x88b2[0] after = to', live(after, '88b2') && live(after, '88b2')[0] === check.to, { got: live(after, '88b2') });
       ok('v29', 'literal: screen ' + check.screen, after && after.screen === check.screen, { got: after && after.screen });
@@ -281,6 +289,7 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       const r = refQ(check.ref.session, check.ref.op);
       const a = q && q.ui, b = r && r.ui;
       const pick = (u) => u && u.chooser ? { title: u.chooser.title, help: u.chooser.help, parentUi: u.chooser.parentUi, pick: u.pick, texts: u.texts } : null;
+      ok('v29', 'evidence: both string reads succeeded on each arm', [a, b].every((u) => u && Array.isArray(u.texts) && u.texts.length === 2 && u.texts.every((x) => typeof x.text === 'string' && x.text.length > 0 && !x.error)), null);
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': chooser title, help, parent and rendered pick', !!pick(a) && !!pick(b) && same(pick(a), pick(b)), { got: pick(a), want: pick(b) });
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': 0x4671[0]', !!q && !!r && Number.isInteger(q.cells && q.cells.c4671) && q.cells.c4671 === (r.cells && r.cells.c4671), { got: q && q.cells && q.cells.c4671, want: r && r.cells && r.cells.c4671 });
       break;
@@ -315,6 +324,31 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': every other live cell equals the control', !!a && !!b && same(strip(a), strip(b)) && a.k5962[0] === a.k88b2[0], { got: strip(a), control: strip(b) });
       break;
     }
+    case 'live': {
+      const v = after && after.half && Array.isArray(after.half[check.key]) ? after.half[check.key][check.index] : undefined;
+      ok('v29', 'readback: live ' + check.key + '[' + check.index + '] = ' + check.value, v === check.value, { got: v });
+      break;
+    }
+    case 'writeOrder': {
+      const w = q && Array.isArray(q.writes) ? q.writes : null;
+      ok('v29', 'literal: the setter write order ' + JSON.stringify(check.want), !!w && same(w, check.want), { got: w });
+      break;
+    }
+    case 'freeDelta': {
+      const rb = refState(check.refBefore.session, check.refBefore.op), ra = refState(check.refAfter.session, check.refAfter.op);
+      const dC = rb && ra && rb.half && ra.half ? ra.half.k88b2[0] - rb.half.k88b2[0] : null;
+      const dQ = before && after && before.half && after.half ? after.half.k88b2[0] - before.half.k88b2[0] : null;
+      ok('v29', 'ref: the standard point moves by the control delta (non-zero)', Number.isInteger(dC) && dC !== 0 && dQ === dC, { candidate: dQ, control: dC });
+      const cl = events(q, 'claim');
+      ok('v29', 'evidence: no claim; screen ' + check.screen, !!cl && cl.length === 0 && !!after && after.screen === check.screen && !!ra && ra.screen === check.screen, { screen: after && after.screen, control: ra && ra.screen });
+      break;
+    }
+    case 'rowLabel': {
+      const lab = q && q.ui ? q.ui.linkRowLabel : null;
+      ok('v29', 'the 0x3D70 row record names label 0x' + check.label.toString(16), lab === check.label, { got: lab });
+      ok('v29', 'the screen shows that label text (GetString of the row label)', !!after && Array.isArray(after.texts) && after.texts.includes(check.text), { texts: after && after.texts });
+      break;
+    }
     case 'titleBand': {
       const got = q && q.ui ? q.ui.titleBand : null;
       ok('v29', 'sealed: the page title band hash', got === check.want, { got });
@@ -342,7 +376,7 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       ok('v29', 'evidence: one move event and no move-linked event', !!mv && !!ml && mv.length === 1 && ml.length === 0, { n: mv ? mv.length : null, linked: ml ? ml.length : null });
       ok('v29', 'the candidate moved the control bank', !!changed && changed.length === 1 && !!mv && mv.length === 1 && mv[0].bank === changed[0], { candidate: mv && mv[0] ? mv[0].bank : null, control: changed });
       const e0 = mv && mv[0];
-      ok('v29', 'the candidate mirror bank changed to the event point, and the consumer published it', !!e0 && posOf(before, e0.bank) === e0.from && posOf(after, e0.bank) === e0.to && !!after && !!after.target && (after.target[0] | (after.target[1] << 8)) === e0.to, { event: e0 });
+      ok('v29', 'the candidate mirror bank changed to the event point, and the consumer published it', !!e0 && e0.to !== e0.from && posOf(before, e0.bank) === e0.from && posOf(after, e0.bank) === e0.to && !!after && !!after.target && (after.target[0] | (after.target[1] << 8)) === e0.to, { event: e0 });
       break;
     }
     case 'pick': {

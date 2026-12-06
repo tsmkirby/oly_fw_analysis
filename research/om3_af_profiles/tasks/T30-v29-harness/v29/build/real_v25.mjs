@@ -290,6 +290,11 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
   let v29Chooser = 0;
   let v29Probe = false;
   let v29Prod = false;
+  let v29Probe2 = false;
+  const v29Wrapper = [];
+  const v29Writes = [];
+  let v29WrapMark = 0;
+  let v29WriteMark = 0;
   let v29ChooserSeq = 0;
   let v29ChooserMark = 0;
   let v29ProdCount = 0;
@@ -340,6 +345,11 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     if (hooks && spec.v29 && typeof ctx.bindAfon === 'function') ctx.bindAfon(hooks);
     // v25 (T41): the chooser object, observe-only, for the v29 UI reads
     if ((spec.afSetup || spec.subjectFrom) && !v29Prod) { v29Prod = true; ctx.l.observe(ctx.native(0x61086a44), () => { v29ProdCount += 1; }, 'EMULATOR-ONLY v29 observation: FUN_61086a44 entries (T33). Role: observe.'); }
+    if (spec.v29 && !v29Probe2) {
+      v29Probe2 = true;
+      ctx.l.observe(ctx.native(0x610c7fa9), (_l, r) => { v29Wrapper.push(r.d0 >>> 0); }, 'EMULATOR-ONLY v29 observation: sendEvent wrapper entries (T45 W9). Role: observe.');
+      ctx.l.observe(ctx.native(0x60063432), (_l, r) => { const k = r.d0 & 0xffff, i = r.d1 & 0xffff; if (k === 0x88b2 || k === 0x5962 || (k === 0x8b54 && i === 1338)) v29Writes.push([k, i]); }, 'EMULATOR-ONLY v29 observation: setter writes of 0x88b2, 0x5962, 0x8b54[1338] (T45 W9). Role: observe.');
+    }
     if (spec.v29 && !v29Probe) { v29Probe = true; ctx.l.observe(ctx.native(0x611f7f70), (_l, r) => { v29Chooser = (((r.a1 >>> 0) + 4) - 0x28) >>> 0; v29ChooserSeq += 1; }, 'EMULATOR-ONLY v29 observation: the chooser object (T41 read; at 0x611f7f70 so the T37 title hook at 0x611f7f6d keeps its address). Role: observe.'); }
   };
   if (!plan.deferred) installInstrumentation();
@@ -554,7 +564,9 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
       }
     }
     const titleBandHash = view && view.frame ? titleBand(view.frame) : null;
-    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, screen: ctx.s.screen() };
+    let linkRowLabel = null;
+    for (let i = 0; i < 8 && rows && rows.includes(0x3d70); i++) { const o = 0x60322738 + 36 * i; if (u32(o) === 0x3d70) { linkRowLabel = u16(o + 6); break; } }
+    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, linkRowLabel, screen: ctx.s.screen() };
   };
   const observe = {
     hooksRefresh: () => { if (hooks) hooks.refresh(); },
@@ -584,7 +596,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     shot: (name) => ctx.shot(name),
     // v25: v29 evidence (exec_v23 writes it to qmrec.jsonl). Defined only for a v29 session.
     ...(spec.v29 ? {
-      qmMark: () => { storeMark = hooks && hooks.persistLog ? hooks.persistLog().length : 0; qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
+      qmMark: () => { storeMark = hooks && hooks.persistLog ? hooks.persistLog().length : 0; qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29WrapMark = v29Wrapper.length; v29WriteMark = v29Writes.length; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
       qmRec: () => assertRead(() => ({
         qm: hooks && hooks.qmLog ? hooks.qmLog().slice(qmMark) : null,
         stores: hooks && hooks.persistLog ? hooks.persistLog().slice(storeMark).filter((r) => r.step === 'afon-store').map((r) => ({ why: r.why, link: r.link, version: r.version, after: Array.from(r.after) })) : null,
@@ -598,6 +610,8 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
           ...(spec.subjectFrom || spec.afSetup ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
         },
         ui: v29Ui(),
+        wrapper: v29Wrapper.slice(v29WrapMark),
+        writes: v29Writes.slice(v29WriteMark),
         ...(spec.afSetup || spec.subjectFrom ? { producer: { datBefore: v29DatBefore, dat: u32(0x62b7f9b8), calls61086a44: v29ProdCount - v29ProdMark } } : {}),
       })),
     } : {}),

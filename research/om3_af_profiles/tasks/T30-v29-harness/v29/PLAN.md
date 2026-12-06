@@ -176,10 +176,25 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
 - Pass: through the held quick move, AF-ON up and S1, the named detection, AF-mode and producer observations equal a
   matched stock control.
 
+- **Built (T42–T45).** `v-p-caf` against the K2 control `v-k-caf`.
+  - **Producer.** `_DAT_62b7f9b8` before and after every paired op is equal. The `FUN_61086a44` entry counts are equal
+    on every op except the decisive skip op `c-right-down`, where the pair is the literal `[0, 1]` (candidate,
+    control).
+  - **S1** (`s1Std`). Each arm publishes its own standard cells, and the candidate's standard point is the control's
+    minus 3: the control's held Right of route (c) moved the standard point, while the candidate's moved the AF-ON
+    point.
+
 **R13 — Stock regression.**
 - The genuine stock image (no hook, no row) is compared with the candidate.
 - Pass: free arrows, the direct screen, S1 publication and the menus are identical, apart from page 27's added row
   (the comparison ignores that row by id).
+- **Split (T43, accepted).**
+  - Against genuine stock (`v-k-reg`): free arrows, the direct screen and the menu pages are compared by screen and
+    texts. The AF Button page adds exactly `0x3D6F` and `0x3D70`, and its extra texts are exactly
+    `'@A040@AF Target Mode', 'AF-ON Position Link', 'Off'`, in order.
+  - Against K2 (`v-k2-reg`): S1 and the publication it carries are compared, because the accepted T8 overlay publishes
+    the live zone on S1 where genuine stock does not. The page adds exactly `0x3D70`.
+  - The `0x3D70` label is bound to its row record (`rowLabel`).
 
 **R14 — Mapped-key policy.**
 - Two sessions with distinct ids: stock 0 (policy) and a non-zero control.
@@ -211,6 +226,24 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
   - Production-path tests: codec, step/ring/grid arithmetic, epoch and reload drops, claim predicate, link policy.
   - Negative cases: a missing move or store event, wrong axes, a wrong bank, title leakage onto EVF Auto Switch,
     malformed operations, and commit refusal.
+
+## Acceptance conditions (T45 decision)
+
+The v29 acceptance run passes only if all of these hold:
+
+1. **The real identity plan** completes through `launch_v29`, and every v29 session's relations pass.
+2. **The authenticated run-4 regression** compares the nine sessions' 436 rows equal to run 4 (`exec_v23`
+   `compareRun4`, required by `exitcheck_v29` for real identity).
+3. **The six original T15 reproduction plans** (proof, display-a, display-b, display-k2, display-k1, persist) reproduce
+   the new identity seal through the pinned launcher. So do the v29 plans: `v29-holds`, `v29-edges`, `v29-steps`,
+   `v29-pose`, `v29-link`, `v29-persist`, `v29-row`, `v29-caf`, `v29-reg`.
+4. **Every completion that runs a v29 session** lists the `V29_BOUNDARIES` exactly:
+   - the R5 drops BOUNDARY;
+   - the R5 orphan release BOUNDARY;
+   - the R12 Human BOUNDARY;
+   - R4 `0x2c` OPEN;
+   - the R7 menu-entry OPEN.
+5. **`test_v30`** passes, and the replay reproduces all 17 published modules.
 
 ## Review path
 

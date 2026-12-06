@@ -3,6 +3,16 @@
 The v29 harness is the sealed T15 v28 harness (`tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/`)
 plus the 17 modules in this folder. No sealed file is changed; every v29 module has a new name (T43, Grok finding 2).
 
+## Rebuild first
+
+Run from the workspace root, then verify that every line says MATCH and that the total is 17/17:
+
+```
+node <build>/replay_v29.mjs <sealed T15 harness> <build> <empty out dir>
+```
+
+The replay uses only archived inputs: the sealed T15 parents, `diffs/` (13) and `sources/` (4).
+
 ## What pins the build
 
 - **`SHA256SUMS`** pins every module here. These files are the build; an acceptance run assembles them over the
