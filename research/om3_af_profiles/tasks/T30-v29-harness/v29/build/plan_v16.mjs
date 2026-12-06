@@ -536,7 +536,7 @@ const SESSION_KEYS = {
   id: 'string', kind: 'string', role: 'string', hooks: 'boolean', overlay: 'string|null', image: 'string', help: 'boolean',
   rowLabel: 'boolean', writerCalls: 'number|null', explanation: 'string', change: 'string', ops: 'array', job: 'string',
   recorder: 'boolean', persist: 'boolean', clock: 'number', nvramFrom: 'string', after: 'array',
-  v29: 'boolean', linkRow: 'boolean', linkText: 'object', linkMap: 'number',
+  v29: 'boolean', linkRow: 'boolean', linkText: 'object', linkMap: 'number', subjectFrom: 'string',
 };
 const OP_KEYS = {
   id: 'string', action: 'string', key: 'string', dir: 'string', setup: 'string', poseName: 'string', setterKey: 'number',
@@ -544,7 +544,7 @@ const OP_KEYS = {
   afContext: 'boolean', watch: 'boolean', refreshBefore: 'boolean', refreshAfter: 'boolean', shotAfter: 'string',
   linkCheck: 'boolean', display: 'object', zoneRef: 'object', requireFrame: 'boolean', relation: 'string',
   pattern: 'string', max: 'number', title: 'string', downIdle: 'number', upIdle: 'number', optional: 'boolean', input: 'string', which: 'string', screenText: 'boolean', persistCheck: 'object',
-  fixture: 'string', cells: 'array',
+  fixture: 'string', cells: 'array', budget: 'string', sdcafCheck: 'boolean',
 };
 const NESTED = {
   valueFrom: { op: 'string', cell: 'string', index: 'number', session: 'string' },
@@ -600,7 +600,10 @@ export function validatePlans(plan = PLAN) {
       // v13 (tasks/T15-afon-persistence-stage/decision-code-v23.md): one rule for the plan and the gate (seekTitleProblems).
       if (op.action === 'seekTitle') for (const x of seekTitleProblems(op)) problems.push('op ' + op.id + ' seekTitle ' + x);
       if (op.action === 'plantRecord') for (const x of plantProblems(op)) problems.push('op ' + op.id + ' plantRecord ' + x);
+      if (s.subjectFrom !== undefined && (!s.v29 || !s.ops.some((o) => o.id === s.subjectFrom)) && op === s.ops[0]) problems.push('session ' + s.id + ' subjectFrom must name one of its ops (v29 only)');
       if (op.action !== 'plantRecord' && (op.cells !== undefined || op.fixture !== undefined)) problems.push('op ' + op.id + ' cells/fixture outside plantRecord');
+      if (op.budget !== undefined && (op.budget !== 'caf-confirm' || op.action !== 'key' || op.key !== 'ok' || !s.subjectFrom)) problems.push('op ' + op.id + ' budget only caf-confirm on an ok key in a subjectFrom session');
+      if (op.sdcafCheck !== undefined && (!s.v29 || !s.subjectFrom)) problems.push('op ' + op.id + ' sdcafCheck outside a v29 subjectFrom session');
       if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
       if (typeof op.idleMs !== 'number') problems.push('op ' + op.id + ' idleMs');
       for (const [k, allowed] of Object.entries(NESTED)) if (op[k] !== undefined) plainKeys(op[k], allowed, 'op ' + op.id + '.' + k, problems);

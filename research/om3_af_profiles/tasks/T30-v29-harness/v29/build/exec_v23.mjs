@@ -197,6 +197,7 @@ export async function runPlan(env) {
 
   for (const s of sessions) {
     await adapter.runSession(s, async ({ gate, observe }) => {
+      let sdOn = false;
       for (const op of s.ops) {
         const key = rowKey(planSha, s.id, op.id);
         observe.markReads();
@@ -231,7 +232,10 @@ export async function runPlan(env) {
           reproduced += 1;
         }
         const mark = judge.out.length;
-        judge.eq(op.id, 'subject', 'literal:0 (0x1e71[0])', r.after, 0);
+        // v23 (T39): an R12 session expects Human (6) after its subjectFrom op, 0 before and at it
+        const sdWant = s.subjectFrom && sdOn ? 6 : 0;
+        judge.eq(op.id, 'subject', 'literal:' + sdWant + ' (0x1e71[0])', r.after, sdWant);
+        if (s.subjectFrom && op.id === s.subjectFrom) sdOn = true;
         if (op.table) {
           const step = STEP.get(op.table.step);
           const { role, phase } = op.table;
@@ -274,11 +278,19 @@ export async function runPlan(env) {
           }
         }
         if (s.id === 'zk1e') zone.states[op.id] = r.after;
+        if (observe.qmRec) {
+          const q = observe.qmRec(op);
+          if (op.sdcafCheck) {
+            const c = q.cells || {};
+            const want = [['0xc021[0]', c.c021 && c.c021[0], 2], ['0xc021[2]', c.c021 && c.c021[1], 2], ['public 25', c.pub && c.pub[25], 1], ['public 536', c.pub && c.pub[536], 1], ['0x1e71[0]', c.c1e71, 6], ['public 1712', c.pub && c.pub[1712], 6]];
+            for (const [name, got, lit] of want) { const ok = got === lit; judge.result(op.id, 'sdcaf', 'literal:' + lit + ' (' + name + ', T39)', ok, { got }); }
+          }
+          qmrec({ id: op.id, session: s.id, ...q });
+        }
         const rels = judge.out.slice(mark);
         sourceMap.relations = rels.map((x) => ({ field: x.field, source: x.source }));
         for (const x of rels) if (!x.ok) problems.push('relation ' + x.field + ' [' + x.source + '] ' + JSON.stringify(x.detail));
         log({ id: op.id, session: s.id, pass: problems.length === 0, problems, commit: r.commit, sourceMap, settle: r.settle ? { t0: r.settle.t0, times: r.settle.times, boundNs: r.settle.boundNs } : null, before: compact(r.before), after: compact(r.after), ident: r.ident, ...(op.action === 'seekTitle' ? { result: r.result } : {}) });
-        if (observe.qmRec) qmrec({ id: op.id, session: s.id, ...observe.qmRec(op) });
         if (problems.length) throw new Error(s.id + ':' + op.id + ' ' + problems.slice(0, 4).join(' | '));
         if (op.shotAfter) {
           const shot = observe.shot(op.shotAfter);

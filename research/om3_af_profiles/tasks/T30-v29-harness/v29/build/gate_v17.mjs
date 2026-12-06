@@ -104,7 +104,7 @@ export function createGate(sessionId, deliver, deps) {
 
   function dispatch(op, value) {
     switch (op.action) {
-      case 'key': return deliver.key(op.key, op.dir);
+      case 'key': return deliver.key(op.key, op.dir, op.budget);
       case 'dial': return deliver.dial();
       case 'pose': return deliver.pose(op.poseName);
       case 'set': return deliver.set(op.setterKey, op.index, value);
