@@ -917,6 +917,44 @@ function edgesSession() {
   return v29Candidate('v-q-edges', 'v29 R2: quick-move edges for each preset (step 3,3), the observed ring rewrites, and C1 on the full grid (step 1,1).', ops);
 }
 
+// R13: the paired regression route; texts are captured on the menu pages (screenText)
+function regOps(p, stockId, k2Id = null) {
+  const ref = (tag) => (stockId ? { v29Check: { kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag } } } : {});
+  const refK2 = (tag) => (k2Id ? { v29Check: { kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag } } } : {});
+  const refT = (tag, texts, extra) => (stockId ? { v29Check: [
+    { kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag }, fields: ['screen'], texts, ...(extra ? { extra } : {}) },
+    ...(k2Id ? [{ kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag }, fields: ['target', 'halfTarget'] }] : [])] } : {});
+  const ops = [];
+  for (const dir of ['right', 'down', 'left', 'up']) {
+    ops.push(k2(p + '-free-' + dir + '-down', dir, 'down', 80, ref('free-' + dir + '-down')), k2(p + '-free-' + dir + '-up', dir, 'up', 450, ref('free-' + dir + '-up')));
+  }
+  ops.push(k2(p + '-close-down', 'ok', 'down', 80, ref('close-down')), k2(p + '-close-up', 'ok', 'up', 450, ref('close-up')));
+  ops.push(k2(p + '-s1-down', 's1', 'down', 80, refK2('s1-down')), k2(p + '-s1-up', 's1', 'up', 400, refK2('s1-up')));
+  ops.push(...pair(p + '-menu', 'menu'));
+  for (const title of ['1.AF', '2.AF', '3.AF', '4.AF']) {
+    const tag = 'page-' + title.replace('.', '');
+    ops.push({ id: p + '-' + tag, action: 'seekTitle', key: 'left', title, max: 40, downIdle: 80, upIdle: 450, idleMs: 0, screenText: true, ...refT(tag, 'equal') });
+  }
+  ops.push({ id: p + '-page-2AF-again', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 });
+  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, screenText: true, ...refT('afbutton', 'stockSubset', ['@A040@AF Target Mode', 'AF-ON Position Link', 'Off']) });
+  ops.push({ id: p + '-home', action: 'home', max: 6, idleMs: 300 });
+  return ops;
+}
+function regStockSession() {
+  const p = 'vkr';
+  return { id: 'v-k-reg', kind: 'persist', role: 'k1', hooks: false, overlay: null, image: 'stock', help: false, rowLabel: false,
+    writerCalls: null, v29: true, persist: true, clock: T15_CLOCK, explanation: 'v29 R13 genuine stock: free arrows, the direct screen, S1 and the AF menu pages. EMULATOR-ONLY. Role: behaviour.', change: 'none',
+    ops: [...bootFor(p, false), ...regOps(p, null)] };
+}
+function regK2Session() {
+  const p = 'vkk';
+  return v29K2Persist('v-k2-reg', 'v29 R13 K2 control (overlay, no hooks): the same operations; the S1 reference.', [...bootFor(p, false), ...regOps(p, null)]);
+}
+function regCandSession() {
+  const p = 'vqr';
+  return v29Persist('v-q-reg', 'v29 R13 candidate, link Off and AF-ON never pressed: the same operations as v-k-reg, each op equal to stock except the added AF Button rows.', [...bootFor(p, true), ...regOps(p, 'v-k-reg', 'v-k2-reg')]);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -942,11 +980,14 @@ const SESSIONS = {
   'v-p-row': rowSession('v-p-row', 'vpr', {}),
   'v-p-row-map': rowSession('v-p-row-map', 'vpm', { linkMap: 1 }),
   'v-k-caf': cafControlSession(),
+  'v-k-reg': regStockSession(),
+  'v-k2-reg': regK2Session(),
+  'v-q-reg': regCandSession(),
   'v-p-caf': cafSession(),
 };
 
 // v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
-export const V29_ORDER = ['v-k-caf', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf'];
+export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
 const PLAN_SESSIONS = {
   identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
   proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
@@ -962,6 +1003,7 @@ const PLAN_SESSIONS = {
   'v29-link': ['v-p-link'],
   'v29-row': ['v-p-row', 'v-p-row-map'],
   'v29-caf': ['v-k-caf', 'v-p-caf'],
+  'v29-reg': ['v-k-reg', 'v-k2-reg', 'v-q-reg'],
   'v29-persist': ['v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],
 };
 

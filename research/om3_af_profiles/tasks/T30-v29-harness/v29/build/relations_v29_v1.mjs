@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // The claim sites (afon_hooks_v15 QM_CALLS), literals of the accepted T30 design.
 const SITE_FIRST = 0x61081e41;
@@ -149,6 +149,22 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       ok('v29', 'mirror unchanged', before && after && same(after.mirror71, before.mirror71), null);
       const tg = after && after.target, tb = before && before.target;
       ok('v29', 'layout(T42): consumer unchanged', tg && tb && same(tg, tb), null);
+      break;
+    }
+    case 'pair': {
+      const r = refState(check.ref.session, check.ref.op);
+      for (const f of (check.fields || ['target', 'halfTarget', 'screen'])) ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':' + f, !!r && !!after && same(after[f], r[f]), { got: after && after[f], want: r && r[f] });
+      if (check.texts) {
+        const a = after && Array.isArray(after.texts) ? after.texts : null, b = r && Array.isArray(r.texts) ? r.texts : null;
+        if (check.texts === 'equal') ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':texts equal', !!a && !!b && same(a, b), { got: a, want: b });
+        else {
+          const extra = a && b ? a.filter((t) => !b.includes(t)) : null;
+          ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':every stock text present', !!a && !!b && b.every((t) => a.includes(t)), { missing: a && b ? b.filter((t) => !a.includes(t)) : null });
+          ok('v29', 'literal: the extra texts are exactly ' + JSON.stringify(check.extra), !!extra && same([...new Set(extra)].sort(), [...check.extra].sort()), { extra });
+          const rows = q && q.ui ? q.ui.rows : null, rrows = refQ(check.ref.session, check.ref.op);
+          ok('v29', 'rows: candidate = stock rows + 0x3D6F, 0x3D70', !!rows && !!rrows && !!rrows.ui && same(rows, [...rrows.ui.rows, 0x3d6f, 0x3d70]), { rows, stock: rrows && rrows.ui && rrows.ui.rows });
+        }
+      }
       break;
     }
     case 'pick': {

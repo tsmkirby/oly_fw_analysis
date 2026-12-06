@@ -1,0 +1,1 @@
+DEV ONLY: R13 v-k-reg (genuine stock), v-k2-reg (K2), v-q-reg (candidate, link Off, AF-ON never pressed): 163 relations, 0 failed. Free arrows, direct screen and menu page screens/texts equal genuine stock; S1 and the carried consumer equal K2 (the accepted T8 half-press feature differs from genuine stock); AF Button page extra texts exactly the added rows and the link value Off.
