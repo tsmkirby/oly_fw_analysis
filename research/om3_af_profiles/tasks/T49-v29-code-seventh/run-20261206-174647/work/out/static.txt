@@ -1,0 +1,126 @@
+validatePlans 0
+kinds 31 move,moveLinked,noMove,skip,cells,free,linkPub,linkAll,stored,rowIds,chooser,pick,producer,edge,pair,bankMatch,edgeMatch,strings,uiMatch,linkSet,mirror,planted,s1Std,liveMatch,titleBand,live,writeOrder,freeDelta,rowLabel,mirrorByte,closed
+schema 31 move,moveLinked,noMove,skip,cells,free,linkPub,linkAll,stored,rowIds,chooser,pick,producer,edge,pair,bankMatch,edgeMatch,strings,uiMatch,linkSet,mirror,planted,s1Std,liveMatch,titleBand,live,writeOrder,freeDelta,rowLabel,mirrorByte,closed
+kinds-not-schema (none)
+schema-not-kinds (none)
+v29Checks 640
+refs 346
+v29CheckProblems 0
+kindCounts {"move":61,"noMove":53,"free":4,"liveMatch":4,"pair":29,"skip":2,"freeDelta":1,"edge":24,"live":12,"cells":56,"mirrorByte":6,"edgeMatch":275,"bankMatch":2,"linkSet":5,"linkAll":2,"linkPub":5,"moveLinked":2,"writeOrder":2,"stored":9,"planted":1,"mirror":2,"chooser":27,"pick":13,"closed":6,"rowIds":2,"rowLabel":3,"strings":2,"uiMatch":12,"titleBand":1,"producer":15,"s1Std":2}
+kinds-absent-from-plan (none)
+flags {"bindRows":2,"uiMatchClosed":4,"uiMatchOpen":8,"producerCountTrue":14,"producerCountFalse":1,"closed":6,"closedRow":6,"closedSibling":6,"mirrorByte":6}
+closed-schema {"req":{"row":"str","sibling":"str"},"opt":{}}
+launcher-has-V29_REAL_ONLY false
+launcher-calls-realOnlyPlan true
+realOnlyPlan ["v29-caf","v29-edges","v29-holds","v29-link","v29-persist","v29-pose","v29-reg","v29-row","v29-steps"]
+MODE identity fakeOps 1132 realOps 3825 sessionsFake 21 sessionsReal 59 commitAllOutsideFake 444 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE proof fakeOps 324 realOps 324 sessionsFake 5 sessionsReal 5 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-a fakeOps 30 realOps 30 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-b fakeOps 30 realOps 30 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-k2 fakeOps 29 realOps 29 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-k1 fakeOps 23 realOps 23 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE persist fakeOps 843 realOps 843 sessionsFake 15 sessionsReal 15 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE v29-holds fakeOps 0 realOps 90 sessionsFake 0 sessionsReal 4 commitAllOutsideFake 16 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-edges fakeOps 0 realOps 1576 sessionsFake 0 sessionsReal 13 commitAllOutsideFake 132 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-steps fakeOps 0 realOps 113 sessionsFake 0 sessionsReal 1 commitAllOutsideFake 40 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-pose fakeOps 0 realOps 80 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 12 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-link fakeOps 0 realOps 169 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 48 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-row fakeOps 0 realOps 166 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 56 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-caf fakeOps 0 realOps 76 sessionsFake 0 sessionsReal 2 commitAllOutsideFake 24 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-reg fakeOps 0 realOps 99 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 18 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-persist fakeOps 68 realOps 392 sessionsFake 1 sessionsReal 7 commitAllOutsideFake 98 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+boundaries ["BOUNDARY R5: the hold-ended, earlier-hold and record-reloaded drops are not produced by key delivery (every key edge settles); tested in test_v30 through the production settle wrapper","BOUNDARY R12: Subject Detect Human stops both arms at the first AF-ON release (OM-Emu S-CPU3, dev d11/d12); R12 runs with C-AF and Subject Detect Off","BOUNDARY R5: an orphan release (an arrow up with the arrow not pressed) is not producible: OM-Emu posts nothing for an edge already in that state (play.mjs PlaySession.key); the check records that nothing reached the sendEvent wrapper","OPEN R4: 0x2c takes no setter write; its cases and the change-bank selection are not measured","OPEN R7: a direct-editor entry that reads the working copy before any free arrow is left for the owner hardware stage"]
+v29-persist ["p-k2-save","v-p-save","v-p-open","v-p-v3","v-p-v3-open","v-p-new","v-p-new-open"]
+exec-sessionsFor-calls 2
+exec-expectedOpsFor-calls 2
+exec-commitOpsFor-calls 1
+exec-commitOps-bare 0
+run-sessionsFor false
+run-expectedOpsFor false
+run-calls-runPlan true
+exit-sessionsFor false
+exit-expectedOpsFor false
+exit-boundaries-compare true
+exit-run4 true
+freeze-sessionsFor false
+freeze-expectedOpsFor false
+freeze-realOnlyPlan true
+launch-expectedOpsFor true
+launch-sessionsFor true
+launch-V29_BOUNDARIES true
+closed-frame-64 true
+closed-pick-null true
+closed-highlight-eq true
+closed-sibling-texts true
+closed-row-in-texts false
+closed-reads-ui-chooser false
+bindRows-id-order true
+uimatch-closed-picks true
+producer-integer-both true
+producer-integer-literal true
+real-rowLabels-only-3d70 true
+real-screenText-texts true
+real-frame-sha true
+real-pick-null-when-no-frame true
+screen-highlight-from-list-cursor true
+test-fns 21
+test-ambiguous true
+test-sibling-missing true
+test-wrong-order true
+test-drawn-pick true
+test-missing-count true
+START v-k-edges start vke-start@12 nextArrow vke-right0-down@13 checks live:v2:k99a1[0]=2 | live:v526:k88b2[0]=526 before vke-take-focus-settle:setup,vke-lever:setup,vke-focus-arg:setup,vke-focus-289:setup,vke-focus-1712:setup,vke-pose-landscape:pose,vke-pose-link-1db1:set,vke-pose-link-1dc1:set
+START v-k-edge-cross start vkacross-start@15 nextArrow vkacross-right0-down@16 checks cells | live:v3:k99a1[0]=3 | live:v529:k88b2[0]=529 before vkacross-focus-289:setup,vkacross-focus-1712:setup,vkacross-pose-landscape:pose,vkacross-pose-link-1db1:set,vkacross-pose-link-1dc1:set,vkacross-open-down:key:right,vkacross-open-up:key:right,vkacross-dial0:dial
+START v-k-edge-mid start vkamid-start@16 nextArrow vkamid-right0-down@17 checks cells | live:v5:k99a1[0]=5 | live:v529:k88b2[0]=529 before vkamid-focus-1712:setup,vkamid-pose-landscape:pose,vkamid-pose-link-1db1:set,vkamid-pose-link-1dc1:set,vkamid-open-down:key:right,vkamid-open-up:key:right,vkamid-dial0:dial,vkamid-dial1:dial
+START v-k-edge-large start vkalarge-start@17 nextArrow vkalarge-right0-down@18 checks cells | live:v10:k99a1[0]=10 | live:v529:k88b2[0]=529 before vkalarge-pose-landscape:pose,vkalarge-pose-link-1db1:set,vkalarge-pose-link-1dc1:set,vkalarge-open-down:key:right,vkalarge-open-up:key:right,vkalarge-dial0:dial,vkalarge-dial1:dial,vkalarge-dial2:dial
+START v-k-edge-single start vkasingle-start@19 nextArrow vkasingle-right0-down@20 checks cells | live:v1:k99a1[0]=1 | live:v529:k88b2[0]=529 before vkasingle-pose-link-1dc1:set,vkasingle-open-down:key:right,vkasingle-open-up:key:right,vkasingle-dial0:dial,vkasingle-dial1:dial,vkasingle-dial2:dial,vkasingle-dial3:dial,vkasingle-dial4:dial
+START v-k-edge-c1 start vkac1-start@22 nextArrow vkac1-right0-down@23 checks cells | live:v6:k99a1[0]=6 | live:v529:k88b2[0]=529 before vkac1-c7:set,vkac1-c8:set,vkac1-open-down:key:right,vkac1-open-up:key:right,vkac1-dial0:dial,vkac1-dial1:dial,vkac1-dial2:dial,vkac1-dial3:dial
+CAND v-q-edgem vqm-afon-down mirrorByte:v2:off0=2 | edgeMatch:v-k-edges/vke-start
+CAND v-q-edge-cross vqacross-afon-down mirrorByte:v3:off0=3 | edgeMatch:v-k-edge-cross/vkacross-start
+CAND v-q-edge-mid vqamid-afon-down mirrorByte:v5:off0=5 | edgeMatch:v-k-edge-mid/vkamid-start
+CAND v-q-edge-large vqalarge-afon-down mirrorByte:v10:off0=10 | edgeMatch:v-k-edge-large/vkalarge-start
+CAND v-q-edge-single vqasingle-afon-down mirrorByte:v1:off0=1 | edgeMatch:v-k-edge-single/vkasingle-start
+CAND v-q-edge-c1 vqac1-afon-down mirrorByte:v6:off0=6 | edgeMatch:v-k-edge-c1/vkac1-start
+EVF v-k-evf vkv-evf-ok-up screenText true {"kind":"cells","want":{"c4671":0}} || {"kind":"closed","row":"EVF Auto Switch","sibling":"Behavior when switched"}
+EVF v-k-evf vkv-evf-ok2-up screenText true {"kind":"cells","want":{"c4671":1}} || {"kind":"closed","row":"EVF Auto Switch","sibling":"Behavior when switched"}
+EVF v-p-row vpr-evf-ok-up screenText true {"kind":"cells","want":{"c4671":0}} || {"kind":"closed","row":"EVF Auto Switch","sibling":"Behavior when switched"} || {"kind":"uiMatch","ref":{"session":"v-k-evf","op":"vkv-evf-ok-up"},"closed":true}
+EVF v-p-row vpr-evf-ok2-up screenText true {"kind":"cells","want":{"c4671":1}} || {"kind":"closed","row":"EVF Auto Switch","sibling":"Behavior when switched"} || {"kind":"uiMatch","ref":{"session":"v-k-evf","op":"vkv-evf-ok2-up"},"closed":true}
+EVF v-p-row-map vpm-evf-ok-up screenText true {"kind":"cells","want":{"c4671":0}} || {"kind":"closed","row":"EVF Auto Switch","sibling":"Behavior when switched"} || {"kind":"uiMatch","ref":{"session":"v-k-evf","op":"vkv-evf-ok-up"},"closed":true}
+EVF v-p-row-map vpm-evf-ok2-up screenText true {"kind":"cells","want":{"c4671":1}} || {"kind":"closed","row":"EVF Auto Switch","sibling":"Behavior when switched"} || {"kind":"uiMatch","ref":{"session":"v-k-evf","op":"vkv-evf-ok2-up"},"closed":true}
+sessions-table 38 code-v29 38 diffs 0
+sessions-header "# v29 sessions — draft 3, as built (Opus, 2026-12-06; T46–T48 decisions W10–W12)"
+sessions-w11 false
+sessions-w12 true
+sessions-boundaries-equal true
+sessions-boundary-count 5
+sessions-real-release true
+sessions-orphan-absence true
+sessions-r9-unlinked true
+sessions-producer-pair true
+sessions-c2 true
+sessions-r13-stock true
+sessions-r13-k2 true
+sessions-r13-record-ids true
+sessions-436 true
+sessions-15 true
+plan-acceptance-positions [807,836,881,915,941]
+plan-acceptance-order-matches true
+plan-contains-boundary false BOUNDARY R5: the hold-ended, earlier-hol
+plan-contains-boundary false BOUNDARY R12: Subject Detect Human stops
+plan-contains-boundary false BOUNDARY R5: an orphan release (an arrow
+plan-contains-boundary false OPEN R4: 0x2c takes no setter write; its
+plan-contains-boundary false OPEN R7: a direct-editor entry that read
+plan-old-still-to-add false
+plan-old-link-on-witness false
+plan-old-single-stock false
+plan-r5-orphan-boundary true
+plan-r5-unpressed true
+plan-r9-unlinked true
+plan-r12-pair true
+plan-r13-extras true
+plan-436 true
+plan-nine-v29 true
+plan-six-original true
+plan-nine-names true
+om-emu-HEAD ref: refs/heads/main
+om-emu-ref refs/heads/main 4e4ec4ef084542a7e30eecce56970c7e09c123c9

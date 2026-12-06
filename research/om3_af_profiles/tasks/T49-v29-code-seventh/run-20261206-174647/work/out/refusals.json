@@ -1,0 +1,14 @@
+[
+  {
+    "cmd": "node26 work/harness/launch_v29.mjs v29-row t49-refuse-row --fake",
+    "exit": 2,
+    "stderr": "refused: plan v29-row is real-only (v29 sessions need the emulator records)\n",
+    "stdout": ""
+  },
+  {
+    "cmd": "node26 work/harness/launch_v29.mjs v29-caf t49-refuse-caf --capture",
+    "exit": 2,
+    "stderr": "refused: plan v29-caf is real-only (v29 sessions need the emulator records)\n",
+    "stdout": ""
+  }
+]
