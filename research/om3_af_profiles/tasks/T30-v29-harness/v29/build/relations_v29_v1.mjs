@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // The claim sites (afon_hooks_v15 QM_CALLS), literals of the accepted T30 design.
 const SITE_FIRST = 0x61081e41;
@@ -137,6 +137,18 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':_DAT_62b7f9b8', !!a && !!b && a.dat === b.dat, { got: a && a.dat, want: b && b.dat });
       if (check.count) ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':FUN_61086a44 entries', !!a && !!b && a.calls61086a44 === b.calls61086a44, { got: a && a.calls61086a44, want: b && b.calls61086a44 });
       else ok('v29', 'recorded: FUN_61086a44 entries (the T33 skip op; not judged equal)', !!a && !!b, { got: a && a.calls61086a44, control: b && b.calls61086a44 });
+      break;
+    }
+    case 'edge': {
+      const { stopped } = grid(check.from, check.dir, check.step, check.preset);
+      ok('v29', 'grid_v29: the literal start is a stop in this direction', stopped, null);
+      const ed = events(q, 'edge') || [];
+      const want = ({ up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] })[check.dir];
+      ok('v29', 'evidence: one edge event at from, this direction', ed.length === 1 && ed[0].pos === check.from && same(ed[0].dir, want), { edges: ed });
+      ok('v29', 'evidence: no move event', ((events(q, 'move') || []).length + (events(q, 'move-linked') || []).length) === 0, null);
+      ok('v29', 'mirror unchanged', before && after && same(after.mirror71, before.mirror71), null);
+      const tg = after && after.target, tb = before && before.target;
+      ok('v29', 'layout(T42): consumer unchanged', tg && tb && same(tg, tb), null);
       break;
     }
     case 'pick': {

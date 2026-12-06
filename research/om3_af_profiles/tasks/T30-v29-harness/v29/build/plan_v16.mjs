@@ -883,6 +883,40 @@ function cafControlSession() {
   return v29K2Persist('v-k-caf', 'v29 R12 control arm (K2: overlay, no hooks): C-AF through the stock menu, then the same keys.', ops, { afSetup: true });
 }
 
+const at = (col, row) => row * 39 + col;
+// [zone, preset, step, cases: [startCol, startRow, dir, stop?]]
+export const V29_EDGES = Object.freeze([
+  ...[[1, 'single'], [2, 'small'], [3, 'cross'], [5, 'mid'], [10, 'large']].map(([zone, name]) => [zone, name, true, [3, 3], [
+    [4, 13, 'left', false], [1, 13, 'left', true], [34, 13, 'right', false], [37, 13, 'right', true],
+    [19, 4, 'up', false], [19, 1, 'up', true], [19, 22, 'down', false], [19, 25, 'down', true]]]),
+  // ring rewrites (T34 correction 1): Small four, Large two rows
+  [2, 'small-ring', true, [3, 3], [[3, 13, 'left', false], [35, 13, 'right', false], [19, 3, 'up', false], [19, 23, 'down', false]]],
+  [10, 'large-ring', true, [3, 3], [[19, 3, 'up', false], [19, 23, 'down', false]]],
+  // C1 (zone 6) at step 1,1: the full grid
+  [6, 'c1', false, [1, 1], [[1, 13, 'left', false], [0, 13, 'left', true], [37, 13, 'right', false], [38, 13, 'right', true],
+    [19, 1, 'up', false], [19, 0, 'up', true], [19, 25, 'down', false], [19, 26, 'down', true]]],
+]);
+function edgesSession() {
+  const p = 'vqe';
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
+  ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  const c1Steps = [[1, 1], [2, 4], [4, 1], [5, 3]];
+  for (const [zone, name, preset, step, cases] of V29_EDGES) {
+    cases.forEach(([col, row, dir, stop], i) => {
+      const q = p + '-' + name + '-' + i;
+      const from = at(col, row);
+      ops.push({ id: q + '-seed', action: 'mirror', bytes: v29Mirror(zone, from, c1Steps), idleMs: 0 });
+      ops.push(k2(q + '-afon-down', 'afon', 'down', 200));
+      ops.push(k2(q + '-arrow-down', dir, 'down', 120, { v29Check: stop
+        ? { kind: 'edge', dir, bank: 0, from, step, preset }
+        : { kind: 'move', dir, bank: 0, from, step, zone, preset } }));
+      ops.push(k2(q + '-arrow-up', dir, 'up', 300));
+      ops.push(k2(q + '-afon-up', 'afon', 'up', 300));
+    });
+  }
+  return v29Candidate('v-q-edges', 'v29 R2: quick-move edges for each preset (step 3,3), the observed ring rewrites, and C1 on the full grid (step 1,1).', ops);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -895,6 +929,7 @@ const SESSIONS = {
   'disp-k1': displaySession(JOBS[3]),
   ...PERSIST,
   'v-q-holds': holdsSession(),
+  'v-q-edges': edgesSession(),
   'v-q-steps': stepsSession(),
   'v-q-pose': poseSession(),
   'v-p-link': linkSession(),
@@ -911,7 +946,7 @@ const SESSIONS = {
 };
 
 // v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
-export const V29_ORDER = ['v-k-caf', 'v-q-holds', 'v-q-steps', 'v-q-pose', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf'];
+export const V29_ORDER = ['v-k-caf', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf'];
 const PLAN_SESSIONS = {
   identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
   proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
@@ -921,6 +956,7 @@ const PLAN_SESSIONS = {
   'display-k1': ['disp-k1'],
   persist: ['k1e', 'k2', 'zk1e', ...PERSIST_ORDER],
   'v29-holds': ['v-q-holds'],
+  'v29-edges': ['v-q-edges'],
   'v29-steps': ['v-q-steps'],
   'v29-pose': ['v-q-pose'],
   'v29-link': ['v-p-link'],
