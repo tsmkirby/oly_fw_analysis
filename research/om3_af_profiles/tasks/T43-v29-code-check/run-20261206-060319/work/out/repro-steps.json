@@ -1,0 +1,416 @@
+[
+  {
+    "n": 1,
+    "name": "mk_rel_t29.cjs",
+    "why": "unnumbered; creates relations_t29_v1 from sealed relations_t15_v10; before mk_rel_t29b",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 2,
+    "name": "mk_rel_t29b.cjs",
+    "why": "unnumbered; edits relations_t29_v1; after mk_rel_t29",
+    "status": 0,
+    "stdout": "ok 0",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 3,
+    "name": "mk_exec_v23.cjs",
+    "why": "unnumbered; mk_cascade2 says run after this",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 4,
+    "name": "mk_real_v25.cjs",
+    "why": "unnumbered; mk_cascade2 says run after this",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 5,
+    "name": "mk_plan_gate.cjs",
+    "why": "unnumbered vocabulary step; mk_cascade2 says run after this",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 6,
+    "name": "mk_cascade2.cjs",
+    "why": "second step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 7,
+    "name": "mk_r12.cjs",
+    "why": "third step, after mk_cascade2",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 8,
+    "name": "mk_r12b.cjs",
+    "why": "fourth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 9,
+    "name": "mk_rel_v29b.cjs",
+    "why": "unnumbered; edits relations_v29_v1; placed after the fourth step and before the fifth",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_rel_v29b.cjs:6:12)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 10,
+    "name": "mk_v29wire.cjs",
+    "why": "fifth step, after mk_r12b",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 11,
+    "name": "mk_v29free.cjs",
+    "why": "sixth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29free.cjs:5:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29free.cjs:9:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 12,
+    "name": "mk_v29s1.cjs",
+    "why": "seventh step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 13,
+    "name": "mk_v29nm.cjs",
+    "why": "eighth step; also writes the w29dev copy",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29nm.cjs:7:14)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 14,
+    "name": "mk_v29s2.cjs",
+    "why": "ninth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 15,
+    "name": "mk_v29s3.cjs",
+    "why": "tenth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 16,
+    "name": "mk_v29s4.cjs",
+    "why": "eleventh step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s4.cjs:12:9)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 17,
+    "name": "mk_v29s4b.cjs",
+    "why": "twelfth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s4b.cjs:7\r\nif (s.split(a).length !== 2) throw new Error('anchor');\r\n                             ^\r\n\r\nError: anchor\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s4b.cjs:7:36)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 18,
+    "name": "mk_v29s5.cjs",
+    "why": "thirteenth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 19,
+    "name": "mk_v29s6.cjs",
+    "why": "fourteenth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s6.cjs:8:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s6.cjs:12:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 20,
+    "name": "mk_v29s7.cjs",
+    "why": "fifteenth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s7.cjs:8\r\nconst rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); };\r\n                                                     ^\r\n\r\nError: anchor:   'v-p-link': linkSession(),\r\n\r\n    at rep (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s7.cjs:8:60)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s7.cjs:79:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 21,
+    "name": "mk_v29s8.cjs",
+    "why": "sixteenth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s8.cjs:9\r\nif (s.split(a).length !== 2) throw new Error('anchor');\r\n                             ^\r\n\r\nError: anchor\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s8.cjs:9:36)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 22,
+    "name": "mk_v29ui.cjs",
+    "why": "seventeenth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 23,
+    "name": "mk_v29s9.cjs",
+    "why": "eighteenth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s9.cjs:9\r\n  for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(file + ' anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }\r\n                                                             ^\r\n\r\nError: exec_v23.mjs anchor:           if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29C\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s9.cjs:9:68)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s9.cjs:15:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 24,
+    "name": "mk_v29ui2.cjs",
+    "why": "nineteenth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 25,
+    "name": "mk_v29ui3.cjs",
+    "why": "twentieth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 26,
+    "name": "mk_v29pick.cjs",
+    "why": "twenty-first step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29pick.cjs:9:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29pick.cjs:25:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 27,
+    "name": "mk_v29s10.cjs",
+    "why": "twenty-second step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s10.cjs:8\r\nconst rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); };\r\n                                                     ^\r\n\r\nError: anchor:   'v-p-row-map': rowSession('v-p-row-map', 'vpm', { linkMap: 1 }),\r\n\r\n    at rep (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s10.cjs:8:60)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s10.cjs:61:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 28,
+    "name": "mk_v29s11.cjs",
+    "why": "twenty-third step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s11.cjs:9\r\n  for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(file + ' anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }\r\n                                                             ^\r\n\r\nError: plan_v16.mjs anchor:     k2(p + '-caf-ok-down', 'ok', 'down', 80, { budget: 'caf-confirm' }),\r\n    k2(\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s11.cjs:9:68)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s11.cjs:16:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 29,
+    "name": "mk_v29s12.cjs",
+    "why": "twenty-fourth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 30,
+    "name": "mk_v29s13.cjs",
+    "why": "twenty-fifth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s13.cjs:8\r\nif (s.split(a).length !== 2) throw new Error('anchor');\r\n                             ^\r\n\r\nError: anchor\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s13.cjs:8:36)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 31,
+    "name": "mk_v29s14.cjs",
+    "why": "twenty-sixth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s14.cjs:7\r\n  for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(file + ' anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }\r\n                                                             ^\r\n\r\nError: plan_v16.mjs anchor: { subjectFrom: p + '-sd-ok-up' });\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s14.cjs:7:68)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s14.cjs:14:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 32,
+    "name": "mk_v29s15.cjs",
+    "why": "twenty-seventh step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s15.cjs:8\r\nif (s.split(a).length !== 2) throw new Error('anchor');\r\n                             ^\r\n\r\nError: anchor\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s15.cjs:8:36)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 33,
+    "name": "mk_v29s16.cjs",
+    "why": "twenty-eighth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s16.cjs:8\r\nif (s.split(a).length !== 2) throw new Error('anchor');\r\n                             ^\r\n\r\nError: anchor\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s16.cjs:8:36)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 34,
+    "name": "mk_v29s17.cjs",
+    "why": "twenty-ninth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s17.cjs:21\r\nconst rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); };\r\n                                                     ^\r\n\r\nError: anchor: export const V29_SDCAF = Object.freeze({ c021: [2, 2], c1e71: 6, pub: { 25: 1, 5\r\n    at rep (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s17.cjs:21:60)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s17.cjs:22:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 35,
+    "name": "mk_v29s18.cjs",
+    "why": "thirtieth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s18.cjs:9:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s18.cjs:13:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 36,
+    "name": "mk_v29s19.cjs",
+    "why": "thirty-first step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s19.cjs:19\r\nconst rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); };\r\n                                                     ^\r\n\r\nError: anchor: op.key !== 'ok' || !s.subjectFrom || op.idleMs !== 0)) problems.push('op ' + op.\r\n    at rep (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s19.cjs:19:60)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s19.cjs:22:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 37,
+    "name": "mk_v29s20.cjs",
+    "why": "thirty-second step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s20.cjs:7\r\nif (n !== 2) throw new Error('count ' + n);\r\n             ^\r\n\r\nError: count 0\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s20.cjs:7:20)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 38,
+    "name": "mk_v29s21.cjs",
+    "why": "thirty-third step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s21.cjs:9:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s21.cjs:22:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 39,
+    "name": "mk_v29s22.cjs",
+    "why": "thirty-fourth step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  },
+  {
+    "n": 40,
+    "name": "mk_v29s23.cjs",
+    "why": "thirty-fifth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s23.cjs:11:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s23.cjs:15:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 41,
+    "name": "mk_v29s24.cjs",
+    "why": "thirty-sixth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s24.cjs:9:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s24.cjs:13:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 42,
+    "name": "mk_v29s25.cjs",
+    "why": "thirty-seventh step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s25.cjs:9\r\nconst rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); };\r\n                                                     ^\r\n\r\nError: anchor: function regOps(p, stockId) {\r\n  const ref = (tag) => (stockId ? { v29Check: { ki\r\n    at rep (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s25.cjs:9:60)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s25.cjs:10:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 43,
+    "name": "mk_v29s26.cjs",
+    "why": "thirty-eighth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s26.cjs:7:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s26.cjs:11:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 44,
+    "name": "mk_v29s27.cjs",
+    "why": "thirty-ninth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s27.cjs:7:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s27.cjs:11:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 45,
+    "name": "mk_v29s28.cjs",
+    "why": "fortieth step",
+    "status": 1,
+    "stdout": "",
+    "stderr": "node:fs:624\r\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\r\n                   ^\r\n\r\nError: ENOENT: no such file or directory, open 'C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\out\\repro\\harness\\relations_v29_v1.mjs'\r\n    at Object.readFileSync (node:fs:624:20)\r\n    at edit (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s28.cjs:9:14)\r\n    at Object.<anonymous> (C:\\Dev\\OM3-tasks\\T43-v29-code-check\\ws\\work\\scripts\\gen\\mk_v29s28.cjs:13:1)\r\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  errno: -4058,\r\n  code: 'ENOENT',\r\n  syscall: 'open',\r\n  path: 'C:\\\\Dev\\\\OM3-tasks\\\\T43-v29-code-check\\\\ws\\\\work\\\\out\\\\repro\\\\harness\\\\relations_v29_v1.mjs'\r\n}\r\n\r\nNode.js v26.12.1",
+    "error": ""
+  },
+  {
+    "n": 46,
+    "name": "mk_chain.cjs",
+    "why": "forty-first step",
+    "status": 0,
+    "stdout": "ok",
+    "stderr": "",
+    "error": ""
+  }
+]

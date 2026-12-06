@@ -1,0 +1,24 @@
+brief set run_v29.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, real_v25.mjs, session_v6.mjs, afon_hooks_v15.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs
+REQUIRED_LOADS count 13
+REQUIRED_LOADS list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs
+REQUIRED_LOADS missing-from-this-set real_v25.mjs, session_v6.mjs
+REQUIRED_LOADS extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs
+REQUIRED_LOADS exact false
+real REQUIRED+MODE count 16
+real REQUIRED+MODE list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs, real_v25.mjs, refresh_v5.mjs, session_v6.mjs
+real REQUIRED+MODE missing-from-this-set (none)
+real REQUIRED+MODE extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs, refresh_v5.mjs
+real REQUIRED+MODE exact false
+fake REQUIRED+MODE count 14
+fake REQUIRED+MODE list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs, fake_v19.mjs
+fake REQUIRED+MODE missing-from-this-set real_v25.mjs, session_v6.mjs
+fake REQUIRED+MODE extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs, fake_v19.mjs
+fake REQUIRED+MODE exact false
+capture REQUIRED+MODE count 14
+capture REQUIRED+MODE list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs, fake_v19.mjs
+capture REQUIRED+MODE missing-from-this-set real_v25.mjs, session_v6.mjs
+capture REQUIRED+MODE extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs, fake_v19.mjs
+capture REQUIRED+MODE exact false
+MODE_LOADS.real real_v25.mjs, refresh_v5.mjs, session_v6.mjs
+MODE_LOADS.fake fake_v19.mjs
+MODE_LOADS.capture fake_v19.mjs

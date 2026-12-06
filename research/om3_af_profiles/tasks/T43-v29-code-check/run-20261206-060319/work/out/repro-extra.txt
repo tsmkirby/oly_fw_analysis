@@ -1,0 +1,44 @@
+EXTRA mk_codec_v4 exit 0
+  stdout ok
+codec_v4 vs build equal true repro ae927851a6a5d4ba3e5376edcdb1f217f84cc755fa6287a3ff789973d5543a97 11217 build ae927851a6a5d4ba3e5376edcdb1f217f84cc755fa6287a3ff789973d5543a97 11217
+EXTRA mk_v29_modules 1 hook=ref/tasks/T30-v29-harness/dev/a1/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/session_v6dev.mjs exit 0
+  stdout ok
+modtry 1 afon_hooks_v15.mjs equal false 700cd26c84812eb320f136a795e74bfa7b08750b11db1761789152ac822e8976 build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 1 session_v6.mjs equal false 591892cea6f06aff32bf06bcb52430e619f8a00ac9257bfcb15c42d435b60890 build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 2 hook=ref/tasks/T30-v29-harness/dev/a1/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/r2/session_v6dev.mjs exit 0
+  stdout ok
+modtry 2 afon_hooks_v15.mjs equal false 700cd26c84812eb320f136a795e74bfa7b08750b11db1761789152ac822e8976 build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 2 session_v6.mjs equal false 77ebf49b009e3702328a62808ad573aed211b929b995c0ac66c136032b44997f build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 3 hook=ref/tasks/T30-v29-harness/dev/t34fix/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/session_v6dev.mjs exit 0
+  stdout ok
+modtry 3 afon_hooks_v15.mjs equal false 69b374558dc0304bc17d597d2e15c494f2520f75e2112d897c1e34b5de8c711b build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 3 session_v6.mjs equal false 591892cea6f06aff32bf06bcb52430e619f8a00ac9257bfcb15c42d435b60890 build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 4 hook=ref/tasks/T30-v29-harness/dev/t34fix/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/r2/session_v6dev.mjs exit 0
+  stdout ok
+modtry 4 afon_hooks_v15.mjs equal false 69b374558dc0304bc17d597d2e15c494f2520f75e2112d897c1e34b5de8c711b build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 4 session_v6.mjs equal false 77ebf49b009e3702328a62808ad573aed211b929b995c0ac66c136032b44997f build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 5 hook=ref/tasks/T30-v29-harness/dev/row/r2/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/session_v6dev.mjs exit 0
+  stdout ok
+modtry 5 afon_hooks_v15.mjs equal false e18bcdc463df5b40659d82d4b7e88c9c93f5b129b240fa79fdd10bab04632734 build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 5 session_v6.mjs equal false 591892cea6f06aff32bf06bcb52430e619f8a00ac9257bfcb15c42d435b60890 build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 6 hook=ref/tasks/T30-v29-harness/dev/row/r2/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/r2/session_v6dev.mjs exit 0
+  stdout ok
+modtry 6 afon_hooks_v15.mjs equal false e18bcdc463df5b40659d82d4b7e88c9c93f5b129b240fa79fdd10bab04632734 build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 6 session_v6.mjs equal false 77ebf49b009e3702328a62808ad573aed211b929b995c0ac66c136032b44997f build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 7 hook=ref/tasks/T30-v29-harness/dev/edge/fix/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/session_v6dev.mjs exit 0
+  stdout ok
+modtry 7 afon_hooks_v15.mjs equal false e18bcdc463df5b40659d82d4b7e88c9c93f5b129b240fa79fdd10bab04632734 build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 7 session_v6.mjs equal false 591892cea6f06aff32bf06bcb52430e619f8a00ac9257bfcb15c42d435b60890 build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 8 hook=ref/tasks/T30-v29-harness/dev/edge/fix/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/r2/session_v6dev.mjs exit 0
+  stdout ok
+modtry 8 afon_hooks_v15.mjs equal false e18bcdc463df5b40659d82d4b7e88c9c93f5b129b240fa79fdd10bab04632734 build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 8 session_v6.mjs equal false 77ebf49b009e3702328a62808ad573aed211b929b995c0ac66c136032b44997f build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 9 hook=ref/tasks/T30-v29-harness/dev/edge/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/session_v6dev.mjs exit 0
+  stdout ok
+modtry 9 afon_hooks_v15.mjs equal false b5d4e8e80ee1ef3ff91aa3a6d2209b44cc9c8bcdf9fdf764c6afe30380b028dc build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 9 session_v6.mjs equal false 591892cea6f06aff32bf06bcb52430e619f8a00ac9257bfcb15c42d435b60890 build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+EXTRA mk_v29_modules 10 hook=ref/tasks/T30-v29-harness/dev/edge/afon_hooks_qm.mjs session=ref/tasks/T30-v29-harness/dev/row/r2/session_v6dev.mjs exit 0
+  stdout ok
+modtry 10 afon_hooks_v15.mjs equal false b5d4e8e80ee1ef3ff91aa3a6d2209b44cc9c8bcdf9fdf764c6afe30380b028dc build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c
+modtry 10 session_v6.mjs equal false 77ebf49b009e3702328a62808ad573aed211b929b995c0ac66c136032b44997f build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55
+declared Q exists true

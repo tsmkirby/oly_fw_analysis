@@ -1,0 +1,107 @@
+command: node26 work/scripts/static-checks.mjs
+exit: 0
+
+chain modules run_v29.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, real_v25.mjs, session_v6.mjs, afon_hooks_v15.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs
+import rows 67
+machine-absolute source lines 0
+KIND builtin 17
+  run_v29.mjs:28 [builtin] node:crypto
+  run_v29.mjs:29 [builtin] node:fs
+  run_v29.mjs:30 [builtin] node:module
+  run_v29.mjs:31 [builtin] node:path
+  run_v29.mjs:32 [builtin] node:url
+  exec_v23.mjs:40 [builtin] node:crypto
+  exec_v23.mjs:41 [builtin] node:fs
+  exec_v23.mjs:42 [builtin] node:path
+  exec_v23.mjs:44 [builtin] node:url
+  real_v25.mjs:73 [builtin] node:crypto
+  real_v25.mjs:74 [builtin] node:path
+  real_v25.mjs:75 [builtin] node:url
+  session_v6.mjs:24 [builtin] node:assert/strict
+  session_v6.mjs:25 [builtin] node:crypto
+  session_v6.mjs:26 [builtin] node:fs
+  session_v6.mjs:27 [builtin] node:path
+  session_v6.mjs:28 [builtin] node:url
+KIND computed 3
+  run_v29.mjs:130 [computed] (computed)
+  real_v25.mjs:101 [computed] (computed)
+  session_v6.mjs:115 [computed] (computed)
+KIND relative 33
+  run_v29.mjs:102 [relative] ./inventory_v3.mjs
+  run_v29.mjs:112 [relative] ./common_v1.mjs
+  run_v29.mjs:116 [relative] ./plan_v16.mjs
+  run_v29.mjs:119 [relative] ./exec_v23.mjs
+  run_v29.mjs:124 [relative] ./real_v25.mjs
+  run_v29.mjs:141 [relative] ./fake_v19.mjs
+  run_v29.mjs:148 [relative] ./seal_v1.mjs
+  run_v29.mjs:154 [relative] ./run4_v1.mjs
+  exec_v23.mjs:43 [relative] ./plan_v16.mjs
+  exec_v23.mjs:45 [relative] ./expect_v3.mjs
+  exec_v23.mjs:46 [relative] ./relations_t29_v1.mjs
+  exec_v23.mjs:47 [relative] ./relations_v29_v1.mjs
+  exec_v23.mjs:50 [relative] ./relations_v4.mjs
+  exec_v23.mjs:51 [relative] ./seal_v1.mjs
+  plan_v16.mjs:7 [relative] ./relations_v29_v1.mjs
+  plan_v16.mjs:45 [relative] ./table_v2.mjs
+  plan_v16.mjs:46 [relative] ./check_table_v3.mjs
+  gate_v17.mjs:22 [relative] ./plan_v16.mjs
+  real_v25.mjs:79 [relative] ./afon_hooks_v15.mjs
+  real_v25.mjs:80 [relative] ./gate_v17.mjs
+  real_v25.mjs:81 [relative] ./afon_hooks_v15.mjs
+  real_v25.mjs:86 [relative] ./refresh_v5.mjs
+  real_v25.mjs:87 [relative] ./session_v6.mjs
+  real_v25.mjs:88 [relative] ./navtitle_v1.mjs
+  real_v25.mjs:89 [relative] ./state_v1.mjs
+  afon_hooks_v15.mjs:41 [relative] ./state_v1.mjs
+  afon_hooks_v15.mjs:42 [relative] ./predicates_v3.mjs
+  afon_hooks_v15.mjs:44 [relative] ./codec_v4.mjs
+  relations_t29_v1.mjs:25 [relative] ./codec_v4.mjs
+  relations_t29_v1.mjs:28 [relative] ./afon_hooks_v15.mjs
+  relations_v29_v1.mjs:6 [relative] ./grid_v29.mjs
+  relations_v29_v1.mjs:7 [relative] ./codec_v4.mjs
+  relations_v29_v1.mjs:8 [relative] ./afon_hooks_v15.mjs
+KIND relative-ref 7
+  plan_v16.mjs:47 [relative-ref] ../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs
+  real_v25.mjs:76 [relative-ref] ../../ref/analysis/button-af/readiness/t3m-afon-editor-state-leak/scripts/accept_lib_v4.mjs
+  real_v25.mjs:77 [relative-ref] ../../ref/tasks/T7-orientation-producer/run-20261119-072701/work/scripts/pose.mjs
+  real_v25.mjs:78 [relative-ref] ../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs
+  afon_hooks_v15.mjs:40 [relative-ref] ../../ref/tasks/T8b-afon-integrated-acceptance-generated/run-20261119-153249/work/scripts/lib_map_c1.mjs
+  relations_t29_v1.mjs:23 [relative-ref] ../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs
+  relations_t29_v1.mjs:24 [relative-ref] ../../ref/analysis/button-af/readiness/t5-afon-button-handoff/scripts/observe_c1.mjs
+KIND resolve:other 3
+  session_v6.mjs:145 [resolve:other] inputs/00_0100_50000020.decoded.bin
+  session_v6.mjs:146 [resolve:other] inputs/02_0106_458c0020.decoded.bin
+  session_v6.mjs:156 [resolve:other] inputs/00_0100_50000020.decoded.bin
+KIND resolve:ref-mounted 3
+  run_v29.mjs:130 [resolve:ref-mounted] ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs
+  session_v6.mjs:147 [resolve:ref-mounted] ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv
+  session_v6.mjs:188 [resolve:ref-mounted] ref/tasks/T3a-afon-zone-row/run-20261118-053855/work/out/overlay-changed-bytes.csv
+KIND resolve:workspace-om-emu 1
+  real_v25.mjs:101 [resolve:workspace-om-emu] om-emu
+
+brief set run_v29.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, real_v25.mjs, session_v6.mjs, afon_hooks_v15.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs
+REQUIRED_LOADS count 13
+REQUIRED_LOADS list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs
+REQUIRED_LOADS missing-from-this-set real_v25.mjs, session_v6.mjs
+REQUIRED_LOADS extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs
+REQUIRED_LOADS exact false
+real REQUIRED+MODE count 16
+real REQUIRED+MODE list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs, real_v25.mjs, refresh_v5.mjs, session_v6.mjs
+real REQUIRED+MODE missing-from-this-set (none)
+real REQUIRED+MODE extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs, refresh_v5.mjs
+real REQUIRED+MODE exact false
+fake REQUIRED+MODE count 14
+fake REQUIRED+MODE list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs, fake_v19.mjs
+fake REQUIRED+MODE missing-from-this-set real_v25.mjs, session_v6.mjs
+fake REQUIRED+MODE extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs, fake_v19.mjs
+fake REQUIRED+MODE exact false
+capture REQUIRED+MODE count 14
+capture REQUIRED+MODE list run_v29.mjs, inventory_v3.mjs, exec_v23.mjs, plan_v16.mjs, gate_v17.mjs, navtitle_v1.mjs, relations_v4.mjs, relations_t29_v1.mjs, relations_v29_v1.mjs, grid_v29.mjs, codec_v4.mjs, expect_v3.mjs, afon_hooks_v15.mjs, fake_v19.mjs
+capture REQUIRED+MODE missing-from-this-set real_v25.mjs, session_v6.mjs
+capture REQUIRED+MODE extra-beyond-brief inventory_v3.mjs, navtitle_v1.mjs, relations_v4.mjs, expect_v3.mjs, fake_v19.mjs
+capture REQUIRED+MODE exact false
+MODE_LOADS.real real_v25.mjs, refresh_v5.mjs, session_v6.mjs
+MODE_LOADS.fake fake_v19.mjs
+MODE_LOADS.capture fake_v19.mjs
+
+validatePlans count 0

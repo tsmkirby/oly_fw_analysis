@@ -1,0 +1,21 @@
+--- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/fake_v18.mjs	2026-11-29 08:03:11.038767100 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/fake_v19.mjs	2026-12-06 05:30:51.433498300 -0500
+@@ -1,3 +1,4 @@
++// fake_v19 (v29, Opus 2026-12-06): gate_v17; afon_hooks_v15; the toy store writes codec v4 with link false (relations_t29_v1 judges v4). v29 sessions are not run in fake mode (exec_v23). Otherwise fake_v18.
+ // fake_v18 (T15 v26): gate_v16. Otherwise fake_v17.
+ // fake_v17 (T15 v25): afon_hooks_v14, gate_v15; the toy setter keeps 0x5a11 live, as the hook does. Otherwise fake_v16.
+ // fake_v16 (T15 v24): gate_v14. Otherwise fake_v15.
+@@ -37,9 +38,10 @@
+ import { FACTORY_HALF, LAYOUT, packHalf } from '../../ref/tasks/T8b-afon-integrated-acceptance-generated/run-20261119-153249/work/scripts/lib_map_c1.mjs';
+ import { ALL, OWNERS, SINGLE, STOCK } from '../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs';
+ import { installRefresh } from './refresh_v4.mjs';
+-import { createGate, guardDelivery } from './gate_v16.mjs';
+-import { decode, encode, ZONE } from './codec_v3.mjs';
+-import { LAYOUT as MIRROR_LAYOUT, T15_UNNAMED, mirrorOf, profileOf, recordOfCells } from './afon_hooks_v14.mjs';
++import { createGate, guardDelivery } from './gate_v17.mjs';
++import { decode, encode as encodeV4, ZONE } from './codec_v4.mjs';
++const encode = (p) => encodeV4({ ...p, link: false });
++import { LAYOUT as MIRROR_LAYOUT, T15_UNNAMED, mirrorOf, profileOf, recordOfCells } from './afon_hooks_v15.mjs';
+ import { WRITER_A } from './relations_v4.mjs';
+ import { seekTitle } from './navtitle_v1.mjs';
+ 

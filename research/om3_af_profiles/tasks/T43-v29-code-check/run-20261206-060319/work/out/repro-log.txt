@@ -1,0 +1,164 @@
+fresh sealed copy C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness
+build mk_*.cjs 46
+order entries 46
+in build but not in order: (none)
+in order but not in build: (none)
+adjusted mk_cascade2.cjs w29=true w29dev=false
+adjusted mk_chain.cjs w29=true w29dev=false
+adjusted mk_exec_v23.cjs w29=true w29dev=false
+adjusted mk_plan_gate.cjs w29=true w29dev=false
+adjusted mk_r12.cjs w29=true w29dev=false
+adjusted mk_r12b.cjs w29=true w29dev=false
+adjusted mk_real_v25.cjs w29=true w29dev=false
+adjusted mk_rel_t29.cjs w29=true w29dev=false
+adjusted mk_rel_t29b.cjs w29=true w29dev=false
+adjusted mk_rel_v29b.cjs w29=true w29dev=false
+adjusted mk_v29free.cjs w29=true w29dev=false
+adjusted mk_v29nm.cjs w29=true w29dev=true
+adjusted mk_v29pick.cjs w29=true w29dev=false
+adjusted mk_v29s1.cjs w29=true w29dev=false
+adjusted mk_v29s10.cjs w29=true w29dev=false
+adjusted mk_v29s11.cjs w29=true w29dev=false
+adjusted mk_v29s12.cjs w29=true w29dev=false
+adjusted mk_v29s13.cjs w29=true w29dev=false
+adjusted mk_v29s14.cjs w29=true w29dev=false
+adjusted mk_v29s15.cjs w29=true w29dev=false
+adjusted mk_v29s16.cjs w29=true w29dev=false
+adjusted mk_v29s17.cjs w29=true w29dev=false
+adjusted mk_v29s18.cjs w29=true w29dev=false
+adjusted mk_v29s19.cjs w29=true w29dev=false
+adjusted mk_v29s2.cjs w29=true w29dev=false
+adjusted mk_v29s20.cjs w29=true w29dev=false
+adjusted mk_v29s21.cjs w29=true w29dev=false
+adjusted mk_v29s22.cjs w29=true w29dev=false
+adjusted mk_v29s23.cjs w29=true w29dev=false
+adjusted mk_v29s24.cjs w29=true w29dev=false
+adjusted mk_v29s25.cjs w29=true w29dev=false
+adjusted mk_v29s26.cjs w29=true w29dev=false
+adjusted mk_v29s27.cjs w29=true w29dev=false
+adjusted mk_v29s28.cjs w29=true w29dev=false
+adjusted mk_v29s3.cjs w29=true w29dev=false
+adjusted mk_v29s4.cjs w29=true w29dev=false
+adjusted mk_v29s4b.cjs w29=true w29dev=false
+adjusted mk_v29s5.cjs w29=true w29dev=false
+adjusted mk_v29s6.cjs w29=true w29dev=false
+adjusted mk_v29s7.cjs w29=true w29dev=false
+adjusted mk_v29s8.cjs w29=true w29dev=false
+adjusted mk_v29s9.cjs w29=true w29dev=false
+adjusted mk_v29ui.cjs w29=true w29dev=false
+adjusted mk_v29ui2.cjs w29=true w29dev=false
+adjusted mk_v29ui3.cjs w29=true w29dev=false
+adjusted mk_v29wire.cjs w29=true w29dev=false
+STEP 1 mk_rel_t29.cjs exit 0 unnumbered; creates relations_t29_v1 from sealed relations_t15_v10; before mk_rel_t29b
+  stdout ok
+STEP 2 mk_rel_t29b.cjs exit 0 unnumbered; edits relations_t29_v1; after mk_rel_t29
+  stdout ok 0
+STEP 3 mk_exec_v23.cjs exit 0 unnumbered; mk_cascade2 says run after this
+  stdout ok
+STEP 4 mk_real_v25.cjs exit 0 unnumbered; mk_cascade2 says run after this
+  stdout ok
+STEP 5 mk_plan_gate.cjs exit 0 unnumbered vocabulary step; mk_cascade2 says run after this
+  stdout ok
+STEP 6 mk_cascade2.cjs exit 0 second step
+  stdout ok
+STEP 7 mk_r12.cjs exit 0 third step, after mk_cascade2
+  stdout ok
+STEP 8 mk_r12b.cjs exit 0 fourth step
+  stdout ok
+STEP 9 mk_rel_v29b.cjs exit 1 unnumbered; edits relations_v29_v1; placed after the fourth step and before the fifth
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 10 mk_v29wire.cjs exit 0 fifth step, after mk_r12b
+  stdout ok
+STEP 11 mk_v29free.cjs exit 1 sixth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 12 mk_v29s1.cjs exit 0 seventh step
+  stdout ok
+twin copied for mk_v29nm
+STEP 13 mk_v29nm.cjs exit 1 eighth step; also writes the w29dev copy
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 14 mk_v29s2.cjs exit 0 ninth step
+  stdout ok
+STEP 15 mk_v29s3.cjs exit 0 tenth step
+  stdout ok
+STEP 16 mk_v29s4.cjs exit 1 eleventh step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 17 mk_v29s4b.cjs exit 1 twelfth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s4b.cjs:7 | if (s.split(a).length !== 2) throw new Error('anchor'); |                              ^ |  | Error: anchor |     at Object.<anonymous> (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s4b.cjs:7:36)
+STEP 18 mk_v29s5.cjs exit 0 thirteenth step
+  stdout ok
+STEP 19 mk_v29s6.cjs exit 1 fourteenth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 20 mk_v29s7.cjs exit 1 fifteenth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s7.cjs:8 | const rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }; |                                                      ^ |  | Error: anchor:   'v-p-link': linkSession(), | 
+STEP 21 mk_v29s8.cjs exit 1 sixteenth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s8.cjs:9 | if (s.split(a).length !== 2) throw new Error('anchor'); |                              ^ |  | Error: anchor |     at Object.<anonymous> (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s8.cjs:9:36)
+STEP 22 mk_v29ui.cjs exit 0 seventeenth step
+  stdout ok
+STEP 23 mk_v29s9.cjs exit 1 eighteenth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s9.cjs:9 |   for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(file + ' anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); } |                                                              ^ |  | Error: exec_v23.mjs anchor:           if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29C |     at edit (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s9.cjs:9:68)
+STEP 24 mk_v29ui2.cjs exit 0 nineteenth step
+  stdout ok
+STEP 25 mk_v29ui3.cjs exit 0 twentieth step
+  stdout ok
+STEP 26 mk_v29pick.cjs exit 1 twenty-first step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 27 mk_v29s10.cjs exit 1 twenty-second step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s10.cjs:8 | const rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }; |                                                      ^ |  | Error: anchor:   'v-p-row-map': rowSession('v-p-row-map', 'vpm', { linkMap: 1 }), | 
+STEP 28 mk_v29s11.cjs exit 1 twenty-third step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s11.cjs:9 |   for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(file + ' anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); } |                                                              ^ |  | Error: plan_v16.mjs anchor:     k2(p + '-caf-ok-down', 'ok', 'down', 80, { budget: 'caf-confirm' }), |     k2(
+STEP 29 mk_v29s12.cjs exit 0 twenty-fourth step
+  stdout ok
+STEP 30 mk_v29s13.cjs exit 1 twenty-fifth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s13.cjs:8 | if (s.split(a).length !== 2) throw new Error('anchor'); |                              ^ |  | Error: anchor |     at Object.<anonymous> (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s13.cjs:8:36)
+STEP 31 mk_v29s14.cjs exit 1 twenty-sixth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s14.cjs:7 |   for (const [a, b] of pairs) { if (s.split(a).length !== 2) throw new Error(file + ' anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); } |                                                              ^ |  | Error: plan_v16.mjs anchor: { subjectFrom: p + '-sd-ok-up' }); |     at edit (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s14.cjs:7:68)
+STEP 32 mk_v29s15.cjs exit 1 twenty-seventh step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s15.cjs:8 | if (s.split(a).length !== 2) throw new Error('anchor'); |                              ^ |  | Error: anchor |     at Object.<anonymous> (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s15.cjs:8:36)
+STEP 33 mk_v29s16.cjs exit 1 twenty-eighth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s16.cjs:8 | if (s.split(a).length !== 2) throw new Error('anchor'); |                              ^ |  | Error: anchor |     at Object.<anonymous> (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s16.cjs:8:36)
+STEP 34 mk_v29s17.cjs exit 1 twenty-ninth step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s17.cjs:21 | const rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }; |                                                      ^ |  | Error: anchor: export const V29_SDCAF = Object.freeze({ c021: [2, 2], c1e71: 6, pub: { 25: 1, 5 |     at rep (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s17.cjs:21:60)
+STEP 35 mk_v29s18.cjs exit 1 thirtieth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 36 mk_v29s19.cjs exit 1 thirty-first step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s19.cjs:19 | const rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }; |                                                      ^ |  | Error: anchor: op.key !== 'ok' || !s.subjectFrom || op.idleMs !== 0)) problems.push('op ' + op. |     at rep (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s19.cjs:19:60)
+STEP 37 mk_v29s20.cjs exit 1 thirty-second step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s20.cjs:7 | if (n !== 2) throw new Error('count ' + n); |              ^ |  | Error: count 0 |     at Object.<anonymous> (C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s20.cjs:7:20)
+STEP 38 mk_v29s21.cjs exit 1 thirty-third step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 39 mk_v29s22.cjs exit 0 thirty-fourth step
+  stdout ok
+STEP 40 mk_v29s23.cjs exit 1 thirty-fifth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 41 mk_v29s24.cjs exit 1 thirty-sixth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 42 mk_v29s25.cjs exit 1 thirty-seventh step
+  stderr C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\scripts\gen\mk_v29s25.cjs:9 | const rep = (a, b) => { if (s.split(a).length !== 2) throw new Error('anchor: ' + a.slice(0, 80)); s = s.replace(a, () => b); }; |                                                      ^ |  | Error: anchor: function regOps(p, stockId) { |   const ref = (tag) => (stockId ? { v29Check: { ki
+STEP 43 mk_v29s26.cjs exit 1 thirty-eighth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 44 mk_v29s27.cjs exit 1 thirty-ninth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 45 mk_v29s28.cjs exit 1 fortieth step
+  stderr node:fs:624 |     return binding.readFileUtf8(path, stringToFlags(options.flag)); |                    ^ |  | Error: ENOENT: no such file or directory, open 'C:\Dev\OM3-tasks\T43-v29-code-check\ws\work\out\repro\harness\relations_v29_v1.mjs' |     at Object.readFileSync (node:fs:624:20)
+STEP 46 mk_chain.cjs exit 0 forty-first step
+  stdout ok
+compare
+MISSING afon_hooks_v15.mjs build 7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c 48858
+MISSING codec_v4.mjs build ae927851a6a5d4ba3e5376edcdb1f217f84cc755fa6287a3ff789973d5543a97 11217
+DIFFER exec_v23.mjs build e4d04be6ed9ae8cf2d231c139570d66ec141c97b68425aae52bacae05e5dd601 28548 repro f2ebbf95e2738aee4c4306b709bfb82e990ef2a5bb20181b0f55cfee22286ae6 28345 lf-equal false
+MATCH exitcheck_v29.mjs 8311ccaa3f7f9aa7973d0f599e358ed61b1fc4063eac96930815967652cbc339 15236
+MATCH fake_v19.mjs 03cab8136567f8582d6e2936bf54e3969cab7238b86a6bd33e64f79598e1ac40 24839
+MATCH gate_v17.mjs 3aab744e16b3a913ccb7529246ab491726be951c310f47b43c9910e73b24fbc0 6755
+MISSING grid_v29.mjs build a78d08acf40d5f9d03094b519e0a8403e5ffb1a3673b8f0c3b1555b666a4a9a9 1500
+MATCH launch_v29.mjs d02bb2e12b399d066f7542712b0dc5074be661d9db8776f25c5e5d76ce63f97b 17480
+MATCH make_freeze_v29.mjs e885dfc9420cfb31978395bb1116f651bdf082c2d1b71828ed423973045d829d 9516
+DIFFER plan_v16.mjs build 0a72ca5565a5c05f7e24cdbf7ceeed2a0e88a4ed3a0288582a2328b96077020a 85495 repro 9c2fab397f04c2ceab08dd914febb12df7e8feee393ac9f4d63ff7a9fe765604 56988 lf-equal false
+MATCH real_v25.mjs 545b1921fc4865d1406c3292b0ef71f3937dae728f9f084fdb6fa966ecf26ce0 35132
+MATCH relations_t29_v1.mjs 66e467564ac5a7382596aa95453422b3f607582591cee4e8ea45ccb527af45f6 20639
+MISSING relations_v29_v1.mjs build f36782e2d19e0dfde0104206b2deef9d5283e066e5081359267e52322e2f086f 16663
+MATCH run_v29.mjs 68e4571591c30f8890cbd29b4169857773b1f888e36e726753453d8e7e0327c8 10340
+MISSING session_v6.mjs build e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55 38135
+MISSING test_v30.mjs build be21f2861cd597b62f0f1d9e35144a3850145163e7861deac72c1c566e7c633f 16500
+MISSING v29_fixtures.mjs build 29921d5423d24f31407f3a7027f9f3490955b8f6fa431a976d1654d7a95b0210 914
+steps ok 19/46
+steps failed 9:mk_rel_v29b.cjs, 11:mk_v29free.cjs, 13:mk_v29nm.cjs, 16:mk_v29s4.cjs, 17:mk_v29s4b.cjs, 19:mk_v29s6.cjs, 20:mk_v29s7.cjs, 21:mk_v29s8.cjs, 23:mk_v29s9.cjs, 26:mk_v29pick.cjs, 27:mk_v29s10.cjs, 28:mk_v29s11.cjs, 30:mk_v29s13.cjs, 31:mk_v29s14.cjs, 32:mk_v29s15.cjs, 33:mk_v29s16.cjs, 34:mk_v29s17.cjs, 35:mk_v29s18.cjs, 36:mk_v29s19.cjs, 37:mk_v29s20.cjs, 38:mk_v29s21.cjs, 40:mk_v29s23.cjs, 41:mk_v29s24.cjs, 42:mk_v29s25.cjs, 43:mk_v29s26.cjs, 44:mk_v29s27.cjs, 45:mk_v29s28.cjs

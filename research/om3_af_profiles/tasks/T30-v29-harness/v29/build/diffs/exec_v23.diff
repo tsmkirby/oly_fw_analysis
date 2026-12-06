@@ -1,0 +1,108 @@
+--- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/exec_v22.mjs	2026-11-29 11:17:04.761036100 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/exec_v23.mjs	2026-12-06 05:30:51.421882200 -0500
+@@ -1,3 +1,8 @@
++// exec_v23 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): relations_t29_v1. Each
++// operation's v29 evidence (the hook's qm.log entries since the operation began, and the named cells the adapter reads)
++// goes to qmrec.jsonl, a separate file. log.jsonl rows and the identity rows are built exactly as in exec_v22, so the
++// run-4 comparison is over unchanged rows. An adapter without qmMark/qmRec (the T15 fake) writes no qmrec rows.
++// plan_v16. Otherwise exec_v22.
+ // exec_v22 (T15 v28): relations_t15_v10; the session-checks row lists the BOUNDARY observations. Otherwise exec_v21.
+ // exec_v21 (T15 v27): the art frame hash and the run-4 regression's session rows and refresh bytes come from memory,
+ // not from reading work/out back. Otherwise exec_v20.
+@@ -35,10 +40,11 @@
+ import { createHash } from 'node:crypto';
+ import fs from 'node:fs';
+ import path from 'node:path';
+-import { expectedOps, commitOps, sessionsOf, table } from './plan_v15.mjs';
++import { expectedOps, commitOps, sessionsOf, table } from './plan_v16.mjs';
+ import { fileURLToPath } from 'node:url';
+ import { reproduce, rowKey, shapeProblems } from './expect_v3.mjs';
+-import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t15_v10.mjs';
++import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t29_v1.mjs';
++import { judgeV29 } from './relations_v29_v1.mjs';
+ import {
+   AFON_PRESS_REFERENCE, createJudge, judgeDisplayEdge, judgeIdentityFrom, judgePoseWatch, judgeTableOp, judgeWriter,
+ } from './relations_v4.mjs';
+@@ -130,11 +136,23 @@
+ 
+ export async function runPlan(env) {
+   const { planName, mode, planSha, freezeSha, adapter, refs, outDir } = env;
+-  const sessions = sessionsOf(planName);
++  // v23: v29 sessions are real-only (the fake is a toy without the v29 records); fake and capture runs list them
++  const realOnlySkipped = mode === 'real' ? [] : sessionsOf(planName).filter((s) => s.v29).map((s) => s.id);
++  const sessions = sessionsOf(planName).filter((s) => mode === 'real' || !s.v29);
++  const expectedHere = () => expectedOps(planName).filter((k) => !realOnlySkipped.includes(k.split(':')[0]));
+   const isIdentity = planName === 'identity';
+   const logPath = path.join(outDir, 'log.jsonl');
+   const logRows = [];
+   const log = (row) => { fs.appendFileSync(logPath, JSON.stringify(row) + '\n'); logRows.push(row); };
++  // v29: per-operation evidence, kept out of log.jsonl and the identity rows
++  const qmrecPath = path.join(outDir, 'qmrec.jsonl');
++  const qmrecRows = [];
++  const qmrec = (row) => { fs.appendFileSync(qmrecPath, JSON.stringify(row) + '\n'); qmrecRows.push(row); };
++  // v29: after-states of v29 ops, for v29Check refs (an earlier identity session, or an earlier op of this one)
++  const v29States = {};
++  const refState = (sid, opId) => (v29States[sid] && v29States[sid][opId]) || null;
++  const v29Q = {};
++  const refQ = (sid, opId) => (v29Q[sid] && v29Q[sid][opId]) || null;
+   const sealedRows = isIdentity ? null : (env.identity && env.identity.rows);
+   if (!isIdentity && !sealedRows) throw new Error('plan ' + planName + ' needs the sealed identity table');
+ 
+@@ -188,9 +206,11 @@
+ 
+   for (const s of sessions) {
+     await adapter.runSession(s, async ({ gate, observe }) => {
++      let sdOn = false;
+       for (const op of s.ops) {
+         const key = rowKey(planSha, s.id, op.id);
+         observe.markReads();
++        if (observe.qmMark) observe.qmMark();
+         if (op.refreshBefore) observe.hooksRefresh();
+         if (op.watch) observe.armWatches(op.table.step);
+         let value = op.value;
+@@ -221,7 +241,10 @@
+           reproduced += 1;
+         }
+         const mark = judge.out.length;
+-        judge.eq(op.id, 'subject', 'literal:0 (0x1e71[0])', r.after, 0);
++        // v23 (T39): an R12 session expects Human (6) from its subjectFrom op (the op that sets it) on, 0 before it
++        const sdWant = s.subjectFrom && (sdOn || op.id === s.subjectFrom) ? 6 : 0;
++        judge.eq(op.id, 'subject', 'literal:' + sdWant + ' (0x1e71[0])', r.after, sdWant);
++        if (s.subjectFrom && op.id === s.subjectFrom) sdOn = true;
+         if (op.table) {
+           const step = STEP.get(op.table.step);
+           const { role, phase } = op.table;
+@@ -264,6 +287,20 @@
+           }
+         }
+         if (s.id === 'zk1e') zone.states[op.id] = r.after;
++        if (observe.qmRec) {
++          const q = observe.qmRec(op);
++          if (op.sdcafCheck) {
++            const c = q.cells || {};
++            // the harness bring-up (lever 1): the stills AF Mode commit writes 0xc021[0] / public 25 (T39 used lever 0 and index 2)
++            const want = [['0xc021[0]', c.c021 && c.c021[0], 2], ['public 25', c.pub && c.pub[25], 1], ['0x1e71[0]', c.c1e71, 6], ['public 1712', c.pub && c.pub[1712], 6]];
++            for (const [name, got, lit] of want) { const ok = got === lit; judge.result(op.id, 'sdcaf', 'literal:' + lit + ' (' + name + ', harness bring-up)', ok, { got }); }
++          }
++          (v29Q[s.id] ||= {})[op.id] = q;
++          if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check])) judgeV29(judge, op.id, c, r.before, r.after, q, refState, refQ);
++          qmrec({ id: op.id, session: s.id, ...q });
++        }
++        if (s.v29) (v29States[s.id] ||= {})[op.id] = r.after;
++        if (op.v29Check && !observe.qmRec) judge.fail(op.id, 'v29', 'qmrec', 'v29Check on an adapter without v29 records');
+         const rels = judge.out.slice(mark);
+         sourceMap.relations = rels.map((x) => ({ field: x.field, source: x.source }));
+         for (const x of rels) if (!x.ok) problems.push('relation ' + x.field + ' [' + x.source + '] ' + JSON.stringify(x.detail));
+@@ -366,10 +403,10 @@
+   if (isIdentity) identity = writeIdentity(outDir, { plan: 'identity', planSha, freezeSha, mode, pressReference: AFON_PRESS_REFERENCE, rows });
+   const completion = {
+     plan: planName, mode, planSha, freezeSha, pressReference: AFON_PRESS_REFERENCE,
+-    executed, expected: expectedOps(planName).length, deliveries,
++    executed, expected: expectedHere().length, realOnlySkipped, deliveries,
+     relations: { evaluated: judge.out.length, failed: failed.length },
+     reproduction: { evaluated: reproduced },
+-    identity, recorder, nvram: nvramList, run4Rows, ok: failed.length === 0 && same(executed, expectedOps(planName)),
++    identity, recorder, nvram: nvramList, run4Rows, ok: failed.length === 0 && same(executed, expectedHere()),
+   };
+   log({ id: planName + '-done', pass: completion.ok, relations: completion.relations, reproduction: completion.reproduction });
+   return completion;

@@ -1,0 +1,97 @@
+--- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/relations_t15_v10.mjs	2026-11-29 11:17:04.761036100 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/relations_t29_v1.mjs	2026-12-05 18:06:10.569968700 -0500
+@@ -1,3 +1,7 @@
++// relations_t29_v1 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): codec v4 and
++// afon_hooks_v15. Every store decodes as version 4 and its non-link fields equal profileOf(mirror71); the link bit is
++// judged only against a literal from the plan (check.link), never against a value the hook reports. Otherwise
++// relations_t15_v10.
+ // relations_t15_v10 (T15 v28, tasks/T15-afon-persistence-stage/decision-owner-art.md): judgeArt records the control-trace non-vacuity rule as a BOUNDARY and requires
+ // the named cells at every step. Otherwise relations_t15_v9.
+ // relations_t15_v9 (T15 v25): afon_hooks_v14. Otherwise relations_t15_v8.
+@@ -18,8 +22,12 @@
+ // recorded[sessionId][opId] is the after-state of that operation; self is the current session's map.
+ import { ALL } from '../../ref/tasks/T9d-afon-display-size-inputs/run-20261119-202459/work/scripts/lib_valid_t9d.mjs';
+ import { pageTitle } from '../../ref/analysis/button-af/readiness/t5-afon-button-handoff/scripts/observe_c1.mjs';
+-import { decode, encode } from './codec_v3.mjs';
+-import { T15_NAMED, T15_UNNAMED, mirrorOf, profileOf, recordOfCells } from './afon_hooks_v14.mjs';
++import { decode, encode as encodeV4 } from './codec_v4.mjs';
++// v29: the expected cells for a fixture profile (no link field): its v4 encoding, link false unless the plan gives one
++const encode = (p, link = false) => encodeV4({ ...p, link: p && typeof p.link === 'boolean' ? p.link : link });
++import { T15_NAMED, T15_UNNAMED, mirrorOf, profileOf, recordOfCells } from './afon_hooks_v15.mjs';
++// v29: a decoded v4 profile without the link bit and the version, for comparison with profileOf(mirror71)
++const legacy = (p) => { if (!p) return null; const { link, version, ...rest } = p; return rest; };
+ 
+ export const LITERALS = { ALL };
+ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+@@ -49,7 +57,7 @@
+       ok('load', 'literal:decoded=' + check.decoded, result && result.decoded === check.decoded, { got: result });
+       const m = after ? after.mirror71 : null;
+       if (!check.decoded) ok('mirror71', 'literal:unset mirror (all 0xFF)', allFF(m), { got: m });
+-      else ok('mirror71', 'codec v3: mirrorOf(decode(cells))', m && same(m, mirrorOf(decode(recordOfCells(cellsOf(after) || new Array(16).fill(0))))), { got: m });
++      else ok('mirror71', 'codec v4: mirrorOf(decode(cells))', m && same(m, mirrorOf(decode(recordOfCells(cellsOf(after) || new Array(16).fill(0))))), { got: m });
+       break;
+     }
+     case 'reload': {
+@@ -57,7 +65,7 @@
+       ok('load', 'literal:decoded=true', result && result.decoded === true, { got: result });
+       ok('mirror71', 'ref:' + check.session + ':' + check.op + ':mirror71', r && after && same(after.mirror71, r.mirror71), { got: after && after.mirror71, want: r && r.mirror71 });
+       const c = cellsOf(after);
+-      ok('mirror71', 'codec v3: mirrorOf(decode(cells))', c && same(after.mirror71, mirrorOf(decode(recordOfCells(c)))), { cells: c });
++      ok('mirror71', 'codec v4: mirrorOf(decode(cells))', c && same(after.mirror71, mirrorOf(decode(recordOfCells(c)))), { cells: c });
+       break;
+     }
+     case 'releaseOwn': {
+@@ -90,7 +98,7 @@
+       const want = profileAPrime(fixtures.A, ref(check.session, check.op));
+       ok('profile', 'fixture A + ref:' + check.session + ':' + check.op + ' (EXIF 8 position, current)', want && after && same(profileOf(after.mirror71), want), { got: after && profileOf(after.mirror71), want });
+       ok('mirror71', 'mirrorOf(A\')', want && after && same(after.mirror71, mirrorOf(want)), { got: after && after.mirror71 });
+-      ok('cells', 'codec v3: encode(A\')', want && same(unnamedRecord(after), Array.from(encode(want))), { got: unnamedRecord(after) });
++      ok('cells', 'codec v4: encode(A\', link ' + (check.link ?? false) + ')', want && same(unnamedRecord(after), Array.from(encode(want, check.link ?? false))), { got: unnamedRecord(after) });
+       ok('store', 'a completed store', after && after.persist && after.persist.stores >= 1 && same(after.persist.lastRecord, unnamedRecord(after)), { persist: after && after.persist });
+       break;
+     }
+@@ -161,7 +169,7 @@
+     }
+     case 'unset': {
+       ok('mirror71', 'literal:unset mirror after the reset reload', after && allFF(after.mirror71), { got: after && after.mirror71 });
+-      ok('decode', 'codec v3: decode(cells) is null', after && cellsOf(after) && decode(recordOfCells(cellsOf(after))) === null, null);
++      ok('decode', 'codec v4: decode(cells) is null', after && cellsOf(after) && decode(recordOfCells(cellsOf(after))) === null, null);
+       break;
+     }
+     case 'mirrorFixture': {
+@@ -173,19 +181,21 @@
+     case 'storedFixture': {
+       if (!fixtures) { ok('fixture', 'fake mode: run-4 fixture relation not evaluated (unit tests cover it)', true, null); break; }
+       const f = fixtures[check.profile];
+-      ok('cells', 'codec v3: encode(fixture ' + check.profile + ')', f && same(unnamedRecord(after), Array.from(encode(f.profile))), { got: unnamedRecord(after) });
++      ok('cells', 'codec v4: encode(fixture ' + check.profile + ', link ' + (check.link ?? false) + ')', f && same(unnamedRecord(after), Array.from(encode(f.profile, check.link ?? false))), { got: unnamedRecord(after) });
+       ok('store', 'a completed store (not vacuous)', after && after.persist && after.persist.stores >= 1 && same(after.persist.lastRecord, unnamedRecord(after)), { persist: after && after.persist });
+       break;
+     }
+     case 'flipped': {
+-      ok('decode', 'codec v3: the flipped record decodes as null', after && cellsOf(after) && decode(recordOfCells(cellsOf(after))) === null, null);
++      ok('decode', 'codec v4: the flipped record decodes as null', after && cellsOf(after) && decode(recordOfCells(cellsOf(after))) === null, null);
+       ok('named', 'preserve named cells', before && same(named(after), named(before)), null);
+       break;
+     }
+     case 'decodesTo': {
+       const r = ref(check.session, check.op);
+       const got = after && cellsOf(after) ? decode(recordOfCells(cellsOf(after))) : null;
+-      ok('decode', 'ref:' + check.session + ':' + check.op + ':profileOf(mirror71)', r && got && same(got, profileOf(r.mirror71)), { got });
++      ok('decode', 'ref:' + check.session + ':' + check.op + ':profileOf(mirror71) (non-link fields)', r && got && same(legacy(got), profileOf(r.mirror71)), { got });
++      if (check.link !== undefined) ok('decode', 'literal link ' + check.link, !!got && got.link === check.link, { link: got ? got.link : null });
++      if (check.version !== undefined) ok('decode', 'literal version ' + check.version, !!got && got.version === check.version, { version: got ? got.version : null });
+       break;
+     }
+     case 'record':
+@@ -203,7 +213,9 @@
+   if (!before || !after || !before.persist || !after.persist) return;
+   if (after.persist.stores <= before.persist.stores) return;
+   const rec = unnamedRecord(after);
+-  judge.result(opId, 'store', 'codec v3: cells = encode(profileOf(mirror71))', same(rec, Array.from(encode(profileOf(after.mirror71)))), { cells: rec });
++  const dec = rec ? decode(Uint8Array.from(rec)) : null;
++  judge.result(opId, 'store', 'codec v4: cells decode as version 4', !!dec && dec.version === 4, { cells: rec });
++  judge.result(opId, 'store', 'codec v4: non-link fields = profileOf(mirror71)', !!dec && same(legacy(dec), profileOf(after.mirror71)), { cells: rec });
+   judge.result(opId, 'store', 'hook record = cells', same(after.persist.lastRecord, rec), null);
+   judge.result(opId, 'named', 'preserve named cells 5, 12, 13', same(named(after), named(before)), { got: named(after), want: named(before) });
+ }

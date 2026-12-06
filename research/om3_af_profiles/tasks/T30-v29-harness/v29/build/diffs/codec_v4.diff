@@ -1,0 +1,77 @@
+--- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/codec_v3.mjs	2026-11-25 13:42:44.677701900 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/codec_v4.mjs	2026-12-06 05:57:46.075652800 -0500
+@@ -1,3 +1,9 @@
++// Pose-keyed AF-ON profile codec, version 4 (T29/v29, Opus 2026-12-02; owner item 6, the position link). Derived
++// mechanically from codec_v3.mjs: every v3 field, domain, bit order, marker, CRC, size and spare is unchanged. Version 4
++// gives the first of the four CRC-covered pad bits (bit FIELD_BITS) to `link` (boolean). The decoder accepts version 3
++// (link false; all four pad bits must be zero, as v3 requires) and version 4 (the three remaining pad bits must be
++// zero). The encoder always writes version 4.
++// --- v3 header follows ---
+ // Pose-keyed AF-ON profile codec, version 3 (T15; owner decision "Store all four", 2026-11-25). Derived from the
+ // accepted T10b codec_v2.mjs: every v2 field, domain, bit order, marker and CRC is unchanged. Version 3 adds four
+ // fields after the v2 payload: kind (0x84d1[0]) 8 bits raw, priority (0x1df1[0]) 8 bits raw, aux90d1 (0x90d1[0])
+@@ -13,7 +19,9 @@
+ 
+ export const RECORD_BYTES = 26;
+ export const MARKER = 0xa70f;
+-export const VERSION = 3;
++export const VERSION = 4;
++export const VERSIONS_ACCEPTED = [3, 4];
++export const LINK_BIT = 180; // = FIELD_BITS, the first pad bit, inside the CRC
+ export const POSITION_MAX = 1052;
+ export const POSES = ['landscape', 'exif6', 'exif8'];
+ 
+@@ -155,6 +163,7 @@
+   if (!Number.isInteger(profile.current) || profile.current < 0 || profile.current > POSITION_MAX) throw new RangeError('current');
+   p = writeBits(buf, p, profile.current, CURRENT_BITS);
+   if (p !== FIELD_BITS) throw new Error('field bits ' + p);
++  writeBits(buf, LINK_BIT, profile.link ? 1 : 0, 1);
+   p += PAD_BITS;
+   if (p !== USED_BYTES * 8 - CRC_BITS) throw new Error('pad');
+   const crc = crc16(buf.subarray(0, USED_BYTES - 2));
+@@ -167,6 +176,7 @@
+   if (!profile || typeof profile !== 'object') throw new RangeError('profile');
+   if (!Array.isArray(profile.dim) || profile.dim.length !== 10) throw new RangeError('profile');
+   if (!Array.isArray(profile.step) || profile.step.length !== 8) throw new RangeError('profile');
++  if (typeof profile.link !== 'boolean') throw new RangeError('link');
+   return pack(profile);
+ }
+ 
+@@ -174,15 +184,18 @@
+   if (!bytes || bytes.length !== RECORD_BYTES) return null;
+   const buf = Uint8Array.from(bytes);
+   for (let i = USED_BYTES; i < RECORD_BYTES; i++) if (buf[i] !== 0) return null;
+-  for (let bit = FIELD_BITS; bit < FIELD_BITS + PAD_BITS; bit++) {
+-    if (buf[bit >> 3] & (1 << (bit & 7))) return null;
+-  }
+   if (readBits(buf, FIELD_BITS + PAD_BITS, CRC_BITS) !== crc16(buf.subarray(0, USED_BYTES - 2))) return null;
+   let p = 0;
+   if (readBits(buf, p, MARKER_BITS) !== MARKER) return null;
+   p += MARKER_BITS;
+-  if (readBits(buf, p, VERSION_BITS) !== VERSION) return null;
++  const version = readBits(buf, p, VERSION_BITS);
++  if (!VERSIONS_ACCEPTED.includes(version)) return null;
+   p += VERSION_BITS;
++  const firstPad = version === 4 ? LINK_BIT + 1 : FIELD_BITS;
++  for (let bit = firstPad; bit < FIELD_BITS + PAD_BITS; bit++) {
++    if (buf[bit >> 3] & (1 << (bit & 7))) return null;
++  }
++  const link = version === 4 ? readBits(buf, LINK_BIT, 1) === 1 : false;
+   const zone = {};
+   for (const pose of POSES) {
+     const v = valueOf(ZONE, readBits(buf, p, ZONE_BITS), ZONE_BITS);
+@@ -235,7 +248,7 @@
+   if (current > POSITION_MAX) return null;
+   p += CURRENT_BITS;
+   if (p !== FIELD_BITS) return null;
+-  return { zone, size, position, dim, step, kind, priority, aux90d1, current };
++  return { zone, size, position, dim, step, kind, priority, aux90d1, current, link, version };
+ }
+ 
+ // T10 profile A, named by pose. landscape was bank 1, exif6 bank 5, exif8 bank 3.
+@@ -250,4 +263,5 @@
+   priority: 1,
+   aux90d1: 2,
+   current: 526,
++  link: false,
+ };

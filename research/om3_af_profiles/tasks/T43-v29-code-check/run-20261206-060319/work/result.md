@@ -1,0 +1,74 @@
+# T43-v29-code-check result
+
+1. **Task identifier and brief version used:** T43-v29-code-check. Brief version 2026-12-06 (`brief.md`, SHA-256 `7e145ebfebcec46ab7e34ed2cbe7402c3c1c08a5434639452748d094897ced9b`). Section 0 of that brief governed the run. No emulator session, no `dev_run`, no real `run_v29`, no `launch_v29`, no hardware.
+
+2. **Research baseline used:** `brief.md`; `TASK.md`; `templates/result.md`. The sealed harness is `ref/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness` (289 files). The v29 build is `ref/tasks/T30-v29-harness/v29/build/` with `SHA256SUMS` (17 `.mjs` names) and 46 `mk_*.cjs` generators. `ref/tasks/T30-v29-harness/v29/PLAN.md` Construction (about lines 160–184) was read for the module names. `ref/tasks/T30-v29-harness/dev/fake_smoke.mjs` was copied to `work/fake_smoke.mjs` and run as written. `ref/tasks/T30-v29-harness/dev/mk_codec_v4.cjs` and `ref/tasks/T30-v29-harness/v29/mk_v29_modules.cjs` were read and run with paths adjusted, as extra observations beside the numbered build sequence. OM-Emu HEAD, from `om-emu/.git/refs/heads/main`, is `4e4ec4ef084542a7e30eecce56970c7e09c123c9`. This task did not modify `om-emu`. Firmware container, main, and resource 0106 were not inputs of this brief and were not hashed.
+
+3. **Work performed:**
+   - `node26 work/scripts/assemble.mjs` copied the sealed harness to `work/harness`, checked every `SHA256SUMS` line, and overlaid every `.mjs` from `v29/build`. Output: `work/out/assemble.txt`.
+   - `work/../ref` and `work/../om-emu` were already the layout the harness resolves. `work/harness` sets its workspace to the parent of `work` (`path.resolve(harness, '..', '..')`). `ref` is a junction to `C:\Dev\OM3-research`. `om-emu` is a real directory. `om-emu/emu/src/lab/menu.mjs` and the T9d `lib_valid_t9d.mjs` under `ref` are present. Nothing was created at the workspace root.
+   - `node26 work/scripts/run-checks.mjs` ran, from the workspace root, `node26 work/harness/test_v30.mjs` and `node26 work/fake_smoke.mjs work/out/fake-identity`. The pinned binary those commands actually executed is `C:\Dev\OM3-research\tooling\node-v26.12.1-win-x64\node.exe` (v26.12.1). `work/harness/codec_v4.test.mjs` is absent, so that command was not run.
+   - `node26 work/scripts/static-checks.mjs` listed imports in the eleven chain modules, compared `exitcheck_v29` load lists with that set, and called `validatePlans()`.
+   - `node26 work/scripts/repro.mjs` copied the sealed harness to `work/out/repro/harness`, rewrote each build `mk_*.cjs` so its scratchpad path points at that copy, and ran the 46 scripts in the order in section 6. A failed step did not stop the later steps. Output: `work/out/repro-log.txt`, `work/out/repro-steps.json`, `work/out/repro-extra.txt`.
+   - Extra, not part of that order: `dev/mk_codec_v4.cjs` with its sealed-codec path pointed at this workspace; `mk_v29_modules.cjs` against each in-tree `afon_hooks_qm.mjs` / `session_v6dev.mjs` pair; and the same module generator with its declared scratchpad `Q` (still present on this machine) and its output redirected under `work/out/scratchpad-v29`. The scratchpad was only read. `work/out/repro-scratchpad.txt`.
+
+4. **Files examined:** sealed harness; `v29/build` (`SHA256SUMS`, 17 `.mjs`, 46 `mk_*.cjs`); `dev/fake_smoke.mjs`; `dev/mk_codec_v4.cjs`; `v29/mk_v29_modules.cjs`; `v29/codec_v4.test.mjs` (first lines; it is not in the build); `v29/PLAN.md` Construction; the assembled `work/harness` modules named below; `om-emu/emu/src/lab/menu.mjs` (presence); the T9d validator module (presence, and it loaded when `plan_v16` was imported). No disassembly. Addresses appear only as constants inside the harness sources.
+
+5. **Files created:** everything under `work/` except `work/evidence-manifest.json`, which is written after this file and lists the other outputs. Principal paths: `work/harness/` (306 files: 289 sealed plus 17 new), `work/fake_smoke.mjs`, `work/scripts/`, `work/out/assemble.txt`, `work/out/test_v30.txt`, `work/out/fake_smoke.txt`, `work/out/fake-identity/`, `work/out/static-imports.txt`, `work/out/exitcheck-set.txt`, `work/out/validate-plans.txt`, `work/out/static-checks.txt`, `work/out/repro-log.txt`, `work/out/repro-steps.json`, `work/out/repro-extra.txt`, `work/out/repro-scratchpad.txt`, `work/out/repro/harness/`, `work/out/codec-repro/codec_v4.mjs`, `work/result.md`.
+
+6. **Findings:**
+
+   1. OBSERVED-RUN. All 17 `SHA256SUMS` entries match the files in `v29/build`. `work/out/assemble.txt` (`SUM-OK` lines, `problems 0`).
+
+   2. OBSERVED-RUN. The assembled harness adds 17 files and changes none of the sealed bytes. The 17 are new names (`exec_v23.mjs`, `plan_v16.mjs`, and the other v29 modules), so the sealed `exec_v22.mjs`, `plan_v15.mjs`, and the rest stay as copied. `work/out/assemble.txt`: `changed 0`, `new 17`, `removed 0`.
+
+   3. OBSERVED-RUN. `work/../ref` is a junction whose real path is `C:\Dev\OM3-research`. `work/../om-emu` is a real directory at `C:\Dev\OM3-tasks\T43-v29-code-check\ws\om-emu`. The harness workspace resolves to that same workspace root. `work/out/assemble.txt` `MOUNT` lines.
+
+   4. OBSERVED-RUN. `test_v30.mjs` passed 11/11 and exited 0. `work/out/test_v30.txt`.
+
+   5. OBSERVED-RUN. The fake identity plan through `exec_v23` and `fake_v19` returned `ok: true`, relations evaluated 3214 with 0 failed, expected 1132, skipped 20. `work/out/fake_smoke.txt`.
+
+   6. OBSERVED-RUN. `work/harness/codec_v4.test.mjs` is not present (it is also absent from `v29/build`). It was not run. A copy exists at `ref/tasks/T30-v29-harness/v29/codec_v4.test.mjs`. `work/out/codec-test-presence.txt` and `work/out/assemble.txt`.
+
+   7. STATIC. The eleven modules named in the brief (`run_v29`, `exec_v23`, `plan_v16`, `gate_v17`, `real_v25`, `session_v6`, `afon_hooks_v15`, `relations_t29_v1`, `relations_v29_v1`, `grid_v29`, `codec_v4`) contain no machine-absolute path (`C:` or `file:///`). `grid_v29.mjs` and `codec_v4.mjs` have no import specifiers. `work/out/static-imports.txt`: `machine-absolute source lines 0`.
+
+   8. STATIC. Filesystem imports in those modules are relative (`./…`), relative into the workspace `ref` (`../../ref/…`), or one dynamic import of a workspace-relative `ref/…` path (`run_v29.mjs` line 130). `real_v25.mjs` line 101 dynamically imports `om-emu/emu/…` from the workspace-relative directory `om-emu`. `session_v6.mjs` line 115 dynamically imports `checkout/emu/…`; `real_v25.mjs` passes `checkout: 'om-emu'`. Those `om-emu` imports are workspace-relative. They are not relative specifiers and they are not under `ref`. Node built-ins (`node:fs` and the others) are also imported. `session_v6.mjs` lines 145–156 resolve `inputs/…` as file reads, not as imports. `work/out/static-imports.txt`.
+
+   9. STATIC. `exitcheck_v29` does not require exactly that eleven-module set. `REQUIRED_LOADS` (`exitcheck_v29.mjs` line 37) is those modules except `real_v25.mjs` and `session_v6.mjs`, plus `inventory_v3.mjs`, `navtitle_v1.mjs`, `relations_v4.mjs`, and `expect_v3.mjs`. Real mode adds `MODE_LOADS.real` (`exitcheck_v29.mjs` line 38): `real_v25.mjs`, `refresh_v5.mjs`, `session_v6.mjs`. The real-mode union therefore contains every brief module and also `inventory_v3.mjs`, `navtitle_v1.mjs`, `relations_v4.mjs`, `expect_v3.mjs`, and `refresh_v5.mjs`. Fake and capture require `fake_v19.mjs` and do not require `real_v25.mjs` or `session_v6.mjs`. `work/out/exitcheck-set.txt` (`exact false` for every mode).
+
+   10. OBSERVED-RUN. `plan_v16` `validatePlans()` returns an empty list. `work/out/validate-plans.txt` (`validatePlans count 0`). The same call is inside the passing `test_v30` case. `work/out/test_v30.txt`.
+
+   11. OBSERVED-RUN. Of the 46 build generators, 19 exited 0 and 27 exited non-zero. Order and the reason for each place are in `work/out/repro-log.txt`. The first failure is step 9, `mk_rel_v29b.cjs`: `relations_v29_v1.mjs` is not in the sealed tree and no earlier step creates it. Later steps that read that file fail the same way. Steps that edit `plan_v16.mjs` after a missed anchor then fail on the anchor (`mk_v29s4b`, `mk_v29s7`, and others in the log).
+
+   12. OBSERVED-RUN. Byte comparison of the fresh-sealed result with `v29/build` (`work/out/repro-log.txt` `compare` lines):
+       - Match: `exitcheck_v29.mjs`, `fake_v19.mjs`, `gate_v17.mjs`, `launch_v29.mjs`, `make_freeze_v29.mjs`, `real_v25.mjs`, `relations_t29_v1.mjs`, `run_v29.mjs`.
+       - Differ: `exec_v23.mjs` (build `e4d04be6ed9ae8cf2d231c139570d66ec141c97b68425aae52bacae05e5dd601`, 28548 bytes; repro `f2ebbf95e2738aee4c4306b709bfb82e990ef2a5bb20181b0f55cfee22286ae6`, 28345 bytes) and `plan_v16.mjs` (build `0a72ca5565a5c05f7e24cdbf7ceeed2a0e88a4ed3a0288582a2328b96077020a`, 85495 bytes; repro `9c2fab397f04c2ceab08dd914febb12df7e8feee393ac9f4d63ff7a9fe765604`, 56988 bytes). Line-ending normalisation does not make them equal.
+       - Absent from the repro tree: `afon_hooks_v15.mjs`, `codec_v4.mjs`, `grid_v29.mjs`, `relations_v29_v1.mjs`, `session_v6.mjs`, `test_v30.mjs`, `v29_fixtures.mjs`.
+
+   13. OBSERVED-RUN. `dev/mk_codec_v4.cjs`, with its input set to the sealed `codec_v3.mjs` in this workspace, writes a `codec_v4.mjs` equal to the build file (`ae927851a6a5d4ba3e5376edcdb1f217f84cc755fa6287a3ff789973d5543a97`, 11217 bytes). `work/out/repro-extra.txt`. That script is not one of the 46 numbered build steps.
+
+   14. OBSERVED-RUN. `v29/mk_v29_modules.cjs` does not reproduce `afon_hooks_v15.mjs` or `session_v6.mjs` from any in-tree pair of `afon_hooks_qm.mjs` and `session_v6dev.mjs` (`work/out/repro-extra.txt`, ten `equal false` pairs). Run against the scratchpad directory the script names (`…/scratchpad/qm/work/scripts/`), it still does not: produced hooks `700cd26c84812eb320f136a795e74bfa7b08750b11db1761789152ac822e8976` (48338 bytes) versus build `7b98195b35b1502d93fec5a8445c8c35702c9ca5703ecfcd90e1ea63c4fee09c` (48858 bytes); produced session `77ebf49b009e3702328a62808ad573aed211b929b995c0ac66c136032b44997f` (35020 bytes) versus build `e7428d5cc94d94f7db451aafe3d552aa90504d80ddefd77ee8ea96ddb8571d55` (38135 bytes). The codec file it copies does match. `work/out/repro-scratchpad.txt`.
+
+   15. OBSERVED-RUN. The scratchpad harness `…/scratchpad/w29/work/harness` matches all 17 build hashes. `work/out/repro-scratchpad.txt` (`scratch-harness MATCH` for each name). That tree is the author's already-built copy. It was not used as the fresh sealed input.
+
+   16. INFERRED. From a fresh sealed copy, the numbered generators do not reproduce the published build. Eight of the seventeen hashed modules fall out of the steps that can run. `codec_v4.mjs` falls out of a different generator (`mk_codec_v4.cjs`), not out of those 46. `afon_hooks_v15.mjs`, `session_v6.mjs`, `grid_v29.mjs`, `relations_v29_v1.mjs`, `test_v30.mjs`, and `v29_fixtures.mjs` are not created by the numbered scripts. `exec_v23.mjs` and `plan_v16.mjs` are only partial, because later patches need `relations_v29_v1.mjs` and the anchors those patches would have written. Re-running `mk_v29_modules.cjs` on the scratchpad sources that are on disk now also fails to regenerate the published hooks and session, even though the scratchpad harness already holds the published bytes.
+
+7. **Evidence for each claim:** the `work/out` file named in the claim. Import and load-list line numbers are in `work/harness/run_v29.mjs` (130), `work/harness/real_v25.mjs` (101 and the `checkout: 'om-emu'` call), `work/harness/session_v6.mjs` (115, 145–156), and `work/harness/exitcheck_v29.mjs` (37–38). Hashes for the build files are the `SHA256SUMS` lines confirmed in `work/out/assemble.txt`.
+
+8. **Tests and outcomes:**
+   - `test_v30.mjs`: PASS (11/11, exit 0).
+   - `codec_v4.test.mjs`: not run. The file is not in `work/harness`. BOUNDARY for this command, because the brief runs it only if present.
+   - Fake identity via `fake_smoke.mjs`: PASS (`ok: true`, relations failed 0, exit 0).
+   - `validatePlans()`: PASS (0 problems).
+   - `SHA256SUMS`: PASS (17/17).
+   - Numbered generator reproduction: FAIL for a full byte match. Eight hashed modules match; two differ; seven are absent. `codec_v4.mjs` matches when `dev/mk_codec_v4.cjs` is run separately.
+
+9. **New versus previously established:** The seventeen hashes confirm `v29/build/SHA256SUMS`. The passing `test_v30` and fake identity runs are new executions in this workspace. The split between modules the numbered generators reproduce and modules they do not is new for this check. `PLAN.md` Construction names `test_v30` and the v29 chain; it does not record this reproduction result.
+
+10. **Remaining uncertainties.** `git status` on `om-emu` was not run. The HEAD above is the ref file only. The qm scripts that originally produced the published `afon_hooks_v15.mjs` and `session_v6.mjs` were not recovered; the copies on disk now generate different bytes. No pre-patch `relations_v29_v1.mjs` was found, so the patch steps that edit it were not applied to the text they were written against. `codec_v4.test.mjs` was not executed; its first import is a `file:///` URL of `C:/Dev/OM3-research/.../codec_v3.mjs`.
+
+11. **Recommended next actions.** Keep the sealed-copy generator log with the build. To make the numbered chain able to finish, the modules it never writes (`relations_v29_v1.mjs` before the patches, `grid_v29.mjs`, `afon_hooks_v15.mjs`, `session_v6.mjs`, `test_v30.mjs`, `v29_fixtures.mjs`) need a generator from sealed inputs, or an archived pre-patch base with a hash. `codec_v4.mjs` already has that generator in `dev/mk_codec_v4.cjs`. No acceptance decision is taken here.
+
+12. **Deviations from the brief.** The runs used `node26` (v26.12.1), the workspace-pinned runtime, rather than the command name `node`. The numbered sequence was applied in order and was not stopped at the first failure; later steps ran on the partial tree, and the byte comparison is of that final tree. `dev/mk_codec_v4.cjs` and `v29/mk_v29_modules.cjs` were run in addition to the 46 build scripts and are reported separately from that order.
+
+**What would block an acceptance run (no decision).** The checks that the brief asked to execute did not fail: hashes, `test_v30`, `validatePlans()`, and the fake identity plan. The assembled harness contains every file named in `v29/build/SHA256SUMS`. The record is not reproducible from the numbered generators on a fresh sealed copy. These build files are not byte-for-byte products of that run: `afon_hooks_v15.mjs`, `session_v6.mjs`, `grid_v29.mjs`, `relations_v29_v1.mjs`, `test_v30.mjs`, `v29_fixtures.mjs`, `exec_v23.mjs`, `plan_v16.mjs`. `codec_v4.mjs` is reproducible from `dev/mk_codec_v4.cjs` and is not a product of the 46-step sequence. `mk_v29_modules.cjs`, pointed at the scratchpad sources still on disk, does not regenerate the published hooks or session.

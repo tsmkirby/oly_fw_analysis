@@ -1,0 +1,36 @@
+--- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/make_freeze_v28.mjs	2026-11-29 11:17:04.762037800 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/make_freeze_v29.mjs	2026-12-06 05:30:51.475428800 -0500
+@@ -1,3 +1,4 @@
++// make_freeze_v29 (v29, Opus 2026-12-06): launch_v29 for the T15 plans and the v29 plans. Otherwise make_freeze_v28.
+ // make_freeze_v28 (T15 v28): launch_v28. Otherwise make_freeze_v27.
+ // make_freeze_v27 (T15 v27): launch_v27. Otherwise make_freeze_v26.
+ // make_freeze_v26 (T15 v26): launch_v26. Otherwise make_freeze_v25.
+@@ -14,8 +15,8 @@
+ // make_freeze_v15 (T15 v15): launch_v15. Otherwise make_freeze_v14.
+ // make_freeze_v14 (T15 v14, code review run-20261125-141019-review correction 2): launch_v14; the run-4 session JSONL files are real-only inputs.
+ // Otherwise make_freeze_v13.
+-// Freeze maker v13 (T15: runs launch_v28.mjs for the seven plans; the run-4 regression inputs are real-only inputs) (runs launch_v28.mjs; design_v2 §5). EMULATOR-ONLY harness. Never starts the emulator.
+-//   node26 work/harness/make_freeze_v28.mjs <capture-prefix> [--minimal]   (v2: runs launch_v28.mjs)
++// Freeze maker v13 (T15: runs launch_v29.mjs for the seven plans; the run-4 regression inputs are real-only inputs) (runs launch_v29.mjs; design_v2 §5). EMULATOR-ONLY harness. Never starts the emulator.
++//   node26 work/harness/make_freeze_v28.mjs <capture-prefix> [--minimal]   (v2: runs launch_v29.mjs)
+ // --minimal (unit tests in a scratch workspace only): directories work/harness only, real-only inputs = runtime only.
+ // Runs all six plans through the same launcher and child in capture mode (fake adapter, bootstrap grants), then
+ // writes work/freeze/freeze_v1.json as: the union of the capture runs' recorded reads, plus the fully enumerated
+@@ -26,7 +27,7 @@
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { PLANS as PLANS_V1, RUNTIME_LOGICAL, outPaths, pathKey, sha256, slash, validateTag } from './common_v1.mjs';
+-const PLANS = [...PLANS_V1, 'persist']; // T15
++const PLANS = [...PLANS_V1, 'persist', ...['v29-holds', 'v29-edges', 'v29-steps', 'v29-pose', 'v29-link', 'v29-persist', 'v29-row', 'v29-caf', 'v29-reg']]; // T15, v29
+ import { FREEZE_LOGICAL, enumerate, physicalOf } from './freeze_v1.mjs';
+ 
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+@@ -79,7 +80,7 @@
+   const tags = {};
+   for (const plan of PLANS) {
+     const tag = validateTag(prefix + '-' + plan);
+-    const args = [path.join(HERE, 'launch_v28.mjs'), plan, tag, '--capture'];
++    const args = [path.join(HERE, 'launch_v29.mjs'), plan, tag, '--capture'];
+     if (plan !== 'identity') args.push('--identity', tags.identity);
+     const r = spawnSync(process.execPath, args, { cwd: WS, stdio: 'inherit' });
+     const exitFile = path.join(outPaths(WS, tag).launch, 'exit.json');

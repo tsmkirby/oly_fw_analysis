@@ -1,0 +1,255 @@
+--- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/afon_hooks_v14.mjs	2026-11-29 06:39:45.801049100 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/afon_hooks_v15.mjs	2026-12-05 18:06:10.556435900 -0500
+@@ -1,3 +1,5 @@
++// afon_hooks_v15 (T29–T35, Opus): afon_hooks_v14 + quick move, the position link and codec v4. Explicit options:
++//   opts.link (initial link, before any load), opts.testHooks (test-only API). No environment switches.
+ // v14 (T15 v25, tasks/T15n-editor-5871-source/decision.md): 0x5a11, the custom-target availability, is passed through to the live cells by the
+ // getter and the setter in every MODE (mirrorSlot); it was answered from the mirror's FACTORY slot while MODE was 1.
+ // Everything else is v13.
+@@ -38,7 +40,8 @@
+ import { FACTORY_HALF, factorySlots } from '../../ref/tasks/T8b-afon-integrated-acceptance-generated/run-20261119-153249/work/scripts/lib_map_c1.mjs';
+ import { LIVE as LIVE_ADDR } from './state_v1.mjs';
+ import { createPoseGate, shouldArmWriter } from './predicates_v3.mjs';
+-import { decode, encode } from './codec_v3.mjs';
++// T30: codec v4 (the position-link bit; v3 records decode with link false). T31 correction 3.
++import { decode, encode } from './codec_v4.mjs';
+ 
+ const GETTER = 0x60063380;
+ const SETTER = 0x60063431;
+@@ -369,16 +372,18 @@
+     const profile = decode(rec);
+     writeMirror71(mirrorOf(profile));
+     if (!profile) st.inited = false;
++    qm.link = profile ? profile.link : false;
++    qm.cache = null;
+     persist.lastRecord = Array.from(rec);
+     persist.loads += 1;
+-    const row = { step: 'afon-load', why, cells, decoded: !!profile };
++    const row = { step: 'afon-load', why, cells, decoded: !!profile, version: profile ? profile.version : null, link: qm.link };
+     persist.log.push(row);
+-    ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v3; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour.' });
++    ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile load from the 13 unnamed 0x5b82 cells (codec v4; banks landscape 0, EXIF 6 4, EXIF 8 2). Role: behaviour.' });
+     return profile;
+   };
+   const storeProfile = (why) => {
+     const before = readCells();
+-    const profile = profileOf(Array.from(readBytes(EXT, 71)));
++    const profile = { ...profileOf(Array.from(readBytes(EXT, 71))), link: !!qm.link };
+     const bytes = encode(profile);
+     let o = 0;
+     for (const i of T15_UNNAMED) {
+@@ -391,9 +396,9 @@
+     for (const i of T15_NAMED) if (after[i] !== before[i]) throw new Error('T15 store changed named cell ' + i);
+     persist.lastRecord = Array.from(bytes);
+     persist.stores += 1;
+-    const row = { step: 'afon-store', why, before, after };
++    const row = { step: 'afon-store', why, before, after, link: !!qm.link, version: 4 };
+     persist.log.push(row);
+-    ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v3), after the settle that followed the editor exit. Role: behaviour.' });
++    ctx.emit('behaviour', { ...row, label: 'EMULATOR-ONLY T15 AF-ON profile store into the 13 unnamed 0x5b82 cells through the stock setter 0x60063431 (codec v4), after the settle that followed the editor exit. Role: behaviour.' });
+   };
+   const reloadIfChanged = () => {
+     if (!persist.armed || readByte(MODE) === 1) return false;
+@@ -459,7 +464,7 @@
+       if (key === 0x1e01) { fin(r, { d0: 0 }); return; }
+       if (key === 0x88b2 && index === 0) {
+         const b = bank();
+-        let v = readU16(EXT + 0x0a + b * 2);
++        let v = afonPos(b);
+         if (v === 0xffff) v = 0;
+         fin(r, { d0: v & 0xffff });
+         return;
+@@ -638,7 +643,7 @@
+   const CONSUMER = 0xa33ca384;
+   const applyWriter = () => {
+     if (inWriterForAfon) throw new Error('writer re-entered');
+-    const savedPos = readU16(EXT + 0x0a + bank() * 2);
++    const savedPos = afonPos(bank());
+     if (savedPos === 0xffff) {
+       counts.skipped = (counts.skipped || 0) + 1;
+       ctx.emit('behaviour', {
+@@ -695,6 +700,7 @@
+     const owner = readByte(OWNER);
+     const fire = shouldArmWriter(ownerAtEntry, owner, builderThisEntry);
+     pressLog.push({ event: 'ret', entryD0, owner, ownerAtEntry, builder: builderThisEntry, fire });
++    if (owner !== 2 && ownerAtEntry === 2) qm.epoch += 1; // T35 A1: the AF-ON hold ended
+     builderThisEntry = false;
+     if (fire) owed = true;
+   }, 'EMULATOR-ONLY AF-ON press path. Owner entering 2 after the builder arms the stock writer. Role: behaviour.', true);
+@@ -704,6 +710,13 @@
+     // T15 order: owed store, then the changed-record reload, then the owed writer.
+     if (persist.storeOwed) { persist.storeOwed = false; storeProfile('editor-exit'); }
+     const reloaded = reloadIfChanged();
++    if (readByte(OWNER) !== 2 || readByte(MODE) === 1) { if (qm.pending.length) qm.log.push({ event: 'drop', n: qm.pending.length, why: 'hold-ended' }); qm.pending.length = 0; qm.cache = null; }
++    // T35 A1: a settle whose stored record changed replaced the profile the queued moves were made against
++    if (reloaded && qm.pending.length) { qm.log.push({ event: 'drop', n: qm.pending.length, why: 'record-reloaded' }); qm.pending.length = 0; qm.cache = null; }
++    // T35 A1: only moves claimed in the current hold apply
++    if (qm.pending.length) { const stale = qm.pending.filter((m) => m.epoch !== qm.epoch).length; if (stale) { qm.log.push({ event: 'drop', n: stale, why: 'earlier-hold' }); qm.pending = qm.pending.filter((m) => m.epoch === qm.epoch); } }
++    if (qm.pending.length && !(reloaded && owed)) { qmRefreshLink(); applyQuickMoves(); }
++    if (owed) qmRefreshLink();
+     if (owed) {
+       if (reloaded) throw new Error('T15: the stored record changed in a settle that owes the writer');
+       owed = false;
+@@ -763,7 +776,7 @@
+     const index = r.d1 & 0xffff;
+     const b = bank();
+     if (key === 0x88b2) {
+-      const v = readU16(EXT + 0x0a + b * 2);
++      const v = afonPos(b);
+       if (v === 0xffff) { l.passthrough(r); return; }
+       disp.pos += 1;
+       if (opts.onGetter) opts.onGetter({ t: l.lab_time(), key, index, back: r.mdr >>> 0, ret: v & 0xffff, refresh: opts.refreshId ? opts.refreshId() : null, substituted: true });
+@@ -794,8 +807,152 @@
+     r.d0 = v;
+     h.skip_call(r);
+   }, 'EMULATOR-ONLY display change: owner 2, call 0x6041a1fb returns the mirror size for key 0x1dd1. Role: behaviour.');
++  // QM prototype (scratch, Opus 2026-12-02, T28 decision): quick move. EMULATOR-ONLY.
++  // A held arrow reaches the sendEvent wrapper 0x610c7fa9 from 0x61081e41 (return 0x61081e48) with its direction in D0
++  // and the argument word *A1 == 1; stock returns there. With the owner byte 2, the press is recorded here and applied
++  // in the settle wrapper: the AF-ON point of bank() moves by the live step (0x5871) on the 39 x 27 grid, stopping
++  // where the next step would leave the grid (as stock does, T25), and the AF-ON record is republished.
++  const QM_DIR = { 0x100000a: [0, -1], 0x100000e: [0, 1], 0x1000012: [-1, 0], 0x1000016: [1, 0] };
++  const QM_COLS = 39, QM_ROWS = 27;
++  const qm = { pending: [], epoch: 0, claimedDown: new Set(), log: [], link: !!opts.link, cache: null };
++  // Position link (owner item 6): linked, and the standard zone is not All (live kind 0x84d1[0] != 2), the AF-ON
++  // point is the standard live position 0x88b2[0] with AF-ON's own zone type; otherwise AF-ON's own saved point.
++  const qmRefreshLink = () => {
++    if (!qm.link) { qm.cache = null; return; }
++    qm.cache = { kind: readGetter(ctx, 0x84d1, 0) & 0xffff, pos: readGetter(ctx, 0x88b2, 0) & 0xffff };
++    qm.log.push({ event: 'link-cache', ...qm.cache });
++  };
++  const linkedNow = () => !!(qm.link && qm.cache && qm.cache.kind !== 2 && qm.cache.pos !== 0xffff);
++  const afonPos = (b) => (linkedNow() ? qm.cache.pos : readU16(EXT + 0x0a + b * 2));
++  // r3: in a point zone stock drops a held arrow at this wrapper (*A1 == 1); with the standard zone All it sends it
++  // (*A1 = 0x9f/0xaf) and opens the direct editor. So while the owner byte is 2 the wrapper call is skipped for every
++  // arrow code (press and release) at both call sites, and the press is recorded once, at the first site.
++  // r4: the claim is made at the two CALL sites 0x61081e41 and 0x61081e59 (returns 0x61081e48, 0x61081e60).
++  const QM_CALLS = [[0x61081e41, true], [0x61081e59, false]];
++  const QM_CODES = new Set(Object.keys(QM_DIR).flatMap((k) => [Number(k), Number(k) + 1]));
++  for (const [site, first] of QM_CALLS) {
++    l.hook(ctx.native(site), (h, r) => {
++      const d0 = r.d0 >>> 0;
++      if (!QM_CODES.has(d0)) { l.passthrough(r); return; }
++      const isPress = !!QM_DIR[d0];
++      const key = site + ':' + (isPress ? d0 : d0 - 1);
++      if (isPress) {
++        if (readByte(OWNER) !== 2 || readByte(MODE) === 1) { l.passthrough(r); return; }
++        qm.claimedDown.add(key);
++      } else {
++        // T30/T33: releases always pass to stock. A held press's release normally carries *A1 == 1 and stock drops it; when
++        // it carries a real 0x900b send (word 19), skipping it left the GUI waiting for a release and the next free
++        // arrow was ignored. An unpaired release reaching stock was observed harmless (edge case a).
++        qm.claimedDown.delete(key);
++        l.passthrough(r); return;
++      }
++      const word = l.sim.u32(r.a1 >>> 0) >>> 0;
++      const bq = bank();
++      if (first && QM_DIR[d0]) qm.pending.push({ d0, dir: QM_DIR[d0], word, bank: bq, epoch: qm.epoch, t: l.lab_time() });
++      const claim = { event: 'claim', site, d0, word, owner: readByte(OWNER), mode: readByte(MODE), bank: bq, queued: !!(first && QM_DIR[d0]), kind: isPress ? 'press' : 'release' };
++      qm.log.push(claim);
++      r.d0 = 0; // T30: the skipped call returns 0, as a completed send would
++      ctx.emit('behaviour', { step: 'qm-claim', label: 'EMULATOR-ONLY QM: a held arrow call to the sendEvent wrapper was claimed (skipped). Role: behaviour.', ...claim });
++      h.skip_call(r);
++    }, 'EMULATOR-ONLY QM: a held arrow press (owner 2) is claimed at the sendEvent wrapper call (skipped); releases pass to stock. Role: behaviour.');
++  }
++  // T33 option 1: the open-editor state is committed by FUN_610b43f9 before the wrapper claim. For a held arrow press
++  // (owner 2, MODE not 1) the call at 0x610a2553 (mode id 0x3b) is skipped, so the press stays in drop mode.
++  const QM_FULL = 0x600460ff;          // UI_IN full-key forwarder: D0 is the key code (0x02000008 = Right down)
++  const QM_MODE_CALL = 0x610a2553;     // the arrow call site of FUN_610b43f9 (return 0x610a255a), T33
++  const QM_ARROW_DOWN = new Set([0x02000005, 0x02000006, 0x02000007, 0x02000008]);
++  let qmLastKey = 0;
++  l.observe(ctx.native(QM_FULL), (_lab, r) => { qmLastKey = r.d0 >>> 0; }, 'EMULATOR-ONLY QM: latest UI_IN full key code');
++  l.hook(ctx.native(QM_MODE_CALL), (h, r) => {
++    if (readByte(OWNER) !== 2 || readByte(MODE) === 1 || !QM_ARROW_DOWN.has(qmLastKey)) { l.passthrough(r); return; }
++    const row = { event: 'mode-skip', key: qmLastKey, d0: r.d0 >>> 0 };
++    qm.log.push(row);
++    ctx.emit('behaviour', { step: 'qm-mode-skip', label: 'EMULATOR-ONLY QM: FUN_610b43f9 skipped for a held arrow press (T33 option 1). Role: behaviour.', ...row });
++    r.d0 = 0;
++    h.skip_call(r);
++  }, 'EMULATOR-ONLY QM: skip the open-editor mode function for a held arrow press. Role: behaviour.');
++  const applyQuickMoves = () => {
++    const moves = qm.pending.splice(0, qm.pending.length);
++    refresh(); // T34: bank() uses a cached Orientation Linked state that only refresh() updates (portrait banks 4 and 2)
++    const b = bank();
++    const off = EXT + 0x0a + 2 * b;
++    const linked = linkedNow();
++    let pos = linked ? qm.cache.pos : readU16(off);
++    if (pos === 0xffff) { qm.log.push({ event: 'unset', bank: b, moves: moves.length }); return; }
++    // T34: the step and the edge bound belong to the zone being moved. Unlinked that is AF-ON's own zone (mirror byte
++    // at bank b): C1-C4 use the profile's step pair (V at 0x37+2n, H at 0x38+2n); presets and unset bytes use the live
++    // step. Linked, the standard point moves: the live step and the standard zone 0x99a1[b].
++    const liveV = readGetter(ctx, 0x5871, 0) & 0xffff; // T15n: index 0 is the vertical step
++    const liveH = readGetter(ctx, 0x5871, 1) & 0xffff; // index 1 is the horizontal step
++    const zone = linked ? (readGetter(ctx, 0x99a1, b) & 0xffff) : readByte(EXT + b);
++    let sy = liveV, sx = liveH;
++    if (!linked && zone >= 6 && zone <= 9) {
++      const v = readByte(EXT + 0x37 + 2 * (zone - 6)), hz = readByte(EXT + 0x38 + 2 * (zone - 6));
++      if (v !== 0xff && hz !== 0xff) { sy = v; sx = hz; }
++    }
++    const preset = !(zone >= 6 && zone <= 9);
++    // stock 0x603f42e5 pulls a preset point off the outer ring (columns 1..37, rows 1..25); custom zones use the grid
++    const cLo = preset ? 1 : 0, cHi = preset ? QM_COLS - 2 : QM_COLS - 1, rLo = preset ? 1 : 0, rHi = preset ? QM_ROWS - 2 : QM_ROWS - 1;
++    const before = pos;
++    for (const m of moves) {
++      const col = pos % QM_COLS, row = Math.floor(pos / QM_COLS);
++      let nc = col + m.dir[0] * sx, nr = row + m.dir[1] * sy;
++      if (nc < 0 || nc >= QM_COLS || nr < 0 || nr >= QM_ROWS) { qm.log.push({ event: 'edge', pos, dir: m.dir }); continue; }
++      nc = Math.min(cHi, Math.max(cLo, nc)); nr = Math.min(rHi, Math.max(rLo, nr));
++      pos = nr * QM_COLS + nc;
++    }
++    if (pos === before) return;
++    if (linked) {
++      // Linked: the shared point is the standard point; write it as the stock move does (0x88b2[0] and 0x5962[bank]).
++      setKey(ctx, 0x88b2, 0, pos);
++      setKey(ctx, 0x5962, b, pos);
++      qm.cache.pos = pos;
++      qm.log.push({ event: 'move-linked', bank: b, from: before, to: pos, step: [sx, sy], zone, preset, moves: moves.length });
++      ctx.emit('behaviour', { step: 'qm-move-linked', label: 'EMULATOR-ONLY QM: linked, the held arrows moved the shared standard point. Role: behaviour.', bank: b, from: before, to: pos, stepXY: [sx, sy] });
++      if (readByte(OWNER) === 2) owed = true;
++      return;
++    }
++    const m71 = Array.from(readBytes(EXT, 71));
++    m71[0x0a + 2 * b] = pos & 0xff; m71[0x0b + 2 * b] = (pos >> 8) & 0xff;
++    m71[0x22] = pos & 0xff; m71[0x23] = (pos >> 8) & 0xff;
++    writeMirror71(m71);
++    if (persist.armed) persist.storeOwed = true;
++    qm.log.push({ event: 'move', bank: b, from: before, to: pos, step: [sx, sy], zone, preset, moves: moves.length });
++    ctx.emit('behaviour', { step: 'qm-move', label: 'EMULATOR-ONLY QM: the AF-ON point moved by the held arrows; republished by the stock writer. Role: behaviour.', bank: b, from: before, to: pos, stepXY: [sx, sy] });
++    if (readByte(OWNER) === 2) owed = true;
++  };
++
+   return {
+-    refresh, counts, enter, readByte, reads, bank, applyWriter, pressLog,
++    refresh, counts, enter, readByte, reads, bank, applyWriter, pressLog, qmLog: () => qm.log.slice(),
++    // T30: the Position Link value (UI 0x3D70 row). setLink queues a store when persistence is armed.
++    getLink: () => !!qm.link,
++    // test only (opts.testHooks): drop the RAM link without a store, to show a later load() restores it from the record
++    ...(opts.testHooks ? { forgetLinkForTest: () => { qm.link = false; qm.cache = null; } } : {}),
++    setLink: (v) => {
++      depthGuard('setLink');
++      const nv = !!v; const changed = nv !== !!qm.link; qm.link = nv; qm.cache = null;
++      // Without a valid stored profile (mirror unset) there is no record to carry the bit: the link stays in RAM and
++      // is written with the profile at its next store (editor exit or quick move).
++      const validNow = () => { try { encode({ ...profileOf(Array.from(readBytes(EXT, 71))), link: nv }); return true; } catch { return false; } };
++      let valid = validNow();
++      let created = false;
++      if (!valid && nv) {
++        // owner decision 2026-12-03: create the profile now, with the factory fill the AF-ON editor applies on entry
++        for (const slot of FACTORY) {
++          const addr = slotAddr(slot.key, slot.index);
++          if (addr === null) continue;
++          if (slot.width === 2) { if (readU16(addr) === 0xffff) writeU16(addr, slot.value); }
++          else if (readByte(addr) === 0xff) writeByte(addr, slot.value);
++        }
++        writeMirror71(Array.from(readBytes(EXT, 71)));
++        valid = validNow();
++        created = valid;
++      }
++      if (changed && persist.armed && valid) persist.storeOwed = true;
++      if (created && persist.armed) persist.storeOwed = true;
++      qm.log.push({ event: 'set-link', link: nv, changed, profileValid: valid, created });
++      return { link: nv, changed, profileValid: valid, created, storeOwed: persist.storeOwed };
++    },
+     armWatches, drainWatches, refused, display: disp, poseGate,
+     // T15
+     load: () => { depthGuard('load'); if (readByte(MODE) === 1) throw new Error('T15 load while the editor is open'); persist.armed = true; return loadProfile('load-op'); },
