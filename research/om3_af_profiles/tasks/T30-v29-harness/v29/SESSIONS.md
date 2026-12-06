@@ -1,4 +1,4 @@
-# v29 sessions — draft 3, as built (Opus, 2026-12-06; T46 decision W10)
+# v29 sessions — draft 3, as built (Opus, 2026-12-06; T46–T48 decisions W10–W12)
 
 Drafts 1 and 2 are in git history. This draft describes the build in `v29/build/` and is consistent with `PLAN.md`
 (its amendments, the R12/R13 additions and the acceptance conditions). Where this file and the code differ, the code
@@ -25,7 +25,9 @@ Drafts 1 and 2 are in git history. This draft describes the build in `v29/build/
    - A missing record fails.
    - A store needs the hook's `afon-store` record.
    - A chooser check needs a two-box chooser drawn.
-   - A release needs the release code at the sendEvent wrapper.
+   - A real release (its key was pressed) needs the release code at the sendEvent wrapper.
+   - An orphan release (its key was not pressed) needs the absence of that code, and is a BOUNDARY: OM-Emu posts nothing
+     for it.
 4. **Arms.**
    - Candidates run the hook and the row.
    - K2 controls run the T8 overlay without the hook, wherever AF-ON or S1 behaviour is compared.

@@ -206,6 +206,9 @@ t('chooser / pick / rowIds: title leakage, a wrong highlight and a wrong row lis
   assert((await judge({ kind: 'pick', want: 'off' }, {}, {}, q)).length > 0, 'wrong highlight passed');
   assert((await judge({ kind: 'pick', want: 'on' }, {}, {}, { ui: { pick: null } })).length > 0, 'no highlight passed');
   assert((await judge({ kind: 'rowIds', want: [0x086a, 0x086b, 0x3d6f] }, {}, {}, q)).length > 0, 'wrong rows passed');
+  const pq = { ui: { rows: [0x086a, 0x086b, 0x3d6f, 0x3d70], rowLabels: [{ id: 0x086a, text: 'a' }, { id: 0x3d6f, text: 'x' }, { id: 0x086b, text: 'b' }, { id: 0x3d70, text: 'y' }] } };
+  const pr2 = { kind: 'pair', ref: { session: 's', op: 'o' }, fields: ['screen'], texts: 'stockSubset', bindRows: true, added: [0x3d6f, 0x3d70], values: ['Off'] };
+  assert((await judge(pr2, {}, { screen: 'menu', texts: ['a', 'b', 'x', 'y', 'Off'] }, pq, { 's:o': { screen: 'menu', texts: ['a', 'b'] }, 'q:s:o': { ui: { rows: [0x086a, 0x086b] } } })).length > 0, 'row records with the same ids in the wrong order passed');
   assert((await judge({ kind: 'chooser', title: 0x12f0, fresh: true }, {}, {}, { ui: { ...q.ui, chooserSeen: false } })).length > 0, 'a stale chooser object passed as fresh');
   assert((await judge({ kind: 'chooser', title: 0x12f0, fresh: true }, {}, {}, { ui: { ...q.ui, chooserSeen: true } })).length === 0, 'fresh chooser positive');
 });
@@ -395,11 +398,12 @@ t('W9: the launcher refuses v29-persist --fake, v29-persist --capture and v29-ro
 });
 
 t('W11: closed needs a frame, no chooser, the menu and the row visible; producer needs both counts', async () => {
-  const c = { kind: 'closed', row: 'EVF Auto Switch' };
-  const good = { ui: { frame: 'a'.repeat(64), pick: null } }, after = { screen: 'menu', texts: ['EVF Auto Switch', 'Behavior when switched'] };
+  const c = { kind: 'closed', row: 'EVF Auto Switch', sibling: 'Behavior when switched' };
+  const good = { ui: { frame: 'a'.repeat(64), pick: null } }, after = { screen: 'menu', highlight: 'EVF Auto Switch', texts: ['EVF Auto Switch', 'Behavior when switched'] };
   assert((await judge(c, {}, after, good)).length === 0, 'closed positive');
   assert((await judge(c, {}, after, { ui: { frame: null, pick: null } })).length > 0, 'closure without a frame passed');
-  assert((await judge(c, {}, { ...after, texts: ['Behavior when switched'] }, good)).length > 0, 'closure without the row visible passed');
+  assert((await judge(c, {}, { ...after, texts: ['EVF Auto Switch'] }, good)).length > 0, 'closure without the sibling row passed');
+  assert((await judge(c, {}, { screen: 'menu', highlight: null, texts: ['EVF Auto Switch', 'Off', 'On'] }, good)).length > 0, 'a drawn chooser with an ambiguous pick (no list highlight) passed');
   assert((await judge(c, {}, after, { ui: { frame: 'a'.repeat(64), pick: 'on' } })).length > 0, 'closure with a chooser drawn passed');
   const pr = { kind: 'producer', ref: { session: 's', op: 'o' }, count: true };
   const qa = { producer: { datBefore: 0, dat: 0, calls61086a44: 1 } };

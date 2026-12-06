@@ -65,16 +65,22 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
     candidate's held Right moves bank 4 (`bankMatch`).
   - `0x2c` does not take a setter write (T41). The `0x2c` cases and the change-bank selection are **OPEN**.
 
-**R5 — Hold boundaries.**
-- Pass, for each of (a) AF-ON up before the arrow release, (b) AF-ON over the open direct screen, and an orphan
-  release:
-  - `qmrec` shows the T33 skip and the claims;
-  - the first free Right afterwards opens the direct screen and moves the standard point, with no recovery operation
-    in between.
-- **Drop paths (amended, T40 decision 2).** Every key edge settles and a held move applies at the arrow-down settle,
-  so the `hold-ended`, `earlier-hold` and `record-reloaded` drops are not produced by key delivery. They are tested in
-  `test_v30` through the production settle wrapper with scripted state: the epoch advances, only the new move applies,
-  and a reload drop has no side effect. Acceptance records one BOUNDARY for them.
+**R5 — Hold boundaries** (normative as built; T40–T48).
+- **(a) AF-ON up before the arrow release.**
+  - The held Right is claimed and moves the AF-ON point (`move`).
+  - AF-ON up restores the full standard publication (`noMove afonUp`).
+  - The later Right release reaches the native sendEvent wrapper with its release code (`noMove releaseClaimless`).
+- **(b) AF-ON over the open direct screen.**
+  - The free Right that opens the direct screen equals the K2 arm `v-k-holds` (`liveMatch`, `pair`).
+  - In route (c), the held Right shows the active T33 skip: exactly one `mode-skip` for full key `0x02000008`, d0
+    `0x3b`, and exactly the two press claims. It moves the AF-ON point.
+  - The next free Right moves the standard point by the control's delta (`freeDelta`).
+- **Orphan release: BOUNDARY.** OM-Emu posts nothing for an up edge of an unpressed key, so the check is that no release
+  code reached the wrapper (`noMove orphan`). The `v-k-orphan` / `v-q-orphan` pair confirms that the free Right which
+  follows equals the control.
+- **Drops: BOUNDARY.** Every key edge settles and a held move applies at the arrow-down settle, so the `hold-ended`,
+  `earlier-hold` and `record-reloaded` drops are not produced by key delivery. They are tested in `test_v30` through
+  the production settle wrapper.
 
 **R6 — Link cycle.**
 - Pass, in all four directions:
@@ -129,72 +135,64 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
 - The sealed three-row candidate page is the baseline for `0x3D6F` and the two original rows.
 - EVF Auto Switch (setup menu, Monitor/Sound/Connection, Eye Sensor Settings, reached with `seek` on visible row text) keeps title `0x0cac` "EVF Auto Switch", its stock help and its Off/On behaviour.
 
-**R9 — Persistence through a new session.**
-- One witness: with the link On and standard All, a held move changes the AF-ON own point (exact pre- and post-move
-  values).
-- Pass:
-  - a completed v4 store after the move;
-  - the native save and the final document;
-  - a fresh session on that document decodes `link` true and the moved point, and publishes it.
+**R9 — Persistence through a new session** (normative as built; T44–T47).
+- **`v-p-save`.** No direct standard setup.
+  1. Load (no profile) and seed AF-ON C2 at 400.
+  2. An unlinked held Right moves the own point to 404 (`move`). The owed v4 store completes in that arrow-down op with
+     link false and every legacy field, position 404 (`stored`, including the hook's `afon-store` record).
+  3. Link On through the row stores link true with the same fields (`linkSet` created false, then `stored`).
+  4. The stock menu save; the final document equals the K2 store control `p-k2-save` apart from the profile cells
+     (`storeCompare`; `p-k2-save` is in `v29-persist`).
+- **`v-p-open`** (from that document): decodes link true and version 4 with the recorded mirror, and publishes the own
+  point 404 with standard All (`linkAll`).
 
-**R10 — v3 upgrade.**
-- Setup: a known-good frozen v3 seed is planted (new op `plantRecord`, labelled).
-- Pass:
-  - load gives link Off and every legacy field;
-  - the first v4 store preserves every legacy field (compared field by field);
-  - a fresh session decodes v4.
+**R10 — v3 upgrade** (normative as built).
+- **Setup.** The frozen codec v3 encoding of the C2 seed mirror (`V29_V3SEED`) is planted. The 13 words are read back
+  (`planted`).
+- **Pass:**
+  - the load decodes with literal version 3 and link false, and the mirror equals the seed mirror;
+  - with standard Small at 330, AF-ON publishes its own point (link Off; `linkPub` negated);
+  - link On, then Off, through the row store v4 with every legacy field equal to the seed (`linkSet` created false,
+    `stored`);
+  - `v-p-v3-open` decodes version 4 with link false.
 
 **R11 — Link before any profile.**
 - Pass:
   - the profile is initially absent (`null` decode);
-  - link On fills the mirror with exactly the editor's factory slots;
+  - link On (`linkSet` created true) fills the mirror with exactly the T8b factory mirror (`mirror`);
   - a v4 store with `link` true follows;
   - a fresh session reloads it.
 
-**R12 — The T33 skip's side effects.**
-- Subject Detect (Human) and C-AF are set through the stock menus, as T39 established (a direct cell write is not
-  equivalent). Preconditions: a blank stills screen, the landscape bank, lever 0.
-  1. Menu, then `@A02C@AF Mode` (not `@A027@`), Up onto C-AF, then OK, with a raised confirmation budget (documented).
-  2. Page `2. AF`, `Subject Detection`, Right onto the face, then OK.
-  Both commits must complete. The `0x1e71[0] === 0` invariant is relaxed for R12 sessions only, and that is recorded.
-- In each arm, immediately before the action, assert `0xc021[0] = 2`, `0xc021[2] = 2`, public 25 = 1, public 536 = 1,
-  `0x1e71[0] = 6` and public 1712 = 6. Every one of these is false on a blank boot.
-- **Amended (Opus, 2026-12-06; dev runs `dev/v29-d10` to `d13`).**
-  - **The literals depend on the bring-up.** In the harness bring-up (T8 setup: lever 1, S-AF set through the focus
-    API), the stills AF Mode commit writes `0xc021[0]` and public 25. The T39 literals for index 2 and public 536 came
-    from T39's lever-0 boot. The harness assertions are therefore `0xc021 = [2, 1]` (index 0 and index 2), public 25 = 1,
-    `0x1e71[0] = 6` and public 1712 = 6. The screenshot shows C-AF and the face icon.
-  - **The route.** C-AF is selected with one Down from the S-AF highlight; OM-Emu's menu walk does not model the
-    popup. Both confirmation OKs carry the documented budget, which covers each key's settle time.
-  - **BOUNDARY: Subject Detect Human.** With Human active, the candidate (`d11`) and the K2 control (`d12`) both stop at
-    the first AF-ON release with the OM-Emu S-CPU3 ring error, the CPU3 limit recorded in T5. It is matched in both arms
-    and is not a v29 effect.
-  - **What acceptance runs.** R12 runs with C-AF and Subject Detect Off: `v-p-caf` (candidate) and `v-k-caf` (K2
-    control), on the T30 edge route with the active T33 skip and S1. C-AF must stay set at every op.
-  - **Still to add:** the producer comparison (`_DAT_62b7f9b8`, the `FUN_61086a44` count) between the two arms.
-  - **Owner hardware stage.** Subject Detect Human with the T33 skip active remains to be checked there.
-- Pass: through the held quick move, AF-ON up and S1, the named detection, AF-mode and producer observations equal a
-  matched stock control.
+**R12 — The T33 skip's side effects** (normative as built; T39, T42–T45).
+- **Setup.** In the harness bring-up (lever 1, S-AF through the focus API), C-AF is selected through the stock menu:
+  `@A02C@AF Mode`, one Down from the S-AF highlight, OK with the documented confirm budget.
+- **Readback.** `0xc021 = [2, 1]` (index 0 and index 2) and public 25 = 1 on both arms, at every op of the route.
+- **Pass.** `v-p-caf` (candidate) against `v-k-caf` (K2) on the T30 edge route:
+  - **The skip:** the candidate's active T33 skip and its moves.
+  - **Producer:** `_DAT_62b7f9b8` before and after every paired op is equal. The `FUN_61086a44` entry counts are
+    integers and equal on every op except the decisive `c-right-down`, where the pair is the literal `[0, 1]`
+    (candidate, control).
+  - **S1** (`s1Std`): each arm's consumer is its own standard publication, and the candidate's standard point is the
+    control's minus 3. The control's held Right of route (c) moved the standard point, while the candidate's moved the
+    AF-ON point.
+- **BOUNDARY: Subject Detect Human.** The candidate and K2 both stop at the first AF-ON release with the OM-Emu
+  S-CPU3 ring error (dev `d11`, `d12`; the T5 CPU3 limit). Human with the active skip is left for the owner hardware
+  stage.
 
-- **Built (T42–T45).** `v-p-caf` against the K2 control `v-k-caf`.
-  - **Producer.** `_DAT_62b7f9b8` before and after every paired op is equal. The `FUN_61086a44` entry counts are equal
-    on every op except the decisive skip op `c-right-down`, where the pair is the literal `[0, 1]` (candidate,
-    control).
-  - **S1** (`s1Std`). Each arm publishes its own standard cells, and the candidate's standard point is the control's
-    minus 3: the control's held Right of route (c) moved the standard point, while the candidate's moved the AF-ON
-    point.
-
-**R13 — Stock regression.**
-- The genuine stock image (no hook, no row) is compared with the candidate.
-- Pass: free arrows, the direct screen, S1 publication and the menus are identical, apart from page 27's added row
-  (the comparison ignores that row by id).
-- **Split (T43, accepted).**
-  - Against genuine stock (`v-k-reg`): free arrows, the direct screen and the menu pages are compared by screen and
-    texts. The AF Button page adds exactly `0x3D6F` and `0x3D70`, and its extra texts are exactly
-    `'@A040@AF Target Mode', 'AF-ON Position Link', 'Off'`, in order.
-  - Against K2 (`v-k2-reg`): S1 and the publication it carries are compared, because the accepted T8 overlay publishes
-    the live zone on S1 where genuine stock does not. The page adds exactly `0x3D70`.
-  - The `0x3D70` label is bound to its row record (`rowLabel`).
+**R13 — Stock regression** (normative as built; T43 split, T45–T47 bindings).
+- **Against genuine stock (`v-k-reg`).**
+  - Free arrows, the direct screen and the 1–4.AF pages are compared by screen and texts.
+  - On the AF Button page:
+    - the stock texts appear in stock order;
+    - the candidate rows are the stock rows plus `0x3D6F` and `0x3D70`;
+    - the extra texts are exactly the added rows' label texts (from their row records, whose ids equal the displayed
+      rows in order), then `Off`.
+- **Against K2 (`v-k2-reg`).**
+  - S1 and the publication it carries are compared, because the accepted T8 overlay publishes the live zone on S1
+    where genuine stock does not.
+  - The page adds exactly `0x3D70`, with its label text and `Off`.
+- **Binding.** The `0x3D70` row record names label `0x12F0`, whose GetString text "AF-ON Position Link" is shown
+  (`rowLabel`). The page title band equals the sealed T15 value (`titleBand`).
 
 **R14 — Mapped-key policy.**
 - Two sessions with distinct ids: stock 0 (policy) and a non-zero control.

@@ -48,7 +48,7 @@ export const V29_SCHEMA = Object.freeze({
   freeDelta: { req: { refBefore: 'ref', refAfter: 'ref', screen: 'str' }, opt: {} },
   rowLabel: { req: { label: 'int', text: 'str' }, opt: {} },
   mirrorByte: { req: { offset: 'int', value: 'int' }, opt: {} },
-  closed: { req: { row: 'str' }, opt: {} },
+  closed: { req: { row: 'str', sibling: 'str' }, opt: {} },
 });
 const isInt = (v) => Number.isInteger(v);
 const isRef = (v) => v && typeof v === 'object' && typeof v.session === 'string' && v.session && typeof v.op === 'string' && v.op && Object.keys(v).length === 2;
@@ -370,7 +370,8 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
     case 'closed': {
       ok('v29', 'evidence: a valid frame was rendered', !!q && !!q.ui && typeof q.ui.frame === 'string' && q.ui.frame.length === 64, null);
       ok('v29', 'evidence: the chooser closed (no two-box chooser drawn), the menu shown', !!q && !!q.ui && q.ui.pick === null && !!after && after.screen === 'menu', { pick: q && q.ui && q.ui.pick, screen: after && after.screen });
-      ok('v29', 'evidence: the row ' + JSON.stringify(check.row) + ' is visible again', !!after && Array.isArray(after.texts) && after.texts.includes(check.row), { texts: after && after.texts });
+      ok('v29', 'evidence: the settings list is shown with its highlight on ' + JSON.stringify(check.row) + ' (an open chooser has no list highlight)', !!after && after.highlight === check.row, { highlight: after && after.highlight });
+      ok('v29', 'evidence: the sibling row ' + JSON.stringify(check.sibling) + ' (not part of the chooser) is drawn', !!after && Array.isArray(after.texts) && after.texts.includes(check.sibling), { texts: after && after.texts });
       break;
     }
     case 'titleBand': {

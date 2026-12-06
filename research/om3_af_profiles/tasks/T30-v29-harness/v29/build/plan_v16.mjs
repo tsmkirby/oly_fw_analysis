@@ -787,10 +787,10 @@ function rowSession(id, p, extra) {
   ops.push({ id: p + '-evf-eye', action: 'walk', pattern: '^Eye Sensor Settings$', idleMs: 300 });
   ops.push({ id: p + '-evf-row', action: 'walk', pattern: '^EVF Auto Switch$', idleMs: 300, v29Check: [{ kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.on, fresh: true }, { kind: 'pick', want: 'on' }, { kind: 'cells', want: { c4671: 1 } }] });
   ops.push(k2(p + '-evf-right-down', 'right', 'down', 80), k2(p + '-evf-right-up', 'right', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.off } }));
-  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { screenText: true, v29Check: [{ kind: 'cells', want: { c4671: 0 } }, { kind: 'closed', row: 'EVF Auto Switch' }] }));
+  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { screenText: true, v29Check: [{ kind: 'cells', want: { c4671: 0 } }, { kind: 'closed', row: 'EVF Auto Switch', sibling: 'Behavior when switched' }] }));
   ops.push(k2(p + '-evf-reopen-down', 'ok', 'down', 80, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, fresh: true } }), k2(p + '-evf-reopen-up', 'ok', 'up', 450, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.off } }));
   ops.push(k2(p + '-evf-left-down', 'left', 'down', 80), k2(p + '-evf-left-up', 'left', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.on } }));
-  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { screenText: true, v29Check: [{ kind: 'cells', want: { c4671: 1 } }, { kind: 'closed', row: 'EVF Auto Switch' }] }));
+  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { screenText: true, v29Check: [{ kind: 'cells', want: { c4671: 1 } }, { kind: 'closed', row: 'EVF Auto Switch', sibling: 'Behavior when switched' }] }));
   ops.push({ id: p + '-evf-home', action: 'home', max: 6, idleMs: 300 });
   return v29Persist(id, 'v29 R8/R14: the AF Button page row ids; the Position Link chooser title and help; On and Off commits with their reopened highlights; EVF Auto Switch keeps its own title, help and value.', ops, extra);
 }
