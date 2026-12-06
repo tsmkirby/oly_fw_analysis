@@ -1,0 +1,42 @@
+v-k-edges open -1 zoneOrAfon 12 vke-start walk 13 vke-right0-down walkAfterZone true
+  12:vke-start:live:k99a1[0]=2
+  12:vke-start:live:k88b2[0]=526
+v-q-edgem open -1 zoneOrAfon 13 vqm-afon-down walk 14 vqm-right0-down walkAfterZone true
+  13:vqm-afon-down:mirrorByte:off0=2
+  13:vqm-afon-down:edgeMatch:vke-start
+  14:vqm-right0-down:edgeMatch:vke-right0-down
+v-k-edge-cross open 12 zoneOrAfon 15 vkacross-start walk 16 vkacross-right0-down walkAfterZone true
+  15:vkacross-start:cells:{"live5871":[3,3]}
+  15:vkacross-start:live:k99a1[0]=3
+v-q-edge-cross open -1 zoneOrAfon 14 vqacross-afon-down walk 15 vqacross-right0-down walkAfterZone true
+  14:vqacross-afon-down:mirrorByte:off0=3
+  14:vqacross-afon-down:edgeMatch:vkacross-start
+  15:vqacross-right0-down:edgeMatch:vkacross-right0-down
+v-k-edge-mid open 12 zoneOrAfon 16 vkamid-start walk 17 vkamid-right0-down walkAfterZone true
+  16:vkamid-start:cells:{"live5871":[3,3]}
+  16:vkamid-start:live:k99a1[0]=5
+v-q-edge-mid open -1 zoneOrAfon 14 vqamid-afon-down walk 15 vqamid-right0-down walkAfterZone true
+  14:vqamid-afon-down:mirrorByte:off0=5
+  14:vqamid-afon-down:edgeMatch:vkamid-start
+  15:vqamid-right0-down:edgeMatch:vkamid-right0-down
+v-k-edge-large open 12 zoneOrAfon 17 vkalarge-start walk 18 vkalarge-right0-down walkAfterZone true
+  17:vkalarge-start:cells:{"live5871":[3,3]}
+  17:vkalarge-start:live:k99a1[0]=10
+v-q-edge-large open -1 zoneOrAfon 14 vqalarge-afon-down walk 15 vqalarge-right0-down walkAfterZone true
+  14:vqalarge-afon-down:mirrorByte:off0=10
+  14:vqalarge-afon-down:edgeMatch:vkalarge-start
+  15:vqalarge-right0-down:edgeMatch:vkalarge-right0-down
+v-k-edge-single open 12 zoneOrAfon 19 vkasingle-start walk 20 vkasingle-right0-down walkAfterZone true
+  19:vkasingle-start:cells:{"live5871":[3,3]}
+  19:vkasingle-start:live:k99a1[0]=1
+v-q-edge-single open -1 zoneOrAfon 14 vqasingle-afon-down walk 15 vqasingle-right0-down walkAfterZone true
+  14:vqasingle-afon-down:mirrorByte:off0=1
+  14:vqasingle-afon-down:edgeMatch:vkasingle-start
+  15:vqasingle-right0-down:edgeMatch:vkasingle-right0-down
+v-k-edge-c1 open 16 zoneOrAfon 22 vkac1-start walk 23 vkac1-right0-down walkAfterZone true
+  22:vkac1-start:cells:{"live5871":[1,1]}
+  22:vkac1-start:live:k99a1[0]=6
+v-q-edge-c1 open -1 zoneOrAfon 18 vqac1-afon-down walk 19 vqac1-right0-down walkAfterZone true
+  18:vqac1-afon-down:mirrorByte:off0=6
+  18:vqac1-afon-down:edgeMatch:vkac1-start
+  19:vqac1-right0-down:edgeMatch:vkac1-right0-down

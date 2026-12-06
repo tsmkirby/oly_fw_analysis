@@ -1,0 +1,23 @@
+PASS drop: a press queued while held and the hold ended before its settle is dropped (hold-ended), no move {"event":"drop","n":1,"why":"hold-ended"}
+PASS drop: a press from an earlier hold queued with a press of the new hold in one settle: the epoch advances and only the new move applies (earlier-hold) {"drops":[{"event":"drop","n":1,"why":"earlier-hold"}],"moves":[{"event":"move","bank":0,"from":400,"to":396,"step":[4,2],"zone":7,"preset":false,"moves":1}]}
+PASS drop: a stored record that changes while a press is queued drops the press (record-reloaded); the mirror is the reloaded profile, not the move {"event":"drop","n":1,"why":"record-reloaded"}
+PASS positive control: a press queued while held moves in its own settle (no drop) {"event":"move","bank":0,"from":400,"to":404,"step":[4,2],"zone":7,"preset":false,"moves":1}
+PASS grid_v29: steps by axis, the T25 stop, the T34 preset ring, the full grid for custom zones
+PASS v29 fixtures: the frozen v3 seed is codec_v3 encode of the seed profile; the factory mirror is T8b FACTORY_HALF in the mirror layout
+PASS move: passes on the exact event and state; fails on a missing event, a wrong axis, a wrong bank, a wrong consumer
+PASS stored: fails without a store in the op, with the wrong link, or with a changed legacy field
+PASS chooser / pick / rowIds: title leakage, a wrong highlight and a wrong row list fail
+PASS skip and noMove: a missing mode-skip, a missing second claim, and a move under noMove fail
+PASS plan_v16: the v29 vocabulary is validated (malformed plantRecord, budget, v29Check placement and refs) {"sessions":59,"v29":38,"holdsOps":28}
+PASS W1: one mode-aware source: fake and capture drop exactly the v29 sessions; the launcher refuses exactly the plans plan_v16 calls real-only {"realOnly":["v29-holds","v29-edges","v29-steps","v29-pose","v29-link","v29-row","v29-caf","v29-reg","v29-persist"],"identityFake":1132,"identityReal":3825}
+PASS W3 schema: empty, unknown, mistyped and misreferenced checks are refused 10
+PASS W3 relations_t29_v1: a store in a session without the row must be link false; load link and version literals are judged
+PASS W3 confirm budget: every override is restored when the key throws, and while it runs step_storm reads 30000
+PASS W2 kinds: strings, uiMatch, linkSet, mirror, planted, edgeMatch and s1Std fail on wrong or absent evidence
+PASS W6: every plan contains the sessions it reads from; v29-persist without its K2 control is refused
+PASS W8: chooser on screen, exact cache sequence, bankMatch publication, cells shapes, and a commit refused through gate_v17
+PASS W7: the sealed page baseline literal is the T15 run-11 AF Button page title band (p-k2-save pk2-sv-nav2-up, cursor on row 1)
+PASS W9: the launcher refuses v29-persist --fake, v29-persist --capture and v29-row --fake (exit 2, from plan_v16.realOnlyPlan); no literal list remains
+20/20 passed
+(node:29004) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
