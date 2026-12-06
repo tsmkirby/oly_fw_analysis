@@ -140,7 +140,8 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
     case 'cells': {
       for (const [name, want] of Object.entries(check.want || {})) {
         const got = q && q.cells ? q.cells[name] : undefined;
-        ok('v29', 'literal cells.' + name, got !== undefined && same(got, want), { got, want });
+        const sub = (g, w) => (w !== null && typeof w === 'object' && !Array.isArray(w) ? g !== null && typeof g === 'object' && Object.keys(w).every((k) => sub(g[k], w[k])) : same(g, w));
+        ok('v29', 'literal cells.' + name + ' (named keys)', got !== undefined && sub(got, want), { got, want });
       }
       break;
     }

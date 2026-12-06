@@ -351,14 +351,21 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
   const deliver = {
     key: (k, d, budget) => {
       if (budget === undefined) return rawCtx.key(k, d);
-      if (budget !== 'caf-confirm' || !spec.subjectFrom) throw new Error('budget ' + budget + ' refused');
+      if (budget !== 'caf-confirm' || !(spec.subjectFrom || spec.afSetup)) throw new Error('budget ' + budget + ' refused');
       // T39: confirming C-AF queues more GESetEvent calls than the default budget (810); raised for this key only
       const prevBegin = ctx.s.begin.bind(ctx.s);
       const prevHooks = ctx.s.settle_hooks;
       ctx.s.begin = (tag) => { const ret = prevBegin(tag); ctx.l.step_storm = 30000; return ret; };
       ctx.s.settle_hooks = 2000000;
       ctx.emit('behaviour', { step: 'caf-confirm-budget', label: 'EMULATOR-ONLY test setup (T39): step budget 30000 and settle hook budget 2000000 for this key only. Role: test setup.' });
-      try { return rawCtx.key(k, d); } finally { ctx.s.begin = prevBegin; ctx.s.settle_hooks = prevHooks; }
+      const lab = ctx.l;
+      const stormDesc = Object.getOwnPropertyDescriptor(lab, 'step_storm');
+      Object.defineProperty(lab, 'step_storm', { configurable: true, enumerable: true, get: () => 30000, set: () => {} });
+      try { const r = rawCtx.key(k, d); ctx.idle(d === 'down' ? 80 : 450); return r; }
+      finally {
+        ctx.s.begin = prevBegin; ctx.s.settle_hooks = prevHooks;
+        if (stormDesc) Object.defineProperty(lab, 'step_storm', stormDesc); else delete lab.step_storm;
+      }
     },
     dial: () => { rawS.dial_input('main', 1); ctx.s.camapp.pump(); },
     pose: (name) => { if (!poseApi) throw new Error('pose delivery in a role without the pose path'); poseApi.setPose(name); poseApi.deliver(); },
@@ -553,7 +560,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
           c2c: readGetter(ctx, 0x2c, 0),
           c3b69: readGetter(ctx, 0x3b69, 0),
           c4671: readGetter(ctx, 0x4671, 0),
-          ...(spec.subjectFrom ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
+          ...(spec.subjectFrom || spec.afSetup ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
         },
         ui: v29Ui(),
       })),

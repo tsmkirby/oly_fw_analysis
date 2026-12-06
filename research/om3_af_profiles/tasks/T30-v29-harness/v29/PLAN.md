@@ -126,6 +126,20 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
   Both commits must complete. The `0x1e71[0] === 0` invariant is relaxed for R12 sessions only, and that is recorded.
 - In each arm, immediately before the action, assert `0xc021[0] = 2`, `0xc021[2] = 2`, public 25 = 1, public 536 = 1,
   `0x1e71[0] = 6` and public 1712 = 6. Every one of these is false on a blank boot.
+- **Amended (Opus, 2026-12-06; dev runs `dev/v29-d10` to `d13`).**
+  - **The literals depend on the bring-up.** In the harness bring-up (T8 setup: lever 1, S-AF set through the focus
+    API), the stills AF Mode commit writes `0xc021[0]` and public 25. The T39 literals for index 2 and public 536 came
+    from T39's lever-0 boot. The harness assertions are therefore `0xc021 = [2, 1]` (index 0 and index 2), public 25 = 1,
+    `0x1e71[0] = 6` and public 1712 = 6. The screenshot shows C-AF and the face icon.
+  - **The route.** C-AF is selected with one Down from the S-AF highlight; OM-Emu's menu walk does not model the
+    popup. Both confirmation OKs carry the documented budget, which covers each key's settle time.
+  - **BOUNDARY: Subject Detect Human.** With Human active, the candidate (`d11`) and the K2 control (`d12`) both stop at
+    the first AF-ON release with the OM-Emu S-CPU3 ring error, the CPU3 limit recorded in T5. It is matched in both arms
+    and is not a v29 effect.
+  - **What acceptance runs.** R12 runs with C-AF and Subject Detect Off: `v-p-caf` (candidate) and `v-k-caf` (K2
+    control), on the T30 edge route with the active T33 skip and S1. C-AF must stay set at every op.
+  - **Still to add:** the producer comparison (`_DAT_62b7f9b8`, the `FUN_61086a44` count) between the two arms.
+  - **Owner hardware stage.** Subject Detect Human with the T33 skip active remains to be checked there.
 - Pass: through the held quick move, AF-ON up and S1, the named detection, AF-mode and producer observations equal a
   matched stock control.
 

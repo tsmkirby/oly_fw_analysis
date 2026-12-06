@@ -1,0 +1,1 @@
+DEV ONLY: v-p-sd candidate with C-AF + Subject Detect Human (strict check off for a shot): stops at the first AF-ON release, S-CPU3 ring error (OM-Emu CPU3 boundary, as T5). The shot shows C-AF and the face icon.

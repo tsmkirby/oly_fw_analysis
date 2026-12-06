@@ -238,8 +238,8 @@ export async function runPlan(env) {
           reproduced += 1;
         }
         const mark = judge.out.length;
-        // v23 (T39): an R12 session expects Human (6) after its subjectFrom op, 0 before and at it
-        const sdWant = s.subjectFrom && sdOn ? 6 : 0;
+        // v23 (T39): an R12 session expects Human (6) from its subjectFrom op (the op that sets it) on, 0 before it
+        const sdWant = s.subjectFrom && (sdOn || op.id === s.subjectFrom) ? 6 : 0;
         judge.eq(op.id, 'subject', 'literal:' + sdWant + ' (0x1e71[0])', r.after, sdWant);
         if (s.subjectFrom && op.id === s.subjectFrom) sdOn = true;
         if (op.table) {
@@ -288,8 +288,9 @@ export async function runPlan(env) {
           const q = observe.qmRec(op);
           if (op.sdcafCheck) {
             const c = q.cells || {};
-            const want = [['0xc021[0]', c.c021 && c.c021[0], 2], ['0xc021[2]', c.c021 && c.c021[1], 2], ['public 25', c.pub && c.pub[25], 1], ['public 536', c.pub && c.pub[536], 1], ['0x1e71[0]', c.c1e71, 6], ['public 1712', c.pub && c.pub[1712], 6]];
-            for (const [name, got, lit] of want) { const ok = got === lit; judge.result(op.id, 'sdcaf', 'literal:' + lit + ' (' + name + ', T39)', ok, { got }); }
+            // the harness bring-up (lever 1): the stills AF Mode commit writes 0xc021[0] / public 25 (T39 used lever 0 and index 2)
+            const want = [['0xc021[0]', c.c021 && c.c021[0], 2], ['public 25', c.pub && c.pub[25], 1], ['0x1e71[0]', c.c1e71, 6], ['public 1712', c.pub && c.pub[1712], 6]];
+            for (const [name, got, lit] of want) { const ok = got === lit; judge.result(op.id, 'sdcaf', 'literal:' + lit + ' (' + name + ', harness bring-up)', ok, { got }); }
           }
           (v29Q[s.id] ||= {})[op.id] = q;
           if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check])) judgeV29(judge, op.id, c, r.before, r.after, q, refState, refQ);

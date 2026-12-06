@@ -786,6 +786,102 @@ function rowSession(id, p, extra) {
   return v29Persist(id, 'v29 R8/R14: the AF Button page row ids; the Position Link chooser title and help; On and Off commits with their reopened highlights; EVF Auto Switch keeps its own title, help and value.', ops, extra);
 }
 
+// T39: the menu route to C-AF and Subject Detect Human, and its six literals
+export const V29_SDCAF = Object.freeze({ c1e71: 6, pub: { 25: 1, 1712: 6 } });
+function sdcafSetup(p, subject = true) {
+  const caf = [
+    ...pair(p + '-caf-menu', 'menu'),
+    { id: p + '-caf-seek', action: 'seek', key: 'left', pattern: '^@A02C@AF Mode$', max: 40, idleMs: 0 },
+    { id: p + '-caf-row', action: 'walk', pattern: '^@A02C@AF Mode$', idleMs: 300 },
+    ...pair(p + '-caf-down', 'down'),
+    k2(p + '-caf-ok-down', 'ok', 'down', 0, { budget: 'caf-confirm' }),
+    k2(p + '-caf-ok-up', 'ok', 'up', 0, { budget: 'caf-confirm' }),
+    { id: p + '-caf-home', action: 'home', max: 6, idleMs: 300 },
+  ];
+  if (!subject) return [...caf, { id: p + '-caf-check', action: 'check', idleMs: 0, v29Check: { kind: 'cells', want: { c021: [2, 1], pub: { 25: 1 } } } }];
+  return [...caf,
+    ...pair(p + '-sd-menu', 'menu'),
+    { id: p + '-sd-seek', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 },
+    { id: p + '-sd-row', action: 'walk', pattern: '^Subject Detection$', idleMs: 300 },
+    ...pair(p + '-sd-right', 'right'),
+    k2(p + '-sd-ok-down', 'ok', 'down', 0, { budget: 'caf-confirm' }),
+    k2(p + '-sd-ok-up', 'ok', 'up', 0, { budget: 'caf-confirm' }),
+    { id: p + '-sd-home', action: 'home', max: 6, idleMs: 300 },
+    { id: p + '-sdcaf', action: 'check', idleMs: 0, sdcafCheck: true },
+  ];
+}
+function sdSession() {
+  const p = 'vpd';
+  const same = { kind: 'cells', want: { c1e71: V29_SDCAF.c1e71, pub: { ...V29_SDCAF.pub } } };
+  const mv = (from) => ({ kind: 'move', dir: 'right', bank: 0, from, step: HOLD_STEP, zone: SINGLE, preset: true });
+  const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }];
+  ops.push(...sdcafSetup(p));
+  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(SINGLE, 400), idleMs: 0 });
+  const route = [
+    ['a-afon-down', 'afon', 'down', 200, [same]],
+    ['a-right-down', 'right', 'down', 120, [same, mv(400)]],
+    ['a-afon-up', 'afon', 'up', 300, [same]],
+    ['a-right-up', 'right', 'up', 300, [same]],
+    ['b-right-down', 'right', 'down', 80, [same]],
+    ['b-right-up', 'right', 'up', 450, [same]],
+    ['b-afon-down', 'afon', 'down', 200, [same]],
+    ['b-orphan-up', 'right', 'up', 300, [same]],
+    ['b-afon-up', 'afon', 'up', 300, [same]],
+    ['c-afon-down', 'afon', 'down', 200, [same]],
+    ['c-right-down', 'right', 'down', 120, [same, { kind: 'skip', dir: 'right' }, mv(403)]],
+    ['c-right-up', 'right', 'up', 450, [same]],
+    ['c-afon-up', 'afon', 'up', 300, [same]],
+    ['s1-down', 's1', 'down', 80, [same]],
+    ['s1-up', 's1', 'up', 400, [same]],
+  ];
+  for (const [tag, key, dir, idle, checks] of route) ops.push(k2(p + '-' + tag, key, dir, idle, { v29Check: checks }));
+  return v29Persist('v-p-sd', 'v29 R12: C-AF and Subject Detect Human through the stock menus (T39), then the T30 edge route with the active T33 skip and S1; the AF-mode and subject cells stay at their set values.', ops, { subjectFrom: p + '-sd-ok-down' });
+}
+
+// K2-style control (T15): the combined overlay, no hooks; the AF-ON button is handed over as in the candidate
+function v29K2Persist(id, explanation, ops, extra = {}) {
+  return {
+    id, kind: 'persist', role: 'k2', hooks: false, overlay: T8_OVERLAY, image: 'candidate', help: true, rowLabel: true,
+    writerCalls: null, v29: true, persist: true, clock: T15_CLOCK, ...extra,
+    explanation: explanation + ' EMULATOR-ONLY. Role: behaviour.', change: 'none', ops,
+  };
+}
+function sdStockSession() {
+  const p = 'vkd';
+  const same = { kind: 'cells', want: { c1e71: V29_SDCAF.c1e71, pub: { ...V29_SDCAF.pub } } };
+  const ops = [...bootFor(p, false), ...sdcafSetup(p)];
+  for (const [tag, key, dir, idle] of [['a-afon-down', 'afon', 'down', 200], ['a-right-down', 'right', 'down', 120], ['a-afon-up', 'afon', 'up', 300], ['a-right-up', 'right', 'up', 300],
+    ['s1-down', 's1', 'down', 80], ['s1-up', 's1', 'up', 400]]) ops.push(k2(p + '-' + tag, key, dir, idle, { v29Check: [same] }));
+  return v29K2Persist('v-k-sd', 'v29 R12 control arm (K2: overlay, no hooks): C-AF and Subject Detect Human through the stock menus, then AF-ON, a held Right and S1.', ops, { subjectFrom: p + '-sd-ok-down' });
+}
+
+// R12 in acceptance: C-AF with Subject Detect Off (the Human arm is the OM-Emu CPU3 BOUNDARY, dev runs d11/d12)
+const CAF = Object.freeze({ kind: 'cells', want: { c021: [2, 1], pub: { 25: 1 } } });
+function cafRoute(p, candidate) {
+  const mv = (from) => ({ kind: 'move', dir: 'right', bank: 0, from, step: HOLD_STEP, zone: SINGLE, preset: true });
+  const steps = [
+    ['a-afon-down', 'afon', 'down', 200, []], ['a-right-down', 'right', 'down', 120, candidate ? [mv(400)] : []],
+    ['a-afon-up', 'afon', 'up', 300, []], ['a-right-up', 'right', 'up', 300, []],
+    ['b-right-down', 'right', 'down', 80, []], ['b-right-up', 'right', 'up', 450, []],
+    ['b-afon-down', 'afon', 'down', 200, []], ['b-orphan-up', 'right', 'up', 300, []], ['b-afon-up', 'afon', 'up', 300, []],
+    ['c-afon-down', 'afon', 'down', 200, []], ['c-right-down', 'right', 'down', 120, candidate ? [{ kind: 'skip', dir: 'right' }, mv(403)] : []],
+    ['c-right-up', 'right', 'up', 450, []], ['c-afon-up', 'afon', 'up', 300, []],
+    ['s1-down', 's1', 'down', 80, []], ['s1-up', 's1', 'up', 400, []],
+  ];
+  return steps.map(([tag, key, dir, idle, extra]) => k2(p + '-' + tag, key, dir, idle, { v29Check: [CAF, ...extra] }));
+}
+function cafSession() {
+  const p = 'vpc';
+  const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }, ...sdcafSetup(p, false)];
+  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(SINGLE, 400), idleMs: 0 }, ...cafRoute(p, true));
+  return v29Persist('v-p-caf', 'v29 R12: C-AF through the stock menu, then the T30 edge route with the active T33 skip and S1; C-AF stays set.', ops, { afSetup: true });
+}
+function cafControlSession() {
+  const p = 'vkc';
+  const ops = [...bootFor(p, false), ...sdcafSetup(p, false), ...cafRoute(p, false)];
+  return v29K2Persist('v-k-caf', 'v29 R12 control arm (K2: overlay, no hooks): C-AF through the stock menu, then the same keys.', ops, { afSetup: true });
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -809,6 +905,8 @@ const SESSIONS = {
   'v-p-new-open': newOpenSession(),
   'v-p-row': rowSession('v-p-row', 'vpr', {}),
   'v-p-row-map': rowSession('v-p-row-map', 'vpm', { linkMap: 1 }),
+  'v-k-caf': cafControlSession(),
+  'v-p-caf': cafSession(),
 };
 
 const PLAN_SESSIONS = {
@@ -824,6 +922,7 @@ const PLAN_SESSIONS = {
   'v29-pose': ['v-q-pose'],
   'v29-link': ['v-p-link'],
   'v29-row': ['v-p-row', 'v-p-row-map'],
+  'v29-caf': ['v-k-caf', 'v-p-caf'],
   'v29-persist': ['v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],
 };
 
@@ -847,7 +946,7 @@ const SESSION_KEYS = {
   id: 'string', kind: 'string', role: 'string', hooks: 'boolean', overlay: 'string|null', image: 'string', help: 'boolean',
   rowLabel: 'boolean', writerCalls: 'number|null', explanation: 'string', change: 'string', ops: 'array', job: 'string',
   recorder: 'boolean', persist: 'boolean', clock: 'number', nvramFrom: 'string', after: 'array',
-  v29: 'boolean', linkRow: 'boolean', linkText: 'object', linkMap: 'number', subjectFrom: 'string',
+  v29: 'boolean', linkRow: 'boolean', linkText: 'object', linkMap: 'number', subjectFrom: 'string', afSetup: 'boolean',
 };
 const OP_KEYS = {
   id: 'string', action: 'string', key: 'string', dir: 'string', setup: 'string', poseName: 'string', setterKey: 'number',
@@ -932,7 +1031,7 @@ export function validatePlans(plan = PLAN) {
       if (op.action === 'plantRecord') for (const x of plantProblems(op)) problems.push('op ' + op.id + ' plantRecord ' + x);
       if (s.subjectFrom !== undefined && (!s.v29 || !s.ops.some((o) => o.id === s.subjectFrom)) && op === s.ops[0]) problems.push('session ' + s.id + ' subjectFrom must name one of its ops (v29 only)');
       if (op.action !== 'plantRecord' && (op.cells !== undefined || op.fixture !== undefined)) problems.push('op ' + op.id + ' cells/fixture outside plantRecord');
-      if (op.budget !== undefined && (op.budget !== 'caf-confirm' || op.action !== 'key' || op.key !== 'ok' || !s.subjectFrom)) problems.push('op ' + op.id + ' budget only caf-confirm on an ok key in a subjectFrom session');
+      if (op.budget !== undefined && (op.budget !== 'caf-confirm' || op.action !== 'key' || op.key !== 'ok' || !(s.subjectFrom || s.afSetup) || op.idleMs !== 0)) problems.push('op ' + op.id + ' budget only caf-confirm on an ok key in a subjectFrom or afSetup session, with idleMs 0 (the delivery idles inside the override)');
       if (op.sdcafCheck !== undefined && (!s.v29 || !s.subjectFrom)) problems.push('op ' + op.id + ' sdcafCheck outside a v29 subjectFrom session');
       if (op.v29Check !== undefined) for (const x of v29CheckProblems(op, s, plan)) problems.push('op ' + op.id + ' v29Check ' + x);
       if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
