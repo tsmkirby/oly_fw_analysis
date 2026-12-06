@@ -34,6 +34,8 @@ Built on the T29 prototype r2 (`tasks/T29-quick-move-link-prototype/decision.md`
 
 - Chooser title (T37 route; v29/session_v6.mjs, check t7): after the stock store at 0x611f7f6a (mov D0,(0x4,A1)), the hook at 0x611f7f6d rewrites the chooser object's title word to the private title array, only for parent UI 0x3D70. OBSERVED-EMU: the chooser title reads "AF-ON Position Link"; the label and help are the owner's text; no stock record or string changed. Regression to add: the EVF Auto Switch chooser keeps "EVF Auto Switch" (v29 R8).
 
+- EVF Auto Switch regression route (dev check evf4, v29/check/qm_evf.mjs): it is not on a custom-menu page. Setup menu page 3 (Monitor/Sound/Connection; 37 Left presses from the menu's opening tab), then Down to "Eye Sensor Settings", OK, highlight "EVF Auto Switch", OK. OBSERVED-EMU on the candidate with the Position Link row and the T37 title override active: the chooser title is "EVF Auto Switch" and the help is stock ("Enable the eye sensor. ..."), with Off/On. In the harness this is a seek on the row text (no page-number operation needed).
+
 ## To do (from the T29 and T31 decisions)
 
 - **Row routing** (T31): a session layer that adds UI `0x3D70` (donor UI `0x50`, Off/On faces, private label and help), routes its getter/setter to `getLink`/`setLink` (non-zero mapped key, T3a), and moves the page/source/action tables; then a persistence session: set link, store, reopen, v4 decode.

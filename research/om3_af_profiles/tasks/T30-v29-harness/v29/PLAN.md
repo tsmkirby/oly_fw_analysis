@@ -94,7 +94,7 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
   - the chooser title, the row label and the full two-line help are the owner's text;
   - On and Off both commit, and each survives a reopen.
 - The sealed three-row candidate page is the baseline for `0x3D6F` and the two original rows.
-- EVF Auto Switch, reached by a menu walk, keeps title `0x0cac` "EVF Auto Switch" and its Off/On behaviour.
+- EVF Auto Switch (setup menu, Monitor/Sound/Connection, Eye Sensor Settings, reached with `seek` on visible row text) keeps title `0x0cac` "EVF Auto Switch", its stock help and its Off/On behaviour.
 
 **R9 — Persistence through a new session.**
 - One witness: with the link On and standard All, a held move changes the AF-ON own point (exact pre- and post-move
@@ -142,7 +142,8 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
 ## Construction (T15 cascade, versioned)
 
 - **Entry points.**
-  - `plan_v16`: the new operations `plantRecord`, `settle`, `menuWalkTo(page, row text)` and `setupSDCAF`, and the
+  - `plan_v16`: the new operations `plantRecord` and `settle`; the menu walks (EVF Auto Switch, the R12 setup) use the
+    existing `seek`/`seekTitle` on visible row text, the R12 confirm key carries `budget: caf-confirm`; and the
     sessions above on the **identity** plan.
   - `real_v25`: local frozen imports only, with no machine paths; `afon_hooks_v15` and `session_v6` imported
     relatively.
