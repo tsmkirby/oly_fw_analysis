@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/plan_v15.mjs	2026-11-29 08:03:11.037223100 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 07:36:21.311599800 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 08:08:03.630722500 -0500
 @@ -1,3 +1,10 @@
 +// plan_v16 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): two actions.
 +// - plantRecord (persistence sessions only): writes the 13 unnamed 0x5b82 cells given literally in op.cells, named by
@@ -11,7 +11,7 @@
  // plan_v15 (T15 v26, tasks/T15-afon-persistence-stage/decision-run8.md): p-b-save restores the live pair cells to the K2 control's values before the save and
  // checks the live state and the stored record; valueFrom may name an earlier persistence session. Otherwise plan_v14.
  // plan_v14 (T15 v25, tasks/T15n-editor-5871-source/decision.md): p-b-save sets the custom-target availability and the AF-area step as the stock
-@@ -487,6 +494,501 @@
+@@ -487,6 +494,529 @@
  };
  export const PERSIST_ORDER = ['p-k1e-x8', 'p-k2-save', 'p-fresh', 'p-a-save', 'p-a-open', 'p-a-reopen', 'p-b-save', 'p-b-open', 'p-corrupt', 'p-corrupt-open', 'p-art-k1', 'p-art'];
  
@@ -510,10 +510,38 @@
 +  return v29Candidate('v-q-bypass', 'v29 R4: with 0x3b69 at 0 and at 1 under EXIF 6, the held move uses the bank the control moves.', ops);
 +}
 +
++// R7 (T43 W2): a linked move against a matched K2 arm, compared at the next native commit
++function r7Control() {
++  const p = 'vk7';
++  const ops = [...bootFor(p, false)];
++  ops.push(k2(p + '-free1-down', 'right', 'down', 120, { v29Check: { kind: 'cells', want: { work1338: 529 } } }), k2(p + '-free1-up', 'right', 'up', 450));
++  ops.push(k2(p + '-close1-down', 'ok', 'down', 80), k2(p + '-close1-up', 'ok', 'up', 450));
++  ops.push(k2(p + '-free2-down', 'right', 'down', 120, { v29Check: { kind: 'cells', want: { work1338: 532 } } }), k2(p + '-free2-up', 'right', 'up', 450));
++  ops.push(k2(p + '-close2-down', 'ok', 'down', 80), k2(p + '-close2-up', 'ok', 'up', 450));
++  ops.push(k2(p + '-s1-down', 's1', 'down', 80), k2(p + '-s1-up', 's1', 'up', 400));
++  return v29K2Persist('v-k-r7', 'v29 R7 control (K2: overlay, no hooks): two free Rights from the bring-up standard point (Small, 526), then S1.', ops);
++}
++function r7Session() {
++  const p = 'vq7';
++  const ref = (op) => ({ session: 'v-k-r7', op: 'vk7-' + op });
++  const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }, ...rowSet(p + '-on', true)];
++  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(7, 400, V29_STEPS), idleMs: 0 });
++  ops.push({ id: p + '-start', action: 'check', idleMs: 0, v29Check: { kind: 'cells', want: { work1338: 526, live5871: [3, 3] } } });
++  ops.push(k2(p + '-afon-down', 'afon', 'down', 200));
++  // the linked held Right moves the shared standard point; the working copy is not written (the recorded R7 difference)
++  ops.push(k2(p + '-right-down', 'right', 'down', 120, { v29Check: [{ kind: 'moveLinked', dir: 'right', bank: 0, from: 526, step: [3, 3], zone: 2, preset: true }, { kind: 'cells', want: { work1338: 526 } }] }));
++  ops.push(k2(p + '-right-up', 'right', 'up', 300), k2(p + '-afon-up', 'afon', 'up', 300));
++  // the next native commit: a free Right continues from the moved point; the working copy and the S1 publication equal the control's
++  ops.push(k2(p + '-free2-down', 'right', 'down', 120, { v29Check: [{ kind: 'cells', want: { work1338: 532 } }, { kind: 'free', from: 529, to: 532, screen: 'direct' }] }), k2(p + '-free2-up', 'right', 'up', 450));
++  ops.push(k2(p + '-close2-down', 'ok', 'down', 80), k2(p + '-close2-up', 'ok', 'up', 450, { v29Check: { kind: 'pair', ref: ref('close2-up'), fields: ['screen'] } }));
++  ops.push(k2(p + '-s1-down', 's1', 'down', 80, { v29Check: { kind: 'pair', ref: ref('s1-down') } }), k2(p + '-s1-up', 's1', 'up', 400, { v29Check: { kind: 'pair', ref: ref('s1-up') } }));
++  return v29Persist('v-q-r7', 'v29 R7: a linked held Right moves the shared standard point; the next free Right and S1 equal the K2 control after two free Rights.', ops);
++}
++
  const SESSIONS = {
    k1e: t8dSession('k1e'),
    k2: t8dSession('k2'),
-@@ -498,16 +1000,47 @@
+@@ -498,16 +1028,49 @@
    'disp-k2': displaySession(JOBS[2]),
    'disp-k1': displaySession(JOBS[3]),
    ...PERSIST,
@@ -524,6 +552,8 @@
 +  'v-k-bypass': bypassControlSession(),
 +  'v-q-bypass': bypassSession(),
 +  'v-p-link': linkSession(),
++  'v-k-r7': r7Control(),
++  'v-q-r7': r7Session(),
 +  'v-p-save': persistSaveSession(),
 +  'v-p-open': persistOpenSession(),
 +  'v-p-v3': v3Session(),
@@ -540,7 +570,7 @@
  };
  
 +// v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
-+export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
++export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-k-r7', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-q-r7', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
  const PLAN_SESSIONS = {
 -  identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER],
 +  identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
@@ -554,7 +584,7 @@
 +  'v29-edges': ['v-q-edges'],
 +  'v29-steps': ['v-q-steps'],
 +  'v29-pose': ['v-q-pose', 'v-k-bypass', 'v-q-bypass'],
-+  'v29-link': ['v-p-link'],
++  'v29-link': ['v-p-link', 'v-k-r7', 'v-q-r7'],
 +  'v29-row': ['v-p-row', 'v-p-row-map'],
 +  'v29-caf': ['v-k-caf', 'v-p-caf'],
 +  'v29-reg': ['v-k-reg', 'v-k2-reg', 'v-q-reg'],
@@ -562,7 +592,7 @@
  };
  
  function deepFreeze(x) {
-@@ -530,6 +1063,7 @@
+@@ -530,6 +1093,7 @@
    id: 'string', kind: 'string', role: 'string', hooks: 'boolean', overlay: 'string|null', image: 'string', help: 'boolean',
    rowLabel: 'boolean', writerCalls: 'number|null', explanation: 'string', change: 'string', ops: 'array', job: 'string',
    recorder: 'boolean', persist: 'boolean', clock: 'number', nvramFrom: 'string', after: 'array',
@@ -570,7 +600,7 @@
  };
  const OP_KEYS = {
    id: 'string', action: 'string', key: 'string', dir: 'string', setup: 'string', poseName: 'string', setterKey: 'number',
-@@ -537,17 +1071,46 @@
+@@ -537,17 +1101,46 @@
    afContext: 'boolean', watch: 'boolean', refreshBefore: 'boolean', refreshAfter: 'boolean', shotAfter: 'string',
    linkCheck: 'boolean', display: 'object', zoneRef: 'object', requireFrame: 'boolean', relation: 'string',
    pattern: 'string', max: 'number', title: 'string', downIdle: 'number', upIdle: 'number', optional: 'boolean', input: 'string', which: 'string', screenText: 'boolean', persistCheck: 'object',
@@ -620,7 +650,7 @@
  const SETUP_NAMES = new Set(SETUP.map((s) => s.setup));
  
  function typeOk(v, want) {
-@@ -584,6 +1147,12 @@
+@@ -584,6 +1177,12 @@
        if (op.action === 'key' && (!op.key || (op.dir !== 'down' && op.dir !== 'up'))) problems.push('op ' + op.id + ' key');
        // v13 (tasks/T15-afon-persistence-stage/decision-code-v23.md): one rule for the plan and the gate (seekTitleProblems).
        if (op.action === 'seekTitle') for (const x of seekTitleProblems(op)) problems.push('op ' + op.id + ' seekTitle ' + x);
@@ -633,7 +663,7 @@
        if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
        if (typeof op.idleMs !== 'number') problems.push('op ' + op.id + ' idleMs');
        for (const [k, allowed] of Object.entries(NESTED)) if (op[k] !== undefined) plainKeys(op[k], allowed, 'op ' + op.id + '.' + k, problems);
-@@ -624,6 +1193,10 @@
+@@ -624,6 +1223,10 @@
  }
  
  // The exact operation ids a plan executes, in order (the completion check compares with this list).

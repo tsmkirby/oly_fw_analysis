@@ -989,6 +989,34 @@ function bypassSession() {
   return v29Candidate('v-q-bypass', 'v29 R4: with 0x3b69 at 0 and at 1 under EXIF 6, the held move uses the bank the control moves.', ops);
 }
 
+// R7 (T43 W2): a linked move against a matched K2 arm, compared at the next native commit
+function r7Control() {
+  const p = 'vk7';
+  const ops = [...bootFor(p, false)];
+  ops.push(k2(p + '-free1-down', 'right', 'down', 120, { v29Check: { kind: 'cells', want: { work1338: 529 } } }), k2(p + '-free1-up', 'right', 'up', 450));
+  ops.push(k2(p + '-close1-down', 'ok', 'down', 80), k2(p + '-close1-up', 'ok', 'up', 450));
+  ops.push(k2(p + '-free2-down', 'right', 'down', 120, { v29Check: { kind: 'cells', want: { work1338: 532 } } }), k2(p + '-free2-up', 'right', 'up', 450));
+  ops.push(k2(p + '-close2-down', 'ok', 'down', 80), k2(p + '-close2-up', 'ok', 'up', 450));
+  ops.push(k2(p + '-s1-down', 's1', 'down', 80), k2(p + '-s1-up', 's1', 'up', 400));
+  return v29K2Persist('v-k-r7', 'v29 R7 control (K2: overlay, no hooks): two free Rights from the bring-up standard point (Small, 526), then S1.', ops);
+}
+function r7Session() {
+  const p = 'vq7';
+  const ref = (op) => ({ session: 'v-k-r7', op: 'vk7-' + op });
+  const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }, ...rowSet(p + '-on', true)];
+  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(7, 400, V29_STEPS), idleMs: 0 });
+  ops.push({ id: p + '-start', action: 'check', idleMs: 0, v29Check: { kind: 'cells', want: { work1338: 526, live5871: [3, 3] } } });
+  ops.push(k2(p + '-afon-down', 'afon', 'down', 200));
+  // the linked held Right moves the shared standard point; the working copy is not written (the recorded R7 difference)
+  ops.push(k2(p + '-right-down', 'right', 'down', 120, { v29Check: [{ kind: 'moveLinked', dir: 'right', bank: 0, from: 526, step: [3, 3], zone: 2, preset: true }, { kind: 'cells', want: { work1338: 526 } }] }));
+  ops.push(k2(p + '-right-up', 'right', 'up', 300), k2(p + '-afon-up', 'afon', 'up', 300));
+  // the next native commit: a free Right continues from the moved point; the working copy and the S1 publication equal the control's
+  ops.push(k2(p + '-free2-down', 'right', 'down', 120, { v29Check: [{ kind: 'cells', want: { work1338: 532 } }, { kind: 'free', from: 529, to: 532, screen: 'direct' }] }), k2(p + '-free2-up', 'right', 'up', 450));
+  ops.push(k2(p + '-close2-down', 'ok', 'down', 80), k2(p + '-close2-up', 'ok', 'up', 450, { v29Check: { kind: 'pair', ref: ref('close2-up'), fields: ['screen'] } }));
+  ops.push(k2(p + '-s1-down', 's1', 'down', 80, { v29Check: { kind: 'pair', ref: ref('s1-down') } }), k2(p + '-s1-up', 's1', 'up', 400, { v29Check: { kind: 'pair', ref: ref('s1-up') } }));
+  return v29Persist('v-q-r7', 'v29 R7: a linked held Right moves the shared standard point; the next free Right and S1 equal the K2 control after two free Rights.', ops);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -1007,6 +1035,8 @@ const SESSIONS = {
   'v-k-bypass': bypassControlSession(),
   'v-q-bypass': bypassSession(),
   'v-p-link': linkSession(),
+  'v-k-r7': r7Control(),
+  'v-q-r7': r7Session(),
   'v-p-save': persistSaveSession(),
   'v-p-open': persistOpenSession(),
   'v-p-v3': v3Session(),
@@ -1023,7 +1053,7 @@ const SESSIONS = {
 };
 
 // v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
-export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
+export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-k-r7', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-q-r7', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
 const PLAN_SESSIONS = {
   identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
   proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
@@ -1036,7 +1066,7 @@ const PLAN_SESSIONS = {
   'v29-edges': ['v-q-edges'],
   'v29-steps': ['v-q-steps'],
   'v29-pose': ['v-q-pose', 'v-k-bypass', 'v-q-bypass'],
-  'v29-link': ['v-p-link'],
+  'v29-link': ['v-p-link', 'v-k-r7', 'v-q-r7'],
   'v29-row': ['v-p-row', 'v-p-row-map'],
   'v29-caf': ['v-k-caf', 'v-p-caf'],
   'v29-reg': ['v-k-reg', 'v-k2-reg', 'v-q-reg'],

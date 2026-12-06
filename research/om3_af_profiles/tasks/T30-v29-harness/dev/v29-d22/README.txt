@@ -1,0 +1,1 @@
+DEV ONLY probe: from the bring-up standard point, the candidate's linked Right (526->529) leaves 0x8b54[1338] at 526; the next free Right gives 532 and S1 publishes 532, as the K2 control after two free Rights.

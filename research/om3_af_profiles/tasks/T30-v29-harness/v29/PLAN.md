@@ -90,6 +90,17 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
 - Pass rule: the final values are equal. A difference in write order or in the working copy is recorded and must be
   explained (accepted only if stock's own later commit makes them equal).
 
+- **Built (Opus, 2026-12-06; T43 W2; dev runs `v29-d22`, `v29-d23`).** `v-q-r7` against the K2 arm `v-k-r7`, both
+  starting from the bring-up standard point (Small, 526).
+  - **The candidate.** A linked held Right moves the shared point to 529 (`0x88b2[0]`, `0x5962[0]`). It does **not**
+    write the working copy: `0x8b54[1338]` stays 526, where stock's arrow writes it first (T42). That is the recorded
+    difference.
+  - **The next native commit.** A free Right continues from 529 to 532 and writes `0x8b54[1338] = 532`. S1 then
+    publishes 532, equal (`pair`) to the control after two free Rights.
+  - **Accepted under the R7 rule:** the next native commit makes the values equal.
+  - **Open for the owner hardware stage:** what a user would see if the direct editor reads the working copy before
+    any free arrow, for example on a menu-driven editor entry.
+
 **R8 — Row.**
 - `linkText` is frozen and passed.
 - Pass:
