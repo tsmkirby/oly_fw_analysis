@@ -4,6 +4,7 @@
 // - settle: runs one harness settle (ctx.s.settle) with no input, so owed stores and queued moves complete before a
 //   check (PLAN v2, "No vacuous pass").
 // Session keys v29 (boolean), linkRow (boolean), linkText ({ label, help }), linkMap (number). Otherwise plan_v15.
+import { V29_KINDS } from './relations_v29_v1.mjs';
 // plan_v15 (T15 v26, tasks/T15-afon-persistence-stage/decision-run8.md): p-b-save restores the live pair cells to the K2 control's values before the save and
 // checks the live state and the stored record; valueFrom may name an earlier persistence session. Otherwise plan_v14.
 // plan_v14 (T15 v25, tasks/T15n-editor-5871-source/decision.md): p-b-save sets the custom-target availability and the AF-area step as the stock
@@ -493,6 +494,57 @@ const PERSIST = {
 };
 export const PERSIST_ORDER = ['p-k1e-x8', 'p-k2-save', 'p-fresh', 'p-a-save', 'p-a-open', 'p-a-reopen', 'p-b-save', 'p-b-open', 'p-corrupt', 'p-corrupt-open', 'p-art-k1', 'p-art'];
 
+// ---- v29 sessions (tasks/T30-v29-harness/v29/SESSIONS.md, T40-T42 decisions) ----
+export const V29_LINK_TEXT = Object.freeze({ label: 'AF-ON Position Link', help: 'Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.' });
+// A 71-byte AF-ON mirror: all 0xff, then the given zone in banks 0, 2 and 4, the given point in those banks and at
+// 0x22, size 0, kind 0 (the T30 edge seed).
+function v29Mirror(zone, pos) {
+  const m = new Array(71).fill(0xff);
+  const put = (o, v) => { m[o] = v & 0xff; m[o + 1] = (v >> 8) & 0xff; };
+  for (const bank of [0, 2, 4]) { m[bank] = zone; put(0x0a + 2 * bank, pos); }
+  m[0x08] = 0; m[0x20] = 0; put(0x22, pos);
+  return m;
+}
+const k2 = (id, key, dir, idleMs, extra = {}) => ({ id, action: 'key', key, dir, idleMs, ...extra });
+function v29Candidate(id, explanation, ops, extra = {}) {
+  return {
+    id, kind: 'v29', role: 'candidate', hooks: true, overlay: T8_OVERLAY, image: 'candidate', help: true, rowLabel: true,
+    writerCalls: null, v29: true, linkRow: true, linkText: { ...V29_LINK_TEXT }, ...extra,
+    explanation: explanation + ' EMULATOR-ONLY. Role: behaviour.',
+    change: 'EMULATOR-ONLY combined AF-ON hook afon_hooks_v15 (quick move, position link) and the Position Link row (session_v6). Role: behaviour.',
+    ops,
+  };
+}
+const SINGLE = 1;
+const HOLD_STEP = [3, 3];
+function holdsSession() {
+  const p = 'vqh';
+  const mv = (from, dir) => ({ kind: 'move', dir, bank: 0, from, step: HOLD_STEP, zone: SINGLE, preset: true });
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
+  ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(SINGLE, 400), idleMs: 0 });
+  // (a) AF-ON down, Right down (the move applies here), AF-ON up before the Right release, then the release
+  ops.push(k2(p + '-a-afon-down', 'afon', 'down', 200));
+  ops.push(k2(p + '-a-right-down', 'right', 'down', 120, { v29Check: mv(400, 'right') }));
+  ops.push(k2(p + '-a-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
+  ops.push(k2(p + '-a-right-up', 'right', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'releaseClaimless' } }));
+  // (b) a free Right opens the direct screen; AF-ON down over it; a Right release with no press (orphan); AF-ON up
+  ops.push(k2(p + '-b-right-down', 'right', 'down', 80, { v29Check: { kind: 'free', from: 526, to: 529, screen: 'direct' } }));
+  ops.push(k2(p + '-b-right-up', 'right', 'up', 450));
+  ops.push(k2(p + '-b-afon-down', 'afon', 'down', 200));
+  ops.push(k2(p + '-b-orphan-up', 'right', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'releaseClaimless' } }));
+  ops.push(k2(p + '-b-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
+  // (c) after (b): AF-ON down and a held Right: the T33 skip is active (mode-skip and both claims) and the AF-ON point moves
+  ops.push(k2(p + '-c-afon-down', 'afon', 'down', 200));
+  ops.push(k2(p + '-c-right-down', 'right', 'down', 120, { v29Check: [{ kind: 'skip', dir: 'right' }, mv(403, 'right')] }));
+  ops.push(k2(p + '-c-right-up', 'right', 'up', 450, { v29Check: { kind: 'noMove', trigger: 'releaseClaimless' } }));
+  ops.push(k2(p + '-c-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
+  // the next free Right opens the direct screen and moves the standard point (T33: it was ignored before option 1)
+  ops.push(k2(p + '-c-free-down', 'right', 'down', 80, { v29Check: { kind: 'free', from: 529, to: 532, screen: 'direct' } }));
+  ops.push(k2(p + '-c-free-up', 'right', 'up', 450));
+  return v29Candidate('v-q-holds', 'v29 R1/R5: held Right moves, AF-ON up before the release, AF-ON over the open direct screen, an orphan release, the active T33 skip, and the following free Right.', ops);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -504,6 +556,7 @@ const SESSIONS = {
   'disp-k2': displaySession(JOBS[2]),
   'disp-k1': displaySession(JOBS[3]),
   ...PERSIST,
+  'v-q-holds': holdsSession(),
 };
 
 const PLAN_SESSIONS = {
@@ -514,6 +567,7 @@ const PLAN_SESSIONS = {
   'display-k2': ['disp-k2'],
   'display-k1': ['disp-k1'],
   persist: ['k1e', 'k2', 'zk1e', ...PERSIST_ORDER],
+  'v29-holds': ['v-q-holds'],
 };
 
 function deepFreeze(x) {
@@ -544,7 +598,7 @@ const OP_KEYS = {
   afContext: 'boolean', watch: 'boolean', refreshBefore: 'boolean', refreshAfter: 'boolean', shotAfter: 'string',
   linkCheck: 'boolean', display: 'object', zoneRef: 'object', requireFrame: 'boolean', relation: 'string',
   pattern: 'string', max: 'number', title: 'string', downIdle: 'number', upIdle: 'number', optional: 'boolean', input: 'string', which: 'string', screenText: 'boolean', persistCheck: 'object',
-  fixture: 'string', cells: 'array', budget: 'string', sdcafCheck: 'boolean',
+  fixture: 'string', cells: 'array', budget: 'string', sdcafCheck: 'boolean', v29Check: 'object|array',
 };
 const NESTED = {
   valueFrom: { op: 'string', cell: 'string', index: 'number', session: 'string' },
@@ -557,6 +611,25 @@ const ACTIONS = new Set(['setup', 'key', 'dial', 'pose', 'set', 'mode', 'mirror'
 const AFTER_KEYS = { kind: 'string', with: 'string', op: 'string', control: 'string' };
 const PERSIST_ACTIONS = new Set(['load', 'walk', 'home', 'seek', 'switch', 'subdial', 'flip', 'seekTitle', 'plantRecord']);
 // v16: the planted record is exactly the 13 unnamed cells, each a 16-bit word
+// v16: a v29Check names a known kind; only in v29 sessions; a ref names an earlier identity session or an earlier op here
+export function v29CheckProblems(op, s, plan) {
+  const list = Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check];
+  if (!list.length) return ['empty list'];
+  const p = [];
+  for (const c of list) {
+  if (!c || typeof c !== 'object' || Object.getPrototypeOf(c) !== Object.prototype) { p.push('not a plain object'); continue; }
+  if (!s.v29) p.push('outside a v29 session');
+  if (!V29_KINDS.includes(c.kind)) p.push('kind ' + c.kind);
+  if (c.ref !== undefined) {
+    const ids = plan && plan.plans ? plan.plans.identity : null;
+    const here = s.ops.findIndex((o) => o.id === op.id);
+    const sameEarlier = c.ref.session === s.id && s.ops.slice(0, here).some((o) => o.id === c.ref.op);
+    const otherEarlier = ids && ids.indexOf(c.ref.session) >= 0 && ids.indexOf(c.ref.session) < ids.indexOf(s.id) && plan.sessions[c.ref.session] && plan.sessions[c.ref.session].ops.some((o) => o.id === c.ref.op);
+    if (!sameEarlier && !otherEarlier) p.push('ref ' + JSON.stringify(c.ref) + ' is not an earlier recorded op');
+  }
+  }
+  return p;
+}
 export function plantProblems(op) {
   const p = [];
   if (typeof op.fixture !== 'string' || !op.fixture.length) p.push('fixture name');
@@ -604,6 +677,7 @@ export function validatePlans(plan = PLAN) {
       if (op.action !== 'plantRecord' && (op.cells !== undefined || op.fixture !== undefined)) problems.push('op ' + op.id + ' cells/fixture outside plantRecord');
       if (op.budget !== undefined && (op.budget !== 'caf-confirm' || op.action !== 'key' || op.key !== 'ok' || !s.subjectFrom)) problems.push('op ' + op.id + ' budget only caf-confirm on an ok key in a subjectFrom session');
       if (op.sdcafCheck !== undefined && (!s.v29 || !s.subjectFrom)) problems.push('op ' + op.id + ' sdcafCheck outside a v29 subjectFrom session');
+      if (op.v29Check !== undefined) for (const x of v29CheckProblems(op, s, plan)) problems.push('op ' + op.id + ' v29Check ' + x);
       if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
       if (typeof op.idleMs !== 'number') problems.push('op ' + op.id + ' idleMs');
       for (const [k, allowed] of Object.entries(NESTED)) if (op[k] !== undefined) plainKeys(op[k], allowed, 'op ' + op.id + '.' + k, problems);

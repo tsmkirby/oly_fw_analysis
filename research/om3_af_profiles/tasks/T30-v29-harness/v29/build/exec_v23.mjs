@@ -44,6 +44,7 @@ import { expectedOps, commitOps, sessionsOf, table } from './plan_v16.mjs';
 import { fileURLToPath } from 'node:url';
 import { reproduce, rowKey, shapeProblems } from './expect_v3.mjs';
 import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t29_v1.mjs';
+import { judgeV29 } from './relations_v29_v1.mjs';
 import {
   AFON_PRESS_REFERENCE, createJudge, judgeDisplayEdge, judgeIdentityFrom, judgePoseWatch, judgeTableOp, judgeWriter,
 } from './relations_v4.mjs';
@@ -144,6 +145,9 @@ export async function runPlan(env) {
   const qmrecPath = path.join(outDir, 'qmrec.jsonl');
   const qmrecRows = [];
   const qmrec = (row) => { fs.appendFileSync(qmrecPath, JSON.stringify(row) + '\n'); qmrecRows.push(row); };
+  // v29: after-states of v29 ops, for v29Check refs (an earlier identity session, or an earlier op of this one)
+  const v29States = {};
+  const refState = (sid, opId) => (v29States[sid] && v29States[sid][opId]) || null;
   const sealedRows = isIdentity ? null : (env.identity && env.identity.rows);
   if (!isIdentity && !sealedRows) throw new Error('plan ' + planName + ' needs the sealed identity table');
 
@@ -285,8 +289,11 @@ export async function runPlan(env) {
             const want = [['0xc021[0]', c.c021 && c.c021[0], 2], ['0xc021[2]', c.c021 && c.c021[1], 2], ['public 25', c.pub && c.pub[25], 1], ['public 536', c.pub && c.pub[536], 1], ['0x1e71[0]', c.c1e71, 6], ['public 1712', c.pub && c.pub[1712], 6]];
             for (const [name, got, lit] of want) { const ok = got === lit; judge.result(op.id, 'sdcaf', 'literal:' + lit + ' (' + name + ', T39)', ok, { got }); }
           }
+          if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check])) judgeV29(judge, op.id, c, r.before, r.after, q, refState);
           qmrec({ id: op.id, session: s.id, ...q });
         }
+        if (s.v29) (v29States[s.id] ||= {})[op.id] = r.after;
+        if (op.v29Check && !observe.qmRec) judge.fail(op.id, 'v29', 'qmrec', 'v29Check on an adapter without v29 records');
         const rels = judge.out.slice(mark);
         sourceMap.relations = rels.map((x) => ({ field: x.field, source: x.source }));
         for (const x of rels) if (!x.ok) problems.push('relation ' + x.field + ' [' + x.source + '] ' + JSON.stringify(x.detail));
