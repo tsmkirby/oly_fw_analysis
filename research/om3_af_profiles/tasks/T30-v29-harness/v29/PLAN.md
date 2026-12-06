@@ -67,10 +67,10 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
   - `qmrec` shows the T33 skip and the claims;
   - the first free Right afterwards opens the direct screen and moves the standard point, with no recovery operation
     in between.
-- **One-settle case:** old-hold and new-hold work are forced into one settle; the epoch advances and only the new move
-  applies.
-- **Reload case:** a stored record changes while the queue is non-empty; the drop is recorded and the dropped move has
-  no side effect (mirror, live cells and consumer unchanged).
+- **Drop paths (amended, T40 decision 2).** Every key edge settles and a held move applies at the arrow-down settle,
+  so the `hold-ended`, `earlier-hold` and `record-reloaded` drops are not produced by key delivery. They are tested in
+  `test_v30` through the production settle wrapper with scripted state: the epoch advances, only the new move applies,
+  and a reload drop has no side effect. Acceptance records one BOUNDARY for them.
 
 **R6 — Link cycle.**
 - Pass, in all four directions:
