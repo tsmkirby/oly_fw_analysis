@@ -713,6 +713,7 @@ ACL or label operation on any tree containing a junction; the scripts check for 
 | 2026-12-06 | v29 build: v29Check wired (plan_v16 validation incl. earlier-ref rule; exec_v23 judgeV29), relations_v29_v1 kinds move/noMove/skip/free/cells with T42-layout consumer checks, grid_v29. First session v-q-holds (R1 Right, R5 a/b/orphan, active T33 skip) passes in a DEV run through exec_v23+real_v25: 93 relations, 0 failed (dev/v29-d2). | Opus | v29/build, dev/v29-d2 |
 | 2026-12-06 | v29 dev runs: v-q-steps (R1/R3: C1-C4 distinct unequal pairs and preset Mid, four directions) 516 relations, 0 failed; v-q-pose (R4: first move after EXIF 6 moves bank 4, EXIF 8 bank 2) 72 relations, 0 failed. | Opus | dev/v29-d3, dev/v29-d4 |
 | 2026-12-06 | v29: v-p-link (R6/R7; link On via the row by keys, since OM-Emu menu walk does not model the added row; linkPub/linkAll; linked-All own-point moves; retained and changed standard point; linked move of the shared point). Test mirrors now built on FACTORY_HALF (an all-0xff base is not storable: codec v4 RangeError). Dev run d6, four v29 sessions together: 872 relations, 0 failed. | Opus | dev/v29-d6 |
+| 2026-12-06 | v29: persistence sessions (R9 save/open, R10 planted v3 record -> link Off, v4 stores keep every legacy field, reopen v4; R11 link On creates the profile equal to the T8b FACTORY_HALF literal, reopen). Row walk now restores the menu cursors (the T15 save path assumes them). Dev run d7: 443 relations, 0 failed. | Opus | dev/v29-d7 |
 
 ## 12. Session resumption checklist (Opus)
 

@@ -4,6 +4,8 @@
 // expected values. Draft: the kinds whose observations are still being probed (T41: rowIds, chooser, strings,
 // producer, free/edge references) are added after that probe.
 import { grid } from './grid_v29.mjs';
+import { decode } from './codec_v4.mjs';
+import { profileOf, recordOfCells } from './afon_hooks_v15.mjs';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const u16 = (m, o) => (m ? m[o] | (m[o + 1] << 8) : undefined);
@@ -11,7 +13,8 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored']);
+const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // The claim sites (afon_hooks_v15 QM_CALLS), literals of the accepted T30 design.
 const SITE_FIRST = 0x61081e41;
 const SITE_SECOND = 0x61081e59;
@@ -102,6 +105,21 @@ export function judgeV29(judge, opId, check, before, after, q, refState) {
       const lc = events(q, 'link-cache') || [];
       if (!check.negate) ok('v29', 'evidence: link-cache carries the standard point', lc.length >= 1 && lc[lc.length - 1].pos === check.standard.pos && lc[lc.length - 1].kind === check.standard.kind, { cache: lc[lc.length - 1] || null });
       else ok('v29', 'evidence: no link-cache (link Off)', lc.length === 0, { n: lc.length });
+      break;
+    }
+    case 'stored': {
+      const sb = before && before.persist ? before.persist.stores : undefined, sa = after && after.persist ? after.persist.stores : undefined;
+      ok('v29', 'a completed store in this op (persist stores rose)', Number.isInteger(sb) && Number.isInteger(sa) && sa > sb, { before: sb, after: sa });
+      const cells = after && Array.isArray(after.cells5b82) && after.cells5b82.length === 16 ? after.cells5b82 : null;
+      const dec = cells ? decode(recordOfCells(cells)) : null;
+      ok('v29', 'codec v4: the cells decode as version 4', !!dec && dec.version === 4, { cells });
+      ok('v29', 'literal: link ' + check.link, !!dec && dec.link === check.link, { link: dec ? dec.link : null });
+      const lm = check.legacy && check.legacy.mirror ? check.legacy.mirror : (check.legacy && check.legacy.ref ? (refState(check.legacy.ref.session, check.legacy.ref.op) || {}).mirror71 : null);
+      let want = null;
+      try { want = lm ? profileOf(lm) : null; } catch { want = null; }
+      if (want && check.position) { want = { ...want, position: { ...want.position, [POSE_OF_BANK[check.position.bank]]: check.position.value }, current: check.position.value }; }
+      const got = dec ? (({ link, version, ...rest }) => rest)(dec) : null;
+      ok('v29', (check.legacy && check.legacy.ref ? 'ref:' + check.legacy.ref.session + ':' + check.legacy.ref.op : 'literal mirror') + ': every legacy field' + (check.position ? ' (position ' + check.position.value + ')' : ''), !!want && !!got && same(got, want), { got, want });
       break;
     }
     case 'cells': {
