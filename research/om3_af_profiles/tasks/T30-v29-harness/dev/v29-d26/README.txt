@@ -1,0 +1,1 @@
+DEV ONLY: all v29 + p-k2-save with W2d; v-p-save's final document differed from the K2 store control at six M offsets beyond the profile cells (the session had set the standard zone and point directly); fixed in W2e.

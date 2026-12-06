@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/exec_v22.mjs	2026-11-29 11:17:04.761036100 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/exec_v23.mjs	2026-12-06 08:40:29.736878700 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/exec_v23.mjs	2026-12-06 09:57:23.564809700 -0500
 @@ -1,3 +1,8 @@
 +// exec_v23 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): relations_t29_v1. Each
 +// operation's v29 evidence (the hook's qm.log entries since the operation began, and the named cells the adapter reads)
@@ -14,7 +14,7 @@
  import fs from 'node:fs';
  import path from 'node:path';
 -import { expectedOps, commitOps, sessionsOf, table } from './plan_v15.mjs';
-+import { expectedOps, expectedOpsFor, commitOps, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
++import { V29_BOUNDARIES, expectedOps, expectedOpsFor, commitOps, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
  import { fileURLToPath } from 'node:url';
  import { reproduce, rowKey, shapeProblems } from './expect_v3.mjs';
 -import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t15_v10.mjs';
@@ -111,12 +111,13 @@
          const rels = judge.out.slice(mark);
          sourceMap.relations = rels.map((x) => ({ field: x.field, source: x.source }));
          for (const x of rels) if (!x.ok) problems.push('relation ' + x.field + ' [' + x.source + '] ' + JSON.stringify(x.detail));
-@@ -366,10 +403,10 @@
+@@ -366,10 +403,11 @@
    if (isIdentity) identity = writeIdentity(outDir, { plan: 'identity', planSha, freezeSha, mode, pressReference: AFON_PRESS_REFERENCE, rows });
    const completion = {
      plan: planName, mode, planSha, freezeSha, pressReference: AFON_PRESS_REFERENCE,
 -    executed, expected: expectedOps(planName).length, deliveries,
 +    executed, expected: expectedHere().length, realOnlySkipped, deliveries,
++    boundaries: sessions.some((s) => s.v29) ? [...V29_BOUNDARIES] : [],
      relations: { evaluated: judge.out.length, failed: failed.length },
      reproduction: { evaluated: reproduced },
 -    identity, recorder, nvram: nvramList, run4Rows, ok: failed.length === 0 && same(executed, expectedOps(planName)),

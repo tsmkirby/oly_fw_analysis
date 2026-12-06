@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs	2026-11-29 09:29:48.213832200 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 08:40:29.754892500 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 09:57:23.581682000 -0500
 @@ -1,3 +1,11 @@
 +// real_v25 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): afon_hooks_v15 and
 +// session_v6, imported relatively. A v29 session (spec.v29) passes its validated row options to runZone, binds the
@@ -86,7 +86,7 @@
  
  // Which accepted pieces a role installs: hook only where the plan says (candidate, zcand, display a/b/k2), recorder
  // only for display roles (display_v5), pose path only for T8d and zone roles (drive_v12).
-@@ -240,6 +287,13 @@
+@@ -240,6 +287,14 @@
    const hookOpts = {};
    let refresh = null;
    let hooks = null;
@@ -97,10 +97,11 @@
 +  let v29ChooserMark = 0;
 +  let v29ProdCount = 0;
 +  let v29ProdMark = 0;
++  let v29DatBefore = null;
    const installInstrumentation = () => {
      if (display) {
        // Getter entries from a direct harness l.call (MDR = HLE sentinel) are invisible to the recorder's getter observer.
-@@ -281,6 +335,11 @@
+@@ -281,6 +336,11 @@
        hookOpts.refreshId = () => refresh.currentId();
      }
      hooks = plan.hook ? deps.installCombined(ctx, modelMod, menuMod, hookOpts) : null;
@@ -112,7 +113,7 @@
    };
    if (!plan.deferred) installInstrumentation();
    const poseApi = plan.pose ? deps.attachPose(ctx.l) : null;
-@@ -316,7 +375,13 @@
+@@ -316,7 +376,13 @@
      throw new Error('setup ' + name);
    };
    const deliver = {
@@ -127,7 +128,7 @@
      dial: () => { rawS.dial_input('main', 1); ctx.s.camapp.pump(); },
      pose: (name) => { if (!poseApi) throw new Error('pose delivery in a role without the pose path'); poseApi.setPose(name); poseApi.deliver(); },
      set: (key, index, value) => { if (display && phase !== 'edges') phase = 'link'; setKey(ctx, key, index, value); },
-@@ -330,6 +395,14 @@
+@@ -330,6 +396,14 @@
        installInstrumentation();
        return { recorder: !!refresh, hook: !!hooks };
      },
@@ -142,7 +143,7 @@
      // T15 deliveries (persistence sessions only).
      load: () => { if (!persist || !hooks) throw new Error('load outside a persistence session with the hook'); const p = hooks.load(); return { decoded: !!p }; },
      walk: (pattern, optional) => {
-@@ -445,6 +518,26 @@
+@@ -445,6 +519,41 @@
      presence: env.presence,
      requireFrame: (op) => !!op.requireFrame,
    });
@@ -164,18 +165,33 @@
 +      const off = px(0.2, 0.235), on = px(0.58, 0.235);
 +      pick = grey(on) && !grey(off) ? 'off' : (grey(off) && !grey(on) ? 'on' : null);
 +    }
-+    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, frame, pick, screen: ctx.s.screen() };
++    // W2c: the open chooser's title and help texts through the firmware's GetString (0x610f56a6; pointer in A0)
++    let texts = null;
++    if (chooser) {
++      texts = [];
++      for (const id of [chooser.title, chooser.help]) {
++        try {
++          const saved = ctx.l.sim.registers();
++          let p;
++          try { const rr = ctx.l.call(ctx.native(0x610f56a6), { d0: id }, null, null, 200000); p = (rr.a0 >>> 0) || (rr.d0 >>> 0); } finally { ctx.l.sim.reset(saved); }
++          let t = '';
++          for (let i = 0; i < 200; i++) { const v = u16(p + 2 * i); if (!v) break; t += String.fromCharCode(v); }
++          texts.push({ id, text: t });
++        } catch (e) { texts.push({ id, text: null, error: String(e && e.message || e).slice(0, 80) }); }
++      }
++    }
++    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, screen: ctx.s.screen() };
 +  };
    const observe = {
      hooksRefresh: () => { if (hooks) hooks.refresh(); },
      markReads: () => { readMark = hooks ? hooks.reads.length : 0; },
-@@ -471,6 +564,23 @@
+@@ -471,6 +580,23 @@
        return { problems, windows: refresh.windows.length, calls, outside: refresh.outside.length };
      },
      shot: (name) => ctx.shot(name),
 +    // v25: v29 evidence (exec_v23 writes it to qmrec.jsonl). Defined only for a v29 session.
 +    ...(spec.v29 ? {
-+      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; },
++      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
 +      qmRec: () => assertRead(() => ({
 +        qm: hooks && hooks.qmLog ? hooks.qmLog().slice(qmMark) : null,
 +        cells: {
@@ -187,7 +203,7 @@
 +          ...(spec.subjectFrom || spec.afSetup ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
 +        },
 +        ui: v29Ui(),
-+        ...(spec.afSetup || spec.subjectFrom ? { producer: { dat: u32(0x62b7f9b8), calls61086a44: v29ProdCount - v29ProdMark } } : {}),
++        ...(spec.afSetup || spec.subjectFrom ? { producer: { datBefore: v29DatBefore, dat: u32(0x62b7f9b8), calls61086a44: v29ProdCount - v29ProdMark } } : {}),
 +      })),
 +    } : {}),
      refreshRecord: () => (refresh ? { windows: refresh.windows, outside: refresh.outside, orphans: refresh.orphans, samples: refresh.samples, refusedReturns, invalidSamples, harnessGetters, lateReturns } : { windows: [], outside: [], orphans: [], samples: [], refusedReturns, invalidSamples, harnessGetters, lateReturns }),

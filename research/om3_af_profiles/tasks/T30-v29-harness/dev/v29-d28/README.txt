@@ -1,0 +1,1 @@
+DEV ONLY: all v29 + p-k2-save: passed through v-p-row-map; stopped at v-p-caf s1-down (the S1 pair with the K2 control expected equal points; the held Right of route c moves the standard point on the control only). Fixed in W2g (s1Std).

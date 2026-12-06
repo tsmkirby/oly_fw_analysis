@@ -610,7 +610,8 @@ function v29Persist(id, explanation, ops, extra = {}) {
 }
 // The Position Link row walk from the shooting screen: menu, the 2.AF page, the AF Button page, the row (walk enters
 // its chooser), then Right (On) or Left (Off) and OK, and back to shooting.
-function rowSet(p, value) {
+function rowSet(p, value, created = null) {
+  const set = created === null ? {} : { v29Check: { kind: 'linkSet', link: value, created } };
   return [
     ...pair(p + '-menu', 'menu'),
     { id: p + '-seek', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 },
@@ -619,7 +620,7 @@ function rowSet(p, value) {
     ...pair(p + '-down1', 'down'), ...pair(p + '-down2', 'down'), ...pair(p + '-down3', 'down'),
     ...pair(p + '-open', 'ok'),
     ...pair(p + '-pick', value ? 'right' : 'left'),
-    ...pair(p + '-commit', 'ok'),
+    k2(p + '-commit-down', 'ok', 'down', 80, set), k2(p + '-commit-up', 'ok', 'up', 450),
     ...pair(p + '-up1', 'up'), ...pair(p + '-up2', 'up'), ...pair(p + '-up3', 'up'),
     ...pair(p + '-back', 'menu'),
     ...pair(p + '-up4', 'up'), ...pair(p + '-up5', 'up'),
@@ -639,7 +640,7 @@ function linkSession() {
   const C2 = 7, step = [V29_STEPS[1][1], V29_STEPS[1][0]];
   const { own, p1, p2 } = V29_LINK;
   const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0 }];
-  ops.push(...rowSet(p + '-on', true));
+  ops.push(...rowSet(p + '-on', true, true));
   ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(C2, own, V29_STEPS), idleMs: 0 });
   // standard All first: AF-ON publishes its own point; this op is the zone-field reference for AF-ON's zone
   ops.push(...setStd(p + '-all', 0, 2, p1));
@@ -650,6 +651,10 @@ function linkSession() {
   ops.push(...setStd(p + '-small', 2, 3));
   ops.push(k2(p + '-small-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkPub', standard: { kind: 3, pos: p1 }, own: { pos: own }, zoneRef } }));
   ops.push(k2(p + '-small-afon-up', 'afon', 'up', 300));
+  // W2d: the standard zone changes Small -> Mid at the same point; the linked publication keeps P1 and AF-ON's own zone
+  ops.push(...setStd(p + '-mid', 5, 3));
+  ops.push(k2(p + '-mid-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkPub', standard: { kind: 3, pos: p1 }, own: { pos: own } } }));
+  ops.push(k2(p + '-mid-afon-up', 'afon', 'up', 300));
   // a linked-All hold in four directions moves only the own point (standard point unchanged)
   ops.push(...setStd(p + '-all2', 0, 2));
   let at = own;
@@ -690,20 +695,20 @@ function persistSaveSession() {
   const C2 = 7, step = [V29_STEPS[1][1], V29_STEPS[1][0]];
   const seed = v29Mirror(C2, 400, V29_STEPS);
   const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }];
-  ops.push(...rowSet(p + '-on', true));
   ops.push({ id: p + '-seed', action: 'mirror', bytes: seed, idleMs: 0 });
-  ops.push(...setStd(p + '-all', 0, 2, 330));
-  ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkAll', standard: { kind: 2, pos: 330 }, own: { pos: 400 } } }));
-  ops.push(k2(p + '-right-down', 'right', 'down', 120, { v29Check: { kind: 'move', dir: 'right', bank: 0, from: 400, step, zone: C2, preset: false } }));
-  ops.push(k2(p + '-right-up', 'right', 'up', 300, { v29Check: { kind: 'stored', link: true, legacy: { mirror: seed }, position: { bank: 0, value: 404 } } }));
+  ops.push(k2(p + '-afon-down', 'afon', 'down', 200));
+  ops.push(k2(p + '-right-down', 'right', 'down', 120, { v29Check: [{ kind: 'move', dir: 'right', bank: 0, from: 400, step, zone: C2, preset: false }, { kind: 'stored', link: false, legacy: { mirror: seed }, position: { bank: 0, value: 404 } }] }));
+  ops.push(k2(p + '-right-up', 'right', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'releaseClaimless' } }));
   ops.push(k2(p + '-afon-up', 'afon', 'up', 300));
-  ops.push(...saveOps(p, null));
-  return v29Persist('v-p-save', 'v29 R9: link On through the row, a held move of the own point with standard All, the owed v4 store, then the stock menu save.', ops);
+  const on = rowSet(p + '-on', true);
+  on.find((o) => o.id === p + '-on-commit-down').v29Check = [{ kind: 'linkSet', link: true, created: false }, { kind: 'stored', link: true, legacy: { mirror: seed }, position: { bank: 0, value: 404 } }];
+  ops.push(...on, ...saveOps(p, null));
+  return v29Persist('v-p-save', 'v29 R9: a held move of the own point and its owed v4 store, link On through the row, then the stock menu save; the final document is compared with the K2 store control.', ops, { after: [{ kind: 'storeCompare', with: 'p-k2-save', op: 'vps-on-commit-down', control: 'pk2-presave' }] });
 }
 function persistOpenSession() {
   const p = 'vpo';
   const ops = [...bootFor(p, true),
-    { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'decodesTo', session: 'v-p-save', op: 'vps-right-up', link: true, version: 4 } }];
+    { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'decodesTo', session: 'v-p-save', op: 'vps-on-commit-down', link: true, version: 4 } }];
   ops.push(...setStd(p + '-all', 0, 2, 330));
   ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkAll', standard: { kind: 2, pos: 330 }, own: { pos: 404 } } }));
   ops.push(k2(p + '-afon-up', 'afon', 'up', 300));
@@ -713,14 +718,14 @@ function v3Session() {
   const p = 'vp3';
   const seed = v29Mirror(7, 400, V29_STEPS);
   const ops = [...bootFor(p, true),
-    { id: p + '-plant', action: 'plantRecord', fixture: 'v29-v3seed', cells: [...V29_V3SEED], idleMs: 0 },
+    { id: p + '-plant', action: 'plantRecord', fixture: 'v29-v3seed', cells: [...V29_V3SEED], idleMs: 0, v29Check: { kind: 'planted', words: [...V29_V3SEED] } },
     { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: true } }];
   ops.push(...setStd(p + '-small', 2, 3, 330));
   ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'linkPub', negate: true, standard: { kind: 3, pos: 330 }, own: { pos: 400 } } }));
   ops.push(k2(p + '-afon-up', 'afon', 'up', 300));
   const on = rowSet(p + '-on', true), off = rowSet(p + '-off', false);
-  on.find((o) => o.id === p + '-on-commit-down').v29Check = { kind: 'stored', link: true, legacy: { mirror: seed } };
-  off.find((o) => o.id === p + '-off-commit-down').v29Check = { kind: 'stored', link: false, legacy: { mirror: seed } };
+  on.find((o) => o.id === p + '-on-commit-down').v29Check = [{ kind: 'linkSet', link: true, created: false }, { kind: 'stored', link: true, legacy: { mirror: seed } }];
+  off.find((o) => o.id === p + '-off-commit-down').v29Check = [{ kind: 'linkSet', link: false, created: false }, { kind: 'stored', link: false, legacy: { mirror: seed } }];
   ops.push(...on, ...off, ...saveOps(p, null));
   return v29Persist('v-p-v3', 'v29 R10: a planted codec v3 record loads with link Off; the first v4 stores (link On, then Off) keep every legacy field.', ops);
 }
@@ -734,7 +739,7 @@ function newSession() {
   const p = 'vpn';
   const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }];
   const on = rowSet(p + '-on', true);
-  on.find((o) => o.id === p + '-on-commit-down').v29Check = { kind: 'stored', link: true, legacy: { mirror: v29FactoryMirror() } };
+  on.find((o) => o.id === p + '-on-commit-down').v29Check = [{ kind: 'linkSet', link: true, created: true }, { kind: 'mirror', want: v29FactoryMirror() }, { kind: 'stored', link: true, legacy: { mirror: v29FactoryMirror() } }];
   ops.push(...on, ...saveOps(p, null));
   return v29Persist('v-p-new', 'v29 R11: link On with no profile creates the profile from the factory slots and stores it.', ops);
 }
@@ -762,6 +767,7 @@ function rowSession(id, p, extra) {
   ];
   // open (Off highlighted), Right (On highlighted; a different frame), OK commits On
   ops.push(...open('open1', 'off'));
+  ops[ops.length - 1] = { ...ops[ops.length - 1], v29Check: [...ops[ops.length - 1].v29Check, { kind: 'strings', want: [{ id: 0x12f0, text: V29_LINK_TEXT.label }, { id: 0x12f1, text: V29_LINK_TEXT.help }] }] };
   ops.push(k2(p + '-right1-down', 'right', 'down', 80), k2(p + '-right1-up', 'right', 'up', 450, { v29Check: { kind: 'pick', want: 'on' } }));
   ops.push(k2(p + '-commit1-down', 'ok', 'down', 80, { v29Check: { kind: 'stored', link: true, legacy: { mirror: v29FactoryMirror() } } }), k2(p + '-commit1-up', 'ok', 'up', 450));
   // reopen: On highlighted (the frame after Right); Left, OK commits Off; reopen: Off highlighted (the first open's frame)
@@ -866,7 +872,7 @@ function cafRoute(p, candidate) {
     ['b-afon-down', 'afon', 'down', 200, []], ['b-orphan-up', 'right', 'up', 300, []], ['b-afon-up', 'afon', 'up', 300, []],
     ['c-afon-down', 'afon', 'down', 200, []], ['c-right-down', 'right', 'down', 120, candidate ? [{ kind: 'skip', dir: 'right' }, mv(403)] : []],
     ['c-right-up', 'right', 'up', 450, []], ['c-afon-up', 'afon', 'up', 300, []],
-    ['s1-down', 's1', 'down', 80, []], ['s1-up', 's1', 'up', 400, []],
+    ['s1-down', 's1', 'down', 80, candidate ? [{ kind: 's1Std', ref: { session: 'v-k-caf', op: 'vkc-s1-down' }, delta: 3 }] : []], ['s1-up', 's1', 'up', 400, candidate ? [{ kind: 's1Std', ref: { session: 'v-k-caf', op: 'vkc-s1-up' }, delta: 3 }] : []],
   ];
   return steps.map(([tag, key, dir, idle, extra]) => k2(p + '-' + tag, key, dir, idle, { v29Check: [CAF, ...extra,
     ...(candidate ? [{ kind: 'producer', ref: { session: 'v-k-caf', op: 'vkc-' + tag }, count: tag !== 'c-right-down' }] : [])] }));
@@ -1039,6 +1045,25 @@ function edgeMatched() {
   return v29Candidate('v-q-edgem', 'v29 R2: held arrows on AF-ON Small from 526, the same key sequence as the K2 control; every stop equals the control.', ops);
 }
 
+// W2d: the EVF route on genuine stock (the same ops as the candidates' EVF segment), and uiMatch on the candidates
+function evfStock() {
+  const src = rowSession('v-p-row', 'vpr', {}).ops.filter((o) => o.id.startsWith('vpr-evf-'));
+  const ops = [...bootFor('vkv', false), ...src.map((o) => ({ ...o, id: o.id.replace(/^vpr-/, 'vkv-') }))];
+  return { id: 'v-k-evf', kind: 'persist', role: 'k1', hooks: false, overlay: null, image: 'stock', help: false, rowLabel: false, writerCalls: null, v29: true, persist: true, clock: T15_CLOCK,
+    explanation: 'v29 R8 genuine stock: the EVF Auto Switch route and toggles. EMULATOR-ONLY. Role: behaviour.', change: 'none', ops };
+}
+function withEvfMatch(sess, p) {
+  const MATCH = ['-evf-row', '-evf-right-up', '-evf-ok-up', '-evf-reopen-up', '-evf-left-up', '-evf-ok2-up'];
+  return { ...sess, ops: sess.ops.map((o) => {
+    const tail = MATCH.find((m) => o.id === p + m);
+    if (!tail) return o;
+    const prev = o.v29Check ? (Array.isArray(o.v29Check) ? o.v29Check : [o.v29Check]) : [];
+    return { ...o, v29Check: [...prev, { kind: 'uiMatch', ref: { session: 'v-k-evf', op: 'vkv' + tail } }] };
+  }) };
+}
+function withK2Page(sess) {
+  return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqr-afbutton' ? o : { ...o, v29Check: [...o.v29Check, { kind: 'pair', ref: { session: 'v-k2-reg', op: 'vkk-afbutton' }, fields: ['screen'], texts: 'stockSubset', extra: ['AF-ON Position Link', 'Off'], added: [0x3d70] }] })) };
+}
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -1067,17 +1092,25 @@ const SESSIONS = {
   'v-p-v3-open': v3OpenSession(),
   'v-p-new': newSession(),
   'v-p-new-open': newOpenSession(),
-  'v-p-row': rowSession('v-p-row', 'vpr', {}),
-  'v-p-row-map': rowSession('v-p-row-map', 'vpm', { linkMap: 1 }),
+  'v-k-evf': evfStock(),
+  'v-p-row': withEvfMatch(rowSession('v-p-row', 'vpr', {}), 'vpr'),
+  'v-p-row-map': withEvfMatch(rowSession('v-p-row-map', 'vpm', { linkMap: 1 }), 'vpm'),
   'v-k-caf': cafControlSession(),
   'v-k-reg': regStockSession(),
   'v-k2-reg': regK2Session(),
-  'v-q-reg': regCandSession(),
+  'v-q-reg': withK2Page(regCandSession()),
   'v-p-caf': cafSession(),
 };
 
 // v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
-export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-k-r7', 'v-k-edges', 'v-q-holds', 'v-q-edges', 'v-q-edgem', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-q-r7', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
+// W2d: the accepted BOUNDARY and OPEN cases (T40, T41, T43 decisions; PLAN R4, R5, R7, R12), listed in every completion
+export const V29_BOUNDARIES = Object.freeze([
+  'BOUNDARY R5: the hold-ended, earlier-hold and record-reloaded drops are not produced by key delivery (every key edge settles); tested in test_v30 through the production settle wrapper',
+  'BOUNDARY R12: Subject Detect Human stops both arms at the first AF-ON release (OM-Emu S-CPU3, dev d11/d12); R12 runs with C-AF and Subject Detect Off',
+  'OPEN R4: 0x2c takes no setter write; its cases and the change-bank selection are not measured',
+  'OPEN R7: a direct-editor entry that reads the working copy before any free arrow is left for the owner hardware stage',
+]);
+export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-k-r7', 'v-k-edges', 'v-k-evf', 'v-q-holds', 'v-q-edges', 'v-q-edgem', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-q-r7', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
 const PLAN_SESSIONS = {
   identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
   proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
@@ -1091,7 +1124,7 @@ const PLAN_SESSIONS = {
   'v29-steps': ['v-q-steps'],
   'v29-pose': ['v-q-pose', 'v-k-bypass', 'v-q-bypass'],
   'v29-link': ['v-p-link', 'v-k-r7', 'v-q-r7'],
-  'v29-row': ['v-p-row', 'v-p-row-map'],
+  'v29-row': ['v-k-evf', 'v-p-row', 'v-p-row-map'],
   'v29-caf': ['v-k-caf', 'v-p-caf'],
   'v29-reg': ['v-k-reg', 'v-k2-reg', 'v-q-reg'],
   'v29-persist': ['v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],

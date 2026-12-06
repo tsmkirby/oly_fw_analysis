@@ -158,7 +158,8 @@ t('v29 fixtures: the frozen v3 seed is codec_v3 encode of the seed profile; the 
 
 // ---- relations_v29_v1: positive and negative ----
 function judgeOf() { const out = []; return { out, result: (op, f, s, ok, d) => out.push({ ok, s, d }), fail: (op, f, s, d) => out.push({ ok: false, s, d }) }; }
-const mir = (pos, bank = 0) => { const m = Array(71).fill(0); m[0x0a + 2 * bank] = pos & 255; m[0x0b + 2 * bank] = pos >> 8; if (bank === 0) { m[0x22] = pos & 255; m[0x23] = pos >> 8; } return m; };
+// a consistent state: the AF-ON mirror (kind 7, size 0, 3 x 3, priority 0) and its T42 consumer record
+const mir = (pos, bank = 0) => { const m = Array(71).fill(0); m[0x0a + 2 * bank] = pos & 255; m[0x0b + 2 * bank] = pos >> 8; if (bank === 0) { m[0x22] = pos & 255; m[0x23] = pos >> 8; } m[0x20] = 7; m[0x16] = 3; m[0x17] = 3; return m; };
 const st = (pos, tpos, extra = {}) => ({ mirror71: mir(pos), half: { k88b2: [526], k5962: [526, 526, 526, 526, 526, 526], k84d1: [3] }, target: [tpos & 255, tpos >> 8, 7, 0, 3, 0, 3, 0, 0, 0], screen: 'shooting', owner: 2, ...extra });
 async function judge(check, before, after, q, refs = {}, op = null) {
   const R = await import(H('relations_v29_v1.mjs'));
@@ -293,6 +294,32 @@ t('W3 confirm budget: every override is restored when the key throws, and while 
   assert(threw && seen[0] === 30000 && seen[1] === 2000000, 'override not active: ' + JSON.stringify(seen));
   assert(ctx.l.step_storm === 810 && Object.getOwnPropertyDescriptor(ctx.l, 'step_storm').writable === true, 'step_storm not restored');
   assert(ctx.s.begin === begin && !Object.prototype.hasOwnProperty.call(ctx.s, 'settle_hooks'), 'begin or settle_hooks not restored');
+});
+
+t('W2 kinds: strings, uiMatch, linkSet, mirror, planted, edgeMatch and s1Std fail on wrong or absent evidence', async () => {
+  const neg = async (c, b, a, q, refs) => (await judge(c, b, a, q, refs)).length > 0;
+  const pos = async (c, b, a, q, refs) => (await judge(c, b, a, q, refs)).length === 0;
+  const ui = { texts: [{ id: 0x12f1, text: 'Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.' }] };
+  assert(await pos({ kind: 'strings', want: [{ id: 0x12f1, text: ui.texts[0].text }] }, {}, {}, { ui }), 'strings positive');
+  assert(await neg({ kind: 'strings', want: [{ id: 0x12f1, text: ui.texts[0].text + 'x' }] }, {}, {}, { ui }), 'a truncated or different text passed');
+  const qa = { ui: { chooser: { title: 0x0cac, help: 0x063d, parentUi: 0x7b7 }, pick: 'on' }, cells: { c4671: 1 } };
+  assert(await pos({ kind: 'uiMatch', ref: { session: 's', op: 'o' } }, {}, {}, qa, { 'q:s:o': qa }), 'uiMatch positive');
+  assert(await neg({ kind: 'uiMatch', ref: { session: 's', op: 'o' } }, {}, {}, qa, { 'q:s:o': { ...qa, cells: { c4671: 0 } } }), 'a different EVF value passed');
+  assert(await neg({ kind: 'uiMatch', ref: { session: 's', op: 'o' } }, {}, {}, qa, {}), 'an absent stock reference passed');
+  assert(await pos({ kind: 'linkSet', link: true, created: true }, {}, {}, { qm: [{ event: 'set-link', link: true, created: true }] }), 'linkSet positive');
+  assert(await neg({ kind: 'linkSet', link: true, created: true }, {}, {}, { qm: [{ event: 'set-link', link: true, created: false }] }), 'created false passed');
+  assert(await neg({ kind: 'linkSet', link: true, created: true }, {}, {}, { qm: [] }), 'no set-link passed');
+  const m = Array(71).fill(1);
+  assert(await neg({ kind: 'mirror', want: m }, {}, { mirror71: [...m.slice(0, 70), 2] }, {}), 'a different mirror passed');
+  const cells = Array(16).fill(7);
+  assert(await neg({ kind: 'planted', words: Array(13).fill(8) }, {}, { cells5b82: cells }, {}), 'different planted words passed');
+  assert(await neg({ kind: 'edgeMatch', ref: { session: 's', op: 'o' } }, {}, { target: [10, 2, 0, 0, 0, 0, 0, 0, 0, 0], owner: 2 }, {}, { 's:o': { half: { k88b2: [529] } } }), 'a different stop passed');
+  const half = { k88b2: [529], k5962: [529, 526, 526, 526, 526, 526], k84d1: [3], k9a41: [0], k1dd1: [3, 3], k1df1: [1] };
+  const tgt = (await import(H('relations_v29_v1.mjs'))).consumerOfLive(half, 0);
+  const ctl = { half: { ...half, k88b2: [532], k5962: [532, 526, 526, 526, 526, 526] } };
+  assert(await pos({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, {}, { 's:o': ctl }), 's1Std positive');
+  assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half: { ...half, k84d1: [2] } }, {}, { 's:o': ctl }), 'another changed live cell passed');
+  assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 6 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, {}, { 's:o': ctl }), 'a wrong delta passed');
 });
 
 let failed = 0;

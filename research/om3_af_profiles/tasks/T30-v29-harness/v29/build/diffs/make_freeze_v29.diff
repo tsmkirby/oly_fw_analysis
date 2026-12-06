@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/make_freeze_v28.mjs	2026-11-29 11:17:04.762037800 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/make_freeze_v29.mjs	2026-12-06 08:40:29.836741400 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/make_freeze_v29.mjs	2026-12-06 09:57:23.663172900 -0500
 @@ -1,3 +1,4 @@
 +// make_freeze_v29 (v29, Opus 2026-12-06): launch_v29 for the T15 plans and the v29 plans. Otherwise make_freeze_v28.
  // make_freeze_v28 (T15 v28): launch_v28. Otherwise make_freeze_v27.
@@ -12,7 +12,7 @@
 -// Freeze maker v13 (T15: runs launch_v28.mjs for the seven plans; the run-4 regression inputs are real-only inputs) (runs launch_v28.mjs; design_v2 §5). EMULATOR-ONLY harness. Never starts the emulator.
 -//   node26 work/harness/make_freeze_v28.mjs <capture-prefix> [--minimal]   (v2: runs launch_v28.mjs)
 +// Freeze maker v13 (T15: runs launch_v29.mjs for the seven plans; the run-4 regression inputs are real-only inputs) (runs launch_v29.mjs; design_v2 §5). EMULATOR-ONLY harness. Never starts the emulator.
-+//   node26 work/harness/make_freeze_v28.mjs <capture-prefix> [--minimal]   (v2: runs launch_v29.mjs)
++//   node26 work/harness/make_freeze_v29.mjs <capture-prefix> [--minimal]   (runs launch_v29.mjs; the v29 plans are real-only and not captured)
  // --minimal (unit tests in a scratch workspace only): directories work/harness only, real-only inputs = runtime only.
  // Runs all six plans through the same launcher and child in capture mode (fake adapter, bootstrap grants), then
  // writes work/freeze/freeze_v1.json as: the union of the capture runs' recorded reads, plus the fully enumerated
@@ -38,3 +38,12 @@
      if (plan !== 'identity') args.push('--identity', tags.identity);
      const r = spawnSync(process.execPath, args, { cwd: WS, stdio: 'inherit' });
      const exitFile = path.join(outPaths(WS, tag).launch, 'exit.json');
+@@ -92,7 +94,7 @@
+ 
+ function main() {
+   const prefix = process.argv[2];
+-  if (!prefix) throw new Error('usage: make_freeze_v28.mjs <capture-prefix>');
++  if (!prefix) throw new Error('usage: make_freeze_v29.mjs <capture-prefix>');
+   const tags = capture(prefix);
+   const files = new Map();
+   const captured = {};

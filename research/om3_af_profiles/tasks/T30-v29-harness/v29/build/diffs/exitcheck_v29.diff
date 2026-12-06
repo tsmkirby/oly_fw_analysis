@@ -1,10 +1,19 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/exitcheck_v28.mjs	2026-11-29 11:17:04.762037800 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/exitcheck_v29.mjs	2026-12-06 08:40:29.821716400 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/exitcheck_v29.mjs	2026-12-06 09:57:23.647496400 -0500
 @@ -1,3 +1,4 @@
 +// exitcheck_v29 (v29, Opus 2026-12-06): the v29 load set (run_v29, exec_v23, plan_v16, gate_v17, relations_t29_v1, relations_v29_v1, grid_v29, codec_v4, afon_hooks_v15; real: real_v25, session_v6; fake: fake_v19); the v28 chain modules are forbidden. Otherwise exitcheck_v28.
  // exitcheck_v28 (T15 v28): the v28 module set; real mode forbids exec_v21 and relations_t15_v9. Otherwise exitcheck_v27.
  // exitcheck_v27 (T15 v27): the v27 module set; real mode forbids exec_v20, real_v23 and session_v4. Otherwise exitcheck_v26.
  // exitcheck_v26 (T15 v26): the v26 module set; real mode forbids the v25-only modules. Otherwise exitcheck_v25.
+@@ -23,7 +24,7 @@
+ // document listed, present and hashed; a real identity run must have run the run-4 regression); v12 (T13d: run_v12, exec_v6, real_v9, afon_hooks_v9, refresh_v5; 'frame' is a declared
+ // outside category (owner decision "Record, don't fail"); real mode forbids the v11 real modules); v11 (T13d: run_v11, exec_v5, relations_v4, fake_v5; real mode forbids fake_v5 (code review
+ // run-20261121-170144-review correction 1); v9: run_v9, real_v7; v8: run_v8, real_v6; v7: run_v7, real_v5; v6: run_v6, real_v4; v4: plan_v2, exec_v3, gate_v3, fake_v3; v3: inventory chain v3), from v2 (code review run-20261120-221318-review corrections 2, 3 and the optional mode check).
+-// Shared by launch_v28.mjs and test_v29.mjs. EMULATOR-ONLY harness.
++// Shared by launch_v29.mjs (test_v30 checks the launcher's real-only list against plan_v16). EMULATOR-ONLY harness.
+ // One policy: a recorded load/read/open/preread must be in the freeze or the per-run extension with the same SHA-256;
+ // every extension input (nonce, freeze, identity files) must appear as consumed; changed, unknown-descriptor,
+ // forbidden, refused or unhashable entries fail; the inventory must end with an intact terminator; the modules of
 @@ -33,11 +34,13 @@
  import path from 'node:path';
  import { pathKey, sha256, within } from './common_v1.mjs';
@@ -23,3 +32,12 @@
  };
  const OUTSIDE = new Set(['setup', 'seed', 'boot', 'link', 'watch', 'assert', 'frame']);
  
+@@ -158,6 +161,8 @@
+     if (!listed || listed.sha256 !== x.sha256 || listed.bytes !== x.bytes) problems.push('NVRAM document differs from the completion: ' + x.file);
+   }
+   if (want.run4Required && !(c.run4Rows > 0)) problems.push('run-4 regression not run');
++  // v29 (T43 W2d): the accepted BOUNDARY and OPEN cases are listed in the completion exactly as the plan states them
++  if (want.boundaries !== undefined && JSON.stringify(c.boundaries || []) !== JSON.stringify(want.boundaries)) problems.push('completion boundaries differ from the plan');
+   return {
+     problems,
+     summary: { executed: (c.executed || []).length, expected: want.expected.length, relations: c.relations, reproduction: c.reproduction, pressReference: c.pressReference, identity: c.identity || null, recorder: recs, nvram: nv, run4Rows: c.run4Rows ?? null },

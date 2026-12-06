@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/launch_v28.mjs	2026-11-29 11:17:04.762037800 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/launch_v29.mjs	2026-12-06 08:40:29.805704200 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/launch_v29.mjs	2026-12-06 09:57:23.630314700 -0500
 @@ -1,3 +1,4 @@
 +// launch_v29 (v29, Opus 2026-12-06): run_v29, plan_v16, exitcheck_v29; the v29 plans. Otherwise launch_v28.
  // launch_v28 (T15 v28): run_v28, exitcheck_v28. Otherwise launch_v27.
@@ -16,6 +16,15 @@
  // v4: runs run_v4 with plan_v2 (display preparation before instrumentation; run-results review run-20261120-231437-review).
  // v3 (code review run-20261120-223058-review correction 2): the refusal directory work/out/_refusals is checked like
  // work/out before a refusal record is written; if it is not a plain directory at its canonical place, the refusal
+@@ -24,7 +25,7 @@
+ // (correction 6); the freeze itself is a per-run extension input the child must consume (correction 2); the exit check
+ // requires the selected adapter's modules, every extension input consumed, and complete refresh records (correction 3).
+ // A run is valid only if work/out/<tag>.launch/exit.json has ok:true; a real proof needs mode "real" throughout.
+-// Capture mode runs the fake under broad bootstrap grants, records reads for make_freeze_v28.mjs, and always
++// Capture mode runs the fake under broad bootstrap grants, records reads for make_freeze_v29.mjs, and always
+ // writes ok:false (it can never be a proof or an identity reference for a real or fake run).
+ import { spawn } from 'node:child_process';
+ import { randomBytes } from 'node:crypto';
 @@ -32,8 +33,9 @@
  import path from 'node:path';
  import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -72,14 +81,14 @@
  
    // Affirmative completion.
 -  const { expectedOps, sessionsOf } = await import(pathToFileURL(planFile).href);
-+  const { expectedOpsFor, sessionsFor } = await import(pathToFileURL(planFile).href);
++  const { expectedOpsFor, sessionsFor, V29_BOUNDARIES } = await import(pathToFileURL(planFile).href);
    record.outputs = listOutputs(paths.child);
 -  const recorderSessions = sessionsOf(opt.plan).filter((s) => s.recorder).map((s) => s.id);
 -  const persistSessions = sessionsOf(opt.plan).filter((s) => s.persist).map((s) => s.id);
 -  const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOps(opt.plan), recorderSessions, persistSessions, run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
 +  const recorderSessions = sessionsFor(opt.plan, mode).filter((s) => s.recorder).map((s) => s.id);
 +  const persistSessions = sessionsFor(opt.plan, mode).filter((s) => s.persist).map((s) => s.id);
-+  const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOpsFor(opt.plan, mode), recorderSessions, persistSessions, run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
++  const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOpsFor(opt.plan, mode), recorderSessions, persistSessions, boundaries: sessionsFor(opt.plan, mode).some((s) => s.v29) ? [...V29_BOUNDARIES] : [], run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
    record.problems.push(...comp.problems);
    record.completion = comp.summary;
    if (comp.summary && comp.summary.identity) {

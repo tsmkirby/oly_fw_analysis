@@ -25,7 +25,7 @@
 // (correction 6); the freeze itself is a per-run extension input the child must consume (correction 2); the exit check
 // requires the selected adapter's modules, every extension input consumed, and complete refresh records (correction 3).
 // A run is valid only if work/out/<tag>.launch/exit.json has ok:true; a real proof needs mode "real" throughout.
-// Capture mode runs the fake under broad bootstrap grants, records reads for make_freeze_v28.mjs, and always
+// Capture mode runs the fake under broad bootstrap grants, records reads for make_freeze_v29.mjs, and always
 // writes ok:false (it can never be a proof or an identity reference for a real or fake run).
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -264,11 +264,11 @@ async function main() {
   if (mode === 'capture') record.reads = entryCheck.reads;
 
   // Affirmative completion.
-  const { expectedOpsFor, sessionsFor } = await import(pathToFileURL(planFile).href);
+  const { expectedOpsFor, sessionsFor, V29_BOUNDARIES } = await import(pathToFileURL(planFile).href);
   record.outputs = listOutputs(paths.child);
   const recorderSessions = sessionsFor(opt.plan, mode).filter((s) => s.recorder).map((s) => s.id);
   const persistSessions = sessionsFor(opt.plan, mode).filter((s) => s.persist).map((s) => s.id);
-  const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOpsFor(opt.plan, mode), recorderSessions, persistSessions, run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
+  const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOpsFor(opt.plan, mode), recorderSessions, persistSessions, boundaries: sessionsFor(opt.plan, mode).some((s) => s.v29) ? [...V29_BOUNDARIES] : [], run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
   record.problems.push(...comp.problems);
   record.completion = comp.summary;
   if (comp.summary && comp.summary.identity) {

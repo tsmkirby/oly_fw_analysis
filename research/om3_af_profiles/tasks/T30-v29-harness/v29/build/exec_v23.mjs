@@ -40,7 +40,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { expectedOps, expectedOpsFor, commitOps, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
+import { V29_BOUNDARIES, expectedOps, expectedOpsFor, commitOps, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
 import { fileURLToPath } from 'node:url';
 import { reproduce, rowKey, shapeProblems } from './expect_v3.mjs';
 import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t29_v1.mjs';
@@ -404,6 +404,7 @@ export async function runPlan(env) {
   const completion = {
     plan: planName, mode, planSha, freezeSha, pressReference: AFON_PRESS_REFERENCE,
     executed, expected: expectedHere().length, realOnlySkipped, deliveries,
+    boundaries: sessions.some((s) => s.v29) ? [...V29_BOUNDARIES] : [],
     relations: { evaluated: judge.out.length, failed: failed.length },
     reproduction: { evaluated: reproduced },
     identity, recorder, nvram: nvramList, run4Rows, ok: failed.length === 0 && same(executed, expectedHere()),

@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch', 'edgeMatch']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch', 'edgeMatch', 'strings', 'uiMatch', 'linkSet', 'mirror', 'planted', 's1Std']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // W3: the schema. Types: int, bool, str, dir, step ([int>=1, int>=1]), ref ({ session, op }), intArr, strArr (non-empty),
 // obj (non-empty plain object), mirror (71 bytes), legacy ({ mirror } | { ref }), position ({ bank, value }).
@@ -32,9 +32,15 @@ export const V29_SCHEMA = Object.freeze({
   pick: { req: { want: 'pickWant' }, opt: {} },
   producer: { req: { ref: 'ref', count: 'bool' }, opt: {} },
   edge: { req: { dir: 'dir', bank: 'int', from: 'int', step: 'step', preset: 'bool' }, opt: {} },
-  pair: { req: { ref: 'ref' }, opt: { fields: 'strArr', texts: 'texts', extra: 'strArr' } },
+  pair: { req: { ref: 'ref' }, opt: { fields: 'strArr', texts: 'texts', extra: 'strArr', added: 'intArr' } },
   bankMatch: { req: { refBefore: 'ref', refAfter: 'ref' }, opt: {} },
   edgeMatch: { req: { ref: 'ref' }, opt: {} },
+  strings: { req: { want: 'texts2' }, opt: {} },
+  uiMatch: { req: { ref: 'ref' }, opt: {} },
+  linkSet: { req: { link: 'bool', created: 'bool' }, opt: {} },
+  mirror: { req: { want: 'mirror71' }, opt: {} },
+  planted: { req: { words: 'words13' }, opt: {} },
+  s1Std: { req: { ref: 'ref', delta: 'int' }, opt: {} },
 });
 const isInt = (v) => Number.isInteger(v);
 const isRef = (v) => v && typeof v === 'object' && typeof v.session === 'string' && v.session && typeof v.op === 'string' && v.op && Object.keys(v).length === 2;
@@ -48,6 +54,9 @@ const TYPES = {
   std: (v) => v && isInt(v.kind) && isInt(v.pos) && Object.keys(v).length === 2, own: (v) => v && isInt(v.pos) && Object.keys(v).length === 1,
   legacy: (v) => v && Object.keys(v).length === 1 && ((Array.isArray(v.mirror) && v.mirror.length === 71 && v.mirror.every((x) => isInt(x) && x >= 0 && x <= 255)) || isRef(v.ref)),
   position: (v) => v && [0, 2, 4].includes(v.bank) && isInt(v.value) && Object.keys(v).length === 2,
+  texts2: (v) => Array.isArray(v) && v.length > 0 && v.every((x) => x && isInt(x.id) && typeof x.text === 'string' && x.text.length > 0 && Object.keys(x).length === 2),
+  mirror71: (v) => Array.isArray(v) && v.length === 71 && v.every((x) => isInt(x) && x >= 0 && x <= 255),
+  words13: (v) => Array.isArray(v) && v.length === 13 && v.every((x) => isInt(x) && x >= 0 && x <= 0xffff),
 };
 // W2a: the T42 consumer record from its source cells
 export function consumerOf({ pos, kind, size, v, h, prio, b9 }) {
@@ -174,6 +183,8 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       const want = all || check.negate ? check.own.pos : check.standard.pos;
       const tg = after && after.target;
       ok('v29', 'layout(T42): consumer position = ' + (all || check.negate ? 'own' : 'standard') + ' point ' + want, tg && (tg[0] | (tg[1] << 8)) === want, { got: tg && (tg[0] | (tg[1] << 8)) });
+      const wantC = before && before.mirror71 && before.target ? consumerOfMirror(before.mirror71, want, before.target[9]) : null;
+      ok('v29', 'layout(T42): the full consumer = consumerOf(AF-ON mirror, point ' + want + ')', !!wantC && !!tg && same(tg, wantC), { got: tg, want: wantC });
       if (check.zoneRef) { const z = refState(check.zoneRef.session, check.zoneRef.op); ok('v29', 'ref:' + check.zoneRef.session + ':' + check.zoneRef.op + ':target zone fields (+2..+9)', z && tg && same(tg.slice(2), z.target.slice(2)), { got: tg && tg.slice(2), want: z && z.target.slice(2) }); }
       const lc = events(q, 'link-cache') || [];
       if (!check.negate) ok('v29', 'evidence: link-cache carries the standard point', lc.length >= 1 && lc[lc.length - 1].pos === check.standard.pos && lc[lc.length - 1].kind === check.standard.kind, { cache: lc[lc.length - 1] || null });
@@ -209,7 +220,8 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
     }
     case 'producer': {
       const a = q ? q.producer : null, r = refQ(check.ref.session, check.ref.op), b = r ? r.producer : null;
-      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':_DAT_62b7f9b8', !!a && !!b && Number.isInteger(a.dat) && a.dat === b.dat, { got: a && a.dat, want: b && b.dat });
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':_DAT_62b7f9b8 before', !!a && !!b && Number.isInteger(a.datBefore) && a.datBefore === b.datBefore, { got: a && a.datBefore, want: b && b.datBefore });
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':_DAT_62b7f9b8 after', !!a && !!b && Number.isInteger(a.dat) && a.dat === b.dat, { got: a && a.dat, want: b && b.dat });
       if (check.count) ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':FUN_61086a44 entries', !!a && !!b && a.calls61086a44 === b.calls61086a44, { got: a && a.calls61086a44, want: b && b.calls61086a44 });
       else ok('v29', 'recorded: FUN_61086a44 entries (the T33 skip op; not judged equal)', !!a && !!b, { got: a && a.calls61086a44, control: b && b.calls61086a44 });
       break;
@@ -238,9 +250,49 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
           ok('v29', 'literal: the extra texts are exactly ' + JSON.stringify(check.extra) + ' (multiset)', !!extra && same([...extra].sort(), [...check.extra].sort()), { extra });
           ok('v29', 'the stock texts appear in stock order', !!a && !!b && same(a.filter((t) => b.includes(t)), b), null);
           const rows = q && q.ui ? q.ui.rows : null, rrows = refQ(check.ref.session, check.ref.op);
-          ok('v29', 'rows: candidate = stock rows + 0x3D6F, 0x3D70', !!rows && !!rrows && !!rrows.ui && same(rows, [...rrows.ui.rows, 0x3d6f, 0x3d70]), { rows, stock: rrows && rrows.ui && rrows.ui.rows });
+          const added = check.added || [0x3d6f, 0x3d70];
+          ok('v29', 'rows: candidate = reference rows + ' + added.map((x) => '0x' + x.toString(16)).join(', '), !!rows && !!rrows && !!rrows.ui && same(rows, [...rrows.ui.rows, ...added]), { rows, reference: rrows && rrows.ui && rrows.ui.rows });
         }
       }
+      break;
+    }
+    case 'strings': {
+      const got = q && q.ui && Array.isArray(q.ui.texts) ? q.ui.texts : null;
+      for (const w of check.want) ok('v29', 'literal: string 0x' + w.id.toString(16) + ' is the full text', !!got && got.some((x) => x.id === w.id && x.text === w.text), { got });
+      break;
+    }
+    case 'uiMatch': {
+      const r = refQ(check.ref.session, check.ref.op);
+      const a = q && q.ui, b = r && r.ui;
+      const pick = (u) => u && u.chooser ? { title: u.chooser.title, help: u.chooser.help, parentUi: u.chooser.parentUi, pick: u.pick } : null;
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': chooser title, help, parent and rendered pick', !!pick(a) && !!pick(b) && same(pick(a), pick(b)), { got: pick(a), want: pick(b) });
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': 0x4671[0]', !!q && !!r && Number.isInteger(q.cells && q.cells.c4671) && q.cells.c4671 === (r.cells && r.cells.c4671), { got: q && q.cells && q.cells.c4671, want: r && r.cells && r.cells.c4671 });
+      break;
+    }
+    case 'linkSet': {
+      const ev = events(q, 'set-link') || [];
+      ok('v29', 'evidence: exactly one set-link, link ' + check.link + ', created ' + check.created, ev.length === 1 && ev[0].link === check.link && ev[0].created === check.created, { events: ev });
+      break;
+    }
+    case 'mirror': {
+      ok('v29', 'literal: the AF-ON mirror', !!after && same(after.mirror71, check.want), { got: after && after.mirror71 });
+      break;
+    }
+    case 'planted': {
+      const c = after && Array.isArray(after.cells5b82) ? after.cells5b82 : null;
+      const UNNAMED = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 14, 15];
+      ok('v29', 'literal: the planted unnamed 0x5b82 cells', !!c && same(UNNAMED.map((i) => c[i]), check.words), { got: c && UNNAMED.map((i) => c[i]) });
+      break;
+    }
+    case 's1Std': {
+      const r = refState(check.ref.session, check.ref.op);
+      const tg = after && after.target, tb0 = before && before.target;
+      const want = after && after.half && tb0 ? consumerOfLive(after.half, tb0[9]) : null;
+      ok('v29', 'layout(T42): S1 publishes the standard cells (consumerOf(live))', !!want && !!tg && same(tg, want) && !!after.halfTarget && same(after.halfTarget, want), { got: tg, half: after && after.halfTarget, want });
+      const a = after && after.half, b = r && r.half;
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': standard point + ' + check.delta + ' = control', !!a && !!b && a.k88b2[0] + check.delta === b.k88b2[0], { got: a && a.k88b2, control: b && b.k88b2 });
+      const strip = (h) => { if (!h) return null; const c = JSON.parse(JSON.stringify(h)); delete c.k88b2; c.k5962 = c.k5962.slice(1); return c; };
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': every other live cell equals the control', !!a && !!b && same(strip(a), strip(b)) && a.k5962[0] === a.k88b2[0], { got: strip(a), control: strip(b) });
       break;
     }
     case 'edgeMatch': {

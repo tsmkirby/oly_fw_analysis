@@ -294,6 +294,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
   let v29ChooserMark = 0;
   let v29ProdCount = 0;
   let v29ProdMark = 0;
+  let v29DatBefore = null;
   const installInstrumentation = () => {
     if (display) {
       // Getter entries from a direct harness l.call (MDR = HLE sentinel) are invisible to the recorder's getter observer.
@@ -536,7 +537,22 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
       const off = px(0.2, 0.235), on = px(0.58, 0.235);
       pick = grey(on) && !grey(off) ? 'off' : (grey(off) && !grey(on) ? 'on' : null);
     }
-    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, frame, pick, screen: ctx.s.screen() };
+    // W2c: the open chooser's title and help texts through the firmware's GetString (0x610f56a6; pointer in A0)
+    let texts = null;
+    if (chooser) {
+      texts = [];
+      for (const id of [chooser.title, chooser.help]) {
+        try {
+          const saved = ctx.l.sim.registers();
+          let p;
+          try { const rr = ctx.l.call(ctx.native(0x610f56a6), { d0: id }, null, null, 200000); p = (rr.a0 >>> 0) || (rr.d0 >>> 0); } finally { ctx.l.sim.reset(saved); }
+          let t = '';
+          for (let i = 0; i < 200; i++) { const v = u16(p + 2 * i); if (!v) break; t += String.fromCharCode(v); }
+          texts.push({ id, text: t });
+        } catch (e) { texts.push({ id, text: null, error: String(e && e.message || e).slice(0, 80) }); }
+      }
+    }
+    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, screen: ctx.s.screen() };
   };
   const observe = {
     hooksRefresh: () => { if (hooks) hooks.refresh(); },
@@ -566,7 +582,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     shot: (name) => ctx.shot(name),
     // v25: v29 evidence (exec_v23 writes it to qmrec.jsonl). Defined only for a v29 session.
     ...(spec.v29 ? {
-      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; },
+      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
       qmRec: () => assertRead(() => ({
         qm: hooks && hooks.qmLog ? hooks.qmLog().slice(qmMark) : null,
         cells: {
@@ -578,7 +594,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
           ...(spec.subjectFrom || spec.afSetup ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
         },
         ui: v29Ui(),
-        ...(spec.afSetup || spec.subjectFrom ? { producer: { dat: u32(0x62b7f9b8), calls61086a44: v29ProdCount - v29ProdMark } } : {}),
+        ...(spec.afSetup || spec.subjectFrom ? { producer: { datBefore: v29DatBefore, dat: u32(0x62b7f9b8), calls61086a44: v29ProdCount - v29ProdMark } } : {}),
       })),
     } : {}),
     refreshRecord: () => (refresh ? { windows: refresh.windows, outside: refresh.outside, orphans: refresh.orphans, samples: refresh.samples, refusedReturns, invalidSamples, harnessGetters, lateReturns } : { windows: [], outside: [], orphans: [], samples: [], refusedReturns, invalidSamples, harnessGetters, lateReturns }),

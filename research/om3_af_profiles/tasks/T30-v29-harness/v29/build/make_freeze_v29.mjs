@@ -16,7 +16,7 @@
 // make_freeze_v14 (T15 v14, code review run-20261125-141019-review correction 2): launch_v14; the run-4 session JSONL files are real-only inputs.
 // Otherwise make_freeze_v13.
 // Freeze maker v13 (T15: runs launch_v29.mjs for the seven plans; the run-4 regression inputs are real-only inputs) (runs launch_v29.mjs; design_v2 §5). EMULATOR-ONLY harness. Never starts the emulator.
-//   node26 work/harness/make_freeze_v28.mjs <capture-prefix> [--minimal]   (v2: runs launch_v29.mjs)
+//   node26 work/harness/make_freeze_v29.mjs <capture-prefix> [--minimal]   (runs launch_v29.mjs; the v29 plans are real-only and not captured)
 // --minimal (unit tests in a scratch workspace only): directories work/harness only, real-only inputs = runtime only.
 // Runs all six plans through the same launcher and child in capture mode (fake adapter, bootstrap grants), then
 // writes work/freeze/freeze_v1.json as: the union of the capture runs' recorded reads, plus the fully enumerated
@@ -94,7 +94,7 @@ function capture(prefix) {
 
 function main() {
   const prefix = process.argv[2];
-  if (!prefix) throw new Error('usage: make_freeze_v28.mjs <capture-prefix>');
+  if (!prefix) throw new Error('usage: make_freeze_v29.mjs <capture-prefix>');
   const tags = capture(prefix);
   const files = new Map();
   const captured = {};
