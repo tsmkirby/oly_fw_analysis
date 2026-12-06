@@ -520,6 +520,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     requireFrame: (op) => !!op.requireFrame,
   });
   let qmMark = 0;
+  let storeMark = 0;
   const u16 = (a) => { const b = ctx.l.sim.read(a >>> 0, 2); return b[0] | (b[1] << 8); };
   const u32 = (a) => ctx.l.sim.u32(a >>> 0) >>> 0;
   const v29Ui = () => {
@@ -582,9 +583,10 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     shot: (name) => ctx.shot(name),
     // v25: v29 evidence (exec_v23 writes it to qmrec.jsonl). Defined only for a v29 session.
     ...(spec.v29 ? {
-      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
+      qmMark: () => { storeMark = hooks && hooks.persistLog ? hooks.persistLog().length : 0; qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
       qmRec: () => assertRead(() => ({
         qm: hooks && hooks.qmLog ? hooks.qmLog().slice(qmMark) : null,
+        stores: hooks && hooks.persistLog ? hooks.persistLog().slice(storeMark).filter((r) => r.step === 'afon-store').map((r) => ({ why: r.why, link: r.link, version: r.version, after: Array.from(r.after) })) : null,
         cells: {
           live5871: [readGetter(ctx, 0x5871, 0), readGetter(ctx, 0x5871, 1)],
           work1338: readGetterWord(ctx, 0x8b54, 1338),

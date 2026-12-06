@@ -1127,7 +1127,7 @@ const PLAN_SESSIONS = {
   'v29-row': ['v-k-evf', 'v-p-row', 'v-p-row-map'],
   'v29-caf': ['v-k-caf', 'v-p-caf'],
   'v29-reg': ['v-k-reg', 'v-k2-reg', 'v-q-reg'],
-  'v29-persist': ['v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],
+  'v29-persist': ['p-k2-save', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],
 };
 
 function deepFreeze(x) {
@@ -1218,6 +1218,14 @@ function plainKeys(obj, allowed, where, problems) {
 
 export function validatePlans(plan = PLAN) {
   const problems = [];
+  // v16 (T44 W6): every plan contains, earlier than each session, the sessions it reads from
+  for (const [name, list] of Object.entries((plan && plan.plans) || {})) {
+    (list || []).forEach((sid, i) => {
+      const sess = plan.sessions && plan.sessions[sid];
+      if (!sess) return;
+      for (const dep of planDependencies(sess)) if (list.indexOf(dep) < 0 || list.indexOf(dep) >= i) problems.push('plan ' + name + ': ' + sid + ' reads ' + dep + ', which is not earlier in the plan');
+    });
+  }
   const top = { version: 'number', sessions: 'object', plans: 'object', pressReference: 'string' };
   plainKeys(plan, top, 'plan', problems);
   const seen = new Set();
@@ -1283,7 +1291,13 @@ export function sessionsOf(planName, plan = PLAN) {
 // v16 (T43 W1): v29 sessions are real-only. Every mode-dependent list comes from these three functions.
 export function sessionsFor(planName, mode, plan = PLAN) { return sessionsOf(planName, plan).filter((s) => mode === 'real' || !s.v29); }
 export function expectedOpsFor(planName, mode, plan = PLAN) { return sessionsFor(planName, mode, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id)); }
-export function realOnlyPlan(planName, plan = PLAN) { const all = sessionsOf(planName, plan); return all.length > 0 && all.every((s) => s.v29); }
+export function realOnlyPlan(planName, plan = PLAN) {
+  const all = sessionsOf(planName, plan);
+  const v29 = all.filter((s) => s.v29);
+  if (!v29.length) return false;
+  const deps = new Set(v29.flatMap((s) => planDependencies(s)));
+  return all.every((s) => s.v29 || deps.has(s.id));
+}
 export function expectedOps(planName, plan = PLAN) {
   return sessionsOf(planName, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id));
 }
@@ -1306,6 +1320,23 @@ export function seekTitleProblems(op) {
 
 // Commit operations of a plan: every key edge whose key is a commit key. Classification is by key only, so an
 // operation cannot opt out (the gate applies the same rule; review correction 6, unmarked classification).
+// v16 (T44 W6): the commit coverage for a mode
+export function commitOpsFor(planName, mode, plan = PLAN) {
+  return sessionsFor(planName, mode, plan).flatMap((s) => s.ops.filter((op) => op.action === 'key' && COMMIT_KEYS.includes(op.key)).map((op) => s.id + ':' + op.id));
+}
+// v16 (T44 W6): the sessions a session reads recorded data from
+export function planDependencies(s) {
+  const out = new Set();
+  if (s.nvramFrom) out.add(s.nvramFrom);
+  for (const a of s.after || []) if (a && a.with) out.add(a.with);
+  for (const op of s.ops) {
+    if (op.valueFrom && op.valueFrom.session) out.add(op.valueFrom.session);
+    if (op.persistCheck && op.persistCheck.session) out.add(op.persistCheck.session);
+    for (const c of op.v29Check ? (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check]) : []) for (const r of v29Refs(c)) if (r && r.session) out.add(r.session);
+  }
+  out.delete(s.id);
+  return [...out];
+}
 export function commitOps(planName, plan = PLAN) {
   return sessionsOf(planName, plan).flatMap((s) => s.ops.filter((op) => op.action === 'key' && COMMIT_KEYS.includes(op.key)).map((op) => s.id + ':' + op.id));
 }

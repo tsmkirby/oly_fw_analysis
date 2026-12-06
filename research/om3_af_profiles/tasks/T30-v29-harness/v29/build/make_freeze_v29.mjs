@@ -76,10 +76,13 @@ function fileEntry(logical, why) {
   return e;
 }
 
+// v29 (T44 W6): the real-only plans come from plan_v16 (a bootstrap tool; the freeze it writes pins plan_v16 itself)
+const P16 = await import(new URL('./plan_v16.mjs', import.meta.url).href);
+const REAL_ONLY_PLANS = new Set(Object.keys(P16.PLAN.plans).filter((p) => P16.realOnlyPlan(p)));
 function capture(prefix) {
   const tags = {};
   // v29 (T43 W1): only plans that run in fake mode are captured; the v29 plans are real-only
-  for (const plan of PLANS.filter((p) => !p.startsWith('v29-'))) {
+  for (const plan of PLANS.filter((p) => !REAL_ONLY_PLANS.has(p))) {
     const tag = validateTag(prefix + '-' + plan);
     const args = [path.join(HERE, 'launch_v29.mjs'), plan, tag, '--capture'];
     if (plan !== 'identity') args.push('--identity', tags.identity);

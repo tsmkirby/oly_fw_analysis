@@ -187,7 +187,11 @@ t('stored: fails without a store in the op, with the wrong link, or with a chang
   const cellsOf = (m, link) => { const rec = codec.encode({ ...h.profileOf(m), link }); const c = Array(16).fill(0x0c80); h.T15_UNNAMED.forEach((x, i) => { c[x] = rec[2 * i] | (rec[2 * i + 1] << 8); }); return c; };
   const b = { persist: { stores: 1 } }, a = (m, link, stores = 2, lastOk = true) => { const c = cellsOf(m, link); return { persist: { stores, lastRecord: lastOk ? h.T15_UNNAMED.flatMap((x) => [c[x] & 255, c[x] >> 8]) : null }, cells5b82: c }; };
   const check = { kind: 'stored', link: true, legacy: { mirror: seed } };
-  assert((await judge(check, b, a(seed, true), {})).length === 0, 'positive failed');
+  const rec = (m, link) => ({ stores: [{ why: 't', link, version: 4, after: a(m, link).cells5b82 }] });
+  assert((await judge(check, b, a(seed, true), rec(seed, true))).length === 0, 'positive failed: ' + (await judge(check, b, a(seed, true), rec(seed, true))).join('; '));
+  assert((await judge(check, b, a(seed, true), {})).length > 0, 'a store without the hook store record passed');
+  assert((await judge(check, b, a(seed, true), { stores: [...rec(seed, true).stores, ...rec(seed, true).stores] })).length > 0, 'two store records passed');
+  assert((await judge(check, b, a(seed, true), rec(seed, false))).length > 0, 'a store record with the wrong link passed');
   assert((await judge(check, b, a(seed, true, 1), {})).length > 0, 'no store passed');
   assert((await judge(check, b, a(seed, false), {})).length > 0, 'wrong link passed');
   assert((await judge(check, b, a(P.v29Mirror(7, 401, P.V29_STEPS), true), {})).length > 0, 'changed legacy field passed');
@@ -320,6 +324,47 @@ t('W2 kinds: strings, uiMatch, linkSet, mirror, planted, edgeMatch and s1Std fai
   assert(await pos({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, {}, { 's:o': ctl }), 's1Std positive');
   assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half: { ...half, k84d1: [2] } }, {}, { 's:o': ctl }), 'another changed live cell passed');
   assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 6 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, {}, { 's:o': ctl }), 'a wrong delta passed');
+});
+
+t('W6: every plan contains the sessions it reads from; v29-persist without its K2 control is refused', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const c = JSON.parse(JSON.stringify(P.PLAN));
+  c.plans['v29-persist'] = c.plans['v29-persist'].filter((x) => x !== 'p-k2-save');
+  assert(P.validatePlans(c).some((x) => x.includes('v29-persist') && x.includes('p-k2-save')), 'the missing control document was not refused');
+  const d = JSON.parse(JSON.stringify(P.PLAN));
+  d.plans['v29-caf'] = ['v-p-caf', 'v-k-caf'];
+  assert(P.validatePlans(d).some((x) => x.includes('v29-caf')), 'a control after its candidate was not refused');
+  for (const p of Object.keys(P.PLAN.plans)) for (const m of ['real', 'fake']) assert(P.commitOpsFor(p, m).every((k) => P.expectedOpsFor(p, m).includes(k)), 'commit coverage outside the mode operations: ' + p + ' ' + m);
+});
+
+t('W8: chooser on screen, exact cache sequence, bankMatch publication, cells shapes, and a commit refused through gate_v17', async () => {
+  const qa = { ui: { chooser: { parentUi: 0x3d70, title: 0x12f0, help: 0x12f1 }, pick: null } };
+  assert((await judge({ kind: 'chooser', title: 0x12f0 }, {}, {}, qa)).length > 0, 'a chooser check with no chooser on screen passed');
+  const half = { k88b2: [330], k5962: [330, 526, 526, 526, 526, 526], k84d1: [3] };
+  const m = mir(400);
+  const R = await import(H('relations_v29_v1.mjs'));
+  const tgt = R.consumerOfMirror(m, 330, 0);
+  const before = { half, mirror71: m, target: tgt }, after = { half, mirror71: m, target: tgt };
+  const lp = { kind: 'linkPub', standard: { kind: 3, pos: 330 }, own: { pos: 400 } };
+  assert((await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }] })).length === 0, 'linkPub positive: ' + (await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }] })).join('; '));
+  assert((await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }, { event: 'link-cache', kind: 3, pos: 330 }] })).length > 0, 'two cache events passed');
+  assert((await judge({ ...lp, negate: true }, before, after, {})).length > 0, 'a missing event array passed the negated form');
+  const kb = { half: { k5962: [526, 526, 526, 526, 526, 526] } }, ka = { half: { k5962: [526, 526, 526, 526, 529, 526] } };
+  const ev = { event: 'move', bank: 4, from: 595, to: 599 };
+  const b4 = { mirror71: mir(595, 4) }, a4 = { mirror71: mir(599, 4), target: [599 & 255, 599 >> 8, 0, 0, 0, 0, 0, 0, 0, 0] };
+  const bm = { kind: 'bankMatch', refBefore: { session: 's', op: 'b' }, refAfter: { session: 's', op: 'a' } };
+  assert((await judge(bm, b4, a4, { qm: [ev] }, { 's:b': kb, 's:a': ka })).length === 0, 'bankMatch positive');
+  assert((await judge(bm, b4, a4, { qm: [ev, { event: 'move-linked' }] }, { 's:b': kb, 's:a': ka })).length > 0, 'a concurrent linked move passed');
+  assert((await judge(bm, b4, { ...a4, target: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, { qm: [ev] }, { 's:b': kb, 's:a': ka })).length > 0, 'an unpublished candidate bank passed');
+  for (const bad of [{ work1338: 'x' }, { live5871: [3] }, { pub: {} }, { nope: 1 }]) assert(R.v29Schema({ kind: 'cells', want: bad }).length > 0, 'cells shape accepted: ' + JSON.stringify(bad));
+  const G = await import(H('gate_v17.mjs'));
+  let delivered = 0;
+  const deliver = new Proxy({}, { get: () => () => { delivered += 1; } });
+  const deps = { presence: () => ({ ok: false, problems: ['identity row absent'] }), capture: () => ({}), frame: () => null, idle() {}, identityNow: () => null, requireFrame: () => false };
+  const gate = G.createGate('s', deliver, deps);
+  let refused = null;
+  try { await gate.perform({ id: 'x-ok-down', action: 'key', key: 'ok', dir: 'down', idleMs: 0 }); } catch (e) { refused = String(e.message); }
+  assert(refused && refused.includes('refused before delivery') && delivered === 0, 'the commit was not refused before delivery: ' + refused + ' delivered ' + delivered);
 });
 
 let failed = 0;

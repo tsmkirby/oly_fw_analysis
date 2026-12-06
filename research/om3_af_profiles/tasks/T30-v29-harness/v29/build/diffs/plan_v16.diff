@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/plan_v15.mjs	2026-11-29 08:03:11.037223100 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 09:57:23.532736700 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 10:52:30.425389600 -0500
 @@ -1,3 +1,10 @@
 +// plan_v16 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): two actions.
 +// - plantRecord (persistence sessions only): writes the 13 unnamed 0x5b82 cells given literally in op.cells, named by
@@ -645,7 +645,7 @@
 +  'v29-row': ['v-k-evf', 'v-p-row', 'v-p-row-map'],
 +  'v29-caf': ['v-k-caf', 'v-p-caf'],
 +  'v29-reg': ['v-k-reg', 'v-k2-reg', 'v-q-reg'],
-+  'v29-persist': ['v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],
++  'v29-persist': ['p-k2-save', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],
  };
  
  function deepFreeze(x) {
@@ -707,7 +707,22 @@
  const SETUP_NAMES = new Set(SETUP.map((s) => s.setup));
  
  function typeOk(v, want) {
-@@ -584,6 +1234,12 @@
+@@ -568,6 +1218,14 @@
+ 
+ export function validatePlans(plan = PLAN) {
+   const problems = [];
++  // v16 (T44 W6): every plan contains, earlier than each session, the sessions it reads from
++  for (const [name, list] of Object.entries((plan && plan.plans) || {})) {
++    (list || []).forEach((sid, i) => {
++      const sess = plan.sessions && plan.sessions[sid];
++      if (!sess) return;
++      for (const dep of planDependencies(sess)) if (list.indexOf(dep) < 0 || list.indexOf(dep) >= i) problems.push('plan ' + name + ': ' + sid + ' reads ' + dep + ', which is not earlier in the plan');
++    });
++  }
+   const top = { version: 'number', sessions: 'object', plans: 'object', pressReference: 'string' };
+   plainKeys(plan, top, 'plan', problems);
+   const seen = new Set();
+@@ -584,6 +1242,12 @@
        if (op.action === 'key' && (!op.key || (op.dir !== 'down' && op.dir !== 'up'))) problems.push('op ' + op.id + ' key');
        // v13 (tasks/T15-afon-persistence-stage/decision-code-v23.md): one rule for the plan and the gate (seekTitleProblems).
        if (op.action === 'seekTitle') for (const x of seekTitleProblems(op)) problems.push('op ' + op.id + ' seekTitle ' + x);
@@ -720,14 +735,44 @@
        if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
        if (typeof op.idleMs !== 'number') problems.push('op ' + op.id + ' idleMs');
        for (const [k, allowed] of Object.entries(NESTED)) if (op[k] !== undefined) plainKeys(op[k], allowed, 'op ' + op.id + '.' + k, problems);
-@@ -624,6 +1280,10 @@
+@@ -624,6 +1288,16 @@
  }
  
  // The exact operation ids a plan executes, in order (the completion check compares with this list).
 +// v16 (T43 W1): v29 sessions are real-only. Every mode-dependent list comes from these three functions.
 +export function sessionsFor(planName, mode, plan = PLAN) { return sessionsOf(planName, plan).filter((s) => mode === 'real' || !s.v29); }
 +export function expectedOpsFor(planName, mode, plan = PLAN) { return sessionsFor(planName, mode, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id)); }
-+export function realOnlyPlan(planName, plan = PLAN) { const all = sessionsOf(planName, plan); return all.length > 0 && all.every((s) => s.v29); }
++export function realOnlyPlan(planName, plan = PLAN) {
++  const all = sessionsOf(planName, plan);
++  const v29 = all.filter((s) => s.v29);
++  if (!v29.length) return false;
++  const deps = new Set(v29.flatMap((s) => planDependencies(s)));
++  return all.every((s) => s.v29 || deps.has(s.id));
++}
  export function expectedOps(planName, plan = PLAN) {
    return sessionsOf(planName, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id));
+ }
+@@ -646,6 +1320,23 @@
+ 
+ // Commit operations of a plan: every key edge whose key is a commit key. Classification is by key only, so an
+ // operation cannot opt out (the gate applies the same rule; review correction 6, unmarked classification).
++// v16 (T44 W6): the commit coverage for a mode
++export function commitOpsFor(planName, mode, plan = PLAN) {
++  return sessionsFor(planName, mode, plan).flatMap((s) => s.ops.filter((op) => op.action === 'key' && COMMIT_KEYS.includes(op.key)).map((op) => s.id + ':' + op.id));
++}
++// v16 (T44 W6): the sessions a session reads recorded data from
++export function planDependencies(s) {
++  const out = new Set();
++  if (s.nvramFrom) out.add(s.nvramFrom);
++  for (const a of s.after || []) if (a && a.with) out.add(a.with);
++  for (const op of s.ops) {
++    if (op.valueFrom && op.valueFrom.session) out.add(op.valueFrom.session);
++    if (op.persistCheck && op.persistCheck.session) out.add(op.persistCheck.session);
++    for (const c of op.v29Check ? (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check]) : []) for (const r of v29Refs(c)) if (r && r.session) out.add(r.session);
++  }
++  out.delete(s.id);
++  return [...out];
++}
+ export function commitOps(planName, plan = PLAN) {
+   return sessionsOf(planName, plan).flatMap((s) => s.ops.filter((op) => op.action === 'key' && COMMIT_KEYS.includes(op.key)).map((op) => s.id + ':' + op.id));
  }

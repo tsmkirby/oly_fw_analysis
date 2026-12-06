@@ -40,7 +40,7 @@
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { V29_BOUNDARIES, expectedOps, expectedOpsFor, commitOps, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
+import { V29_BOUNDARIES, expectedOps, expectedOpsFor, commitOps, commitOpsFor, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
 import { fileURLToPath } from 'node:url';
 import { reproduce, rowKey, shapeProblems } from './expect_v3.mjs';
 import { judgeAfonEdge, judgeArt, judgePersist, judgeStoreCompare, judgeStoreIfAny, namedCells } from './relations_t29_v1.mjs';
@@ -159,7 +159,7 @@ export async function runPlan(env) {
   // Identity coverage before any session starts (design_v2 §5): one sealed row with identity per commit.
   if (!isIdentity) {
     const missing = [];
-    for (const key of commitOps(planName)) {
+    for (const key of commitOpsFor(planName, mode)) {
       const [sid, ...rest] = key.split(':');
       const row = sealedRows[rowKey(planSha, sid, rest.join(':'))];
       if (!row || !row.ident) missing.push(key);

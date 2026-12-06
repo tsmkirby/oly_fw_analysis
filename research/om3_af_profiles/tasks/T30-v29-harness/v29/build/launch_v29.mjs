@@ -264,7 +264,10 @@ async function main() {
   if (mode === 'capture') record.reads = entryCheck.reads;
 
   // Affirmative completion.
-  const { expectedOpsFor, sessionsFor, V29_BOUNDARIES } = await import(pathToFileURL(planFile).href);
+  const { expectedOpsFor, sessionsFor, V29_BOUNDARIES, realOnlyPlan, PLAN: PLAN_V16 } = await import(pathToFileURL(planFile).href);
+  // v29 (T44 W6): the pre-run refusal list must be exactly the plan's real-only plans
+  const fromPlan = Object.keys(PLAN_V16.plans).filter((p) => realOnlyPlan(p)).sort();
+  if (JSON.stringify(fromPlan) !== JSON.stringify([...V29_REAL_ONLY].sort())) record.problems.push('launcher real-only list differs from plan_v16.realOnlyPlan');
   record.outputs = listOutputs(paths.child);
   const recorderSessions = sessionsFor(opt.plan, mode).filter((s) => s.recorder).map((s) => s.id);
   const persistSessions = sessionsFor(opt.plan, mode).filter((s) => s.persist).map((s) => s.id);

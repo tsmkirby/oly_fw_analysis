@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs	2026-11-29 09:29:48.213832200 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 09:57:23.581682000 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 10:52:30.473005100 -0500
 @@ -1,3 +1,11 @@
 +// real_v25 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): afon_hooks_v15 and
 +// session_v6, imported relatively. A v29 session (spec.v29) passes its validated row options to runZone, binds the
@@ -143,11 +143,12 @@
      // T15 deliveries (persistence sessions only).
      load: () => { if (!persist || !hooks) throw new Error('load outside a persistence session with the hook'); const p = hooks.load(); return { decoded: !!p }; },
      walk: (pattern, optional) => {
-@@ -445,6 +519,41 @@
+@@ -445,6 +519,42 @@
      presence: env.presence,
      requireFrame: (op) => !!op.requireFrame,
    });
 +  let qmMark = 0;
++  let storeMark = 0;
 +  const u16 = (a) => { const b = ctx.l.sim.read(a >>> 0, 2); return b[0] | (b[1] << 8); };
 +  const u32 = (a) => ctx.l.sim.u32(a >>> 0) >>> 0;
 +  const v29Ui = () => {
@@ -185,15 +186,16 @@
    const observe = {
      hooksRefresh: () => { if (hooks) hooks.refresh(); },
      markReads: () => { readMark = hooks ? hooks.reads.length : 0; },
-@@ -471,6 +580,23 @@
+@@ -471,6 +581,24 @@
        return { problems, windows: refresh.windows.length, calls, outside: refresh.outside.length };
      },
      shot: (name) => ctx.shot(name),
 +    // v25: v29 evidence (exec_v23 writes it to qmrec.jsonl). Defined only for a v29 session.
 +    ...(spec.v29 ? {
-+      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
++      qmMark: () => { storeMark = hooks && hooks.persistLog ? hooks.persistLog().length : 0; qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; v29DatBefore = spec.afSetup || spec.subjectFrom ? u32(0x62b7f9b8) : null; },
 +      qmRec: () => assertRead(() => ({
 +        qm: hooks && hooks.qmLog ? hooks.qmLog().slice(qmMark) : null,
++        stores: hooks && hooks.persistLog ? hooks.persistLog().slice(storeMark).filter((r) => r.step === 'afon-store').map((r) => ({ why: r.why, link: r.link, version: r.version, after: Array.from(r.after) })) : null,
 +        cells: {
 +          live5871: [readGetter(ctx, 0x5871, 0), readGetter(ctx, 0x5871, 1)],
 +          work1338: readGetterWord(ctx, 0x8b54, 1338),
