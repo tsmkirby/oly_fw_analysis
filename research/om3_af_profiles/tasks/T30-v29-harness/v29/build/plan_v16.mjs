@@ -1017,6 +1017,28 @@ function r7Session() {
   return v29Persist('v-q-r7', 'v29 R7: a linked held Right moves the shared standard point; the next free Right and S1 equal the K2 control after two free Rights.', ops);
 }
 
+// R2 matched control (T43 W2b): the same start (526, Small) and the same key sequence on both arms
+export const V29_EDGE_WALK = Object.freeze([['right', 7], ['left', 13], ['up', 5], ['down', 9]]);
+function edgeWalk(p) { const out = []; let n = 0; for (const [dir, count] of V29_EDGE_WALK) for (let i = 0; i < count; i++) out.push([dir, p + '-' + dir + (n++)]); return out; }
+function edgeControl() {
+  const p = 'vke';
+  const ops = [...bootFor(p, false)];
+  for (const [dir, id] of edgeWalk(p)) ops.push(k2(id + '-down', dir, 'down', 120), k2(id + '-up', dir, 'up', 450));
+  ops.push(k2(p + '-close-down', 'ok', 'down', 80), k2(p + '-close-up', 'ok', 'up', 450));
+  return v29K2Persist('v-k-edges', 'v29 R2 control (K2): free arrows from the bring-up standard point (Small, 526) to each edge and one press past it.', ops);
+}
+function edgeMatched() {
+  const p = 'vqm';
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
+  ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(2, 526), idleMs: 0 });
+  ops.push(k2(p + '-afon-down', 'afon', 'down', 200));
+  const ctl = edgeWalk('vke');
+  edgeWalk(p).forEach(([dir, id], i) => ops.push(k2(id + '-down', dir, 'down', 120, { v29Check: { kind: 'edgeMatch', ref: { session: 'v-k-edges', op: ctl[i][1] + '-down' } } }), k2(id + '-up', dir, 'up', 300)));
+  ops.push(k2(p + '-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
+  return v29Candidate('v-q-edgem', 'v29 R2: held arrows on AF-ON Small from 526, the same key sequence as the K2 control; every stop equals the control.', ops);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -1030,6 +1052,8 @@ const SESSIONS = {
   ...PERSIST,
   'v-q-holds': holdsSession(),
   'v-q-edges': edgesSession(),
+  'v-k-edges': edgeControl(),
+  'v-q-edgem': edgeMatched(),
   'v-q-steps': stepsSession(),
   'v-q-pose': poseSession(),
   'v-k-bypass': bypassControlSession(),
@@ -1053,7 +1077,7 @@ const SESSIONS = {
 };
 
 // v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
-export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-k-r7', 'v-q-holds', 'v-q-edges', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-q-r7', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
+export const V29_ORDER = ['v-k-caf', 'v-k-reg', 'v-k2-reg', 'v-k-bypass', 'v-k-r7', 'v-k-edges', 'v-q-holds', 'v-q-edges', 'v-q-edgem', 'v-q-steps', 'v-q-pose', 'v-q-bypass', 'v-p-link', 'v-q-r7', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf', 'v-q-reg'];
 const PLAN_SESSIONS = {
   identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
   proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
@@ -1063,7 +1087,7 @@ const PLAN_SESSIONS = {
   'display-k1': ['disp-k1'],
   persist: ['k1e', 'k2', 'zk1e', ...PERSIST_ORDER],
   'v29-holds': ['v-q-holds'],
-  'v29-edges': ['v-q-edges'],
+  'v29-edges': ['v-q-edges', 'v-k-edges', 'v-q-edgem'],
   'v29-steps': ['v-q-steps'],
   'v29-pose': ['v-q-pose', 'v-k-bypass', 'v-q-bypass'],
   'v29-link': ['v-p-link', 'v-k-r7', 'v-q-r7'],

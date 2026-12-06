@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch', 'edgeMatch']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // W3: the schema. Types: int, bool, str, dir, step ([int>=1, int>=1]), ref ({ session, op }), intArr, strArr (non-empty),
 // obj (non-empty plain object), mirror (71 bytes), legacy ({ mirror } | { ref }), position ({ bank, value }).
@@ -34,6 +34,7 @@ export const V29_SCHEMA = Object.freeze({
   edge: { req: { dir: 'dir', bank: 'int', from: 'int', step: 'step', preset: 'bool' }, opt: {} },
   pair: { req: { ref: 'ref' }, opt: { fields: 'strArr', texts: 'texts', extra: 'strArr' } },
   bankMatch: { req: { refBefore: 'ref', refAfter: 'ref' }, opt: {} },
+  edgeMatch: { req: { ref: 'ref' }, opt: {} },
 });
 const isInt = (v) => Number.isInteger(v);
 const isRef = (v) => v && typeof v === 'object' && typeof v.session === 'string' && v.session && typeof v.op === 'string' && v.op && Object.keys(v).length === 2;
@@ -48,6 +49,14 @@ const TYPES = {
   legacy: (v) => v && Object.keys(v).length === 1 && ((Array.isArray(v.mirror) && v.mirror.length === 71 && v.mirror.every((x) => isInt(x) && x >= 0 && x <= 255)) || isRef(v.ref)),
   position: (v) => v && [0, 2, 4].includes(v.bank) && isInt(v.value) && Object.keys(v).length === 2,
 };
+// W2a: the T42 consumer record from its source cells
+export function consumerOf({ pos, kind, size, v, h, prio, b9 }) {
+  const p = kind === 2 ? 526 : pos;
+  const pr = kind === 0 || kind === 2 || (kind === 3 && v === 3) ? 0 : prio;
+  return [p & 255, p >> 8, kind & 255, size & 255, v & 255, v >> 8, h & 255, h >> 8, pr & 255, b9 & 255];
+}
+export const consumerOfMirror = (m, pos, b9) => consumerOf({ pos, kind: m[0x20], size: m[0x08], v: m[0x16], h: m[0x17], prio: m[0x3f], b9 });
+export const consumerOfLive = (half, b9) => consumerOf({ pos: half.k88b2[0], kind: half.k84d1[0], size: half.k9a41[0], v: half.k1dd1[0], h: half.k1dd1[1], prio: half.k1df1[0], b9 });
 export function v29Schema(c) {
   const sch = c && V29_SCHEMA[c.kind];
   if (!sch) return ['kind ' + (c && c.kind)];
@@ -99,8 +108,12 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
         ok('v29', 'live 0x88b2/0x5962 unchanged', live(before, '88b2') !== undefined && same(live(after, '88b2'), live(before, '88b2')) && same(live(after, '5962'), live(before, '5962')), null);
         ok('v29', 'literal: screen shooting, owner 2', after && after.screen === 'shooting' && after.owner === 2, { screen: after && after.screen, owner: after && after.owner });
       }
-      // T42 layout: consumer +0 is the position (u16); +2..+9 are the zone fields, which a move does not change
-      const tg = after && after.target, tb = before && before.target;
+      // W2a: the starting state, read back
+      const tb = before && before.target, tg = after && after.target;
+      if (!linked) ok('v29', 'readback: mirror bank ' + check.bank + ' starts at from', posOf(before, check.bank) === check.from, { got: posOf(before, check.bank) });
+      else ok('v29', 'readback: live 0x88b2[0] starts at from', live(before, '88b2') && live(before, '88b2')[0] === check.from, { got: live(before, '88b2') });
+      ok('v29', 'readback: the consumer starts at from', tb && (tb[0] | (tb[1] << 8)) === check.from, { got: tb && (tb[0] | (tb[1] << 8)) });
+      if (!linked) { const want = after && after.mirror71 && tb ? consumerOfMirror(after.mirror71, to, tb[9]) : null; ok('v29', 'layout(T42): the full consumer = consumerOf(mirror, to)', !!want && !!tg && same(tg, want), { got: tg, want }); }
       ok('v29', 'layout(T42): consumer position = to', tg && (tg[0] | (tg[1] << 8)) === to, { got: tg && (tg[0] | (tg[1] << 8)), want: to });
       ok('v29', 'layout(T42): consumer zone fields (+2..+9) unchanged', tg && tb && same(tg.slice(2), tb.slice(2)), { got: tg && tg.slice(2), want: tb && tb.slice(2) });
       if (check.ref) { const ref = refState(check.ref.session, check.ref.op); ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':target', ref && tg && same(tg, ref.target), { got: tg, want: ref && ref.target }); }
@@ -119,8 +132,9 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       ok('v29', 'live cells unchanged', before && after && before.half && same(after.half, before.half), null);
       if (check.trigger === 'afonUp') {
         // AF-ON up restores the standard publication: consumer position = the live standard point (T42 layout)
-        const tg = after && after.target, sp = live(after, '88b2');
-        ok('v29', 'layout(T42): consumer position = live 0x88b2[0] (standard publication)', tg && sp && (tg[0] | (tg[1] << 8)) === sp[0], { got: tg && (tg[0] | (tg[1] << 8)), want: sp && sp[0] });
+        const tg = after && after.target, tb0 = before && before.target;
+        const want = after && after.half && tb0 ? consumerOfLive(after.half, tb0[9]) : null;
+        ok('v29', 'layout(T42): the full consumer = consumerOf(live cells) (the standard publication)', !!want && !!tg && same(tg, want), { got: tg, want });
       } else ok('v29', 'target unchanged', before && after && same(after.target, before.target), null);
       break;
     }
@@ -227,6 +241,14 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
           ok('v29', 'rows: candidate = stock rows + 0x3D6F, 0x3D70', !!rows && !!rrows && !!rrows.ui && same(rows, [...rrows.ui.rows, 0x3d6f, 0x3d70]), { rows, stock: rrows && rrows.ui && rrows.ui.rows });
         }
       }
+      break;
+    }
+    case 'edgeMatch': {
+      const r = refState(check.ref.session, check.ref.op);
+      const sp = r && r.half && Array.isArray(r.half.k88b2) ? r.half.k88b2[0] : null;
+      const tg = after && after.target;
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': consumer position = control live 0x88b2[0]', Number.isInteger(sp) && !!tg && (tg[0] | (tg[1] << 8)) === sp, { got: tg && (tg[0] | (tg[1] << 8)), control: sp });
+      ok('v29', 'evidence: no claim was refused and the move was a held one (owner 2)', after && after.owner === 2, { owner: after && after.owner });
       break;
     }
     case 'bankMatch': {
