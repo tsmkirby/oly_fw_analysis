@@ -498,8 +498,10 @@ export const PERSIST_ORDER = ['p-k1e-x8', 'p-k2-save', 'p-fresh', 'p-a-save', 'p
 export const V29_LINK_TEXT = Object.freeze({ label: 'AF-ON Position Link', help: 'Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.' });
 // A 71-byte AF-ON mirror: all 0xff, then the given zone in banks 0, 2 and 4, the given point in those banks and at
 // 0x22, size 0, kind 0 (the T30 edge seed).
-function v29Mirror(zone, pos) {
+function v29Mirror(zone, pos, steps = null) {
   const m = new Array(71).fill(0xff);
+  // steps: [[V, H] x 4] for C1-C4 at 0x37 + 2n (V) and 0x38 + 2n (H)
+  if (steps) steps.forEach(([v, h], n) => { m[0x37 + 2 * n] = v; m[0x38 + 2 * n] = h; });
   const put = (o, v) => { m[o] = v & 0xff; m[o + 1] = (v >> 8) & 0xff; };
   for (const bank of [0, 2, 4]) { m[bank] = zone; put(0x0a + 2 * bank, pos); }
   m[0x08] = 0; m[0x20] = 0; put(0x22, pos);
@@ -545,6 +547,53 @@ function holdsSession() {
   return v29Candidate('v-q-holds', 'v29 R1/R5: held Right moves, AF-ON up before the release, AF-ON over the open direct screen, an orphan release, the active T33 skip, and the following free Right.', ops);
 }
 
+// C1-C4 profile pairs [V, H], distinct and unequal; the preset pair is the live 3,3
+export const V29_STEPS = Object.freeze([[1, 2], [2, 4], [4, 1], [5, 3]]);
+function stepsSession() {
+  const p = 'vqs';
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
+  ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  ops.push({ id: p + '-live-step', action: 'check', idleMs: 0, v29Check: { kind: 'cells', want: { live5871: [3, 3] } } });
+  const zones = [[6, 'c1', V29_STEPS[0]], [7, 'c2', V29_STEPS[1]], [8, 'c3', V29_STEPS[2]], [9, 'c4', V29_STEPS[3]], [5, 'mid', null]];
+  for (const [zone, tag, pair] of zones) {
+    for (const dir of ['up', 'down', 'left', 'right']) {
+      const q = p + '-' + tag + '-' + dir;
+      const step = pair ? [pair[1], pair[0]] : [3, 3];
+      ops.push({ id: q + '-seed', action: 'mirror', bytes: v29Mirror(zone, 400, V29_STEPS), idleMs: 0 });
+      ops.push(k2(q + '-afon-down', 'afon', 'down', 200));
+      ops.push(k2(q + '-arrow-down', dir, 'down', 120, { v29Check: { kind: 'move', dir, bank: 0, from: 400, step, zone, preset: !pair } }));
+      ops.push(k2(q + '-arrow-up', dir, 'up', 300, { v29Check: { kind: 'noMove', trigger: 'releaseClaimless' } }));
+      ops.push(k2(q + '-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
+    }
+  }
+  return v29Candidate('v-q-steps', 'v29 R1/R3: a held arrow in each direction for AF-ON zones C1-C4 (distinct unequal profile pairs) and the preset Mid (live pair).', ops);
+}
+
+// Per-bank points: { bank: pos } over v29Mirror (the zone is set in banks 0, 2 and 4)
+function v29MirrorBanks(zone, banks, steps) {
+  const m = v29Mirror(zone, banks[0], steps);
+  for (const [bank, pos] of Object.entries(banks)) { const o = 0x0a + 2 * Number(bank); m[o] = pos & 0xff; m[o + 1] = (pos >> 8) & 0xff; }
+  return m;
+}
+export const V29_POSE_BANKS = Object.freeze({ 0: 400, 2: 205, 4: 595 });
+function poseSession() {
+  const p = 'vqp';
+  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
+  ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
+  const C2 = 7, step = [V29_STEPS[1][1], V29_STEPS[1][0]];
+  for (const [poseName, bank] of [['exif6', 4], ['exif8', 2]]) {
+    const q = p + '-' + poseName;
+    ops.push({ id: q + '-seed', action: 'mirror', bytes: v29MirrorBanks(C2, V29_POSE_BANKS, V29_STEPS), idleMs: 0 });
+    ops.push({ id: q + '-pose', action: 'pose', poseName, idleMs: 600 });
+    ops.push(k2(q + '-afon-down', 'afon', 'down', 200));
+    ops.push(k2(q + '-right-down', 'right', 'down', 120, { v29Check: { kind: 'move', dir: 'right', bank, from: V29_POSE_BANKS[bank], step, zone: C2, preset: false } }));
+    ops.push(k2(q + '-right-up', 'right', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'releaseClaimless' } }));
+    ops.push(k2(q + '-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
+    ops.push({ id: q + '-back', action: 'pose', poseName: 'landscape', idleMs: 600 });
+  }
+  return v29Candidate('v-q-pose', 'v29 R4: the first held move after a portrait pose moves that pose bank (EXIF 6 bank 4, EXIF 8 bank 2).', ops);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -557,6 +606,8 @@ const SESSIONS = {
   'disp-k1': displaySession(JOBS[3]),
   ...PERSIST,
   'v-q-holds': holdsSession(),
+  'v-q-steps': stepsSession(),
+  'v-q-pose': poseSession(),
 };
 
 const PLAN_SESSIONS = {
@@ -568,6 +619,8 @@ const PLAN_SESSIONS = {
   'display-k1': ['disp-k1'],
   persist: ['k1e', 'k2', 'zk1e', ...PERSIST_ORDER],
   'v29-holds': ['v-q-holds'],
+  'v29-steps': ['v-q-steps'],
+  'v29-pose': ['v-q-pose'],
 };
 
 function deepFreeze(x) {
