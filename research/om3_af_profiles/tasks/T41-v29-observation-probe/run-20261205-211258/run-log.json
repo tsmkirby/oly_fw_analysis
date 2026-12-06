@@ -1,0 +1,277 @@
+﻿{
+    "task":  "T41-v29-observation-probe",
+    "batch":  [
+                  "T41-v29-observation-probe"
+              ],
+    "agent":  "grok",
+    "model":  "grok-4.7-high",
+    "brief_sha256":  "0188e700cb2417d856580cb52f4240d8ea1329ca7e4d88b269dfea1899091f0e",
+    "command":  "C:\\Dev\\OM3-tasks\\_agent\\cli\\node.exe (Low integrity, via C:\\Dev\\OM3-tasks\\T41-v29-observation-probe\\launch-20261205-211258.cmd) -p --model grok-4.7-high --output-format json --trust --workspace C:\\Dev\\OM3-tasks\\T41-v29-observation-probe\\ws \"Read TASK.md and then brief.md in this folder completely, and carry out the brief exactly. Section 0 of the brief overrides everything else. Write only under work. Finish by making sure work/result.md and work/evidence-manifest.json exist.\"",
+    "cursor_sandbox":  false,
+    "started":  "2026-12-05T21:16:36.0769643-05:00",
+    "ended":  "2026-12-05T21:55:12.4827984-05:00",
+    "timed_out":  false,
+    "exit_code":  0,
+    "lock_ok":  true,
+    "lock_output":  "locked 12 targets in 81 s; probe failures: 0",
+    "unlock_ok":  true,
+    "unlock_output":  "unlocked; rules that had disappeared while locked: 0; probe failures: 0",
+    "workspace_unchanged":  true,
+    "inputs_unchanged":  true,
+    "harvested":  [
+                      {
+                          "path":  "evidence-manifest.json",
+                          "bytes":  12664,
+                          "sha256":  "4cb540c1c2ce376079d35630b25894995a21b5094f9aa51f354cc0b38a22eeac",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "result.md",
+                          "bytes":  19842,
+                          "sha256":  "64ebe0432794c82bfaadca61adc0949ce6c1ce48e959fa46ee3c1862e4b20c46",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\reads.md",
+                          "bytes":  3015,
+                          "sha256":  "b332f9b3be178bc54cb37403fd9a216da079f565e99025fe3edbeef7df0b4cc9",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\cand-b1\\session.jsonl",
+                          "bytes":  6811,
+                          "sha256":  "e594009041f4e2cff45b34097b8ab4b11c04ba1cfddcfb7b2702327e5e241359",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\cand-b1\\summary.json",
+                          "bytes":  3687,
+                          "sha256":  "f19b099b253d96090a75b367d8d93c857937f64f5a79d6ae0405eecb4a18bf18",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\cand-b2\\session.jsonl",
+                          "bytes":  6811,
+                          "sha256":  "757753cd0c5b2ecabb908a0ca8e1b0202e3de086ccd34cc4fecb515efe114d7c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\cand-b2\\summary.json",
+                          "bytes":  3687,
+                          "sha256":  "807c4de3c22491cd460c424cfc1bf376cff2d6b8a231b22a3922a0b9c0a6f886",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\stock-b1\\session.jsonl",
+                          "bytes":  4367,
+                          "sha256":  "da2c06085030f8adc25af7bf3c6504379a4f7afc8d9111ca5c83884fe8f48bda",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\stock-b1\\summary.json",
+                          "bytes":  3082,
+                          "sha256":  "9f699bfae883add11c6c20144aba49825d753ea71f9885c1e8c80dd4a3e2decd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\stock-b2\\session.jsonl",
+                          "bytes":  4367,
+                          "sha256":  "66eec1f7f26bc46cf08a5f064c95269c1c706991da76dc0ee473ed7b5d87f8dc",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\prod\\stock-b2\\summary.json",
+                          "bytes":  3082,
+                          "sha256":  "134e941c7fd1e224b38042ac9b9bc422ee0ef2c721b1d5731d2e1509268462cd",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\setup\\stock-b1\\session.jsonl",
+                          "bytes":  5440,
+                          "sha256":  "8c76769c82be0b6d15fa10969f384ebd942f81bc5d1b8b70b4083628d91cf277",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\setup\\stock-b1\\summary.json",
+                          "bytes":  22150,
+                          "sha256":  "aa3e9dbbd8d7ecd8e330c04e8f4ef93dd0cd7fe5c16b64f3e9d82b0a6f6cc611",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\setup\\stock-b2\\session.jsonl",
+                          "bytes":  5440,
+                          "sha256":  "ccd4de1481f938baf7575cb9ebd10282821dda1e7f81432762ac66e7ef42ed0e",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\setup\\stock-b2\\summary.json",
+                          "bytes":  22150,
+                          "sha256":  "61efccd70f81d5944a215acbe79396ab7297f15fef6af5c5e985efc8b109ef9a",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b1\\session.jsonl",
+                          "bytes":  6783,
+                          "sha256":  "1e5d8e976432592e64782c9f1cda54465a11866473c653008ee85209895d789b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b1\\summary.json",
+                          "bytes":  34755,
+                          "sha256":  "e6fa0b04baa6e8f65fb7decb327525bb6e2f17eb1d1abd71b902365a5530276f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b1\\ui-cand-b1-af-page.png",
+                          "bytes":  13188,
+                          "sha256":  "dded362c384565b80387b329dce971914ba0b17ef07886cfcf7b57a2af55c5bf",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b1\\ui-cand-b1-evf-chooser.png",
+                          "bytes":  11143,
+                          "sha256":  "1b10be14940a80242312d6f72177b11355a10547add69977aafbdd30ed93e10f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b1\\ui-cand-b1-evf-right.png",
+                          "bytes":  13500,
+                          "sha256":  "d0c82a16ddf73b4927a959b43ff6e0e5f4024ff4b7a1cbda5d73ae306ac035a6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b1\\ui-cand-b1-link-chooser.png",
+                          "bytes":  13655,
+                          "sha256":  "df54a6ef3e2a541a3d6de7dc1b273dacb0803f15affcfed40c09d3560ecd243c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b1\\ui-cand-b1-link-on.png",
+                          "bytes":  13679,
+                          "sha256":  "208049883b7bf86b570be06548cc2b02592564ac86a2f75d6158f8a0277864de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b2\\session.jsonl",
+                          "bytes":  6783,
+                          "sha256":  "e9430bb4adf13780bdfddbac82c9672c04b6eeb4f16faee688c4a5872c881d9b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b2\\summary.json",
+                          "bytes":  34755,
+                          "sha256":  "f14f877dcc9c7ab1a95ee50c737ceaaccd03284ddbf4f003351d250ef34487eb",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b2\\ui-cand-b2-af-page.png",
+                          "bytes":  13188,
+                          "sha256":  "dded362c384565b80387b329dce971914ba0b17ef07886cfcf7b57a2af55c5bf",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b2\\ui-cand-b2-evf-chooser.png",
+                          "bytes":  11143,
+                          "sha256":  "1b10be14940a80242312d6f72177b11355a10547add69977aafbdd30ed93e10f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b2\\ui-cand-b2-evf-right.png",
+                          "bytes":  13500,
+                          "sha256":  "d0c82a16ddf73b4927a959b43ff6e0e5f4024ff4b7a1cbda5d73ae306ac035a6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b2\\ui-cand-b2-link-chooser.png",
+                          "bytes":  13655,
+                          "sha256":  "df54a6ef3e2a541a3d6de7dc1b273dacb0803f15affcfed40c09d3560ecd243c",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\cand-b2\\ui-cand-b2-link-on.png",
+                          "bytes":  13679,
+                          "sha256":  "208049883b7bf86b570be06548cc2b02592564ac86a2f75d6158f8a0277864de",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b1\\session.jsonl",
+                          "bytes":  5179,
+                          "sha256":  "7ff506ca64be1569c6b556c9ea99deab97aa35cb89aa04a42a89186af499c337",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b1\\summary.json",
+                          "bytes":  29245,
+                          "sha256":  "e3357b0ee16e3a7a565b69bbbefa1d1fb65d98caccb326d69833ade6c2505a98",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b1\\ui-stock-b1-af-page.png",
+                          "bytes":  8951,
+                          "sha256":  "cbea240f3677e9156da433ca416c601754ec9d399479bcc312b1f9b2b27feb4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b1\\ui-stock-b1-evf-chooser.png",
+                          "bytes":  11143,
+                          "sha256":  "1b10be14940a80242312d6f72177b11355a10547add69977aafbdd30ed93e10f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b1\\ui-stock-b1-evf-right.png",
+                          "bytes":  13500,
+                          "sha256":  "d0c82a16ddf73b4927a959b43ff6e0e5f4024ff4b7a1cbda5d73ae306ac035a6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b2\\session.jsonl",
+                          "bytes":  5179,
+                          "sha256":  "7394cfdbdc344ebad94b80be78228fcc796840e953ae5d7dcec7545802f9f556",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b2\\summary.json",
+                          "bytes":  29245,
+                          "sha256":  "ca11a902622d9ad5da324eab344f75d02494f1279768f93188a4db4ff9c21c85",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b2\\ui-stock-b2-af-page.png",
+                          "bytes":  8951,
+                          "sha256":  "cbea240f3677e9156da433ca416c601754ec9d399479bcc312b1f9b2b27feb4b",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b2\\ui-stock-b2-evf-chooser.png",
+                          "bytes":  11143,
+                          "sha256":  "1b10be14940a80242312d6f72177b11355a10547add69977aafbdd30ed93e10f",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "out\\ui\\stock-b2\\ui-stock-b2-evf-right.png",
+                          "bytes":  13500,
+                          "sha256":  "d0c82a16ddf73b4927a959b43ff6e0e5f4024ff4b7a1cbda5d73ae306ac035a6",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\hash-manifest.mjs",
+                          "bytes":  3325,
+                          "sha256":  "884a8af51d745f6542be2b247ee6ecc3feac1afe6d40ef1c0b72aa53f043a211",
+                          "copied":  true
+                      },
+                      {
+                          "path":  "scripts\\probe.mjs",
+                          "bytes":  29028,
+                          "sha256":  "a76ce73f9224c02282c505b957505d185b4544e3cc9c50592e8598cc3e6d79f9",
+                          "copied":  true
+                      }
+                  ],
+    "usage":  {
+                  "inputTokens":  214070,
+                  "outputTokens":  74422,
+                  "cacheReadTokens":  7509632,
+                  "cacheWriteTokens":  0,
+                  "reasoningTokens":  44213
+              },
+    "ok":  true
+}

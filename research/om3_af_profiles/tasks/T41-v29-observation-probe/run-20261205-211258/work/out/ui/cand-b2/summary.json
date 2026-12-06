@@ -1,0 +1,1598 @@
+{
+  "mode": "ui",
+  "arm": "cand",
+  "id": "b2",
+  "steps": [
+    {
+      "step": "bring",
+      "brought": {
+        "tid": 105,
+        "state": 4,
+        "queue": 94,
+        "inits": [
+          {
+            "address": "0x6071181e",
+            "ret": 1024
+          },
+          {
+            "address": "0x608fe1b0",
+            "ret": 0
+          },
+          {
+            "address": "0x609df7e4",
+            "ret": 1
+          }
+        ]
+      },
+      "argument": "0x60603dec",
+      "screen": "shooting"
+    },
+    {
+      "step": "load"
+    },
+    {
+      "step": "boot-source",
+      "how": "Walk the source table at 0x61529ba4, stride 12, 0x76 entries, the walk FUN_611afaa1 uses. Keep the entry whose id list starts with 0x086a. The pointer is the word at entry+4 and the count is the halfword at entry+8. Ids are halfwords. This does not read a hook variable.",
+      "hits": [
+        {
+          "index": 27,
+          "entry": "0x61529ce8",
+          "group": "0x115",
+          "ptr": "0x60322730",
+          "count": 4,
+          "ids": [
+            "0x086a",
+            "0x086b",
+            "0x3d6f",
+            "0x3d70"
+          ]
+        }
+      ],
+      "page27": {
+        "entry": "0x6158f0f8",
+        "rowPtr": "0x60322738",
+        "rowCount": 4,
+        "rowIds": [
+          "0x086a",
+          "0x086b",
+          "0x3d6f",
+          "0x3d70"
+        ]
+      }
+    },
+    {
+      "step": "boot-1947",
+      "sget": 1,
+      "descriptor": {
+        "id": 1947,
+        "key": 128,
+        "type": 1,
+        "keys": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "values": 0
+      },
+      "getter1947": 2,
+      "getter4671": 1
+    },
+    {
+      "step": "af-open",
+      "lefts": 20,
+      "downs": 2,
+      "view": {
+        "name": "opened",
+        "title": "@A040@AF Target Mode",
+        "highlight": "@A066@ Priority",
+        "texts": [
+          "@A040@AF Target Mode",
+          "AF-ON Position Link",
+          "@A066@ Priority",
+          "@A066@ Priority",
+          "Off",
+          "@A02C@@A065@AF Button"
+        ],
+        "error": null,
+        "gui": "menu"
+      },
+      "trace": [
+        [
+          "left",
+          "6.AF Target Settings & Operations",
+          "@A02C@AF Target Mode Settings"
+        ],
+        [
+          "left",
+          "5.Movie AF",
+          "@A027@AF Mode"
+        ],
+        [
+          "left",
+          "4.AF",
+          "@A02C@C-AF Sensitivity"
+        ],
+        [
+          "left",
+          "3.AF",
+          "AF Illuminator"
+        ],
+        [
+          "left",
+          "2.AF",
+          "Subject Detection"
+        ],
+        [
+          "down",
+          "@A065@C-AF Setting"
+        ],
+        [
+          "down",
+          "@A02C@@A065@AF Button"
+        ],
+        [
+          "ok",
+          "@A040@AF Target Mode",
+          "@A066@ Priority",
+          [
+            "@A040@AF Target Mode",
+            "AF-ON Position Link",
+            "@A066@ Priority",
+            "@A066@ Priority",
+            "Off",
+            "@A02C@@A065@AF Button"
+          ]
+        ]
+      ]
+    },
+    {
+      "step": "af-source",
+      "how": "Walk the source table at 0x61529ba4, stride 12, 0x76 entries, the walk FUN_611afaa1 uses. Keep the entry whose id list starts with 0x086a. The pointer is the word at entry+4 and the count is the halfword at entry+8. Ids are halfwords. This does not read a hook variable.",
+      "hits": [
+        {
+          "index": 27,
+          "entry": "0x61529ce8",
+          "group": "0x115",
+          "ptr": "0x60322730",
+          "count": 4,
+          "ids": [
+            "0x086a",
+            "0x086b",
+            "0x3d6f",
+            "0x3d70"
+          ]
+        }
+      ],
+      "page27": {
+        "entry": "0x6158f0f8",
+        "rowPtr": "0x60322738",
+        "rowCount": 4,
+        "rowIds": [
+          "0x086a",
+          "0x086b",
+          "0x3d6f",
+          "0x3d70"
+        ]
+      }
+    },
+    {
+      "step": "af-provider",
+      "rows": [
+        {
+          "a0": "0x62482030",
+          "count": 4,
+          "ptr": "0x62481f60",
+          "ids": [
+            "0x086a",
+            "0x086b",
+            "0x3d6f",
+            "0x3d70"
+          ]
+        }
+      ],
+      "seen": 1
+    },
+    {
+      "step": "af-shot",
+      "texts": [
+        "@A040@AF Target Mode",
+        "AF-ON Position Link",
+        "@A066@ Priority",
+        "@A066@ Priority",
+        "Off",
+        "@A02C@@A065@AF Button"
+      ],
+      "highlight": "@A066@ Priority",
+      "file": "C:\\Dev\\OM3-tasks\\T41-v29-observation-probe\\ws\\work\\out\\ui\\cand-b2\\ui-cand-b2-af-page.png",
+      "frameSha256": "4d219f3675521bd399426c8845800e564d155adaf51f875afba073a9d0f9370a",
+      "error": null
+    },
+    {
+      "step": "link-row",
+      "name": "link-down-3",
+      "title": "@A040@AF Target Mode",
+      "highlight": "AF-ON Position Link",
+      "texts": [
+        "@A040@AF Target Mode",
+        "AF-ON Position Link",
+        "@A066@ Priority",
+        "@A066@ Priority",
+        "Off",
+        "@A02C@@A065@AF Button"
+      ],
+      "error": null,
+      "gui": "menu"
+    },
+    {
+      "step": "link-chooser",
+      "newCaptures": 1,
+      "read": {
+        "obj": "0x62484550",
+        "parent": "0x624844b0",
+        "parentUi": "0x3d70",
+        "title": {
+          "ptr": "0x60322880",
+          "kind": 4,
+          "id": "0x12f0"
+        },
+        "help": {
+          "face": "0x6032283c",
+          "list": "0x60322860",
+          "values": "0x61574b44",
+          "valueList": [
+            1,
+            12976132
+          ],
+          "count": 2,
+          "entry0": {
+            "value": 1,
+            "kind": 4,
+            "id": "0x12f1"
+          },
+          "recs": [
+            {
+              "value": 1,
+              "kind": 4,
+              "id": "0x12f1"
+            },
+            {
+              "value": 0,
+              "kind": 4,
+              "id": "0x12f1"
+            }
+          ]
+        },
+        "indexByte": 0,
+        "drawnHelpId": "0x12f1",
+        "halfFrom0x20": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x2880",
+          "0x6032",
+          "0x25f",
+          "0x0",
+          "0x6be4",
+          "0x6157",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "screen": {
+          "texts": [
+            "Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.",
+            "AF-ON Position Link",
+            "Off",
+            "On"
+          ],
+          "highlight": null,
+          "error": null
+        }
+      },
+      "titleLog": [
+        {
+          "at": "62484578",
+          "was": "61574874"
+        }
+      ]
+    },
+    {
+      "step": "link-shot",
+      "texts": [
+        "Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.",
+        "AF-ON Position Link",
+        "Off",
+        "On"
+      ],
+      "highlight": null,
+      "file": "C:\\Dev\\OM3-tasks\\T41-v29-observation-probe\\ws\\work\\out\\ui\\cand-b2\\ui-cand-b2-link-chooser.png",
+      "frameSha256": "72ab278430e4b90113c1c1e043446039d70fb0d1934fc73ceb0fbc7fcf2d69cc",
+      "error": null
+    },
+    {
+      "step": "link-right",
+      "read": {
+        "obj": "0x62484550",
+        "parent": "0x624844b0",
+        "parentUi": "0x3d70",
+        "title": {
+          "ptr": "0x60322880",
+          "kind": 4,
+          "id": "0x12f0"
+        },
+        "help": {
+          "face": "0x6032283c",
+          "list": "0x60322860",
+          "values": "0x61574b44",
+          "valueList": [
+            1,
+            12976132
+          ],
+          "count": 2,
+          "entry0": {
+            "value": 1,
+            "kind": 4,
+            "id": "0x12f1"
+          },
+          "recs": [
+            {
+              "value": 1,
+              "kind": 4,
+              "id": "0x12f1"
+            },
+            {
+              "value": 0,
+              "kind": 4,
+              "id": "0x12f1"
+            }
+          ]
+        },
+        "indexByte": 1,
+        "drawnHelpId": "0x12f1",
+        "halfFrom0x20": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x2880",
+          "0x6032",
+          "0x25f",
+          "0x0",
+          "0x6be4",
+          "0x6157",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "screen": {
+          "texts": [
+            "Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.",
+            "AF-ON Position Link",
+            "Off",
+            "On"
+          ],
+          "highlight": null,
+          "error": null
+        }
+      },
+      "diff": [
+        {
+          "off": "0x4",
+          "from": "00",
+          "to": "01"
+        },
+        {
+          "off": "0xc8c",
+          "from": "0105020b",
+          "to": "020b0105"
+        }
+      ],
+      "selHits": [
+        {
+          "off": 4,
+          "width": 1,
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "titleLog": [
+        {
+          "at": "62484578",
+          "was": "61574874"
+        }
+      ]
+    },
+    {
+      "step": "link-on-shot",
+      "texts": [
+        "Use the AF target position for AF-ON.\r\nAF-ON keeps its own target mode.",
+        "AF-ON Position Link",
+        "Off",
+        "On"
+      ],
+      "highlight": null,
+      "file": "C:\\Dev\\OM3-tasks\\T41-v29-observation-probe\\ws\\work\\out\\ui\\cand-b2\\ui-cand-b2-link-on.png",
+      "frameSha256": "99e46f081119b9ce98595fe9cdf1ce2735bfe1d4cbea6b347cd87afda3d757f3",
+      "error": null
+    },
+    {
+      "step": "evf-open",
+      "onRow": true,
+      "view": {
+        "name": "evf-chooser",
+        "title": "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+        "highlight": null,
+        "texts": [
+          "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+          "EVF Auto Switch",
+          "Off",
+          "On"
+        ],
+        "error": null,
+        "gui": "menu"
+      },
+      "trace": [
+        [
+          "left-from",
+          "My Menu",
+          null
+        ],
+        [
+          "left-from",
+          "6.",
+          "Reset/Initialize Settings"
+        ],
+        [
+          "left-from",
+          "5.",
+          "@A04A@Battery Status"
+        ],
+        [
+          "left-from",
+          "4.",
+          "Airplane Mode"
+        ],
+        [
+          "eye",
+          "Eye Sensor Settings",
+          [
+            "3.",
+            "Touchscreen Settings",
+            "Monitor Adjust",
+            "EVF Adjust",
+            "Eye Sensor Settings",
+            "@A001@",
+            "HDMI Settings",
+            "USB Settings",
+            "On",
+            "On",
+            "Monitor/Sound/Connection"
+          ]
+        ],
+        [
+          "chooser",
+          [
+            "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+            "EVF Auto Switch",
+            "Off",
+            "On"
+          ]
+        ]
+      ]
+    },
+    {
+      "step": "evf-chooser",
+      "read": {
+        "obj": "0x62484550",
+        "parent": "0x624821a0",
+        "parentUi": "0x7b7",
+        "title": {
+          "ptr": "0x61574874",
+          "kind": 4,
+          "id": "0x0cac"
+        },
+        "help": {
+          "face": "0x6037bedc",
+          "list": "0x61575c50",
+          "values": "0x61574b44",
+          "valueList": [
+            1,
+            12976132
+          ],
+          "count": 2,
+          "entry0": {
+            "value": 1,
+            "kind": 4,
+            "id": "0x063d"
+          },
+          "recs": [
+            {
+              "value": 1,
+              "kind": 4,
+              "id": "0x063d"
+            },
+            {
+              "value": 0,
+              "kind": 4,
+              "id": "0x0cb0"
+            }
+          ]
+        },
+        "indexByte": 0,
+        "drawnHelpId": "0x063d",
+        "halfFrom0x20": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x4874",
+          "0x6157",
+          "0x25f",
+          "0x0",
+          "0x6be4",
+          "0x6157",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "screen": {
+          "texts": [
+            "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+            "EVF Auto Switch",
+            "Off",
+            "On"
+          ],
+          "highlight": null,
+          "error": null
+        }
+      },
+      "prop": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      }
+    },
+    {
+      "step": "evf-shot",
+      "texts": [
+        "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+        "EVF Auto Switch",
+        "Off",
+        "On"
+      ],
+      "highlight": null,
+      "file": "C:\\Dev\\OM3-tasks\\T41-v29-observation-probe\\ws\\work\\out\\ui\\cand-b2\\ui-cand-b2-evf-chooser.png",
+      "frameSha256": "cb9d14caafc4d914bcc36a7d7ad5af2eecc7a6c405bd01134d0e899107d56441",
+      "error": null
+    },
+    {
+      "step": "evf-right",
+      "read": {
+        "obj": "0x62484550",
+        "parent": "0x624821a0",
+        "parentUi": "0x7b7",
+        "title": {
+          "ptr": "0x61574874",
+          "kind": 4,
+          "id": "0x0cac"
+        },
+        "help": {
+          "face": "0x6037bedc",
+          "list": "0x61575c50",
+          "values": "0x61574b44",
+          "valueList": [
+            1,
+            12976132
+          ],
+          "count": 2,
+          "entry0": {
+            "value": 1,
+            "kind": 4,
+            "id": "0x063d"
+          },
+          "recs": [
+            {
+              "value": 1,
+              "kind": 4,
+              "id": "0x063d"
+            },
+            {
+              "value": 0,
+              "kind": 4,
+              "id": "0x0cb0"
+            }
+          ]
+        },
+        "indexByte": 1,
+        "drawnHelpId": "0x0cb0",
+        "halfFrom0x20": [
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x4874",
+          "0x6157",
+          "0x25f",
+          "0x0",
+          "0x6be4",
+          "0x6157",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x0",
+          "0x1"
+        ],
+        "screen": {
+          "texts": [
+            "EVF Auto Switch",
+            "Off",
+            "On",
+            "Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display."
+          ],
+          "highlight": null,
+          "error": null
+        }
+      },
+      "diff": [
+        {
+          "off": "0x4",
+          "from": "00",
+          "to": "01"
+        },
+        {
+          "off": "0xc8c",
+          "from": "020b0105",
+          "to": "0105020b"
+        },
+        {
+          "off": "0xca8",
+          "from": "3d06",
+          "to": "b00c"
+        }
+      ],
+      "selHits": [
+        {
+          "off": 4,
+          "width": 1,
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "titleLog": [
+        {
+          "at": "62484578",
+          "was": "61574874"
+        }
+      ]
+    },
+    {
+      "step": "evf-right-prop",
+      "prop": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "selField": {
+        "off": 4,
+        "width": 1,
+        "from": 0,
+        "to": 1
+      }
+    },
+    {
+      "step": "evf-right-shot",
+      "texts": [
+        "EVF Auto Switch",
+        "Off",
+        "On",
+        "Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display."
+      ],
+      "highlight": null,
+      "file": "C:\\Dev\\OM3-tasks\\T41-v29-observation-probe\\ws\\work\\out\\ui\\cand-b2\\ui-cand-b2-evf-right.png",
+      "frameSha256": "dff44d4bd97cf1edd656b8ba0b84c98ebe70e7edc7b05ba9e1789eb5a01a483d",
+      "error": null
+    },
+    {
+      "step": "evf-commit-on",
+      "name": "on",
+      "want": "on",
+      "presses": 0,
+      "onRow": true,
+      "matched": true,
+      "opened": {
+        "which": "on",
+        "texts": [
+          "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+          "EVF Auto Switch",
+          "Off",
+          "On"
+        ],
+        "indexByte": 0,
+        "drawnHelpId": "0x063d"
+      },
+      "highlight": {
+        "which": "on",
+        "texts": [
+          "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+          "EVF Auto Switch",
+          "Off",
+          "On"
+        ],
+        "indexByte": 0,
+        "drawnHelpId": "0x063d"
+      },
+      "prop0": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "propHighlight": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "afterOk": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "afterHome": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "left": {
+        "n": 2,
+        "screen": "shooting"
+      },
+      "setters": [
+        {
+          "kind": "setter",
+          "key": "0x8b54",
+          "index": 1975,
+          "value": 1,
+          "mdr": "0x6041987e"
+        },
+        {
+          "kind": "prop-set",
+          "id": 1975,
+          "value": 1,
+          "mdr": "0x603f15ad"
+        },
+        {
+          "kind": "ui-set",
+          "id": "0x07b7",
+          "value": 1,
+          "mdr": "0x6041937c"
+        },
+        {
+          "kind": "setter",
+          "key": "0x4671",
+          "index": 0,
+          "value": 1,
+          "mdr": "0x604193c7"
+        }
+      ]
+    },
+    {
+      "step": "evf-commit-off",
+      "name": "off",
+      "want": "off",
+      "presses": 1,
+      "onRow": true,
+      "matched": true,
+      "opened": {
+        "which": "on",
+        "texts": [
+          "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+          "EVF Auto Switch",
+          "Off",
+          "On"
+        ],
+        "indexByte": 0,
+        "drawnHelpId": "0x063d"
+      },
+      "highlight": {
+        "which": "off",
+        "texts": [
+          "EVF Auto Switch",
+          "Off",
+          "On",
+          "Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display."
+        ],
+        "indexByte": 1,
+        "drawnHelpId": "0x0cb0"
+      },
+      "prop0": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "propHighlight": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "afterOk": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 0
+      },
+      "afterHome": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 0
+      },
+      "left": {
+        "n": 2,
+        "screen": "shooting"
+      },
+      "setters": [
+        {
+          "kind": "setter",
+          "key": "0x8b54",
+          "index": 1975,
+          "value": 0,
+          "mdr": "0x6041987e"
+        },
+        {
+          "kind": "prop-set",
+          "id": 1975,
+          "value": 0,
+          "mdr": "0x603f15ad"
+        },
+        {
+          "kind": "ui-set",
+          "id": "0x07b7",
+          "value": 0,
+          "mdr": "0x6041937c"
+        },
+        {
+          "kind": "setter",
+          "key": "0x4671",
+          "index": 0,
+          "value": 0,
+          "mdr": "0x604193c7"
+        }
+      ]
+    },
+    {
+      "step": "evf-commit-on2",
+      "name": "on2",
+      "want": "on",
+      "presses": 1,
+      "onRow": true,
+      "matched": true,
+      "opened": {
+        "which": "off",
+        "texts": [
+          "Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display.",
+          "EVF Auto Switch",
+          "Off",
+          "On"
+        ],
+        "indexByte": 0,
+        "drawnHelpId": "0x0cb0"
+      },
+      "highlight": {
+        "which": "on",
+        "texts": [
+          "EVF Auto Switch",
+          "Off",
+          "On",
+          "Enable the eye sensor.\r\n@A023@: live view On/Off."
+        ],
+        "indexByte": 1,
+        "drawnHelpId": "0x063d"
+      },
+      "prop0": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 0
+      },
+      "propHighlight": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 0
+      },
+      "afterOk": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "afterHome": {
+        "sget": 1,
+        "descriptor": {
+          "id": 1947,
+          "key": 128,
+          "type": 1,
+          "keys": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "values": 0
+        },
+        "getter1947": 2,
+        "getter4671": 1
+      },
+      "left": {
+        "n": 2,
+        "screen": "shooting"
+      },
+      "setters": [
+        {
+          "kind": "setter",
+          "key": "0x8b54",
+          "index": 1975,
+          "value": 1,
+          "mdr": "0x6041987e"
+        },
+        {
+          "kind": "prop-set",
+          "id": 1975,
+          "value": 1,
+          "mdr": "0x603f15ad"
+        },
+        {
+          "kind": "ui-set",
+          "id": "0x07b7",
+          "value": 1,
+          "mdr": "0x6041937c"
+        },
+        {
+          "kind": "setter",
+          "key": "0x4671",
+          "index": 0,
+          "value": 1,
+          "mdr": "0x604193c7"
+        }
+      ]
+    },
+    {
+      "step": "evf-commits",
+      "commits": [
+        {
+          "name": "on",
+          "want": "on",
+          "presses": 0,
+          "onRow": true,
+          "matched": true,
+          "opened": {
+            "which": "on",
+            "texts": [
+              "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+              "EVF Auto Switch",
+              "Off",
+              "On"
+            ],
+            "indexByte": 0,
+            "drawnHelpId": "0x063d"
+          },
+          "highlight": {
+            "which": "on",
+            "texts": [
+              "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+              "EVF Auto Switch",
+              "Off",
+              "On"
+            ],
+            "indexByte": 0,
+            "drawnHelpId": "0x063d"
+          },
+          "prop0": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "propHighlight": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "afterOk": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "afterHome": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "left": {
+            "n": 2,
+            "screen": "shooting"
+          },
+          "setters": [
+            {
+              "kind": "setter",
+              "key": "0x8b54",
+              "index": 1975,
+              "value": 1,
+              "mdr": "0x6041987e"
+            },
+            {
+              "kind": "prop-set",
+              "id": 1975,
+              "value": 1,
+              "mdr": "0x603f15ad"
+            },
+            {
+              "kind": "ui-set",
+              "id": "0x07b7",
+              "value": 1,
+              "mdr": "0x6041937c"
+            },
+            {
+              "kind": "setter",
+              "key": "0x4671",
+              "index": 0,
+              "value": 1,
+              "mdr": "0x604193c7"
+            }
+          ]
+        },
+        {
+          "name": "off",
+          "want": "off",
+          "presses": 1,
+          "onRow": true,
+          "matched": true,
+          "opened": {
+            "which": "on",
+            "texts": [
+              "Enable the eye sensor.\r\n@A023@: live view On/Off.",
+              "EVF Auto Switch",
+              "Off",
+              "On"
+            ],
+            "indexByte": 0,
+            "drawnHelpId": "0x063d"
+          },
+          "highlight": {
+            "which": "off",
+            "texts": [
+              "EVF Auto Switch",
+              "Off",
+              "On",
+              "Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display."
+            ],
+            "indexByte": 1,
+            "drawnHelpId": "0x0cb0"
+          },
+          "prop0": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "propHighlight": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "afterOk": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 0
+          },
+          "afterHome": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 0
+          },
+          "left": {
+            "n": 2,
+            "screen": "shooting"
+          },
+          "setters": [
+            {
+              "kind": "setter",
+              "key": "0x8b54",
+              "index": 1975,
+              "value": 0,
+              "mdr": "0x6041987e"
+            },
+            {
+              "kind": "prop-set",
+              "id": 1975,
+              "value": 0,
+              "mdr": "0x603f15ad"
+            },
+            {
+              "kind": "ui-set",
+              "id": "0x07b7",
+              "value": 0,
+              "mdr": "0x6041937c"
+            },
+            {
+              "kind": "setter",
+              "key": "0x4671",
+              "index": 0,
+              "value": 0,
+              "mdr": "0x604193c7"
+            }
+          ]
+        },
+        {
+          "name": "on2",
+          "want": "on",
+          "presses": 1,
+          "onRow": true,
+          "matched": true,
+          "opened": {
+            "which": "off",
+            "texts": [
+              "Disable the eye sensor.\r\n@A023@: to switch between monitor\r\ndisplay and EVF display.",
+              "EVF Auto Switch",
+              "Off",
+              "On"
+            ],
+            "indexByte": 0,
+            "drawnHelpId": "0x0cb0"
+          },
+          "highlight": {
+            "which": "on",
+            "texts": [
+              "EVF Auto Switch",
+              "Off",
+              "On",
+              "Enable the eye sensor.\r\n@A023@: live view On/Off."
+            ],
+            "indexByte": 1,
+            "drawnHelpId": "0x063d"
+          },
+          "prop0": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 0
+          },
+          "propHighlight": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 0
+          },
+          "afterOk": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "afterHome": {
+            "sget": 1,
+            "descriptor": {
+              "id": 1947,
+              "key": 128,
+              "type": 1,
+              "keys": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "values": 0
+            },
+            "getter1947": 2,
+            "getter4671": 1
+          },
+          "left": {
+            "n": 2,
+            "screen": "shooting"
+          },
+          "setters": [
+            {
+              "kind": "setter",
+              "key": "0x8b54",
+              "index": 1975,
+              "value": 1,
+              "mdr": "0x6041987e"
+            },
+            {
+              "kind": "prop-set",
+              "id": 1975,
+              "value": 1,
+              "mdr": "0x603f15ad"
+            },
+            {
+              "kind": "ui-set",
+              "id": "0x07b7",
+              "value": 1,
+              "mdr": "0x6041937c"
+            },
+            {
+              "kind": "setter",
+              "key": "0x4671",
+              "index": 0,
+              "value": 1,
+              "mdr": "0x604193c7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "qm-tail"
+    }
+  ]
+}
