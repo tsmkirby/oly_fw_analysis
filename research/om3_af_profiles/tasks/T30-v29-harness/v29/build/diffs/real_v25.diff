@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs	2026-11-29 09:29:48.213832200 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 06:47:23.891118600 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 07:36:21.360697400 -0500
 @@ -1,3 +1,11 @@
 +// real_v25 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): afon_hooks_v15 and
 +// session_v6, imported relatively. A v29 session (spec.v29) passes its validated row options to runZone, binds the
@@ -40,9 +40,30 @@
          async drive(ctx) {
            await driveSession(ctx, spec, body, { ...env, modelMod, menuMod, wordsToRgb, writePng, refs, outDir, passive });
          },
-@@ -140,6 +149,24 @@
+@@ -139,7 +148,45 @@
+   };
  }
  
++// v25 (T39, T43 W3): the confirm budget for one key and its idle. Every override is set inside the protected scope
++// and restored in finally, whether the key returns or throws.
++export function withConfirmBudget(ctx, run) {
++  const lab = ctx.l;
++  const prevBeginRaw = ctx.s.begin;
++  const hadHooks = Object.prototype.hasOwnProperty.call(ctx.s, 'settle_hooks');
++  const prevHooks = ctx.s.settle_hooks;
++  const stormDesc = Object.getOwnPropertyDescriptor(lab, 'step_storm');
++  try {
++    const prevBegin = prevBeginRaw.bind(ctx.s);
++    ctx.s.begin = (tag) => { const ret = prevBegin(tag); return ret; };
++    ctx.s.settle_hooks = 2000000;
++    Object.defineProperty(lab, 'step_storm', { configurable: true, enumerable: true, get: () => 30000, set: () => {} });
++    return run();
++  } finally {
++    ctx.s.begin = prevBeginRaw;
++    if (hadHooks) ctx.s.settle_hooks = prevHooks; else delete ctx.s.settle_hooks;
++    if (stormDesc) Object.defineProperty(lab, 'step_storm', stormDesc); else delete lab.step_storm;
++  }
++}
  export const CONSTRUCTION = { attachPose, installCombined, installRefresh, captureState };
 +// v25: the v29 row options. Only these keys, with these types; anything else refuses the session.
 +export const LINK_TEXT_KEYS = ['label', 'help'];
@@ -65,19 +86,21 @@
  
  // Which accepted pieces a role installs: hook only where the plan says (candidate, zcand, display a/b/k2), recorder
  // only for display roles (display_v5), pose path only for T8d and zone roles (drive_v12).
-@@ -240,6 +267,11 @@
+@@ -240,6 +287,13 @@
    const hookOpts = {};
    let refresh = null;
    let hooks = null;
 +  let v29Chooser = 0;
 +  let v29Probe = false;
 +  let v29Prod = false;
++  let v29ChooserSeq = 0;
++  let v29ChooserMark = 0;
 +  let v29ProdCount = 0;
 +  let v29ProdMark = 0;
    const installInstrumentation = () => {
      if (display) {
        // Getter entries from a direct harness l.call (MDR = HLE sentinel) are invisible to the recorder's getter observer.
-@@ -281,6 +313,11 @@
+@@ -281,6 +335,11 @@
        hookOpts.refreshId = () => refresh.currentId();
      }
      hooks = plan.hook ? deps.installCombined(ctx, modelMod, menuMod, hookOpts) : null;
@@ -85,11 +108,11 @@
 +    if (hooks && spec.v29 && typeof ctx.bindAfon === 'function') ctx.bindAfon(hooks);
 +    // v25 (T41): the chooser object, observe-only, for the v29 UI reads
 +    if ((spec.afSetup || spec.subjectFrom) && !v29Prod) { v29Prod = true; ctx.l.observe(ctx.native(0x61086a44), () => { v29ProdCount += 1; }, 'EMULATOR-ONLY v29 observation: FUN_61086a44 entries (T33). Role: observe.'); }
-+    if (spec.v29 && !v29Probe) { v29Probe = true; ctx.l.observe(ctx.native(0x611f7f70), (_l, r) => { v29Chooser = (((r.a1 >>> 0) + 4) - 0x28) >>> 0; }, 'EMULATOR-ONLY v29 observation: the chooser object (T41 read; at 0x611f7f70 so the T37 title hook at 0x611f7f6d keeps its address). Role: observe.'); }
++    if (spec.v29 && !v29Probe) { v29Probe = true; ctx.l.observe(ctx.native(0x611f7f70), (_l, r) => { v29Chooser = (((r.a1 >>> 0) + 4) - 0x28) >>> 0; v29ChooserSeq += 1; }, 'EMULATOR-ONLY v29 observation: the chooser object (T41 read; at 0x611f7f70 so the T37 title hook at 0x611f7f6d keeps its address). Role: observe.'); }
    };
    if (!plan.deferred) installInstrumentation();
    const poseApi = plan.pose ? deps.attachPose(ctx.l) : null;
-@@ -316,7 +353,24 @@
+@@ -316,7 +375,13 @@
      throw new Error('setup ' + name);
    };
    const deliver = {
@@ -98,24 +121,13 @@
 +      if (budget === undefined) return rawCtx.key(k, d);
 +      if (budget !== 'caf-confirm' || !(spec.subjectFrom || spec.afSetup)) throw new Error('budget ' + budget + ' refused');
 +      // T39: confirming C-AF queues more GESetEvent calls than the default budget (810); raised for this key only
-+      const prevBegin = ctx.s.begin.bind(ctx.s);
-+      const prevHooks = ctx.s.settle_hooks;
-+      ctx.s.begin = (tag) => { const ret = prevBegin(tag); ctx.l.step_storm = 30000; return ret; };
-+      ctx.s.settle_hooks = 2000000;
 +      ctx.emit('behaviour', { step: 'caf-confirm-budget', label: 'EMULATOR-ONLY test setup (T39): step budget 30000 and settle hook budget 2000000 for this key only. Role: test setup.' });
-+      const lab = ctx.l;
-+      const stormDesc = Object.getOwnPropertyDescriptor(lab, 'step_storm');
-+      Object.defineProperty(lab, 'step_storm', { configurable: true, enumerable: true, get: () => 30000, set: () => {} });
-+      try { const r = rawCtx.key(k, d); ctx.idle(d === 'down' ? 80 : 450); return r; }
-+      finally {
-+        ctx.s.begin = prevBegin; ctx.s.settle_hooks = prevHooks;
-+        if (stormDesc) Object.defineProperty(lab, 'step_storm', stormDesc); else delete lab.step_storm;
-+      }
++      return withConfirmBudget(ctx, () => { const r = rawCtx.key(k, d); ctx.idle(d === 'down' ? 80 : 450); return r; });
 +    },
      dial: () => { rawS.dial_input('main', 1); ctx.s.camapp.pump(); },
      pose: (name) => { if (!poseApi) throw new Error('pose delivery in a role without the pose path'); poseApi.setPose(name); poseApi.deliver(); },
      set: (key, index, value) => { if (display && phase !== 'edges') phase = 'link'; setKey(ctx, key, index, value); },
-@@ -330,6 +384,14 @@
+@@ -330,6 +395,14 @@
        installInstrumentation();
        return { recorder: !!refresh, hook: !!hooks };
      },
@@ -130,7 +142,7 @@
      // T15 deliveries (persistence sessions only).
      load: () => { if (!persist || !hooks) throw new Error('load outside a persistence session with the hook'); const p = hooks.load(); return { decoded: !!p }; },
      walk: (pattern, optional) => {
-@@ -445,6 +507,26 @@
+@@ -445,6 +518,26 @@
      presence: env.presence,
      requireFrame: (op) => !!op.requireFrame,
    });
@@ -152,18 +164,18 @@
 +      const off = px(0.2, 0.235), on = px(0.58, 0.235);
 +      pick = grey(on) && !grey(off) ? 'off' : (grey(off) && !grey(on) ? 'on' : null);
 +    }
-+    return { rows, chooser, frame, pick, screen: ctx.s.screen() };
++    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, frame, pick, screen: ctx.s.screen() };
 +  };
    const observe = {
      hooksRefresh: () => { if (hooks) hooks.refresh(); },
      markReads: () => { readMark = hooks ? hooks.reads.length : 0; },
-@@ -471,6 +553,23 @@
+@@ -471,6 +564,23 @@
        return { problems, windows: refresh.windows.length, calls, outside: refresh.outside.length };
      },
      shot: (name) => ctx.shot(name),
 +    // v25: v29 evidence (exec_v23 writes it to qmrec.jsonl). Defined only for a v29 session.
 +    ...(spec.v29 ? {
-+      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; },
++      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; v29ChooserMark = v29ChooserSeq; },
 +      qmRec: () => assertRead(() => ({
 +        qm: hooks && hooks.qmLog ? hooks.qmLog().slice(qmMark) : null,
 +        cells: {

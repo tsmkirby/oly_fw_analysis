@@ -265,7 +265,7 @@ export async function runPlan(env) {
         if (op.action === 'pose' && !op.table) judge.eq(op.id, 'poseWord', op.poseName === 'landscape' ? 'literal:1 (landscape)' : 'literal:' + POSE_WORD[op.poseName] + ' (' + op.poseName + ', pose.mjs index)', r.after, POSE_WORD[op.poseName]);
         if (s.persist) {
           const self = (persistRec[s.id] ||= {});
-          judgeStoreIfAny(judge, op.id, r.before, r.after);
+          judgeStoreIfAny(judge, op.id, r.before, r.after, s.linkRow ? undefined : false); // W3: no Position Link row, so every store is link false
           if (op.action === 'key' && op.key === 'afon') judgeAfonEdge(judge, op.id, r.after);
           if (op.persistCheck) judgePersist(judge, op.id, op.persistCheck, r.before, r.after, { self, recorded: persistRec, fixtures, result: r.result });
           self[op.id] = r.after;
@@ -296,7 +296,7 @@ export async function runPlan(env) {
             for (const [name, got, lit] of want) { const ok = got === lit; judge.result(op.id, 'sdcaf', 'literal:' + lit + ' (' + name + ', harness bring-up)', ok, { got }); }
           }
           (v29Q[s.id] ||= {})[op.id] = q;
-          if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check])) judgeV29(judge, op.id, c, r.before, r.after, q, refState, refQ);
+          if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check])) judgeV29(judge, op.id, c, r.before, r.after, q, refState, refQ, op);
           qmrec({ id: op.id, session: s.id, ...q });
         }
         if (s.v29) (v29States[s.id] ||= {})[op.id] = r.after;

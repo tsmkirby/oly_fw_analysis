@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/exec_v22.mjs	2026-11-29 11:17:04.761036100 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/exec_v23.mjs	2026-12-06 06:47:23.879066600 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/exec_v23.mjs	2026-12-06 07:36:21.344335800 -0500
 @@ -1,3 +1,8 @@
 +// exec_v23 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): relations_t29_v1. Each
 +// operation's v29 evidence (the hook's qm.log entries since the operation began, and the named cells the adapter reads)
@@ -81,6 +81,15 @@
          if (op.table) {
            const step = STEP.get(op.table.step);
            const { role, phase } = op.table;
+@@ -242,7 +265,7 @@
+         if (op.action === 'pose' && !op.table) judge.eq(op.id, 'poseWord', op.poseName === 'landscape' ? 'literal:1 (landscape)' : 'literal:' + POSE_WORD[op.poseName] + ' (' + op.poseName + ', pose.mjs index)', r.after, POSE_WORD[op.poseName]);
+         if (s.persist) {
+           const self = (persistRec[s.id] ||= {});
+-          judgeStoreIfAny(judge, op.id, r.before, r.after);
++          judgeStoreIfAny(judge, op.id, r.before, r.after, s.linkRow ? undefined : false); // W3: no Position Link row, so every store is link false
+           if (op.action === 'key' && op.key === 'afon') judgeAfonEdge(judge, op.id, r.after);
+           if (op.persistCheck) judgePersist(judge, op.id, op.persistCheck, r.before, r.after, { self, recorded: persistRec, fixtures, result: r.result });
+           self[op.id] = r.after;
 @@ -264,6 +287,20 @@
            }
          }
@@ -94,7 +103,7 @@
 +            for (const [name, got, lit] of want) { const ok = got === lit; judge.result(op.id, 'sdcaf', 'literal:' + lit + ' (' + name + ', harness bring-up)', ok, { got }); }
 +          }
 +          (v29Q[s.id] ||= {})[op.id] = q;
-+          if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check])) judgeV29(judge, op.id, c, r.before, r.after, q, refState, refQ);
++          if (op.v29Check) for (const c of (Array.isArray(op.v29Check) ? op.v29Check : [op.v29Check])) judgeV29(judge, op.id, c, r.before, r.after, q, refState, refQ, op);
 +          qmrec({ id: op.id, session: s.id, ...q });
 +        }
 +        if (s.v29) (v29States[s.id] ||= {})[op.id] = r.after;

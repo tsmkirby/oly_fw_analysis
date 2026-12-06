@@ -9,4 +9,8 @@ PASS stored: fails without a store in the op, with the wrong link, or with a cha
 PASS chooser / pick / rowIds: title leakage, a wrong highlight and a wrong row list fail
 PASS skip and noMove: a missing mode-skip, a missing second claim, and a move under noMove fail
 PASS plan_v16: the v29 vocabulary is validated (malformed plantRecord, budget, v29Check placement and refs) {"sessions":41,"v29":20,"holdsOps":28}
-11/11 passed
+PASS W1: one mode-aware source: fake and capture drop exactly the v29 sessions; the launcher refuses exactly the plans plan_v16 calls real-only {"realOnly":["v29-holds","v29-edges","v29-steps","v29-pose","v29-link","v29-row","v29-caf","v29-reg","v29-persist"],"identityFake":1132,"identityReal":2364}
+PASS W3 schema: empty, unknown, mistyped and misreferenced checks are refused 10
+PASS W3 relations_t29_v1: a store in a session without the row must be link false; load link and version literals are judged
+PASS W3 confirm budget: every override is restored when the key throws, and while it runs step_storm reads 30000
+15/15 passed

@@ -4,7 +4,7 @@
 // - settle: runs one harness settle (ctx.s.settle) with no input, so owed stores and queued moves complete before a
 //   check (PLAN v2, "No vacuous pass").
 // Session keys v29 (boolean), linkRow (boolean), linkText ({ label, help }), linkMap (number). Otherwise plan_v15.
-import { V29_KINDS } from './relations_v29_v1.mjs';
+import { V29_KINDS, v29Refs, v29Schema } from './relations_v29_v1.mjs';
 // plan_v15 (T15 v26, tasks/T15-afon-persistence-stage/decision-run8.md): p-b-save restores the live pair cells to the K2 control's values before the save and
 // checks the live state and the stored record; valueFrom may name an earlier persistence session. Otherwise plan_v14.
 // plan_v14 (T15 v25, tasks/T15n-editor-5871-source/decision.md): p-b-save sets the custom-target availability and the AF-area step as the stock
@@ -757,7 +757,7 @@ function rowSession(id, p, extra) {
   ops.push({ id: p + '-row-text', action: 'seek', key: 'down', pattern: '^AF-ON Position Link$', max: 0, idleMs: 0 });
   ops.push(...pair(p + '-down1', 'down'), ...pair(p + '-down2', 'down'), ...pair(p + '-down3', 'down'));
   const open = (tag, want) => [
-    k2(p + '-' + tag + '-down', 'ok', 'down', 80),
+    k2(p + '-' + tag + '-down', 'ok', 'down', 80, { v29Check: { kind: 'chooser', ...LINK_CHOOSER, fresh: true } }),
     k2(p + '-' + tag + '-up', 'ok', 'up', 450, { v29Check: [{ kind: 'chooser', ...LINK_CHOOSER }, { kind: 'pick', want }] }),
   ];
   // open (Off highlighted), Right (On highlighted; a different frame), OK commits On
@@ -776,10 +776,10 @@ function rowSession(id, p, extra) {
   ops.push(...pair(p + '-evf-menu', 'menu'));
   ops.push({ id: p + '-evf-seek', action: 'seek', key: 'left', pattern: '^Eye Sensor Settings$', max: 45, idleMs: 0 });
   ops.push({ id: p + '-evf-eye', action: 'walk', pattern: '^Eye Sensor Settings$', idleMs: 300 });
-  ops.push({ id: p + '-evf-row', action: 'walk', pattern: '^EVF Auto Switch$', idleMs: 300, v29Check: [{ kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.on }, { kind: 'pick', want: 'on' }, { kind: 'cells', want: { c4671: 1 } }] });
+  ops.push({ id: p + '-evf-row', action: 'walk', pattern: '^EVF Auto Switch$', idleMs: 300, v29Check: [{ kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.on, fresh: true }, { kind: 'pick', want: 'on' }, { kind: 'cells', want: { c4671: 1 } }] });
   ops.push(k2(p + '-evf-right-down', 'right', 'down', 80), k2(p + '-evf-right-up', 'right', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.off } }));
   ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 0 } } }));
-  ops.push(k2(p + '-evf-reopen-down', 'ok', 'down', 80), k2(p + '-evf-reopen-up', 'ok', 'up', 450, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.off } }));
+  ops.push(k2(p + '-evf-reopen-down', 'ok', 'down', 80, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, fresh: true } }), k2(p + '-evf-reopen-up', 'ok', 'up', 450, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.off } }));
   ops.push(k2(p + '-evf-left-down', 'left', 'down', 80), k2(p + '-evf-left-up', 'left', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.on } }));
   ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 1 } } }));
   ops.push({ id: p + '-evf-home', action: 'home', max: 6, idleMs: 300 });
@@ -1093,12 +1093,14 @@ export function v29CheckProblems(op, s, plan) {
   if (!c || typeof c !== 'object' || Object.getPrototypeOf(c) !== Object.prototype) { p.push('not a plain object'); continue; }
   if (!s.v29) p.push('outside a v29 session');
   if (!V29_KINDS.includes(c.kind)) p.push('kind ' + c.kind);
-  if (c.ref !== undefined) {
+  else p.push(...v29Schema(c));
+  for (const ref of v29Refs(c)) {
+    if (!ref || typeof ref.session !== 'string' || typeof ref.op !== 'string') { p.push('malformed ref'); continue; }
     const ids = plan && plan.plans ? plan.plans.identity : null;
     const here = s.ops.findIndex((o) => o.id === op.id);
-    const sameEarlier = c.ref.session === s.id && s.ops.slice(0, here).some((o) => o.id === c.ref.op);
-    const otherEarlier = ids && ids.indexOf(c.ref.session) >= 0 && ids.indexOf(c.ref.session) < ids.indexOf(s.id) && plan.sessions[c.ref.session] && plan.sessions[c.ref.session].ops.some((o) => o.id === c.ref.op);
-    if (!sameEarlier && !otherEarlier) p.push('ref ' + JSON.stringify(c.ref) + ' is not an earlier recorded op');
+    const sameEarlier = ref.session === s.id && s.ops.slice(0, here).some((o) => o.id === ref.op);
+    const otherEarlier = ids && ids.indexOf(ref.session) >= 0 && ids.indexOf(ref.session) < ids.indexOf(s.id) && plan.sessions[ref.session] && plan.sessions[ref.session].ops.some((o) => o.id === ref.op);
+    if (!sameEarlier && !otherEarlier) p.push('ref ' + JSON.stringify(ref) + ' is not an earlier recorded op');
   }
   }
   return p;

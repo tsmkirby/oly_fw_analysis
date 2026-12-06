@@ -55,6 +55,7 @@ export function judgePersist(judge, opId, check, before, after, env) {
   switch (check.kind) {
     case 'load': {
       ok('load', 'literal:decoded=' + check.decoded, result && result.decoded === check.decoded, { got: result });
+      if (check.link !== undefined || check.version !== undefined) { const dl = after && cellsOf(after) ? decode(recordOfCells(cellsOf(after))) : null; if (check.link !== undefined) ok('load', 'literal link ' + check.link, !!dl && dl.link === check.link, null); if (check.version !== undefined) ok('load', 'literal version ' + check.version, !!dl && dl.version === check.version, null); }
       const m = after ? after.mirror71 : null;
       if (!check.decoded) ok('mirror71', 'literal:unset mirror (all 0xFF)', allFF(m), { got: m });
       else ok('mirror71', 'codec v4: mirrorOf(decode(cells))', m && same(m, mirrorOf(decode(recordOfCells(cellsOf(after) || new Array(16).fill(0))))), { got: m });
@@ -209,12 +210,13 @@ export function judgePersist(judge, opId, check, before, after, env) {
 
 // Every store in a persistence session: the cells equal the codec encoding of the stored mirror, the hook's record
 // equals the cells, and the named cells are unchanged.
-export function judgeStoreIfAny(judge, opId, before, after) {
+export function judgeStoreIfAny(judge, opId, before, after, linkWant) {
   if (!before || !after || !before.persist || !after.persist) return;
   if (after.persist.stores <= before.persist.stores) return;
   const rec = unnamedRecord(after);
   const dec = rec ? decode(Uint8Array.from(rec)) : null;
   judge.result(opId, 'store', 'codec v4: cells decode as version 4', !!dec && dec.version === 4, { cells: rec });
+  if (linkWant !== undefined) judge.result(opId, 'store', 'literal link ' + linkWant + ' (no Position Link row in this session)', !!dec && dec.link === linkWant, { link: dec ? dec.link : null });
   judge.result(opId, 'store', 'codec v4: non-link fields = profileOf(mirror71)', !!dec && same(legacy(dec), profileOf(after.mirror71)), { cells: rec });
   judge.result(opId, 'store', 'hook record = cells', same(after.persist.lastRecord, rec), null);
   judge.result(opId, 'named', 'preserve named cells 5, 12, 13', same(named(after), named(before)), { got: named(after), want: named(before) });
