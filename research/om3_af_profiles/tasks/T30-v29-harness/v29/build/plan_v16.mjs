@@ -745,6 +745,47 @@ function newOpenSession() {
   return v29Persist('v-p-new-open', 'v29 R11: the created profile reopens with link On.', ops, { nvramFrom: 'v-p-new' });
 }
 
+export const V29_ROWS = Object.freeze([0x086a, 0x086b, 0x3d6f, 0x3d70]);
+const LINK_CHOOSER = Object.freeze({ parentUi: 0x3d70, title: 0x12f0, help: 0x12f1 });
+const EVF = Object.freeze({ parentUi: 0x07b7, title: 0x0cac, on: 0x063d, off: 0x0cb0 });
+function rowSession(id, p, extra) {
+  const S = id;
+  const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0, persistCheck: { kind: 'load', decoded: false } }];
+  ops.push(...pair(p + '-menu', 'menu'));
+  ops.push({ id: p + '-seek', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 });
+  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, v29Check: { kind: 'rowIds', want: [...V29_ROWS] } });
+  ops.push({ id: p + '-row-text', action: 'seek', key: 'down', pattern: '^AF-ON Position Link$', max: 0, idleMs: 0 });
+  ops.push(...pair(p + '-down1', 'down'), ...pair(p + '-down2', 'down'), ...pair(p + '-down3', 'down'));
+  const open = (tag, want) => [
+    k2(p + '-' + tag + '-down', 'ok', 'down', 80),
+    k2(p + '-' + tag + '-up', 'ok', 'up', 450, { v29Check: [{ kind: 'chooser', ...LINK_CHOOSER }, { kind: 'pick', want }] }),
+  ];
+  // open (Off highlighted), Right (On highlighted; a different frame), OK commits On
+  ops.push(...open('open1', 'off'));
+  ops.push(k2(p + '-right1-down', 'right', 'down', 80), k2(p + '-right1-up', 'right', 'up', 450, { v29Check: { kind: 'pick', want: 'on' } }));
+  ops.push(k2(p + '-commit1-down', 'ok', 'down', 80, { v29Check: { kind: 'stored', link: true, legacy: { mirror: v29FactoryMirror() } } }), k2(p + '-commit1-up', 'ok', 'up', 450));
+  // reopen: On highlighted (the frame after Right); Left, OK commits Off; reopen: Off highlighted (the first open's frame)
+  ops.push(...open('open2', 'on'));
+  ops.push(k2(p + '-left2-down', 'left', 'down', 80), k2(p + '-left2-up', 'left', 'up', 450, { v29Check: { kind: 'pick', want: 'off' } }));
+  ops.push(k2(p + '-commit2-down', 'ok', 'down', 80, { v29Check: { kind: 'stored', link: false, legacy: { mirror: v29FactoryMirror() } } }), k2(p + '-commit2-up', 'ok', 'up', 450));
+  ops.push(...open('open3', 'off'));
+  ops.push(...pair(p + '-cancel3', 'menu'));
+  ops.push(...pair(p + '-up1', 'up'), ...pair(p + '-up2', 'up'), ...pair(p + '-up3', 'up'), ...pair(p + '-back', 'menu'), ...pair(p + '-up4', 'up'), ...pair(p + '-up5', 'up'));
+  ops.push({ id: p + '-home', action: 'home', max: 6, idleMs: 300 });
+  // EVF Auto Switch (setup menu, Monitor/Sound/Connection, Eye Sensor Settings): its own title and help, and its value
+  ops.push(...pair(p + '-evf-menu', 'menu'));
+  ops.push({ id: p + '-evf-seek', action: 'seek', key: 'left', pattern: '^Eye Sensor Settings$', max: 45, idleMs: 0 });
+  ops.push({ id: p + '-evf-eye', action: 'walk', pattern: '^Eye Sensor Settings$', idleMs: 300 });
+  ops.push({ id: p + '-evf-row', action: 'walk', pattern: '^EVF Auto Switch$', idleMs: 300, v29Check: [{ kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.on }, { kind: 'pick', want: 'on' }, { kind: 'cells', want: { c4671: 1 } }] });
+  ops.push(k2(p + '-evf-right-down', 'right', 'down', 80), k2(p + '-evf-right-up', 'right', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.off } }));
+  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 0 } } }));
+  ops.push(k2(p + '-evf-reopen-down', 'ok', 'down', 80), k2(p + '-evf-reopen-up', 'ok', 'up', 450, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.off } }));
+  ops.push(k2(p + '-evf-left-down', 'left', 'down', 80), k2(p + '-evf-left-up', 'left', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.on } }));
+  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 1 } } }));
+  ops.push({ id: p + '-evf-home', action: 'home', max: 6, idleMs: 300 });
+  return v29Persist(id, 'v29 R8/R14: the AF Button page row ids; the Position Link chooser title and help; On and Off commits with their reopened highlights; EVF Auto Switch keeps its own title, help and value.', ops, extra);
+}
+
 const SESSIONS = {
   k1e: t8dSession('k1e'),
   k2: t8dSession('k2'),
@@ -766,6 +807,8 @@ const SESSIONS = {
   'v-p-v3-open': v3OpenSession(),
   'v-p-new': newSession(),
   'v-p-new-open': newOpenSession(),
+  'v-p-row': rowSession('v-p-row', 'vpr', {}),
+  'v-p-row-map': rowSession('v-p-row-map', 'vpm', { linkMap: 1 }),
 };
 
 const PLAN_SESSIONS = {
@@ -780,6 +823,7 @@ const PLAN_SESSIONS = {
   'v29-steps': ['v-q-steps'],
   'v29-pose': ['v-q-pose'],
   'v29-link': ['v-p-link'],
+  'v29-row': ['v-p-row', 'v-p-row-map'],
   'v29-persist': ['v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open'],
 };
 

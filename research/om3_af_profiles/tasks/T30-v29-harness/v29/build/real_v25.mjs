@@ -267,6 +267,8 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
   const hookOpts = {};
   let refresh = null;
   let hooks = null;
+  let v29Chooser = 0;
+  let v29Probe = false;
   const installInstrumentation = () => {
     if (display) {
       // Getter entries from a direct harness l.call (MDR = HLE sentinel) are invisible to the recorder's getter observer.
@@ -310,6 +312,8 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     hooks = plan.hook ? deps.installCombined(ctx, modelMod, menuMod, hookOpts) : null;
     // v25: the late-bound API for the Position Link row (session_v6), bound before the body runs
     if (hooks && spec.v29 && typeof ctx.bindAfon === 'function') ctx.bindAfon(hooks);
+    // v25 (T41): the chooser object, observe-only, for the v29 UI reads
+    if (spec.v29 && !v29Probe) { v29Probe = true; ctx.l.observe(ctx.native(0x611f7f70), (_l, r) => { v29Chooser = (((r.a1 >>> 0) + 4) - 0x28) >>> 0; }, 'EMULATOR-ONLY v29 observation: the chooser object (T41 read; at 0x611f7f70 so the T37 title hook at 0x611f7f6d keeps its address). Role: observe.'); }
   };
   if (!plan.deferred) installInstrumentation();
   const poseApi = plan.pose ? deps.attachPose(ctx.l) : null;
@@ -493,6 +497,25 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     requireFrame: (op) => !!op.requireFrame,
   });
   let qmMark = 0;
+  const u16 = (a) => { const b = ctx.l.sim.read(a >>> 0, 2); return b[0] | (b[1] << 8); };
+  const u32 = (a) => ctx.l.sim.u32(a >>> 0) >>> 0;
+  const v29Ui = () => {
+    const ptr = u32(0x61529ce8 + 4), count = u16(0x61529ce8 + 8);
+    const rows = count >= 1 && count <= 12 ? Array.from({ length: count }, (_, i) => u16(ptr + 2 * i)) : null;
+    let chooser = null;
+    if (v29Chooser) { try { const o = v29Chooser; chooser = { parentUi: u16(u32(o + 0x998) + 0x54), title: u16(u32(o + 0x28) + 2), help: u16(o + 0xca8) }; } catch { chooser = null; } }
+    const view = ctx.screen();
+    const frame = view && view.frame ? createHash('sha256').update(Buffer.from(Uint32Array.from(view.frame[2]).buffer)).digest('hex') : null;
+    let pick = null;
+    if (view && view.frame) {
+      const w = view.frame[0], h = view.frame[1], rgb = wordsToRgb(view.frame[2]);
+      const px = (fx, fy) => { const o = (Math.round(fy * h) * w + Math.round(fx * w)) * 3; return [rgb[o], rgb[o + 1], rgb[o + 2]]; };
+      const grey = (c) => c[0] === 52 && c[1] === 52 && c[2] === 52;
+      const off = px(0.2, 0.235), on = px(0.58, 0.235);
+      pick = grey(on) && !grey(off) ? 'off' : (grey(off) && !grey(on) ? 'on' : null);
+    }
+    return { rows, chooser, frame, pick, screen: ctx.s.screen() };
+  };
   const observe = {
     hooksRefresh: () => { if (hooks) hooks.refresh(); },
     markReads: () => { readMark = hooks ? hooks.reads.length : 0; },
@@ -529,8 +552,10 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
           work1338: readGetterWord(ctx, 0x8b54, 1338),
           c2c: readGetter(ctx, 0x2c, 0),
           c3b69: readGetter(ctx, 0x3b69, 0),
+          c4671: readGetter(ctx, 0x4671, 0),
           ...(spec.subjectFrom ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
         },
+        ui: v29Ui(),
       })),
     } : {}),
     refreshRecord: () => (refresh ? { windows: refresh.windows, outside: refresh.outside, orphans: refresh.orphans, samples: refresh.samples, refusedReturns, invalidSamples, harnessGetters, lateReturns } : { windows: [], outside: [], orphans: [], samples: [], refusedReturns, invalidSamples, harnessGetters, lateReturns }),
