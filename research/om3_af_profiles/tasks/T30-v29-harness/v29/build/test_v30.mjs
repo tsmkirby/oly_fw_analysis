@@ -170,7 +170,7 @@ async function judge(check, before, after, q, refs = {}, op = null) {
 t('move: passes on the exact event and state; fails on a missing event, a wrong axis, a wrong bank, a wrong consumer', async () => {
   const check = { kind: 'move', dir: 'right', bank: 0, from: 400, step: [4, 2], zone: 7, preset: false };
   const ev = { event: 'move', bank: 0, from: 400, to: 404, step: [4, 2], zone: 7, preset: false, moves: 1 };
-  assert((await judge(check, st(400, 400), st(404, 404), { qm: [ev] })).length === 0, 'positive failed');
+  assert((await judge(check, st(400, 400), st(404, 404), { qm: [ev], cells: { c1e01: 0 } })).length === 0, 'positive failed');
   assert((await judge(check, st(400, 400), st(404, 404), { qm: [] })).length > 0, 'missing event passed');
   assert((await judge(check, st(400, 400), st(478, 478), { qm: [{ ...ev, to: 478 }] })).length > 0, 'wrong axis passed');
   assert((await judge({ ...check, bank: 4 }, st(400, 400), st(404, 404), { qm: [ev] })).length > 0, 'wrong bank passed');
@@ -320,10 +320,12 @@ t('W2 kinds: strings, uiMatch, linkSet, mirror, planted, edgeMatch and s1Std fai
   assert(await neg({ kind: 'edgeMatch', ref: { session: 's', op: 'o' } }, {}, { target: [10, 2, 0, 0, 0, 0, 0, 0, 0, 0], owner: 2 }, {}, { 's:o': { half: { k88b2: [529] } } }), 'a different stop passed');
   const half = { k88b2: [529], k5962: [529, 526, 526, 526, 526, 526], k84d1: [3], k9a41: [0], k1dd1: [3, 3], k1df1: [1] };
   const tgt = (await import(H('relations_v29_v1.mjs'))).consumerOfLive(half, 0);
-  const ctl = { half: { ...half, k88b2: [532], k5962: [532, 526, 526, 526, 526, 526] } };
-  assert(await pos({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, {}, { 's:o': ctl }), 's1Std positive');
-  assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half: { ...half, k84d1: [2] } }, {}, { 's:o': ctl }), 'another changed live cell passed');
-  assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 6 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, {}, { 's:o': ctl }), 'a wrong delta passed');
+  const ctlHalf = { ...half, k88b2: [532], k5962: [532, 526, 526, 526, 526, 526] };
+  const ctl = { half: ctlHalf, target: (await import(H('relations_v29_v1.mjs'))).consumerOfLive(ctlHalf, 0) };
+  const sq = { cells: { c1e01: 0 } };
+  assert(await pos({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, sq, { 's:o': ctl, 'q:s:o': sq }), 's1Std positive');
+  assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 3 }, { target: tgt }, { target: tgt, halfTarget: tgt, half: { ...half, k84d1: [2] } }, sq, { 's:o': ctl, 'q:s:o': sq }), 'another changed live cell passed');
+  assert(await neg({ kind: 's1Std', ref: { session: 's', op: 'o' }, delta: 6 }, { target: tgt }, { target: tgt, halfTarget: tgt, half }, sq, { 's:o': ctl, 'q:s:o': sq }), 'a wrong delta passed');
 });
 
 t('W6: every plan contains the sessions it reads from; v29-persist without its K2 control is refused', async () => {
@@ -346,7 +348,7 @@ t('W8: chooser on screen, exact cache sequence, bankMatch publication, cells sha
   const tgt = R.consumerOfMirror(m, 330, 0);
   const before = { half, mirror71: m, target: tgt }, after = { half, mirror71: m, target: tgt };
   const lp = { kind: 'linkPub', standard: { kind: 3, pos: 330 }, own: { pos: 400 } };
-  assert((await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }] })).length === 0, 'linkPub positive: ' + (await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }] })).join('; '));
+  assert((await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }], cells: { c1e01: 0 } })).length === 0, 'linkPub positive: ' + (await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }], cells: { c1e01: 0 } })).join('; '));
   assert((await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }, { event: 'link-cache', kind: 3, pos: 330 }] })).length > 0, 'two cache events passed');
   assert((await judge({ ...lp, negate: true }, before, after, {})).length > 0, 'a missing event array passed the negated form');
   const kb = { half: { k5962: [526, 526, 526, 526, 526, 526] } }, ka = { half: { k5962: [526, 526, 526, 526, 529, 526] } };
@@ -365,6 +367,14 @@ t('W8: chooser on screen, exact cache sequence, bankMatch publication, cells sha
   let refused = null;
   try { await gate.perform({ id: 'x-ok-down', action: 'key', key: 'ok', dir: 'down', idleMs: 0 }); } catch (e) { refused = String(e.message); }
   assert(refused && refused.includes('refused before delivery') && delivered === 0, 'the commit was not refused before delivery: ' + refused + ' delivered ' + delivered);
+});
+
+t('W7: the sealed page baseline literal is the T15 run-11 AF Button page title band (p-k2-save pk2-sv-nav2-up, cursor on row 1)', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const log = path.join(WS, 'ref', 'tasks', 'T15-afon-persistence-stage', 'run-20261129-113702', 'work', 'out', 't15r11-identity', 'log.jsonl');
+  const rows = fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const r = rows.find((x) => x.session === 'p-k2-save' && x.id === 'pk2-sv-nav2-up');
+  assert(r && r.ident && r.ident.highlight === '@A066@ Priority' && r.ident.title === P.V29_SEALED_PAGE_TITLE, 'sealed baseline differs: ' + JSON.stringify(r && r.ident));
 });
 
 let failed = 0;

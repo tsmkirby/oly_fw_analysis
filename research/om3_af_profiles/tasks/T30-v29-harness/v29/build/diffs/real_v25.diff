@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs	2026-11-29 09:29:48.213832200 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 10:52:30.473005100 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 12:34:49.319620600 -0500
 @@ -1,3 +1,11 @@
 +// real_v25 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): afon_hooks_v15 and
 +// session_v6, imported relatively. A v29 session (spec.v29) passes its validated row options to runZone, binds the
@@ -143,7 +143,7 @@
      // T15 deliveries (persistence sessions only).
      load: () => { if (!persist || !hooks) throw new Error('load outside a persistence session with the hook'); const p = hooks.load(); return { decoded: !!p }; },
      walk: (pattern, optional) => {
-@@ -445,6 +519,42 @@
+@@ -445,6 +519,43 @@
      presence: env.presence,
      requireFrame: (op) => !!op.requireFrame,
    });
@@ -181,12 +181,13 @@
 +        } catch (e) { texts.push({ id, text: null, error: String(e && e.message || e).slice(0, 80) }); }
 +      }
 +    }
-+    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, screen: ctx.s.screen() };
++    const titleBandHash = view && view.frame ? titleBand(view.frame) : null;
++    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, screen: ctx.s.screen() };
 +  };
    const observe = {
      hooksRefresh: () => { if (hooks) hooks.refresh(); },
      markReads: () => { readMark = hooks ? hooks.reads.length : 0; },
-@@ -471,6 +581,24 @@
+@@ -471,6 +582,25 @@
        return { problems, windows: refresh.windows.length, calls, outside: refresh.outside.length };
      },
      shot: (name) => ctx.shot(name),
@@ -202,6 +203,7 @@
 +          c2c: readGetter(ctx, 0x2c, 0),
 +          c3b69: readGetter(ctx, 0x3b69, 0),
 +          c4671: readGetter(ctx, 0x4671, 0),
++          c1e01: readGetter(ctx, 0x1e01, 0),
 +          ...(spec.subjectFrom || spec.afSetup ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
 +        },
 +        ui: v29Ui(),

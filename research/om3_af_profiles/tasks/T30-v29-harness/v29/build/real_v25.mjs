@@ -553,7 +553,8 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
         } catch (e) { texts.push({ id, text: null, error: String(e && e.message || e).slice(0, 80) }); }
       }
     }
-    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, screen: ctx.s.screen() };
+    const titleBandHash = view && view.frame ? titleBand(view.frame) : null;
+    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, screen: ctx.s.screen() };
   };
   const observe = {
     hooksRefresh: () => { if (hooks) hooks.refresh(); },
@@ -593,6 +594,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
           c2c: readGetter(ctx, 0x2c, 0),
           c3b69: readGetter(ctx, 0x3b69, 0),
           c4671: readGetter(ctx, 0x4671, 0),
+          c1e01: readGetter(ctx, 0x1e01, 0),
           ...(spec.subjectFrom || spec.afSetup ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
         },
         ui: v29Ui(),

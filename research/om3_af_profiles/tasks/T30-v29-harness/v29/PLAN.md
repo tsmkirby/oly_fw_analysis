@@ -101,6 +101,24 @@ persist) must still pass, under the v4 cascade below. Every session is EMULATOR-
   - **Open for the owner hardware stage:** what a user would see if the direct editor reads the working copy before
     any free arrow, for example on a menu-driven editor entry.
 
+**Route and fixture amendments (Opus, 2026-12-06; T44 decision W7; dev `v29-d26` to `d32`)**
+
+- **R2 is matched on every arm.** The K2 control selects each zone by the main dial on the direct screen: Small from
+  bring-up, then Cross, Mid, Large, Single, and C1 with `0x5a11[5..8] = 1`. It then walks to each edge and one press
+  past it. The candidate makes the same presses from the control's start. Every stop must be equal (`edgeMatch`).
+- **R5 controls.** `v-k-holds` is the K2 arm of the holds keys: the first free Right is matched. `v-k-orphan` and
+  `v-q-orphan` are a release with no press followed by an immediate free Right, matched.
+- **R9 route.**
+  - `v-p-save` makes no direct standard setup. Setting the standard zone and point directly put six extra M differences
+    into the saved document (`d26`).
+  - The session order: an unlinked own-point move, its store, then link On through the row, then the menu save. The
+    final document is compared with the K2 store control `p-k2-save`, which the `v29-persist` plan includes.
+- **R10 fixture.** The v3 seed is the frozen codec v3 encoding of the plan's C2 seed mirror (`V29_V3SEED`), not T15
+  fixture A, because it carries distinct unequal step pairs that fixture A does not. The initial load is judged with
+  literal version 3 and link false, and with the seed mirror itself.
+- **R8 baseline.** The sealed T15 run-11 AF Button page title band (`pk2-sv-nav2-up`, cursor on row 1). Rows and texts
+  are compared with the fresh K2 page (added `0x3D70` only) and with genuine stock (added `0x3D6F`, `0x3D70`).
+
 **R8 — Row.**
 - `linkText` is frozen and passed.
 - Pass:
