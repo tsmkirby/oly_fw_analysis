@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // The claim sites (afon_hooks_v15 QM_CALLS), literals of the accepted T30 design.
 const SITE_FIRST = 0x61081e41;
@@ -130,6 +130,13 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
     case 'chooser': {
       const c = q && q.ui ? q.ui.chooser : null;
       for (const f of ['parentUi', 'title', 'help']) if (check[f] !== undefined) ok('v29', 'literal: chooser ' + f + ' 0x' + check[f].toString(16), !!c && c[f] === check[f], { got: c ? c[f] : null });
+      break;
+    }
+    case 'producer': {
+      const a = q ? q.producer : null, r = refQ(check.ref.session, check.ref.op), b = r ? r.producer : null;
+      ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':_DAT_62b7f9b8', !!a && !!b && a.dat === b.dat, { got: a && a.dat, want: b && b.dat });
+      if (check.count) ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':FUN_61086a44 entries', !!a && !!b && a.calls61086a44 === b.calls61086a44, { got: a && a.calls61086a44, want: b && b.calls61086a44 });
+      else ok('v29', 'recorded: FUN_61086a44 entries (the T33 skip op; not judged equal)', !!a && !!b, { got: a && a.calls61086a44, control: b && b.calls61086a44 });
       break;
     }
     case 'pick': {

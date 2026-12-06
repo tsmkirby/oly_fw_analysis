@@ -868,7 +868,8 @@ function cafRoute(p, candidate) {
     ['c-right-up', 'right', 'up', 450, []], ['c-afon-up', 'afon', 'up', 300, []],
     ['s1-down', 's1', 'down', 80, []], ['s1-up', 's1', 'up', 400, []],
   ];
-  return steps.map(([tag, key, dir, idle, extra]) => k2(p + '-' + tag, key, dir, idle, { v29Check: [CAF, ...extra] }));
+  return steps.map(([tag, key, dir, idle, extra]) => k2(p + '-' + tag, key, dir, idle, { v29Check: [CAF, ...extra,
+    ...(candidate ? [{ kind: 'producer', ref: { session: 'v-k-caf', op: 'vkc-' + tag }, count: tag !== 'c-right-down' }] : [])] }));
 }
 function cafSession() {
   const p = 'vpc';
@@ -909,8 +910,10 @@ const SESSIONS = {
   'v-p-caf': cafSession(),
 };
 
+// v16: the v29 sessions, controls first (tasks/T30-v29-harness/v29/SESSIONS.md §4)
+export const V29_ORDER = ['v-k-caf', 'v-q-holds', 'v-q-steps', 'v-q-pose', 'v-p-link', 'v-p-save', 'v-p-open', 'v-p-v3', 'v-p-v3-open', 'v-p-new', 'v-p-new-open', 'v-p-row', 'v-p-row-map', 'v-p-caf'];
 const PLAN_SESSIONS = {
-  identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER],
+  identity: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand', 'disp-seed-a', 'disp-seed-b', 'disp-k2', 'disp-k1', ...PERSIST_ORDER, ...V29_ORDER],
   proof: ['k1e', 'k2', 'candidate', 'zk1e', 'zcand'],
   'display-a': ['disp-seed-a'],
   'display-b': ['disp-seed-b'],

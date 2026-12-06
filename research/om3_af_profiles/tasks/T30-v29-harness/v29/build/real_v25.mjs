@@ -269,6 +269,9 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
   let hooks = null;
   let v29Chooser = 0;
   let v29Probe = false;
+  let v29Prod = false;
+  let v29ProdCount = 0;
+  let v29ProdMark = 0;
   const installInstrumentation = () => {
     if (display) {
       // Getter entries from a direct harness l.call (MDR = HLE sentinel) are invisible to the recorder's getter observer.
@@ -313,6 +316,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     // v25: the late-bound API for the Position Link row (session_v6), bound before the body runs
     if (hooks && spec.v29 && typeof ctx.bindAfon === 'function') ctx.bindAfon(hooks);
     // v25 (T41): the chooser object, observe-only, for the v29 UI reads
+    if ((spec.afSetup || spec.subjectFrom) && !v29Prod) { v29Prod = true; ctx.l.observe(ctx.native(0x61086a44), () => { v29ProdCount += 1; }, 'EMULATOR-ONLY v29 observation: FUN_61086a44 entries (T33). Role: observe.'); }
     if (spec.v29 && !v29Probe) { v29Probe = true; ctx.l.observe(ctx.native(0x611f7f70), (_l, r) => { v29Chooser = (((r.a1 >>> 0) + 4) - 0x28) >>> 0; }, 'EMULATOR-ONLY v29 observation: the chooser object (T41 read; at 0x611f7f70 so the T37 title hook at 0x611f7f6d keeps its address). Role: observe.'); }
   };
   if (!plan.deferred) installInstrumentation();
@@ -551,7 +555,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     shot: (name) => ctx.shot(name),
     // v25: v29 evidence (exec_v23 writes it to qmrec.jsonl). Defined only for a v29 session.
     ...(spec.v29 ? {
-      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; },
+      qmMark: () => { qmMark = hooks && hooks.qmLog ? hooks.qmLog().length : 0; v29ProdMark = v29ProdCount; },
       qmRec: () => assertRead(() => ({
         qm: hooks && hooks.qmLog ? hooks.qmLog().slice(qmMark) : null,
         cells: {
@@ -563,6 +567,7 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
           ...(spec.subjectFrom || spec.afSetup ? { c021: [readGetter(ctx, 0xc021, 0), readGetter(ctx, 0xc021, 2)], c1e71: readGetter(ctx, 0x1e71, 0), pub: { 25: ctx.s.get(25), 536: ctx.s.get(536), 1712: ctx.s.get(1712) } } : {}),
         },
         ui: v29Ui(),
+        ...(spec.afSetup || spec.subjectFrom ? { producer: { dat: u32(0x62b7f9b8), calls61086a44: v29ProdCount - v29ProdMark } } : {}),
       })),
     } : {}),
     refreshRecord: () => (refresh ? { windows: refresh.windows, outside: refresh.outside, orphans: refresh.orphans, samples: refresh.samples, refusedReturns, invalidSamples, harnessGetters, lateReturns } : { windows: [], outside: [], orphans: [], samples: [], refusedReturns, invalidSamples, harnessGetters, lateReturns }),
