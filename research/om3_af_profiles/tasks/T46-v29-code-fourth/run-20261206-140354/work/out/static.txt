@@ -1,0 +1,45 @@
+validatePlans 0
+kinds 29 move,moveLinked,noMove,skip,cells,free,linkPub,linkAll,stored,rowIds,chooser,pick,producer,edge,pair,bankMatch,edgeMatch,strings,uiMatch,linkSet,mirror,planted,s1Std,liveMatch,titleBand,live,writeOrder,freeDelta,rowLabel
+schema 29 move,moveLinked,noMove,skip,cells,free,linkPub,linkAll,stored,rowIds,chooser,pick,producer,edge,pair,bankMatch,edgeMatch,strings,uiMatch,linkSet,mirror,planted,s1Std,liveMatch,titleBand,live,writeOrder,freeDelta,rowLabel
+kinds-not-schema (none)
+schema-not-kinds (none)
+v29Checks 622
+refs 345
+v29CheckProblems 0
+kindCounts {"move":61,"noMove":53,"free":4,"liveMatch":4,"pair":29,"skip":2,"freeDelta":1,"edge":24,"live":7,"cells":56,"edgeMatch":274,"bankMatch":2,"linkSet":5,"linkAll":2,"linkPub":5,"moveLinked":2,"writeOrder":2,"stored":9,"planted":1,"mirror":2,"chooser":27,"pick":13,"rowIds":2,"rowLabel":3,"strings":2,"uiMatch":12,"titleBand":1,"producer":15,"s1Std":2}
+kinds-absent-from-plan (none)
+launcher-has-V29_REAL_ONLY false
+launcher-calls-realOnlyPlan true
+realOnlyPlan ["v29-caf","v29-edges","v29-holds","v29-link","v29-persist","v29-pose","v29-reg","v29-row","v29-steps"]
+MODE identity fakeOps 1132 realOps 3825 sessionsFake 21 sessionsReal 59 commitAllOutsideFake 444 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE proof fakeOps 324 realOps 324 sessionsFake 5 sessionsReal 5 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-a fakeOps 30 realOps 30 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-b fakeOps 30 realOps 30 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-k2 fakeOps 29 realOps 29 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE display-k1 fakeOps 23 realOps 23 sessionsFake 1 sessionsReal 1 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE persist fakeOps 843 realOps 843 sessionsFake 15 sessionsReal 15 commitAllOutsideFake 0 commitForOutsideFake 0 commitForOutsideReal 0 realOnly false
+MODE v29-holds fakeOps 0 realOps 90 sessionsFake 0 sessionsReal 4 commitAllOutsideFake 16 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-edges fakeOps 0 realOps 1576 sessionsFake 0 sessionsReal 13 commitAllOutsideFake 132 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-steps fakeOps 0 realOps 113 sessionsFake 0 sessionsReal 1 commitAllOutsideFake 40 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-pose fakeOps 0 realOps 80 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 12 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-link fakeOps 0 realOps 169 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 48 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-row fakeOps 0 realOps 166 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 56 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-caf fakeOps 0 realOps 76 sessionsFake 0 sessionsReal 2 commitAllOutsideFake 24 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-reg fakeOps 0 realOps 99 sessionsFake 0 sessionsReal 3 commitAllOutsideFake 18 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+MODE v29-persist fakeOps 68 realOps 392 sessionsFake 1 sessionsReal 7 commitAllOutsideFake 98 commitForOutsideFake 0 commitForOutsideReal 0 realOnly true
+boundaries ["BOUNDARY R5: the hold-ended, earlier-hold and record-reloaded drops are not produced by key delivery (every key edge settles); tested in test_v30 through the production settle wrapper","BOUNDARY R12: Subject Detect Human stops both arms at the first AF-ON release (OM-Emu S-CPU3, dev d11/d12); R12 runs with C-AF and Subject Detect Off","BOUNDARY R5: an orphan release (an arrow up with the arrow not pressed) is not producible: OM-Emu posts nothing for an edge already in that state (play.mjs PlaySession.key); the check records that nothing reached the sendEvent wrapper","OPEN R4: 0x2c takes no setter write; its cases and the change-bank selection are not measured","OPEN R7: a direct-editor entry that reads the working copy before any free arrow is left for the owner hardware stage"]
+v29-persist ["p-k2-save","v-p-save","v-p-open","v-p-v3","v-p-v3-open","v-p-new","v-p-new-open"]
+exec-sessionsFor-calls 2
+exec-expectedOpsFor-calls 2
+exec-commitOpsFor-calls 1
+exec-commitOps-bare 0
+run-sessionsFor false
+run-expectedOpsFor false
+exit-sessionsFor false
+exit-expectedOpsFor false
+exit-boundaries-compare true
+freeze-sessionsFor false
+freeze-expectedOpsFor false
+freeze-realOnlyPlan true
+launch-expectedOpsFor true
+launch-sessionsFor true
