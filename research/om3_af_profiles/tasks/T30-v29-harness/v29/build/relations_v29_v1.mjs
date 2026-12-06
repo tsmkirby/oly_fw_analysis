@@ -48,7 +48,7 @@ export const V29_SCHEMA = Object.freeze({
   freeDelta: { req: { refBefore: 'ref', refAfter: 'ref', screen: 'str' }, opt: {} },
   rowLabel: { req: { label: 'int', text: 'str' }, opt: {} },
   mirrorByte: { req: { offset: 'int', value: 'int' }, opt: {} },
-  closed: { req: {}, opt: {} },
+  closed: { req: { row: 'str' }, opt: {} },
 });
 const isInt = (v) => Number.isInteger(v);
 const isRef = (v) => v && typeof v === 'object' && typeof v.session === 'string' && v.session && typeof v.op === 'string' && v.op && Object.keys(v).length === 2;
@@ -274,6 +274,7 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
           const extra = a && b ? a.filter((t) => !b.includes(t)) : null;
           ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':every stock text present', !!a && !!b && b.every((t) => a.includes(t)), { missing: a && b ? b.filter((t) => !a.includes(t)) : null });
           let wantExtra = check.extra || null;
+          if (check.bindRows) ok('v29', 'the row records are the displayed rows, in order', !!q && !!q.ui && Array.isArray(q.ui.rowLabels) && same(q.ui.rowLabels.map((x) => x.id), q.ui.rows), { records: q && q.ui && q.ui.rowLabels && q.ui.rowLabels.map((x) => x.id), rows: q && q.ui && q.ui.rows });
           if (check.bindRows) { const rl = q && q.ui && Array.isArray(q.ui.rowLabels) ? q.ui.rowLabels : null; const add = check.added || []; wantExtra = rl && add.every((id) => rl.some((x) => x.id === id && typeof x.text === 'string' && x.text.length)) ? [...add.map((id) => rl.find((x) => x.id === id).text), ...(check.values || [])] : null; }
           ok('v29', 'the extra texts are exactly ' + (check.bindRows ? 'the added rows\' label texts (row records) and the values ' + JSON.stringify(check.values || []) : JSON.stringify(check.extra)) + ', in this order', !!extra && !!wantExtra && same(extra, wantExtra), { extra, want: wantExtra });
           ok('v29', 'the stock texts appear in stock order', !!a && !!b && same(a.filter((t) => b.includes(t)), b), null);
@@ -367,7 +368,9 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       break;
     }
     case 'closed': {
+      ok('v29', 'evidence: a valid frame was rendered', !!q && !!q.ui && typeof q.ui.frame === 'string' && q.ui.frame.length === 64, null);
       ok('v29', 'evidence: the chooser closed (no two-box chooser drawn), the menu shown', !!q && !!q.ui && q.ui.pick === null && !!after && after.screen === 'menu', { pick: q && q.ui && q.ui.pick, screen: after && after.screen });
+      ok('v29', 'evidence: the row ' + JSON.stringify(check.row) + ' is visible again', !!after && Array.isArray(after.texts) && after.texts.includes(check.row), { texts: after && after.texts });
       break;
     }
     case 'titleBand': {

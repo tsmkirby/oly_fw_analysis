@@ -1,0 +1,54 @@
+# T47-v29-code-fifth review (Codex Sol, read-only)
+
+1. **Verdict:** A — **REJECT**. The EVF confirm predicate can pass without a frame or a positive observation that the chooser closed. The five dialled K2 controls still lack an independent start-point assertion, and PLAN’s boundary order conflicts with the exit check. B — **ACCEPT-WITH-CORRECTIONS**. The retained outputs support Grok’s non-emulator re-check. The report overstates what the EVF predicate proves and omits that gap from its acceptance blockers.
+
+2. **Baseline checked:** `TASK.md`, `review-brief.md`, `brief.md` §§0–3, `templates/review.md`, `work/result.md` in full, the evidence manifest, retained outputs and isolation audit. For A, I checked the T46 review and decision §W10, the published build and W10/W10b changes, PLAN’s evidence rules, route amendments, R2, R5, R7–R10, R12–R14 and acceptance conditions, and SESSIONS draft 3. I checked the d35 failure and d36 completion and operation records against the T15 v28 code, run-11 and closing decisions.
+
+3. **Hash verification:** **MATCH** for every manifest entry recomputed across 1,118 inputs, 31 sources, 114 executed entries and 509 outputs, including Node, both decoded inputs and the sealed T15 log. All 17 published modules **MATCH** the build sums, retained replay and assembled harness. All 13 archived diffs, four standalone sources and eight d35/d36 files **MATCH** their sums. All 732 freeze file entries **MATCH** the verified manifest records. The freeze **MATCHES** `e7654587a1b59c91a961192c82033a5f6cef1bb4cf41b7684bb0e064bc7d041f`. The separate `omEmuDiffDigest` pin was not recomputed.
+
+4. **Claim-by-claim:**
+
+   **A. v29 acceptance code**
+
+   - **A1, edge starts — partly resolved.** All six candidates assert the mirror zone byte and compare the AF-ON down publication with the named control start before the walk. Small now compares `vqm-afon-down` with `vke-start`, where the control asserts zone 2 and point 526. The other five controls assert the selected zone and step pair after the Right that opens the editor and before the first walk arrow. Their live `0x88b2[0]` is read through the candidate’s `edgeMatch`, but none asserts the expected 529 independently. The candidate seed is 529. d36 records the expected candidate publications and owner 2 on all six starts. That confirms the development route and leaves the control-side assertion missing from the build.
+   - **A2, R13 rows — resolved at the AF Button checkpoints.** `real_v25.mjs:568–573` resolves the label IDs from the candidate’s row records through GetString. `bindRows` requires the added row IDs in order and compares the extra texts against their resolved labels followed by `Off`. `rowLabel` requires ID `0x12F0` and the returned text `AF-ON Position Link` for `0x3D70`. d36 records both added labels at `vqr-afbutton` and passing comparisons against genuine stock and K2. The adapter also emits these records away from the AF Button page, as seen at the EVF confirms. The AF Button checkpoints supply the page context for the R13 checks.
+   - **A3, EVF and negatives — partly resolved.** The open comparisons require a rendered `on` or `off` pick and two successful string reads on both arms. Both confirms now compare the committed integer `0x4671[0]` and assert the literals 0 and 1 on stock and candidate. d35 stopped at the first confirm because the open predicate expected a pick. d36 records valid frames, the EVF row highlighted again, and the expected committed values on both arms after each confirm. The new `closed` and `uiMatch` predicates leave that return-to-row evidence unused. In `real_v25.mjs:544–552`, `pick` is also null when there is no frame or the two sampled pixels fail to identify a selection. `screen === 'menu'` is true during both open and closed EVF operations in d36. The build can therefore pass closure with missing or inconclusive render evidence. This is a false-pass path in the new acceptance check.
+   - **A3, producer and direct tests — resolved.** The equality branch requires integers on both arms. d36 records candidate/control counts of `[0, 1]` at the decisive C-AF operation. The two cache negatives isolate the cache relation and have passing controls. The zero-delta `bankMatch` and move-conflicting `free` cases are present. The W9 title names its three launcher invocations.
+   - **A4, documents — partly resolved.** SESSIONS draft 3 matches the 38 session rows, the enforced boundary order, the orphan-release qualification and the T15 acceptance scope. It omits the C2 seed identity, the decisive producer pair and the K2 half of the R13 split in its as-built account. PLAN still carries the superseded R9, R12 and R13 requirements and reverses two entries in the exact acceptance boundary list. d36’s 2,761 operations and 6,304 passing relations are development evidence. It has `run4Rows: null` and does not satisfy the T15 real-run and reproduction bar.
+
+   **B. `result.md` §6**
+
+   1. **SUPPORTED-NOT-INDEPENDENT** — The replay transcript records 17/17 MATCH. The retained replay bytes independently match the build.
+   2. **CONFIRMED** — All 289 sealed files are unchanged. The assembled tree adds exactly the 17 matching modules.
+   3. **SUPPORTED-NOT-INDEPENDENT** — Both transcripts report 20/20. Source inspection confirms the cache isolation, the two direct negatives and the three stated W9 invocations.
+   4. **CONFIRMED** — The five trees match the reported file counts and contain no reparse points. The retained freeze transcript records success.
+   5. **SUPPORTED-NOT-INDEPENDENT** — The freeze digest, size and 732 entries match. The seven capture records support the stated counts and statuses, including `captureComplete: true` and `ok: false`.
+   6. **SUPPORTED-NOT-INDEPENDENT** — The three fake exit records support the reported operation and reproduction counts, zero failed relations, `ok: true` and `valid: false`.
+   7. **SUPPORTED-NOT-INDEPENDENT** — The retained refusal record shows both commands, their diagnostics and exit 2.
+   8. **SUPPORTED-NOT-INDEPENDENT** — The static transcript reports 635 checks, 346 refs, 31 kinds and zero validation problems. Source inspection confirms the plan-derived refusal, `p-k2-save` dependency and mode-aware coverage wiring.
+   9. **CONFIRMED** — `validatePlans` checks each declared operation check, and known kinds go through `v29Schema`.
+   10. **CONFIRMED** — The source checks earlier refs and per-plan dependency order. The retained W3 and W6 transcripts support the described negatives.
+   11. **OVERSTATED** — The event counts and producer integer predicates match the source. `closed` checks for a null pick and the generic menu state. Those fields alone do not establish that the two-box chooser is absent.
+   12. **CONFIRMED** — The executor derives mode-aware coverage, the launcher supplies completion expectations, and the freeze maker delegates operation selection to the capture child.
+   13. **CONFIRMED** — The executor and launcher derive the same ordered boundaries, the exit check compares them, and real identity requires the authenticated run-4 comparison.
+   14. **CONFIRMED** — All ten retained capture and fake completions have empty boundaries and null run-4 results. Identity skips 38 v29 sessions.
+   15. **CONFIRMED** — The built edge checks and setup ordering are described accurately, including the missing numeric start assertions on the dialled controls.
+   16. **CONFIRMED** — The source implements the stated GetString lookup and row-derived comparisons. The separate d36 evidence records the label results at the AF Button checkpoint.
+   17. **OVERSTATED** — The code confirms the committed values and the open-state evidence. The closed branch checks null picks on both arms, which can occur with a missing frame or an inconclusive selection sample.
+   18. **CONFIRMED** — The session table and code-ordered boundaries agree. The cited PLAN conflicts remain.
+   19. **OVERSTATED** — The re-check supports the listed non-emulator outcomes and identifies the real-run requirements. It omits the remaining EVF closure and control-start witness gaps.
+
+5. **Contradictions with established findings** — PLAN §R9 still describes a move with link On, while the approved route moves and stores before enabling the link. PLAN §R12 calls the producer comparison pending and gives an older equality rule, while the built rule and d36 record `[0, 1]` at the decisive edge. PLAN §R13 retains the old single-stock requirement despite the accepted stock/K2 split. PLAN §R5 still groups orphan release with delivered-key evidence. T46 §W10 accepts absence of the corresponding wrapper code as the orphan witness. PLAN Acceptance condition 4 places R5 orphan before R12 Human, while SESSIONS and the exit check require the reverse order.
+
+6. **Alternative explanations** — A chooser can remain drawn while its selection sample is inconclusive, and a missing frame also produces a null pick. An erroneous control start and an erroneous candidate publication could agree in a relative comparison. The reduced d36 run leaves full real identity, the authenticated 436-row comparison and the six T15 and nine v29 reproductions unverified.
+
+7. **Scope and safety:** The audit reports unchanged workspace and inputs. The four listed OM-Emu modifications were present in the baseline. The retained re-check shows writes under `work/`, no emulator execution, no image construction and no hardware recommendation. This review used read-only inspection and hashing. No replay, harness, test suite or emulator was executed for the review.
+
+8. **Required corrections** and **optional improvements**
+
+   1. **A — Assert the dialled control starts.** Check live `0x88b2[0]` against the expected start on each of the five K2 arms after setup and before its first walk arrow. Keep the candidate comparison.
+   2. **A — Require positive EVF closure evidence.** At both confirms on both arms, require a valid render and evidence that the EVF settings row is visible again. Preserve the 0 and 1 commit checks and add a direct negative for absent or inconclusive render evidence.
+   3. **A — Reconcile PLAN and SESSIONS.** Use the enforced boundary order and the implemented R5, R9, R12 and R13 requirements. Record the C2 seed, producer pair and R13 split in the as-built account. Preserve the authenticated 436-row regression and all 15 real reproductions.
+   4. **B — Correct findings 11, 17 and 19 and the closing summary.** State what the closure predicate observes and include the remaining code and document gaps alongside the pending real-run evidence. The retained non-emulator runs need no rerun to make those reporting corrections.
+
+   **Optional improvements.** Limit row-label collection to the AF Button checkpoints and verify the ordered record IDs against the displayed row IDs. Add a direct negative for missing producer counts.

@@ -394,6 +394,19 @@ t('W9: the launcher refuses v29-persist --fake, v29-persist --capture and v29-ro
   assert(!/V29_REAL_ONLY/.test(fs.readFileSync(launch, 'utf8')), 'the launcher still carries a literal real-only list');
 });
 
+t('W11: closed needs a frame, no chooser, the menu and the row visible; producer needs both counts', async () => {
+  const c = { kind: 'closed', row: 'EVF Auto Switch' };
+  const good = { ui: { frame: 'a'.repeat(64), pick: null } }, after = { screen: 'menu', texts: ['EVF Auto Switch', 'Behavior when switched'] };
+  assert((await judge(c, {}, after, good)).length === 0, 'closed positive');
+  assert((await judge(c, {}, after, { ui: { frame: null, pick: null } })).length > 0, 'closure without a frame passed');
+  assert((await judge(c, {}, { ...after, texts: ['Behavior when switched'] }, good)).length > 0, 'closure without the row visible passed');
+  assert((await judge(c, {}, after, { ui: { frame: 'a'.repeat(64), pick: 'on' } })).length > 0, 'closure with a chooser drawn passed');
+  const pr = { kind: 'producer', ref: { session: 's', op: 'o' }, count: true };
+  const qa = { producer: { datBefore: 0, dat: 0, calls61086a44: 1 } };
+  assert((await judge(pr, {}, {}, qa, { 'q:s:o': qa })).length === 0, 'producer positive');
+  assert((await judge(pr, {}, {}, qa, { 'q:s:o': { producer: { datBefore: 0, dat: 0 } } })).length > 0, 'a missing control count passed');
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try { const r = await fn(); console.log('PASS ' + name + (r !== undefined ? ' ' + JSON.stringify(r).slice(0, 160) : '')); }

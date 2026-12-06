@@ -237,12 +237,13 @@ The v29 acceptance run passes only if all of these hold:
 3. **The six original T15 reproduction plans** (proof, display-a, display-b, display-k2, display-k1, persist) reproduce
    the new identity seal through the pinned launcher. So do the v29 plans: `v29-holds`, `v29-edges`, `v29-steps`,
    `v29-pose`, `v29-link`, `v29-persist`, `v29-row`, `v29-caf`, `v29-reg`.
-4. **Every completion that runs a v29 session** lists the `V29_BOUNDARIES` exactly:
-   - the R5 drops BOUNDARY;
-   - the R5 orphan release BOUNDARY;
-   - the R12 Human BOUNDARY;
-   - R4 `0x2c` OPEN;
-   - the R7 menu-entry OPEN.
+4. **Every completion that runs a v29 session** lists the `V29_BOUNDARIES` exactly, in this order (the order
+   `exitcheck_v29` enforces):
+   1. the R5 drops BOUNDARY;
+   2. the R12 Subject Detect Human BOUNDARY;
+   3. the R5 orphan release BOUNDARY;
+   4. R4 `0x2c` OPEN;
+   5. the R7 menu-entry OPEN.
 5. **`test_v30`** passes, and the replay reproduces all 17 published modules.
 
 ## Review path

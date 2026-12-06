@@ -90,11 +90,49 @@ Drafts 1 and 2 are in git history. This draft describes the build in `v29/build/
 - **The orphan release** (R5) is witnessed as the absence of the corresponding release code at the wrapper.
 - **The drops** (R5) are exercised in `test_v30` through the production settle wrapper.
 
+## Requirements as implemented (the points PLAN amends)
+
+**R5.**
+- Held moves, AF-ON up before the release, and AF-ON over the open direct screen.
+- The active T33 skip: exactly one `mode-skip` and two press claims.
+- Real releases: the release code at the sendEvent wrapper.
+- The orphan release, as the absence of that code (BOUNDARY).
+- The first free Right matched with `v-k-holds`, and the post-skip free Right by `freeDelta`.
+- The orphan pair `v-k-orphan` / `v-q-orphan`.
+- The three drops in `test_v30` (BOUNDARY).
+
+**R9.** `v-p-save`:
+- no direct standard setup;
+- an unlinked own-point move (400 -> 404) with its store, judged on the arrow-down op;
+- link On through the row, with the store keeping every legacy field and position 404;
+- the menu save;
+- the final document compared with `p-k2-save`, which is in `v29-persist`.
+
+`v-p-open` decodes link true and version 4, and publishes 404 with standard All.
+
+**R10.**
+- The seed is `V29_V3SEED`, the frozen codec v3 encoding of the C2 seed mirror (distinct unequal step pairs), not T15
+  fixture A.
+- The planted words are read back.
+- The load gives literal version 3, link false, and the seed mirror.
+- The On and Off v4 stores keep every legacy field.
+
+**R12.** `v-p-caf` against `v-k-caf`, with C-AF and Subject Detect Off:
+- `_DAT_62b7f9b8` before and after every paired op is equal;
+- the `FUN_61086a44` entry counts are equal (integers) except at `c-right-down`, where the pair is `[0, 1]`;
+- S1 by `s1Std` with delta 3, each arm's consumer being its own standard publication.
+
+**R13.**
+- Genuine stock (`v-k-reg`): free arrows, the direct screen and the 1–4.AF pages. On the AF Button page the extras are
+  bound to the added rows' label texts (`0x3D6F`, `0x3D70`) and then `Off`, with record ids equal to the displayed rows.
+- K2 (`v-k2-reg`): S1 and the carried publication, and the AF Button page with `0x3D70` added.
+- The sealed T15 title band is the page baseline.
+
 ## Acceptance conditions
 
 These are as in `PLAN.md`:
 1. real identity;
 2. the authenticated 436-row run-4 regression;
-3. the reproduction of the six original T15 plans and the nine v29 plans;
+3. the reproduction of all 15 real plans: the six original T15 plans and the nine v29 plans;
 4. the boundaries in each completion;
 5. `test_v30` and the replay.

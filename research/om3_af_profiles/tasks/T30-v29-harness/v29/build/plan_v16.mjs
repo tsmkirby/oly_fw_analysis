@@ -787,10 +787,10 @@ function rowSession(id, p, extra) {
   ops.push({ id: p + '-evf-eye', action: 'walk', pattern: '^Eye Sensor Settings$', idleMs: 300 });
   ops.push({ id: p + '-evf-row', action: 'walk', pattern: '^EVF Auto Switch$', idleMs: 300, v29Check: [{ kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.on, fresh: true }, { kind: 'pick', want: 'on' }, { kind: 'cells', want: { c4671: 1 } }] });
   ops.push(k2(p + '-evf-right-down', 'right', 'down', 80), k2(p + '-evf-right-up', 'right', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.off } }));
-  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { v29Check: [{ kind: 'cells', want: { c4671: 0 } }, { kind: 'closed' }] }));
+  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { screenText: true, v29Check: [{ kind: 'cells', want: { c4671: 0 } }, { kind: 'closed', row: 'EVF Auto Switch' }] }));
   ops.push(k2(p + '-evf-reopen-down', 'ok', 'down', 80, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, fresh: true } }), k2(p + '-evf-reopen-up', 'ok', 'up', 450, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.off } }));
   ops.push(k2(p + '-evf-left-down', 'left', 'down', 80), k2(p + '-evf-left-up', 'left', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.on } }));
-  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { v29Check: [{ kind: 'cells', want: { c4671: 1 } }, { kind: 'closed' }] }));
+  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { screenText: true, v29Check: [{ kind: 'cells', want: { c4671: 1 } }, { kind: 'closed', row: 'EVF Auto Switch' }] }));
   ops.push({ id: p + '-evf-home', action: 'home', max: 6, idleMs: 300 });
   return v29Persist(id, 'v29 R8/R14: the AF Button page row ids; the Position Link chooser title and help; On and Off commits with their reopened highlights; EVF Auto Switch keeps its own title, help and value.', ops, extra);
 }
@@ -1114,7 +1114,7 @@ function edgeArmControl([name, zone, dials, custom]) {
   const ops = [...bootFor(p, false), ...(custom ? enableCustom(p) : [])];
   ops.push(k2(p + '-open-down', 'right', 'down', 120), k2(p + '-open-up', 'right', 'up', 450));
   for (let i = 0; i < dials; i++) ops.push({ id: p + '-dial' + i, action: 'dial', idleMs: 400 });
-  ops.push({ id: p + '-start', action: 'check', idleMs: 0, v29Check: [{ kind: 'cells', want: { live5871: custom ? [1, 1] : [3, 3] } }, { kind: 'live', key: 'k99a1', index: 0, value: zone }] });
+  ops.push({ id: p + '-start', action: 'check', idleMs: 0, v29Check: [{ kind: 'cells', want: { live5871: custom ? [1, 1] : [3, 3] } }, { kind: 'live', key: 'k99a1', index: 0, value: zone }, { kind: 'live', key: 'k88b2', index: 0, value: 529 }] });
   for (const [dir, id] of armIds(p, custom)) ops.push(k2(id + '-down', dir, 'down', 120), k2(id + '-up', dir, 'up', 450));
   ops.push(k2(p + '-close-down', 'ok', 'down', 80), k2(p + '-close-up', 'ok', 'up', 450));
   return v29K2Persist('v-k-edge-' + name, 'v29 R2 control (K2): the ' + name + ' zone by the main dial on the direct screen, then free arrows to each edge and one press past it.', ops);
