@@ -1,0 +1,229 @@
+// test_v30 (v29, Opus 2026-12-06): unit and boundary tests for the v29 additions. NOT EMULATOR EVIDENCE.
+// Run from the workspace root: node work/harness/test_v30.mjs
+// - The three quick-move drop paths (hold-ended, earlier-hold, record-reloaded), which key delivery cannot produce
+//   (T40 decision 2), through the production settle wrapper of afon_hooks_v15 in a controlled lab.
+// - grid_v29 arithmetic; the v29 fixtures (v3 seed, factory mirror) recomputed from independent sources.
+// - Every v29Check kind on a positive case and on negative cases (missing event, wrong axis, wrong bank, title leakage,
+//   no store, wrong highlight, wrong rows).
+// - plan_v16 validation of the v29 vocabulary (malformed ops refused).
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const WS = process.cwd();
+const H = (f) => pathToFileURL(path.join(WS, 'work', 'harness', f)).href;
+const tests = [];
+const t = (name, fn) => tests.push({ name, fn });
+const assert = (c, m) => { if (!c) throw new Error(m); };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+// ---- a controlled lab for afon_hooks_v15 (as test_v29's persistLab, on the v15 module) ----
+async function qmLab() {
+  const hooksMod = await import(H('afon_hooks_v15.mjs'));
+  const menu = await import(pathToFileURL(path.join(WS, 'om-emu', 'emu', 'src', 'lab', 'menu.mjs')).href);
+  const mem = new Map();
+  const read = (a, n) => { const b = Buffer.alloc(n); for (let i = 0; i < n; i++) { const v = mem.get((a + i) >>> 0); b[i] = v === undefined ? 0 : v; } return b; };
+  const write = (a, buf) => { for (let i = 0; i < buf.length; i++) mem.set((a + i) >>> 0, buf[i]); };
+  const cells = Array.from({ length: 16 }, (_, i) => ([5, 12, 13].includes(i) ? 0x0c80 : 0));
+  const HH = { cur: null, finish(_rr, val = {}) { this.cur.result = val.d0 == null ? 0 : val.d0; }, skip_call(rr) { this.cur.result = rr.d0; } };
+  const l = {
+    hooks: new Map(),
+    lab_time: () => 0,
+    sim: { read, write, u32: (a) => read(a, 4).readUInt32LE(0), registers: () => ({}), reset() {}, m: { setWatchpoints() {} } },
+    hook(addr, stub, name = null, pass = false) { this.hooks.set(addr >>> 0, [stub, name, pass]); },
+    hook_rt(addr, stub, name, pass = false) { this.hooks.set(addr >>> 0, [stub, name, pass]); },
+    wrap(addr, make) { const prev = this.hooks.get(addr >>> 0); this.hooks.set(addr >>> 0, [make(prev ? prev[0] : () => {}), 'wrapped', false]); },
+    observe: menu.MenuLab.prototype.observe,
+    passthrough() {},
+    state: () => 0,
+    call(addr, regs) {
+      const e = this.hooks.get(addr >>> 0);
+      const frame = { result: null };
+      const prev = HH.cur; HH.cur = frame;
+      if (e) e[0](HH, { mdr: 0xa2100007, ...regs });
+      HH.cur = prev;
+      if (frame.result !== null) return { d0: frame.result };
+      if ((addr >>> 0) === 0x60063380) return { d0: (regs.d0 & 0xffff) === 0x5b82 ? cells[regs.d1 & 0xffff] : 0 };
+      if ((addr >>> 0) === 0x60063431) { if ((regs.d0 & 0xffff) === 0x5b82) cells[regs.d1 & 0xffff] = regs.a1 & 0xffff; return { d0: 0 }; }
+      return { d0: 0 };
+    },
+  };
+  const s = { key() {}, dial_input() {}, settle() {}, camapp: { pump() {} } };
+  const ctx = { l, s, native: (x) => x, emit() {}, readOwn: () => Array(48).fill(0), cbDepth: 0 };
+  const hooks = hooksMod.installCombined(ctx, { fact: (_k, d) => (d === undefined ? null : d) }, { STATE_LOG: 0x60aa0000 }, {});
+  const OWNER = 0xa031ed04, MODE = 0xa031eef7;
+  const setOwner = (v) => write(OWNER, Buffer.from([v]));
+  const setMirror = (bytes) => { write(0xa031eeb0, Buffer.from(bytes)); write(0x6031eeb0, Buffer.from(bytes)); };
+  const mirror = () => Array.from(read(0xa031eeb0, 71));
+  const A1 = 0x62f00000; write(A1, Buffer.from([1, 0, 0, 0])); // the held-arrow argument word (*A1 == 1)
+  const call = (addr, regs) => { const frame = { result: null }; HH.cur = frame; l.hooks.get(addr >>> 0)[0](HH, regs); HH.cur = null; return frame.result; };
+  const claim = (code) => { call(0x61081e41, { d0: code, a1: A1 }); call(0x61081e59, { d0: code, a1: A1 }); };
+  // the AF-ON press path observers: entry with the owner at 2, then the return with the owner left 2 (the hold ended)
+  const holdEnds = () => { call(0x60a8f2be, { d0: 0 }); setOwner(0); call(0x60a8f647, {}); };
+  write(MODE, Buffer.from([0]));
+  return { hooksMod, hooks, ctx, cells, setOwner, setMirror, mirror, claim, holdEnds, settle: () => ctx.s.settle('t'), write, read };
+}
+const RIGHT = 0x1000016, LEFT = 0x1000012;
+const qmEvents = (L, kind) => L.hooks.qmLog().filter((e) => e.event === kind);
+
+t('drop: a press queued while held and the hold ended before its settle is dropped (hold-ended), no move', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const L = await qmLab();
+  const seed = P.v29Mirror(7, 400, P.V29_STEPS);
+  L.setMirror(seed); L.setOwner(2);
+  L.claim(RIGHT);
+  L.setOwner(0);
+  L.settle();
+  const drops = qmEvents(L, 'drop');
+  assert(drops.length === 1 && drops[0].why === 'hold-ended' && drops[0].n === 1, 'drop ' + JSON.stringify(drops));
+  assert(qmEvents(L, 'move').length === 0 && same(L.mirror(), seed), 'moved after the hold ended');
+  return drops[0];
+});
+
+t('drop: a press from an earlier hold queued with a press of the new hold in one settle: the epoch advances and only the new move applies (earlier-hold)', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const L = await qmLab();
+  const seed = P.v29Mirror(7, 400, P.V29_STEPS);
+  L.setMirror(seed); L.setOwner(2);
+  L.claim(RIGHT);              // hold 1 (epoch 0)
+  L.holdEnds();                 // the press path sees the owner leave 2: epoch 1
+  L.setOwner(2);                // hold 2
+  L.claim(LEFT);                // epoch 1
+  L.settle();
+  const drops = qmEvents(L, 'drop'), moves = qmEvents(L, 'move');
+  assert(drops.length === 1 && drops[0].why === 'earlier-hold' && drops[0].n === 1, 'drop ' + JSON.stringify(drops));
+  assert(moves.length === 1 && moves[0].from === 400 && moves[0].to === 396 && moves[0].moves === 1, 'move ' + JSON.stringify(moves));
+  return { drops, moves };
+});
+
+t('drop: a stored record that changes while a press is queued drops the press (record-reloaded); the mirror is the reloaded profile, not the move', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const codec = await import(H('codec_v4.mjs'));
+  const L = await qmLab();
+  const seedA = P.v29Mirror(7, 400, P.V29_STEPS);
+  const putRecord = (m, link) => { const rec = codec.encode({ ...L.hooksMod.profileOf(m), link }); L.hooksMod.T15_UNNAMED.forEach((c, i) => { L.cells[c] = rec[2 * i] | (rec[2 * i + 1] << 8); }); };
+  putRecord(seedA, false);
+  L.hooks.load();               // arms persistence, mirror = A
+  assert(same(L.mirror(), L.hooksMod.mirrorOf(L.hooksMod.profileOf(seedA))), 'load');
+  L.setOwner(2);
+  L.claim(RIGHT);
+  const seedB = P.v29Mirror(7, 205, P.V29_STEPS);
+  putRecord(seedB, false);      // the stored record changes before the settle
+  L.settle();
+  const drops = qmEvents(L, 'drop');
+  assert(drops.length === 1 && drops[0].why === 'record-reloaded', 'drop ' + JSON.stringify(drops));
+  assert(qmEvents(L, 'move').length === 0, 'the dropped press moved');
+  assert(same(L.mirror(), L.hooksMod.mirrorOf(L.hooksMod.profileOf(seedB))), 'mirror is not the reloaded profile');
+  return drops[0];
+});
+
+t('positive control: a press queued while held moves in its own settle (no drop)', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const L = await qmLab();
+  L.setMirror(P.v29Mirror(7, 400, P.V29_STEPS)); L.setOwner(2);
+  L.claim(RIGHT); L.settle();
+  const moves = qmEvents(L, 'move');
+  assert(qmEvents(L, 'drop').length === 0 && moves.length === 1 && moves[0].to === 404 && same(moves[0].step, [4, 2]), JSON.stringify(L.hooks.qmLog()));
+  return moves[0];
+});
+
+// ---- grid_v29 ----
+t('grid_v29: steps by axis, the T25 stop, the T34 preset ring, the full grid for custom zones', async () => {
+  const { grid, at } = await import(H('grid_v29.mjs'));
+  assert(grid(at(19, 13), 'right', [5, 3], false).to === at(24, 13), 'right uses H');
+  assert(grid(at(19, 13), 'up', [5, 3], false).to === at(19, 10), 'up uses V');
+  assert(grid(at(36, 13), 'right', [5, 3], false).stopped, 'stop off the grid');
+  assert(grid(at(37, 13), 'right', [1, 1], false).to === at(38, 13), 'custom reaches column 38');
+  assert(grid(at(3, 13), 'left', [3, 3], true).to === at(1, 13), 'preset ring rewrite onto column 1');
+  assert(grid(at(19, 23), 'down', [3, 3], true).to === at(19, 25), 'preset ring rewrite onto row 25');
+  let threw = false; try { grid(at(1, 1), 'diag', [1, 1], false); } catch { threw = true; }
+  assert(threw, 'bad direction accepted');
+});
+
+// ---- fixtures ----
+t('v29 fixtures: the frozen v3 seed is codec_v3 encode of the seed profile; the factory mirror is T8b FACTORY_HALF in the mirror layout', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const F = await import(H('v29_fixtures.mjs'));
+  assert(same(F.v3SeedWords(P.v29Mirror(7, 400, P.V29_STEPS)), [...P.V29_V3SEED]), 'v3 seed');
+  const lib = await import(pathToFileURL(path.join(WS, 'ref', 'tasks', 'T8b-afon-integrated-acceptance-generated', 'run-20261119-153249', 'work', 'scripts', 'lib_map_c1.mjs')).href);
+  const h = await import(H('afon_hooks_v15.mjs'));
+  const m = new Array(71).fill(0xff);
+  for (const row of lib.LAYOUT) {
+    const lay = h.LAYOUT[row.key];
+    const vals = lib.FACTORY_HALF[row.half];
+    vals.forEach((v, i) => { const o = lay.off + i * lay.width; if (lay.width === 2) { m[o] = v & 0xff; m[o + 1] = (v >> 8) & 0xff; } else m[o] = v; });
+  }
+  assert(same(m, P.v29FactoryMirror()), 'factory mirror differs from the T8b layout: ' + JSON.stringify(m.map((v, i) => (v !== P.v29FactoryMirror()[i] ? i : -1)).filter((i) => i >= 0)));
+});
+
+// ---- relations_v29_v1: positive and negative ----
+function judgeOf() { const out = []; return { out, result: (op, f, s, ok, d) => out.push({ ok, s, d }), fail: (op, f, s, d) => out.push({ ok: false, s, d }) }; }
+const mir = (pos, bank = 0) => { const m = Array(71).fill(0); m[0x0a + 2 * bank] = pos & 255; m[0x0b + 2 * bank] = pos >> 8; if (bank === 0) { m[0x22] = pos & 255; m[0x23] = pos >> 8; } return m; };
+const st = (pos, tpos, extra = {}) => ({ mirror71: mir(pos), half: { k88b2: [526], k5962: [526, 526, 526, 526, 526, 526], k84d1: [3] }, target: [tpos & 255, tpos >> 8, 7, 0, 3, 0, 3, 0, 0, 0], screen: 'shooting', owner: 2, ...extra });
+async function judge(check, before, after, q, refs = {}) {
+  const R = await import(H('relations_v29_v1.mjs'));
+  const j = judgeOf();
+  R.judgeV29(j, 'op', check, before, after, q, (s, o) => refs[s + ':' + o] || null, (s, o) => refs['q:' + s + ':' + o] || null);
+  return j.out.filter((x) => !x.ok).map((x) => x.s);
+}
+t('move: passes on the exact event and state; fails on a missing event, a wrong axis, a wrong bank, a wrong consumer', async () => {
+  const check = { kind: 'move', dir: 'right', bank: 0, from: 400, step: [4, 2], zone: 7, preset: false };
+  const ev = { event: 'move', bank: 0, from: 400, to: 404, step: [4, 2], zone: 7 };
+  assert((await judge(check, st(400, 400), st(404, 404), { qm: [ev] })).length === 0, 'positive failed');
+  assert((await judge(check, st(400, 400), st(404, 404), { qm: [] })).length > 0, 'missing event passed');
+  assert((await judge(check, st(400, 400), st(478, 478), { qm: [{ ...ev, to: 478 }] })).length > 0, 'wrong axis passed');
+  assert((await judge({ ...check, bank: 4 }, st(400, 400), st(404, 404), { qm: [ev] })).length > 0, 'wrong bank passed');
+  assert((await judge(check, st(400, 400), st(404, 400), { qm: [ev] })).length > 0, 'wrong consumer passed');
+});
+t('stored: fails without a store in the op, with the wrong link, or with a changed legacy field', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  const codec = await import(H('codec_v4.mjs'));
+  const h = await import(H('afon_hooks_v15.mjs'));
+  const seed = P.v29Mirror(7, 400, P.V29_STEPS);
+  const cellsOf = (m, link) => { const rec = codec.encode({ ...h.profileOf(m), link }); const c = Array(16).fill(0x0c80); h.T15_UNNAMED.forEach((x, i) => { c[x] = rec[2 * i] | (rec[2 * i + 1] << 8); }); return c; };
+  const b = { persist: { stores: 1 } }, a = (m, link, stores = 2) => ({ persist: { stores }, cells5b82: cellsOf(m, link) });
+  const check = { kind: 'stored', link: true, legacy: { mirror: seed } };
+  assert((await judge(check, b, a(seed, true), {})).length === 0, 'positive failed');
+  assert((await judge(check, b, a(seed, true, 1), {})).length > 0, 'no store passed');
+  assert((await judge(check, b, a(seed, false), {})).length > 0, 'wrong link passed');
+  assert((await judge(check, b, a(P.v29Mirror(7, 401, P.V29_STEPS), true), {})).length > 0, 'changed legacy field passed');
+});
+t('chooser / pick / rowIds: title leakage, a wrong highlight and a wrong row list fail', async () => {
+  const q = { ui: { chooser: { parentUi: 0x3d70, title: 0x12f0, help: 0x12f1 }, pick: 'on', rows: [0x086a, 0x086b, 0x3d6f, 0x3d70] } };
+  assert((await judge({ kind: 'chooser', parentUi: 0x3d70, title: 0x12f0, help: 0x12f1 }, {}, {}, q)).length === 0, 'chooser positive');
+  assert((await judge({ kind: 'chooser', parentUi: 0x3d70, title: 0x12f0 }, {}, {}, { ui: { chooser: { parentUi: 0x3d70, title: 0x0cac } } })).length > 0, 'EVF title on the Position Link chooser passed');
+  assert((await judge({ kind: 'chooser', title: 0x0cac }, {}, {}, q)).length > 0, 'Position Link title on EVF passed');
+  assert((await judge({ kind: 'pick', want: 'off' }, {}, {}, q)).length > 0, 'wrong highlight passed');
+  assert((await judge({ kind: 'pick', want: 'on' }, {}, {}, { ui: { pick: null } })).length > 0, 'no highlight passed');
+  assert((await judge({ kind: 'rowIds', want: [0x086a, 0x086b, 0x3d6f] }, {}, {}, q)).length > 0, 'wrong rows passed');
+});
+t('skip and noMove: a missing mode-skip, a missing second claim, and a move under noMove fail', async () => {
+  const claims = [{ event: 'claim', kind: 'press', d0: RIGHT, site: 0x61081e41, queued: true }, { event: 'claim', kind: 'press', d0: RIGHT, site: 0x61081e59, queued: false }];
+  assert((await judge({ kind: 'skip', dir: 'right' }, {}, {}, { qm: [{ event: 'mode-skip' }, ...claims] })).length === 0, 'skip positive');
+  assert((await judge({ kind: 'skip', dir: 'right' }, {}, {}, { qm: claims })).length > 0, 'missing mode-skip passed');
+  assert((await judge({ kind: 'skip', dir: 'right' }, {}, {}, { qm: [{ event: 'mode-skip' }, claims[0]] })).length > 0, 'missing second claim passed');
+  assert((await judge({ kind: 'noMove', trigger: 'releaseClaimless' }, st(400, 400), st(400, 400), { qm: [{ event: 'move' }] })).length > 0, 'a move under noMove passed');
+});
+
+// ---- plan_v16 validation ----
+t('plan_v16: the v29 vocabulary is validated (malformed plantRecord, budget, v29Check placement and refs)', async () => {
+  const P = await import(H('plan_v16.mjs'));
+  assert(P.validatePlans().length === 0, 'the plan itself is invalid: ' + P.validatePlans().slice(0, 3).join('; '));
+  const clone = JSON.parse(JSON.stringify(P.PLAN));
+  const s = clone.sessions['v-q-holds'];
+  const bad = (mut, want) => { const c = JSON.parse(JSON.stringify(clone)); mut(c); const pr = P.validatePlans(c); assert(pr.some((x) => x.includes(want)), 'not refused: ' + want + ' got ' + pr.slice(0, 2).join('; ')); };
+  bad((c) => { c.sessions['v-p-v3'].ops.find((o) => o.action === 'plantRecord').cells = [1, 2, 3]; }, 'plantRecord');
+  bad((c) => { c.sessions['v-q-holds'].ops.push({ id: 'x-budget', action: 'key', key: 'ok', dir: 'down', idleMs: 0, budget: 'caf-confirm' }); }, 'budget');
+  bad((c) => { c.sessions['k2'].ops[0].v29Check = { kind: 'cells', want: {} }; }, 'outside a v29 session');
+  bad((c) => { c.sessions['v-q-holds'].ops[0].v29Check = { kind: 'move', ref: { session: 'v-q-reg', op: 'vqr-home' } }; }, 'not an earlier recorded op');
+  bad((c) => { c.sessions['v-q-holds'].ops[0].v29Check = { kind: 'nonsense' }; }, 'kind');
+  return { sessions: Object.keys(clone.sessions).length, v29: Object.values(clone.sessions).filter((x) => x.v29).length, holdsOps: s.ops.length };
+});
+
+let failed = 0;
+for (const { name, fn } of tests) {
+  try { const r = await fn(); console.log('PASS ' + name + (r !== undefined ? ' ' + JSON.stringify(r).slice(0, 160) : '')); }
+  catch (e) { failed += 1; console.log('FAIL ' + name + ': ' + String(e && e.message || e).slice(0, 400)); }
+}
+console.log((tests.length - failed) + '/' + tests.length + ' passed');
+process.exitCode = failed ? 1 : 0;
