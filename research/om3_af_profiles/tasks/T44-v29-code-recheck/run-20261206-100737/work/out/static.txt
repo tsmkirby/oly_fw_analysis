@@ -1,0 +1,162 @@
+validatePlans 0
+V29_KINDS 23 move,moveLinked,noMove,skip,cells,free,linkPub,linkAll,stored,rowIds,chooser,pick,producer,edge,pair,bankMatch,edgeMatch,strings,uiMatch,linkSet,mirror,planted,s1Std
+V29_SCHEMA 23 move,moveLinked,noMove,skip,cells,free,linkPub,linkAll,stored,rowIds,chooser,pick,producer,edge,pair,bankMatch,edgeMatch,strings,uiMatch,linkSet,mirror,planted,s1Std
+kinds-without-schema 0 
+schema-without-kind 0 
+v29Checks 353
+v29Refs 96
+v29CheckProblems 0
+byKind {"move":61,"noMove":52,"free":3,"skip":2,"edge":24,"edgeMatch":34,"cells":51,"bankMatch":2,"linkSet":5,"linkAll":2,"linkPub":5,"moveLinked":2,"pair":26,"stored":9,"planted":1,"mirror":1,"chooser":27,"pick":13,"rowIds":2,"strings":2,"uiMatch":12,"producer":15,"s1Std":2}
+sessions v-q-holds:11 v-q-edges:54 v-q-edgem:35 v-q-steps:61 v-q-pose:6 v-k-bypass:2 v-q-bypass:4 v-p-link:11 v-k-r7:2 v-q-r7:8 v-p-save:5 v-p-open:1 v-p-v3:6 v-p-new:3 v-k-evf:9 v-p-row:30 v-p-row-map:30 v-k-caf:16 v-q-reg:23 v-p-caf:36
+kinds-absent-from-plan 
+V29_BOUNDARIES 4
+BOUNDARY 0 BOUNDARY R5: the hold-ended, earlier-hold and record-reloaded drops are not produced by key delivery (every key edge settles); tested in test_v30 through the production settle wrapper
+BOUNDARY 1 BOUNDARY R12: Subject Detect Human stops both arms at the first AF-ON release (OM-Emu S-CPU3, dev d11/d12); R12 runs with C-AF and Subject Detect Off
+BOUNDARY 2 OPEN R4: 0x2c takes no setter write; its cases and the change-bank selection are not measured
+BOUNDARY 3 OPEN R7: a direct-editor entry that reads the working copy before any free arrow is left for the owner hardware stage
+plan-names identity,proof,display-a,display-b,display-k2,display-k1,persist,v29-holds,v29-edges,v29-steps,v29-pose,v29-link,v29-row,v29-caf,v29-reg,v29-persist
+launch-plans identity,proof,display-a,display-b,display-k2,display-k1,persist,v29-holds,v29-edges,v29-steps,v29-pose,v29-link,v29-persist,v29-row,v29-caf,v29-reg
+freeze-plans identity,proof,display-a,display-b,display-k2,display-k1,persist,v29-holds,v29-edges,v29-steps,v29-pose,v29-link,v29-persist,v29-row,v29-caf,v29-reg
+launch-plans-equal-freeze true
+real-only-literal v29-holds,v29-edges,v29-steps,v29-pose,v29-link,v29-persist,v29-row,v29-caf,v29-reg
+realOnlyPlan v29-holds,v29-edges,v29-steps,v29-pose,v29-link,v29-row,v29-caf,v29-reg,v29-persist
+literal-not-function 
+function-not-literal 
+freeze-captures identity,proof,display-a,display-b,display-k2,display-k1,persist
+freeze-skips v29-holds,v29-edges,v29-steps,v29-pose,v29-link,v29-persist,v29-row,v29-caf,v29-reg
+freeze-skip-equals-realOnly true
+captured-but-realOnly 
+omitted-and-not-realOnly 
+MODE identity fake sessions 21 ops 1132 v29ran 0 commits 792 commitOutsideMode 414 v-k-caf:vkc-caf-menu-down|v-k-caf:vkc-caf-menu-up|v-k-caf:vkc-caf-ok-down|v-k-caf:vkc-caf-ok-up|v-k-caf:vkc-a-afon-down|v-k-caf:vkc-a-afon-up|v-k-caf:vkc-b-afon-down|v-k-caf:vkc-b-afon-up
+MODE identity capture sessions 21 ops 1132 v29ran 0 commits 792 commitOutsideMode 414 v-k-caf:vkc-caf-menu-down|v-k-caf:vkc-caf-menu-up|v-k-caf:vkc-caf-ok-down|v-k-caf:vkc-caf-ok-up|v-k-caf:vkc-a-afon-down|v-k-caf:vkc-a-afon-up|v-k-caf:vkc-b-afon-down|v-k-caf:vkc-b-afon-up
+MODE identity real sessions 46 ops 2634 v29ran 25 commits 792 commitOutsideMode 0 
+MODE proof fake sessions 5 ops 324 v29ran 0 commits 110 commitOutsideMode 0 
+MODE proof capture sessions 5 ops 324 v29ran 0 commits 110 commitOutsideMode 0 
+MODE proof real sessions 5 ops 324 v29ran 0 commits 110 commitOutsideMode 0 
+MODE display-a fake sessions 1 ops 30 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-a capture sessions 1 ops 30 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-a real sessions 1 ops 30 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-b fake sessions 1 ops 30 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-b capture sessions 1 ops 30 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-b real sessions 1 ops 30 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-k2 fake sessions 1 ops 29 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-k2 capture sessions 1 ops 29 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-k2 real sessions 1 ops 29 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-k1 fake sessions 1 ops 23 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-k1 capture sessions 1 ops 23 v29ran 0 commits 12 commitOutsideMode 0 
+MODE display-k1 real sessions 1 ops 23 v29ran 0 commits 12 commitOutsideMode 0 
+MODE persist fake sessions 15 ops 843 v29ran 0 commits 282 commitOutsideMode 0 
+MODE persist capture sessions 15 ops 843 v29ran 0 commits 282 commitOutsideMode 0 
+MODE persist real sessions 15 ops 843 v29ran 0 commits 282 commitOutsideMode 0 
+MODE v29-holds fake sessions 0 ops 0 v29ran 0 commits 6 commitOutsideMode 6 v-q-holds:vqh-a-afon-down|v-q-holds:vqh-a-afon-up|v-q-holds:vqh-b-afon-down|v-q-holds:vqh-b-afon-up|v-q-holds:vqh-c-afon-down|v-q-holds:vqh-c-afon-up
+MODE v29-holds capture sessions 0 ops 0 v29ran 0 commits 6 commitOutsideMode 6 v-q-holds:vqh-a-afon-down|v-q-holds:vqh-a-afon-up|v-q-holds:vqh-b-afon-down|v-q-holds:vqh-b-afon-up|v-q-holds:vqh-c-afon-down|v-q-holds:vqh-c-afon-up
+MODE v29-holds real sessions 1 ops 28 v29ran 1 commits 6 commitOutsideMode 0 
+MODE v29-edges fake sessions 0 ops 0 v29ran 0 commits 112 commitOutsideMode 112 v-q-edges:vqe-single-0-afon-down|v-q-edges:vqe-single-0-afon-up|v-q-edges:vqe-single-1-afon-down|v-q-edges:vqe-single-1-afon-up|v-q-edges:vqe-single-2-afon-down|v-q-edges:vqe-single-2-afon-up|v-q-edges:vqe-single-3-afon-down|v-q-edges:vqe-single-3-afon-up
+MODE v29-edges capture sessions 0 ops 0 v29ran 0 commits 112 commitOutsideMode 112 v-q-edges:vqe-single-0-afon-down|v-q-edges:vqe-single-0-afon-up|v-q-edges:vqe-single-1-afon-down|v-q-edges:vqe-single-1-afon-up|v-q-edges:vqe-single-2-afon-down|v-q-edges:vqe-single-2-afon-up|v-q-edges:vqe-single-3-afon-down|v-q-edges:vqe-single-3-afon-up
+MODE v29-edges real sessions 3 ops 447 v29ran 3 commits 112 commitOutsideMode 0 
+MODE v29-steps fake sessions 0 ops 0 v29ran 0 commits 40 commitOutsideMode 40 v-q-steps:vqs-c1-up-afon-down|v-q-steps:vqs-c1-up-afon-up|v-q-steps:vqs-c1-down-afon-down|v-q-steps:vqs-c1-down-afon-up|v-q-steps:vqs-c1-left-afon-down|v-q-steps:vqs-c1-left-afon-up|v-q-steps:vqs-c1-right-afon-down|v-q-steps:vqs-c1-right-afon-up
+MODE v29-steps capture sessions 0 ops 0 v29ran 0 commits 40 commitOutsideMode 40 v-q-steps:vqs-c1-up-afon-down|v-q-steps:vqs-c1-up-afon-up|v-q-steps:vqs-c1-down-afon-down|v-q-steps:vqs-c1-down-afon-up|v-q-steps:vqs-c1-left-afon-down|v-q-steps:vqs-c1-left-afon-up|v-q-steps:vqs-c1-right-afon-down|v-q-steps:vqs-c1-right-afon-up
+MODE v29-steps real sessions 1 ops 113 v29ran 1 commits 40 commitOutsideMode 0 
+MODE v29-pose fake sessions 0 ops 0 v29ran 0 commits 12 commitOutsideMode 12 v-q-pose:vqp-exif6-afon-down|v-q-pose:vqp-exif6-afon-up|v-q-pose:vqp-exif8-afon-down|v-q-pose:vqp-exif8-afon-up|v-k-bypass:vkb-b0-close-down|v-k-bypass:vkb-b0-close-up|v-k-bypass:vkb-b1-close-down|v-k-bypass:vkb-b1-close-up
+MODE v29-pose capture sessions 0 ops 0 v29ran 0 commits 12 commitOutsideMode 12 v-q-pose:vqp-exif6-afon-down|v-q-pose:vqp-exif6-afon-up|v-q-pose:vqp-exif8-afon-down|v-q-pose:vqp-exif8-afon-up|v-k-bypass:vkb-b0-close-down|v-k-bypass:vkb-b0-close-up|v-k-bypass:vkb-b1-close-down|v-k-bypass:vkb-b1-close-up
+MODE v29-pose real sessions 3 ops 80 v29ran 3 commits 12 commitOutsideMode 0 
+MODE v29-link fake sessions 0 ops 0 v29ran 0 commits 48 commitOutsideMode 48 v-p-link:vpl-on-menu-down|v-p-link:vpl-on-menu-up|v-p-link:vpl-on-open-down|v-p-link:vpl-on-open-up|v-p-link:vpl-on-commit-down|v-p-link:vpl-on-commit-up|v-p-link:vpl-on-back-down|v-p-link:vpl-on-back-up
+MODE v29-link capture sessions 0 ops 0 v29ran 0 commits 48 commitOutsideMode 48 v-p-link:vpl-on-menu-down|v-p-link:vpl-on-menu-up|v-p-link:vpl-on-open-down|v-p-link:vpl-on-open-up|v-p-link:vpl-on-commit-down|v-p-link:vpl-on-commit-up|v-p-link:vpl-on-back-down|v-p-link:vpl-on-back-up
+MODE v29-link real sessions 3 ops 169 v29ran 3 commits 48 commitOutsideMode 0 
+MODE v29-row fake sessions 0 ops 0 v29ran 0 commits 56 commitOutsideMode 56 v-k-evf:vkv-evf-menu-down|v-k-evf:vkv-evf-menu-up|v-k-evf:vkv-evf-ok-down|v-k-evf:vkv-evf-ok-up|v-k-evf:vkv-evf-reopen-down|v-k-evf:vkv-evf-reopen-up|v-k-evf:vkv-evf-ok2-down|v-k-evf:vkv-evf-ok2-up
+MODE v29-row capture sessions 0 ops 0 v29ran 0 commits 56 commitOutsideMode 56 v-k-evf:vkv-evf-menu-down|v-k-evf:vkv-evf-menu-up|v-k-evf:vkv-evf-ok-down|v-k-evf:vkv-evf-ok-up|v-k-evf:vkv-evf-reopen-down|v-k-evf:vkv-evf-reopen-up|v-k-evf:vkv-evf-ok2-down|v-k-evf:vkv-evf-ok2-up
+MODE v29-row real sessions 3 ops 166 v29ran 3 commits 56 commitOutsideMode 0 
+MODE v29-caf fake sessions 0 ops 0 v29ran 0 commits 24 commitOutsideMode 24 v-k-caf:vkc-caf-menu-down|v-k-caf:vkc-caf-menu-up|v-k-caf:vkc-caf-ok-down|v-k-caf:vkc-caf-ok-up|v-k-caf:vkc-a-afon-down|v-k-caf:vkc-a-afon-up|v-k-caf:vkc-b-afon-down|v-k-caf:vkc-b-afon-up
+MODE v29-caf capture sessions 0 ops 0 v29ran 0 commits 24 commitOutsideMode 24 v-k-caf:vkc-caf-menu-down|v-k-caf:vkc-caf-menu-up|v-k-caf:vkc-caf-ok-down|v-k-caf:vkc-caf-ok-up|v-k-caf:vkc-a-afon-down|v-k-caf:vkc-a-afon-up|v-k-caf:vkc-b-afon-down|v-k-caf:vkc-b-afon-up
+MODE v29-caf real sessions 2 ops 76 v29ran 2 commits 24 commitOutsideMode 0 
+MODE v29-reg fake sessions 0 ops 0 v29ran 0 commits 18 commitOutsideMode 18 v-k-reg:vkr-close-down|v-k-reg:vkr-close-up|v-k-reg:vkr-s1-down|v-k-reg:vkr-s1-up|v-k-reg:vkr-menu-down|v-k-reg:vkr-menu-up|v-k2-reg:vkk-close-down|v-k2-reg:vkk-close-up
+MODE v29-reg capture sessions 0 ops 0 v29ran 0 commits 18 commitOutsideMode 18 v-k-reg:vkr-close-down|v-k-reg:vkr-close-up|v-k-reg:vkr-s1-down|v-k-reg:vkr-s1-up|v-k-reg:vkr-menu-down|v-k-reg:vkr-menu-up|v-k2-reg:vkk-close-down|v-k2-reg:vkk-close-up
+MODE v29-reg real sessions 3 ops 99 v29ran 3 commits 18 commitOutsideMode 0 
+MODE v29-persist fake sessions 0 ops 0 v29ran 0 commits 98 commitOutsideMode 98 v-p-save:vps-afon-down|v-p-save:vps-afon-up|v-p-save:vps-on-menu-down|v-p-save:vps-on-menu-up|v-p-save:vps-on-open-down|v-p-save:vps-on-open-up|v-p-save:vps-on-commit-down|v-p-save:vps-on-commit-up
+MODE v29-persist capture sessions 0 ops 0 v29ran 0 commits 98 commitOutsideMode 98 v-p-save:vps-afon-down|v-p-save:vps-afon-up|v-p-save:vps-on-menu-down|v-p-save:vps-on-menu-up|v-p-save:vps-on-open-down|v-p-save:vps-on-open-up|v-p-save:vps-on-commit-down|v-p-save:vps-on-commit-up
+MODE v29-persist real sessions 6 ops 324 v29ran 6 commits 98 commitOutsideMode 0 
+v29-session-ids v-q-holds,v-q-edges,v-k-edges,v-q-edgem,v-q-steps,v-q-pose,v-k-bypass,v-q-bypass,v-p-link,v-k-r7,v-q-r7,v-p-save,v-p-open,v-p-v3,v-p-v3-open,v-p-new,v-p-new-open,v-k-evf,v-p-row,v-p-row-map,v-k-caf,v-k-reg,v-k2-reg,v-q-reg,v-p-caf
+FILE run_v29.mjs
+FILE launch_v29.mjs
+  267:const { expectedOpsFor, sessionsFor, V29_BOUNDARIES } = await import(pathToFileURL(planFile).href);
+  269:const recorderSessions = sessionsFor(opt.plan, mode).filter((s) => s.recorder).map((s) => s.id);
+  270:const persistSessions = sessionsFor(opt.plan, mode).filter((s) => s.persist).map((s) => s.id);
+  271:const comp = checkCompletion(path.join(paths.child, 'complete.json'), { plan: opt.plan, planSha, mode, expected: expectedOpsFor(opt.plan, mode), recorderSessions, persistSessions, boundaries: sessionsFor(opt.plan, mode).some((s) => s.v29) ? [...V29_BOUNDARIES] : [], run4Required: opt.plan === 'identity' && mode === 'real' }, paths.child, record.outputs);
+FILE exitcheck_v29.mjs
+FILE make_freeze_v29.mjs
+FILE exec_v23.mjs
+  43:import { V29_BOUNDARIES, expectedOps, expectedOpsFor, commitOps, sessionsOf, sessionsFor, table } from './plan_v16.mjs';
+  140:const realOnlySkipped = sessionsOf(planName).filter((s) => !sessionsFor(planName, mode).includes(s)).map((s) => s.id);
+  141:const sessions = sessionsFor(planName, mode);
+  142:const expectedHere = () => expectedOpsFor(planName, mode);
+  162:for (const key of commitOps(planName)) {
+  167:for (const key of expectedOpsFor(planName, mode)) {
+  407:boundaries: sessions.some((s) => s.v29) ? [...V29_BOUNDARIES] : [],
+KIND move+moveLinked
+  103:const ev = events(q, linked ? 'move-linked' : 'move');
+  104:const other = events(q, linked ? 'move' : 'move-linked');
+  105:const one = ev && ev.length === 1 && other && other.length === 0 ? ev[0] : null;
+  106:ok('v29', 'evidence: exactly one ' + (linked ? 'move-linked' : 'move') + ' event and no other move event', !!one, { n: ev ? ev.length : null, other: other ? other.length : null });
+  108:&& same(one.step, check.step) && one.zone === check.zone && one.preset === check.preset && one.moves === 1, { event: one, want: { bank: check.bank, from: check.from, to, step: check.step, zone: check.zone, preset: check.preset, moves: 1 } });
+  118:ok('v29', 'literal: screen shooting, owner 2', after && after.screen === 'shooting' && after.owner === 2, { screen: after && after.screen, owner: after && after.owner });
+KIND noMove
+  132:const moved = (events(q, 'move') || []).length + (events(q, 'move-linked') || []).length;
+  133:ok('v29', 'evidence: no move event', q && Array.isArray(q.qm) && moved === 0, { moved });
+  134:const claims = events(q, 'claim') || [];
+  135:if (check.trigger === 'releaseClaimless' || check.trigger === 'free') ok('v29', 'evidence: no claim (' + check.trigger + ')', q && Array.isArray(q.qm) && claims.length === 0, { claims: claims.length });
+  138:if (check.trigger === 'afonUp') ok('v29', 'owner 2 -> not 2', before && after && before.owner === 2 && after.owner !== 2, { before: before && before.owner, after: after && after.owner });
+KIND skip
+  152:const ms = events(q, 'mode-skip') || [];
+  153:ok('v29', 'evidence: exactly one mode-skip, full key 0x02000008 (Right), d0 0x3b', ms.length === 1 && ms[0].key === 0x02000008 && ms[0].d0 === 0x3b, { skips: ms });
+  154:const all = events(q, 'claim') || [];
+  156:ok('v29', 'evidence: exactly two claims, both presses of this direction', all.length === 2 && claims.length === 2, { claims: all });
+  157:ok('v29', 'evidence: press claim at 0x61081e41, queued', claims.filter((c) => c.site === SITE_FIRST && c.queued === true).length === 1, null);
+  158:ok('v29', 'evidence: press claim at 0x61081e59, not queued', claims.filter((c) => c.site === SITE_SECOND && c.queued === false).length === 1, null);
+KIND free
+  163:const claims = events(q, 'claim');
+  164:const ms = events(q, 'mode-skip');
+  165:ok('v29', 'evidence: no claim and no mode-skip', claims && ms && claims.length === 0 && ms.length === 0, { claims: claims && claims.length, modeSkips: ms && ms.length });
+KIND linkPub+linkAll
+  180:ok('v29', 'literal: standard kind ' + check.standard.kind + (all ? ' (All)' : ''), live(before, '84d1') && live(before, '84d1')[0] === check.standard.kind && (all ? check.standard.kind === 2 : check.standard.kind !== 2), { got: live(before, '84d1') });
+  189:const lc = events(q, 'link-cache') || [];
+  190:if (!check.negate) ok('v29', 'evidence: link-cache carries the standard point', lc.length >= 1 && lc[lc.length - 1].pos === check.standard.pos && lc[lc.length - 1].kind === check.standard.kind, { cache: lc[lc.length - 1] || null });
+  191:else ok('v29', 'evidence: no link-cache (link Off)', lc.length === 0, { n: lc.length });
+KIND stored
+  196:ok('v29', 'exactly one completed store in this op', Number.isInteger(sb) && Number.isInteger(sa) && sa === sb + 1, { before: sb, after: sa });
+  197:const cells = after && Array.isArray(after.cells5b82) && after.cells5b82.length === 16 ? after.cells5b82 : null;
+KIND rowIds
+  (no length or events() assertion in the case)
+KIND chooser
+  (no length or events() assertion in the case)
+KIND producer
+  (no length or events() assertion in the case)
+KIND edge
+  232:const ed = events(q, 'edge') || [];
+  234:ok('v29', 'evidence: one edge event at from, this direction', ed.length === 1 && ed[0].pos === check.from && same(ed[0].dir, want), { edges: ed });
+  235:ok('v29', 'evidence: no move event', ((events(q, 'move') || []).length + (events(q, 'move-linked') || []).length) === 0, null);
+KIND pair
+  250:ok('v29', 'literal: the extra texts are exactly ' + JSON.stringify(check.extra) + ' (multiset)', !!extra && same([...extra].sort(), [...check.extra].sort()), { extra });
+KIND strings
+  (no length or events() assertion in the case)
+KIND uiMatch
+  (no length or events() assertion in the case)
+KIND linkSet
+  273:const ev = events(q, 'set-link') || [];
+  274:ok('v29', 'evidence: exactly one set-link, link ' + check.link + ', created ' + check.created, ev.length === 1 && ev[0].link === check.link && ev[0].created === check.created, { events: ev });
+KIND mirror
+  (no length or events() assertion in the case)
+KIND planted
+  (no length or events() assertion in the case)
+KIND s1Std
+  (no length or events() assertion in the case)
+KIND edgeMatch
+  303:ok('v29', 'evidence: no claim was refused and the move was a held one (owner 2)', after && after.owner === 2, { owner: after && after.owner });
+KIND bankMatch
+  310:ok('v29', 'ref: the control changed exactly one 0x5962 index', !!changed && changed.length === 1, { changed, before: ka, after: kb });
+  311:const mv = events(q, 'move') || [];
+  312:ok('v29', 'evidence: one move event', mv.length === 1, { n: mv.length });
+  313:ok('v29', 'the candidate moved the control bank', !!changed && changed.length === 1 && mv.length === 1 && mv[0].bank === changed[0], { candidate: mv[0] ? mv[0].bank : null, control: changed });
+KIND pick
+  (no length or events() assertion in the case)
+KIND cells
+  (no length or events() assertion in the case)
