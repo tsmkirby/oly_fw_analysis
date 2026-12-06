@@ -347,8 +347,11 @@ t('W8: chooser on screen, exact cache sequence, bankMatch publication, cells sha
   const before = { half, mirror71: m, target: tgt }, after = { half, mirror71: m, target: tgt };
   const lp = { kind: 'linkPub', standard: { kind: 3, pos: 330 }, own: { pos: 400 } };
   assert((await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }], cells: { c1e01: 0 } })).length === 0, 'linkPub positive: ' + (await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }], cells: { c1e01: 0 } })).join('; '));
-  assert((await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }, { event: 'link-cache', kind: 3, pos: 330 }] })).length > 0, 'two cache events passed');
-  assert((await judge({ ...lp, negate: true }, before, after, {})).length > 0, 'a missing event array passed the negated form');
+  const only = (fails, word) => fails.length > 0 && fails.every((x) => x.includes(word));
+  assert(only(await judge(lp, before, after, { qm: [{ event: 'link-cache', kind: 3, pos: 330 }, { event: 'link-cache', kind: 3, pos: 330 }], cells: { c1e01: 0 } }), 'link-cache'), 'two cache events did not fail on the cache relation alone');
+  const negAfter = { ...after, target: R.consumerOfMirror(m, 400, 0) };
+  assert(only(await judge({ ...lp, negate: true }, before, negAfter, { cells: { c1e01: 0 } }), 'link-cache'), 'a missing event array did not fail on the cache relation alone');
+  assert((await judge({ ...lp, negate: true }, before, negAfter, { qm: [], cells: { c1e01: 0 } })).length === 0, 'negated positive');
   const kb = { half: { k5962: [526, 526, 526, 526, 526, 526] } }, ka = { half: { k5962: [526, 526, 526, 526, 529, 526] } };
   const ev = { event: 'move', bank: 4, from: 595, to: 599 };
   const b4 = { mirror71: mir(595, 4) }, a4 = { mirror71: mir(599, 4), target: [599 & 255, 599 >> 8, 0, 0, 0, 0, 0, 0, 0, 0] };
@@ -356,6 +359,10 @@ t('W8: chooser on screen, exact cache sequence, bankMatch publication, cells sha
   assert((await judge(bm, b4, a4, { qm: [ev] }, { 's:b': kb, 's:a': ka })).length === 0, 'bankMatch positive');
   assert((await judge(bm, b4, a4, { qm: [ev, { event: 'move-linked' }] }, { 's:b': kb, 's:a': ka })).length > 0, 'a concurrent linked move passed');
   assert((await judge(bm, b4, { ...a4, target: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] }, { qm: [ev] }, { 's:b': kb, 's:a': ka })).length > 0, 'an unpublished candidate bank passed');
+  assert((await judge(bm, b4, { mirror71: mir(595, 4), target: [595 & 255, 595 >> 8, 0, 0, 0, 0, 0, 0, 0, 0] }, { qm: [{ ...ev, to: 595 }] }, { 's:b': kb, 's:a': ka })).length > 0, 'a zero-delta bankMatch passed');
+  const fb = { half: { k88b2: [526] }, mirror71: m }, fa = { half: { k88b2: [529] }, mirror71: m, screen: 'direct' };
+  assert((await judge({ kind: 'free', from: 526, to: 529, screen: 'direct' }, fb, fa, { qm: [] })).length === 0, 'free positive');
+  assert((await judge({ kind: 'free', from: 526, to: 529, screen: 'direct' }, fb, fa, { qm: [{ event: 'move' }] })).length > 0, 'a free op with a move event passed');
   for (const bad of [{ work1338: 'x' }, { live5871: [3] }, { pub: {} }, { nope: 1 }]) assert(R.v29Schema({ kind: 'cells', want: bad }).length > 0, 'cells shape accepted: ' + JSON.stringify(bad));
   const G = await import(H('gate_v17.mjs'));
   let delivered = 0;
@@ -375,7 +382,7 @@ t('W7: the sealed page baseline literal is the T15 run-11 AF Button page title b
   assert(r && r.ident && r.ident.highlight === '@A066@ Priority' && r.ident.title === P.V29_SEALED_PAGE_TITLE, 'sealed baseline differs: ' + JSON.stringify(r && r.ident));
 });
 
-t('W9: the launcher refuses fake and capture for every real-only plan, including v29-persist (real-only through its control), from plan_v16', async () => {
+t('W9: the launcher refuses v29-persist --fake, v29-persist --capture and v29-row --fake (exit 2, from plan_v16.realOnlyPlan); no literal list remains', async () => {
   const { spawnSync } = await import('node:child_process');
   const P = await import(H('plan_v16.mjs'));
   assert(P.realOnlyPlan('v29-persist') && P.PLAN.plans['v29-persist'].includes('p-k2-save'), 'v29-persist is not real-only with its control');

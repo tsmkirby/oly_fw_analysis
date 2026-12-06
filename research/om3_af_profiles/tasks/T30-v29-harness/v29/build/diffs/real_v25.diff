@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/real_v24.mjs	2026-11-29 09:29:48.213832200 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 13:57:42.730708100 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/real_v25.mjs	2026-12-06 15:23:13.912743400 -0500
 @@ -1,3 +1,11 @@
 +// real_v25 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): afon_hooks_v15 and
 +// session_v6, imported relatively. A v29 session (spec.v29) passes its validated row options to runZone, binds the
@@ -153,7 +153,7 @@
      // T15 deliveries (persistence sessions only).
      load: () => { if (!persist || !hooks) throw new Error('load outside a persistence session with the hook'); const p = hooks.load(); return { decoded: !!p }; },
      walk: (pattern, optional) => {
-@@ -445,6 +529,45 @@
+@@ -445,6 +529,49 @@
      presence: env.presence,
      requireFrame: (op) => !!op.requireFrame,
    });
@@ -193,13 +193,17 @@
 +    }
 +    const titleBandHash = view && view.frame ? titleBand(view.frame) : null;
 +    let linkRowLabel = null;
++    // W10: each candidate row record's label id and its GetString text
++    const getText = (id) => { try { const saved = ctx.l.sim.registers(); let p; try { const rr = ctx.l.call(ctx.native(0x610f56a6), { d0: id }, null, null, 200000); p = (rr.a0 >>> 0) || (rr.d0 >>> 0); } finally { ctx.l.sim.reset(saved); } let t = ''; for (let i = 0; i < 200; i++) { const v = u16(p + 2 * i); if (!v) break; t += String.fromCharCode(v); } return t; } catch { return null; } };
++    let rowLabels = null;
++    if (rows && rows.includes(0x3d70)) { rowLabels = []; for (let i = 0; i < rows.length; i++) { const o = 0x60322738 + 36 * i; const id = u32(o), label = u16(o + 6); rowLabels.push({ id, label, text: getText(label) }); } }
 +    for (let i = 0; i < 8 && rows && rows.includes(0x3d70); i++) { const o = 0x60322738 + 36 * i; if (u32(o) === 0x3d70) { linkRowLabel = u16(o + 6); break; } }
-+    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, linkRowLabel, screen: ctx.s.screen() };
++    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, linkRowLabel, rowLabels, screen: ctx.s.screen() };
 +  };
    const observe = {
      hooksRefresh: () => { if (hooks) hooks.refresh(); },
      markReads: () => { readMark = hooks ? hooks.reads.length : 0; },
-@@ -471,6 +594,27 @@
+@@ -471,6 +598,27 @@
        return { problems, windows: refresh.windows.length, calls, outside: refresh.outside.length };
      },
      shot: (name) => ctx.shot(name),

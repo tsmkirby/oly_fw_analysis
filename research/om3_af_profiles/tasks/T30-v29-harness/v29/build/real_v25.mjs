@@ -565,8 +565,12 @@ export async function driveSession(ctx, spec, body, env, deps = CONSTRUCTION) {
     }
     const titleBandHash = view && view.frame ? titleBand(view.frame) : null;
     let linkRowLabel = null;
+    // W10: each candidate row record's label id and its GetString text
+    const getText = (id) => { try { const saved = ctx.l.sim.registers(); let p; try { const rr = ctx.l.call(ctx.native(0x610f56a6), { d0: id }, null, null, 200000); p = (rr.a0 >>> 0) || (rr.d0 >>> 0); } finally { ctx.l.sim.reset(saved); } let t = ''; for (let i = 0; i < 200; i++) { const v = u16(p + 2 * i); if (!v) break; t += String.fromCharCode(v); } return t; } catch { return null; } };
+    let rowLabels = null;
+    if (rows && rows.includes(0x3d70)) { rowLabels = []; for (let i = 0; i < rows.length; i++) { const o = 0x60322738 + 36 * i; const id = u32(o), label = u16(o + 6); rowLabels.push({ id, label, text: getText(label) }); } }
     for (let i = 0; i < 8 && rows && rows.includes(0x3d70); i++) { const o = 0x60322738 + 36 * i; if (u32(o) === 0x3d70) { linkRowLabel = u16(o + 6); break; } }
-    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, linkRowLabel, screen: ctx.s.screen() };
+    return { rows, chooser, chooserSeen: v29ChooserSeq > v29ChooserMark, texts, frame, pick, titleBand: titleBandHash, linkRowLabel, rowLabels, screen: ctx.s.screen() };
   };
   const observe = {
     hooksRefresh: () => { if (hooks) hooks.refresh(); },

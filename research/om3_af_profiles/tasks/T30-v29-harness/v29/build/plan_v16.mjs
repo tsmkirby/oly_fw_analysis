@@ -787,10 +787,10 @@ function rowSession(id, p, extra) {
   ops.push({ id: p + '-evf-eye', action: 'walk', pattern: '^Eye Sensor Settings$', idleMs: 300 });
   ops.push({ id: p + '-evf-row', action: 'walk', pattern: '^EVF Auto Switch$', idleMs: 300, v29Check: [{ kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.on, fresh: true }, { kind: 'pick', want: 'on' }, { kind: 'cells', want: { c4671: 1 } }] });
   ops.push(k2(p + '-evf-right-down', 'right', 'down', 80), k2(p + '-evf-right-up', 'right', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.off } }));
-  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 0 } } }));
+  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { v29Check: [{ kind: 'cells', want: { c4671: 0 } }, { kind: 'closed' }] }));
   ops.push(k2(p + '-evf-reopen-down', 'ok', 'down', 80, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, fresh: true } }), k2(p + '-evf-reopen-up', 'ok', 'up', 450, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.off } }));
   ops.push(k2(p + '-evf-left-down', 'left', 'down', 80), k2(p + '-evf-left-up', 'left', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.on } }));
-  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 1 } } }));
+  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { v29Check: [{ kind: 'cells', want: { c4671: 1 } }, { kind: 'closed' }] }));
   ops.push({ id: p + '-evf-home', action: 'home', max: 6, idleMs: 300 });
   return v29Persist(id, 'v29 R8/R14: the AF Button page row ids; the Position Link chooser title and help; On and Off commits with their reopened highlights; EVF Auto Switch keeps its own title, help and value.', ops, extra);
 }
@@ -930,6 +930,8 @@ function edgesSession() {
 function regOps(p, stockId, k2Id = null) {
   const ref = (tag) => (stockId ? { v29Check: { kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag } } } : {});
   const refK2 = (tag) => (k2Id ? { v29Check: { kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag } } } : {});
+  const refTRows = (tag, added, values) => (stockId ? { v29Check: [{ kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag }, fields: ['screen'], texts: 'stockSubset', bindRows: true, added, values },
+    ...(k2Id ? [{ kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag }, fields: ['target', 'halfTarget'] }] : [])] } : {});
   const refT = (tag, texts, extra) => (stockId ? { v29Check: [
     { kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag }, fields: ['screen'], texts, ...(extra ? { extra } : {}) },
     ...(k2Id ? [{ kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag }, fields: ['target', 'halfTarget'] }] : [])] } : {});
@@ -945,7 +947,7 @@ function regOps(p, stockId, k2Id = null) {
     ops.push({ id: p + '-' + tag, action: 'seekTitle', key: 'left', title, max: 40, downIdle: 80, upIdle: 450, idleMs: 0, screenText: true, ...refT(tag, 'equal') });
   }
   ops.push({ id: p + '-page-2AF-again', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 });
-  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, screenText: true, ...refT('afbutton', 'stockSubset', ['@A040@AF Target Mode', 'AF-ON Position Link', 'Off']) });
+  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, screenText: true, ...refTRows('afbutton', [0x3d6f, 0x3d70], ['Off']) });
   ops.push({ id: p + '-home', action: 'home', max: 6, idleMs: 300 });
   return ops;
 }
@@ -1041,7 +1043,7 @@ function edgeMatched() {
   const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
   ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
   ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(2, 526), idleMs: 0 });
-  ops.push(k2(p + '-afon-down', 'afon', 'down', 200));
+  ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: [{ kind: 'mirrorByte', offset: 0, value: 2 }, { kind: 'edgeMatch', ref: { session: 'v-k-edges', op: 'vke-start' } }] }));
   const ctl = edgeWalk('vke');
   edgeWalk(p).forEach(([dir, id], i) => ops.push(k2(id + '-down', dir, 'down', 120, { v29Check: { kind: 'edgeMatch', ref: { session: 'v-k-edges', op: ctl[i][1] + '-down' } } }), k2(id + '-up', dir, 'up', 300)));
   ops.push(k2(p + '-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
@@ -1061,12 +1063,12 @@ function withEvfMatch(sess, p) {
     const tail = MATCH.find((m) => o.id === p + m);
     if (!tail) return o;
     const prev = o.v29Check ? (Array.isArray(o.v29Check) ? o.v29Check : [o.v29Check]) : [];
-    return { ...o, v29Check: [...prev, { kind: 'uiMatch', ref: { session: 'v-k-evf', op: 'vkv' + tail } }] };
+    return { ...o, v29Check: [...prev, { kind: 'uiMatch', ref: { session: 'v-k-evf', op: 'vkv' + tail }, ...(tail === '-evf-ok-up' || tail === '-evf-ok2-up' ? { closed: true } : {}) }] };
   }) };
 }
 function withK2Page(sess) {
   // the sealed T15 run-11 title band of the AF Button page (V29_SEALED_PAGE_TITLE: p-k2-save pk2-sv-nav2-up ident.title)
-  return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqr-afbutton' ? o : { ...o, v29Check: [...o.v29Check, { kind: 'pair', ref: { session: 'v-k2-reg', op: 'vkk-afbutton' }, fields: ['screen'], texts: 'stockSubset', extra: ['AF-ON Position Link', 'Off'], added: [0x3d70] }, { kind: 'titleBand', want: V29_SEALED_PAGE_TITLE }, { kind: 'rowLabel', label: 0x12f0, text: 'AF-ON Position Link' }] })) };
+  return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqr-afbutton' ? o : { ...o, v29Check: [...o.v29Check, { kind: 'pair', ref: { session: 'v-k2-reg', op: 'vkk-afbutton' }, fields: ['screen'], texts: 'stockSubset', bindRows: true, values: ['Off'], added: [0x3d70] }, { kind: 'titleBand', want: V29_SEALED_PAGE_TITLE }, { kind: 'rowLabel', label: 0x12f0, text: 'AF-ON Position Link' }] })) };
 }
 // W7b: the K2 arm of the holds keys, and the orphan release pair
 function holdsControl() {
@@ -1121,7 +1123,7 @@ function edgeArmCandidate([name, zone, dials, custom]) {
   const p = 'vqa' + name;
   const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0 }, ...(custom ? enableCustom(p) : [])];
   ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(zone, 529, custom ? C1_UNIT_STEPS : null), idleMs: 0 });
-  ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'edgeMatch', ref: { session: 'v-k-edge-' + name, op: 'vka' + name + '-start' } } }));
+  ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: [{ kind: 'mirrorByte', offset: 0, value: zone }, { kind: 'edgeMatch', ref: { session: 'v-k-edge-' + name, op: 'vka' + name + '-start' } }] }));
   const ctl = armIds('vka' + name, custom);
   armIds(p, custom).forEach(([dir, id], i) => ops.push(k2(id + '-down', dir, 'down', 120, { v29Check: { kind: 'edgeMatch', ref: { session: 'v-k-edge-' + name, op: ctl[i][1] + '-down' } } }), k2(id + '-up', dir, 'up', 300)));
   ops.push(k2(p + '-afon-up', 'afon', 'up', 300));

@@ -1,5 +1,5 @@
 --- /c/Dev/OM3-research/tasks/T15-afon-persistence-stage/run-20261129-113702/work/harness/plan_v15.mjs	2026-11-29 08:03:11.037223100 -0500
-+++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 13:57:42.690644300 -0500
++++ /c/Dev/OM3-research/tasks/T30-v29-harness/v29/build/plan_v16.mjs	2026-12-06 15:23:13.871712200 -0500
 @@ -1,3 +1,10 @@
 +// plan_v16 (v29, Opus 2026-12-05; tasks/T38-v29-plan-check/decision.md, T30 v29/PLAN.md v2): two actions.
 +// - plantRecord (persistence sessions only): writes the 13 unnamed 0x5b82 cells given literally in op.cells, named by
@@ -11,7 +11,7 @@
  // plan_v15 (T15 v26, tasks/T15-afon-persistence-stage/decision-run8.md): p-b-save restores the live pair cells to the K2 control's values before the save and
  // checks the live state and the stored record; valueFrom may name an earlier persistence session. Otherwise plan_v14.
  // plan_v14 (T15 v25, tasks/T15n-editor-5871-source/decision.md): p-b-save sets the custom-target availability and the AF-area step as the stock
-@@ -487,6 +494,640 @@
+@@ -487,6 +494,642 @@
  };
  export const PERSIST_ORDER = ['p-k1e-x8', 'p-k2-save', 'p-fresh', 'p-a-save', 'p-a-open', 'p-a-reopen', 'p-b-save', 'p-b-open', 'p-corrupt', 'p-corrupt-open', 'p-art-k1', 'p-art'];
  
@@ -308,10 +308,10 @@
 +  ops.push({ id: p + '-evf-eye', action: 'walk', pattern: '^Eye Sensor Settings$', idleMs: 300 });
 +  ops.push({ id: p + '-evf-row', action: 'walk', pattern: '^EVF Auto Switch$', idleMs: 300, v29Check: [{ kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.on, fresh: true }, { kind: 'pick', want: 'on' }, { kind: 'cells', want: { c4671: 1 } }] });
 +  ops.push(k2(p + '-evf-right-down', 'right', 'down', 80), k2(p + '-evf-right-up', 'right', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.off } }));
-+  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 0 } } }));
++  ops.push(k2(p + '-evf-ok-down', 'ok', 'down', 80), k2(p + '-evf-ok-up', 'ok', 'up', 450, { v29Check: [{ kind: 'cells', want: { c4671: 0 } }, { kind: 'closed' }] }));
 +  ops.push(k2(p + '-evf-reopen-down', 'ok', 'down', 80, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, fresh: true } }), k2(p + '-evf-reopen-up', 'ok', 'up', 450, { v29Check: { kind: 'chooser', parentUi: EVF.parentUi, title: EVF.title, help: EVF.off } }));
 +  ops.push(k2(p + '-evf-left-down', 'left', 'down', 80), k2(p + '-evf-left-up', 'left', 'up', 450, { v29Check: { kind: 'chooser', title: EVF.title, help: EVF.on } }));
-+  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { v29Check: { kind: 'cells', want: { c4671: 1 } } }));
++  ops.push(k2(p + '-evf-ok2-down', 'ok', 'down', 80), k2(p + '-evf-ok2-up', 'ok', 'up', 450, { v29Check: [{ kind: 'cells', want: { c4671: 1 } }, { kind: 'closed' }] }));
 +  ops.push({ id: p + '-evf-home', action: 'home', max: 6, idleMs: 300 });
 +  return v29Persist(id, 'v29 R8/R14: the AF Button page row ids; the Position Link chooser title and help; On and Off commits with their reopened highlights; EVF Auto Switch keeps its own title, help and value.', ops, extra);
 +}
@@ -451,6 +451,8 @@
 +function regOps(p, stockId, k2Id = null) {
 +  const ref = (tag) => (stockId ? { v29Check: { kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag } } } : {});
 +  const refK2 = (tag) => (k2Id ? { v29Check: { kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag } } } : {});
++  const refTRows = (tag, added, values) => (stockId ? { v29Check: [{ kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag }, fields: ['screen'], texts: 'stockSubset', bindRows: true, added, values },
++    ...(k2Id ? [{ kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag }, fields: ['target', 'halfTarget'] }] : [])] } : {});
 +  const refT = (tag, texts, extra) => (stockId ? { v29Check: [
 +    { kind: 'pair', ref: { session: stockId, op: 'vkr-' + tag }, fields: ['screen'], texts, ...(extra ? { extra } : {}) },
 +    ...(k2Id ? [{ kind: 'pair', ref: { session: k2Id, op: 'vkk-' + tag }, fields: ['target', 'halfTarget'] }] : [])] } : {});
@@ -466,7 +468,7 @@
 +    ops.push({ id: p + '-' + tag, action: 'seekTitle', key: 'left', title, max: 40, downIdle: 80, upIdle: 450, idleMs: 0, screenText: true, ...refT(tag, 'equal') });
 +  }
 +  ops.push({ id: p + '-page-2AF-again', action: 'seekTitle', key: 'left', title: '2.AF', max: 40, downIdle: 80, upIdle: 450, idleMs: 0 });
-+  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, screenText: true, ...refT('afbutton', 'stockSubset', ['@A040@AF Target Mode', 'AF-ON Position Link', 'Off']) });
++  ops.push({ id: p + '-afbutton', action: 'walk', pattern: 'AF Button$', idleMs: 300, screenText: true, ...refTRows('afbutton', [0x3d6f, 0x3d70], ['Off']) });
 +  ops.push({ id: p + '-home', action: 'home', max: 6, idleMs: 300 });
 +  return ops;
 +}
@@ -562,7 +564,7 @@
 +  const ops = [...setupOps(p), ...bootOps(p, p + '-pose-landscape')];
 +  ops[ops.length - 1] = { ...ops[ops.length - 1], refreshAfter: true };
 +  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(2, 526), idleMs: 0 });
-+  ops.push(k2(p + '-afon-down', 'afon', 'down', 200));
++  ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: [{ kind: 'mirrorByte', offset: 0, value: 2 }, { kind: 'edgeMatch', ref: { session: 'v-k-edges', op: 'vke-start' } }] }));
 +  const ctl = edgeWalk('vke');
 +  edgeWalk(p).forEach(([dir, id], i) => ops.push(k2(id + '-down', dir, 'down', 120, { v29Check: { kind: 'edgeMatch', ref: { session: 'v-k-edges', op: ctl[i][1] + '-down' } } }), k2(id + '-up', dir, 'up', 300)));
 +  ops.push(k2(p + '-afon-up', 'afon', 'up', 300, { v29Check: { kind: 'noMove', trigger: 'afonUp' } }));
@@ -582,12 +584,12 @@
 +    const tail = MATCH.find((m) => o.id === p + m);
 +    if (!tail) return o;
 +    const prev = o.v29Check ? (Array.isArray(o.v29Check) ? o.v29Check : [o.v29Check]) : [];
-+    return { ...o, v29Check: [...prev, { kind: 'uiMatch', ref: { session: 'v-k-evf', op: 'vkv' + tail } }] };
++    return { ...o, v29Check: [...prev, { kind: 'uiMatch', ref: { session: 'v-k-evf', op: 'vkv' + tail }, ...(tail === '-evf-ok-up' || tail === '-evf-ok2-up' ? { closed: true } : {}) }] };
 +  }) };
 +}
 +function withK2Page(sess) {
 +  // the sealed T15 run-11 title band of the AF Button page (V29_SEALED_PAGE_TITLE: p-k2-save pk2-sv-nav2-up ident.title)
-+  return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqr-afbutton' ? o : { ...o, v29Check: [...o.v29Check, { kind: 'pair', ref: { session: 'v-k2-reg', op: 'vkk-afbutton' }, fields: ['screen'], texts: 'stockSubset', extra: ['AF-ON Position Link', 'Off'], added: [0x3d70] }, { kind: 'titleBand', want: V29_SEALED_PAGE_TITLE }, { kind: 'rowLabel', label: 0x12f0, text: 'AF-ON Position Link' }] })) };
++  return { ...sess, ops: sess.ops.map((o) => (o.id !== 'vqr-afbutton' ? o : { ...o, v29Check: [...o.v29Check, { kind: 'pair', ref: { session: 'v-k2-reg', op: 'vkk-afbutton' }, fields: ['screen'], texts: 'stockSubset', bindRows: true, values: ['Off'], added: [0x3d70] }, { kind: 'titleBand', want: V29_SEALED_PAGE_TITLE }, { kind: 'rowLabel', label: 0x12f0, text: 'AF-ON Position Link' }] })) };
 +}
 +// W7b: the K2 arm of the holds keys, and the orphan release pair
 +function holdsControl() {
@@ -642,7 +644,7 @@
 +  const p = 'vqa' + name;
 +  const ops = [...bootFor(p, true), { id: p + '-load', action: 'load', idleMs: 0 }, ...(custom ? enableCustom(p) : [])];
 +  ops.push({ id: p + '-seed', action: 'mirror', bytes: v29Mirror(zone, 529, custom ? C1_UNIT_STEPS : null), idleMs: 0 });
-+  ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: { kind: 'edgeMatch', ref: { session: 'v-k-edge-' + name, op: 'vka' + name + '-start' } } }));
++  ops.push(k2(p + '-afon-down', 'afon', 'down', 200, { v29Check: [{ kind: 'mirrorByte', offset: 0, value: zone }, { kind: 'edgeMatch', ref: { session: 'v-k-edge-' + name, op: 'vka' + name + '-start' } }] }));
 +  const ctl = armIds('vka' + name, custom);
 +  armIds(p, custom).forEach(([dir, id], i) => ops.push(k2(id + '-down', dir, 'down', 120, { v29Check: { kind: 'edgeMatch', ref: { session: 'v-k-edge-' + name, op: ctl[i][1] + '-down' } } }), k2(id + '-up', dir, 'up', 300)));
 +  ops.push(k2(p + '-afon-up', 'afon', 'up', 300));
@@ -652,7 +654,7 @@
  const SESSIONS = {
    k1e: t8dSession('k1e'),
    k2: t8dSession('k2'),
-@@ -498,16 +1139,64 @@
+@@ -498,16 +1141,64 @@
    'disp-k2': displaySession(JOBS[2]),
    'disp-k1': displaySession(JOBS[3]),
    ...PERSIST,
@@ -718,7 +720,7 @@
  };
  
  function deepFreeze(x) {
-@@ -530,6 +1219,7 @@
+@@ -530,6 +1221,7 @@
    id: 'string', kind: 'string', role: 'string', hooks: 'boolean', overlay: 'string|null', image: 'string', help: 'boolean',
    rowLabel: 'boolean', writerCalls: 'number|null', explanation: 'string', change: 'string', ops: 'array', job: 'string',
    recorder: 'boolean', persist: 'boolean', clock: 'number', nvramFrom: 'string', after: 'array',
@@ -726,7 +728,7 @@
  };
  const OP_KEYS = {
    id: 'string', action: 'string', key: 'string', dir: 'string', setup: 'string', poseName: 'string', setterKey: 'number',
-@@ -537,17 +1227,46 @@
+@@ -537,17 +1229,46 @@
    afContext: 'boolean', watch: 'boolean', refreshBefore: 'boolean', refreshAfter: 'boolean', shotAfter: 'string',
    linkCheck: 'boolean', display: 'object', zoneRef: 'object', requireFrame: 'boolean', relation: 'string',
    pattern: 'string', max: 'number', title: 'string', downIdle: 'number', upIdle: 'number', optional: 'boolean', input: 'string', which: 'string', screenText: 'boolean', persistCheck: 'object',
@@ -776,7 +778,7 @@
  const SETUP_NAMES = new Set(SETUP.map((s) => s.setup));
  
  function typeOk(v, want) {
-@@ -568,6 +1287,14 @@
+@@ -568,6 +1289,14 @@
  
  export function validatePlans(plan = PLAN) {
    const problems = [];
@@ -791,7 +793,7 @@
    const top = { version: 'number', sessions: 'object', plans: 'object', pressReference: 'string' };
    plainKeys(plan, top, 'plan', problems);
    const seen = new Set();
-@@ -584,6 +1311,12 @@
+@@ -584,6 +1313,12 @@
        if (op.action === 'key' && (!op.key || (op.dir !== 'down' && op.dir !== 'up'))) problems.push('op ' + op.id + ' key');
        // v13 (tasks/T15-afon-persistence-stage/decision-code-v23.md): one rule for the plan and the gate (seekTitleProblems).
        if (op.action === 'seekTitle') for (const x of seekTitleProblems(op)) problems.push('op ' + op.id + ' seekTitle ' + x);
@@ -804,7 +806,7 @@
        if (op.action === 'set' && (typeof op.setterKey !== 'number' || (op.value === undefined && !op.valueFrom))) problems.push('op ' + op.id + ' set');
        if (typeof op.idleMs !== 'number') problems.push('op ' + op.id + ' idleMs');
        for (const [k, allowed] of Object.entries(NESTED)) if (op[k] !== undefined) plainKeys(op[k], allowed, 'op ' + op.id + '.' + k, problems);
-@@ -624,6 +1357,16 @@
+@@ -624,6 +1359,16 @@
  }
  
  // The exact operation ids a plan executes, in order (the completion check compares with this list).
@@ -821,7 +823,7 @@
  export function expectedOps(planName, plan = PLAN) {
    return sessionsOf(planName, plan).flatMap((s) => s.ops.map((op) => s.id + ':' + op.id));
  }
-@@ -646,6 +1389,23 @@
+@@ -646,6 +1391,23 @@
  
  // Commit operations of a plan: every key edge whose key is a commit key. Classification is by key only, so an
  // operation cannot opt out (the gate applies the same rule; review correction 6, unmarked classification).

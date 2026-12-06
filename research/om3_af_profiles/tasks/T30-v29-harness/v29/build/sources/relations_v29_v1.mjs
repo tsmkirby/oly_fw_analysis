@@ -13,7 +13,7 @@ const POS_BANKS = [0, 1, 2, 3, 4, 5];
 const posOf = (st, bank) => (st && Array.isArray(st.mirror71) && st.mirror71.length === 71 ? u16(st.mirror71, 0x0a + 2 * bank) : undefined);
 const live = (st, key) => (st && st.half ? st.half['k' + key] : undefined); // state_v1 captureState: live cells by key name
 const events = (q, kind) => (q && Array.isArray(q.qm) ? q.qm.filter((e) => e && e.event === kind) : null);
-export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch', 'edgeMatch', 'strings', 'uiMatch', 'linkSet', 'mirror', 'planted', 's1Std', 'liveMatch', 'titleBand', 'live', 'writeOrder', 'freeDelta', 'rowLabel']);
+export const V29_KINDS = Object.freeze(['move', 'moveLinked', 'noMove', 'skip', 'cells', 'free', 'linkPub', 'linkAll', 'stored', 'rowIds', 'chooser', 'pick', 'producer', 'edge', 'pair', 'bankMatch', 'edgeMatch', 'strings', 'uiMatch', 'linkSet', 'mirror', 'planted', 's1Std', 'liveMatch', 'titleBand', 'live', 'writeOrder', 'freeDelta', 'rowLabel', 'mirrorByte', 'closed']);
 const POSE_OF_BANK = Object.freeze({ 0: 'landscape', 4: 'exif6', 2: 'exif8' });
 // W3: the schema. Types: int, bool, str, dir, step ([int>=1, int>=1]), ref ({ session, op }), intArr, strArr (non-empty),
 // obj (non-empty plain object), mirror (71 bytes), legacy ({ mirror } | { ref }), position ({ bank, value }).
@@ -32,11 +32,11 @@ export const V29_SCHEMA = Object.freeze({
   pick: { req: { want: 'pickWant' }, opt: {} },
   producer: { req: { ref: 'ref', count: 'bool' }, opt: { calls: 'intPair' } },
   edge: { req: { dir: 'dir', bank: 'int', from: 'int', step: 'step', preset: 'bool' }, opt: {} },
-  pair: { req: { ref: 'ref' }, opt: { fields: 'strArr', texts: 'texts', extra: 'strArr', added: 'intArr' } },
+  pair: { req: { ref: 'ref' }, opt: { fields: 'strArr', texts: 'texts', extra: 'strArr', added: 'intArr', bindRows: 'bool', values: 'strArr' } },
   bankMatch: { req: { refBefore: 'ref', refAfter: 'ref' }, opt: {} },
   edgeMatch: { req: { ref: 'ref' }, opt: {} },
   strings: { req: { want: 'texts2' }, opt: {} },
-  uiMatch: { req: { ref: 'ref' }, opt: {} },
+  uiMatch: { req: { ref: 'ref' }, opt: { closed: 'bool' } },
   linkSet: { req: { link: 'bool', created: 'bool' }, opt: {} },
   mirror: { req: { want: 'mirror71' }, opt: {} },
   planted: { req: { words: 'words13' }, opt: {} },
@@ -47,6 +47,8 @@ export const V29_SCHEMA = Object.freeze({
   writeOrder: { req: { want: 'writes' }, opt: {} },
   freeDelta: { req: { refBefore: 'ref', refAfter: 'ref', screen: 'str' }, opt: {} },
   rowLabel: { req: { label: 'int', text: 'str' }, opt: {} },
+  mirrorByte: { req: { offset: 'int', value: 'int' }, opt: {} },
+  closed: { req: {}, opt: {} },
 });
 const isInt = (v) => Number.isInteger(v);
 const isRef = (v) => v && typeof v === 'object' && typeof v.session === 'string' && v.session && typeof v.op === 'string' && v.op && Object.keys(v).length === 2;
@@ -85,7 +87,7 @@ export function v29Schema(c) {
   for (const [f, ty] of Object.entries(sch.req)) if (!TYPES[ty](c[f])) p.push(c.kind + '.' + f + ' must be ' + ty);
   for (const [f, ty] of Object.entries(sch.opt)) if (c[f] !== undefined && !TYPES[ty](c[f])) p.push(c.kind + '.' + f + ' must be ' + ty);
   for (const f of Object.keys(c)) if (f !== 'kind' && !(f in sch.req) && !(f in sch.opt)) p.push(c.kind + ': unknown field ' + f);
-  if (c.kind === 'pair' && c.texts === 'stockSubset' && !c.extra) p.push('pair: stockSubset needs extra');
+  if (c.kind === 'pair' && c.texts === 'stockSubset' && !c.extra && !c.bindRows) p.push('pair: stockSubset needs extra or bindRows');
   if (c.kind === 'producer' && c.count === false && !c.calls) p.push('producer: count false needs the decisive calls pair');
   return p;
 }
@@ -245,7 +247,7 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       const a = q ? q.producer : null, r = refQ(check.ref.session, check.ref.op), b = r ? r.producer : null;
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':_DAT_62b7f9b8 before', !!a && !!b && Number.isInteger(a.datBefore) && a.datBefore === b.datBefore, { got: a && a.datBefore, want: b && b.datBefore });
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':_DAT_62b7f9b8 after', !!a && !!b && Number.isInteger(a.dat) && a.dat === b.dat, { got: a && a.dat, want: b && b.dat });
-      if (check.count) ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':FUN_61086a44 entries', !!a && !!b && a.calls61086a44 === b.calls61086a44, { got: a && a.calls61086a44, want: b && b.calls61086a44 });
+      if (check.count) ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':FUN_61086a44 entries', !!a && !!b && Number.isInteger(a.calls61086a44) && Number.isInteger(b.calls61086a44) && a.calls61086a44 === b.calls61086a44, { got: a && a.calls61086a44, want: b && b.calls61086a44 });
       else ok('v29', 'literal: the decisive FUN_61086a44 entry pair [candidate, control] = ' + JSON.stringify(check.calls), !!a && !!b && Number.isInteger(a.calls61086a44) && same([a.calls61086a44, b.calls61086a44], check.calls), { got: a && a.calls61086a44, control: b && b.calls61086a44 });
       break;
     }
@@ -271,7 +273,9 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
         else {
           const extra = a && b ? a.filter((t) => !b.includes(t)) : null;
           ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ':every stock text present', !!a && !!b && b.every((t) => a.includes(t)), { missing: a && b ? b.filter((t) => !a.includes(t)) : null });
-          ok('v29', 'literal: the extra texts are exactly ' + JSON.stringify(check.extra) + ', in this order', !!extra && same(extra, check.extra), { extra });
+          let wantExtra = check.extra || null;
+          if (check.bindRows) { const rl = q && q.ui && Array.isArray(q.ui.rowLabels) ? q.ui.rowLabels : null; const add = check.added || []; wantExtra = rl && add.every((id) => rl.some((x) => x.id === id && typeof x.text === 'string' && x.text.length)) ? [...add.map((id) => rl.find((x) => x.id === id).text), ...(check.values || [])] : null; }
+          ok('v29', 'the extra texts are exactly ' + (check.bindRows ? 'the added rows\' label texts (row records) and the values ' + JSON.stringify(check.values || []) : JSON.stringify(check.extra)) + ', in this order', !!extra && !!wantExtra && same(extra, wantExtra), { extra, want: wantExtra });
           ok('v29', 'the stock texts appear in stock order', !!a && !!b && same(a.filter((t) => b.includes(t)), b), null);
           const rows = q && q.ui ? q.ui.rows : null, rrows = refQ(check.ref.session, check.ref.op);
           const added = check.added || [0x3d6f, 0x3d70];
@@ -289,6 +293,12 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
       const r = refQ(check.ref.session, check.ref.op);
       const a = q && q.ui, b = r && r.ui;
       const pick = (u) => u && u.chooser ? { title: u.chooser.title, help: u.chooser.help, parentUi: u.chooser.parentUi, pick: u.pick, texts: u.texts } : null;
+      if (check.closed) {
+        ok('v29', 'evidence: the chooser closed on both arms', !!a && !!b && a.pick === null && b.pick === null, { pick: a && a.pick, control: b && b.pick });
+        ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': the committed 0x4671[0]', !!q && !!r && Number.isInteger(q.cells && q.cells.c4671) && q.cells.c4671 === (r.cells && r.cells.c4671), { got: q && q.cells && q.cells.c4671, want: r && r.cells && r.cells.c4671 });
+        break;
+      }
+      ok('v29', 'evidence: a chooser is drawn on both arms', !!a && !!b && ['on', 'off'].includes(a.pick) && ['on', 'off'].includes(b.pick), { pick: a && a.pick, control: b && b.pick });
       ok('v29', 'evidence: both string reads succeeded on each arm', [a, b].every((u) => u && Array.isArray(u.texts) && u.texts.length === 2 && u.texts.every((x) => typeof x.text === 'string' && x.text.length > 0 && !x.error)), null);
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': chooser title, help, parent and rendered pick', !!pick(a) && !!pick(b) && same(pick(a), pick(b)), { got: pick(a), want: pick(b) });
       ok('v29', 'ref:' + check.ref.session + ':' + check.ref.op + ': 0x4671[0]', !!q && !!r && Number.isInteger(q.cells && q.cells.c4671) && q.cells.c4671 === (r.cells && r.cells.c4671), { got: q && q.cells && q.cells.c4671, want: r && r.cells && r.cells.c4671 });
@@ -346,7 +356,18 @@ export function judgeV29(judge, opId, check, before, after, q, refState, refQ = 
     case 'rowLabel': {
       const lab = q && q.ui ? q.ui.linkRowLabel : null;
       ok('v29', 'the 0x3D70 row record names label 0x' + check.label.toString(16), lab === check.label, { got: lab });
-      ok('v29', 'the screen shows that label text (GetString of the row label)', !!after && Array.isArray(after.texts) && after.texts.includes(check.text), { texts: after && after.texts });
+      const rl = q && q.ui && Array.isArray(q.ui.rowLabels) ? q.ui.rowLabels.find((x) => x.id === 0x3d70) : null;
+      ok('v29', 'GetString of the 0x3D70 row label returns ' + JSON.stringify(check.text), !!rl && rl.label === check.label && rl.text === check.text, { row: rl });
+      ok('v29', 'the screen shows that label text', !!after && Array.isArray(after.texts) && after.texts.includes(check.text), { texts: after && after.texts });
+      break;
+    }
+    case 'mirrorByte': {
+      const v = after && Array.isArray(after.mirror71) ? after.mirror71[check.offset] : undefined;
+      ok('v29', 'readback: AF-ON mirror byte 0x' + check.offset.toString(16) + ' = ' + check.value, v === check.value, { got: v });
+      break;
+    }
+    case 'closed': {
+      ok('v29', 'evidence: the chooser closed (no two-box chooser drawn), the menu shown', !!q && !!q.ui && q.ui.pick === null && !!after && after.screen === 'menu', { pick: q && q.ui && q.ui.pick, screen: after && after.screen });
       break;
     }
     case 'titleBand': {
