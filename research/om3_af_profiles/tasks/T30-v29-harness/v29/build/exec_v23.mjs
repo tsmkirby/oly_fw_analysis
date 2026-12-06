@@ -136,7 +136,10 @@ function judgeOpRelation(judge, op, opId, before, after) {
 
 export async function runPlan(env) {
   const { planName, mode, planSha, freezeSha, adapter, refs, outDir } = env;
-  const sessions = sessionsOf(planName);
+  // v23: v29 sessions are real-only (the fake is a toy without the v29 records); fake and capture runs list them
+  const realOnlySkipped = mode === 'real' ? [] : sessionsOf(planName).filter((s) => s.v29).map((s) => s.id);
+  const sessions = sessionsOf(planName).filter((s) => mode === 'real' || !s.v29);
+  const expectedHere = () => expectedOps(planName).filter((k) => !realOnlySkipped.includes(k.split(':')[0]));
   const isIdentity = planName === 'identity';
   const logPath = path.join(outDir, 'log.jsonl');
   const logRows = [];
@@ -400,10 +403,10 @@ export async function runPlan(env) {
   if (isIdentity) identity = writeIdentity(outDir, { plan: 'identity', planSha, freezeSha, mode, pressReference: AFON_PRESS_REFERENCE, rows });
   const completion = {
     plan: planName, mode, planSha, freezeSha, pressReference: AFON_PRESS_REFERENCE,
-    executed, expected: expectedOps(planName).length, deliveries,
+    executed, expected: expectedHere().length, realOnlySkipped, deliveries,
     relations: { evaluated: judge.out.length, failed: failed.length },
     reproduction: { evaluated: reproduced },
-    identity, recorder, nvram: nvramList, run4Rows, ok: failed.length === 0 && same(executed, expectedOps(planName)),
+    identity, recorder, nvram: nvramList, run4Rows, ok: failed.length === 0 && same(executed, expectedHere()),
   };
   log({ id: planName + '-done', pass: completion.ok, relations: completion.relations, reproduction: completion.reproduction });
   return completion;
