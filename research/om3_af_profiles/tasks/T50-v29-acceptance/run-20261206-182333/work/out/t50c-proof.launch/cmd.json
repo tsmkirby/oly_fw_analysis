@@ -1,0 +1,53 @@
+{
+  "execPath": "C:\\Dev\\OM3-research\\tooling\\node-v26.12.1-win-x64\\node.exe",
+  "flags": [
+    "--permission",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\harness\\",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\om-emu\\",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\ref\\",
+    "--allow-fs-read=C:\\Dev\\OM3-research\\",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-proof.launch\\nonce",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-identity\\identity.json",
+    "--allow-fs-read=C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-identity\\identity.seal.json",
+    "--allow-fs-write=C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-proof\\"
+  ],
+  "entry": "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\harness\\run_v29.mjs",
+  "childArgs": [
+    "--plan",
+    "proof",
+    "--tag",
+    "t50c-proof",
+    "--mode",
+    "capture",
+    "--out",
+    "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-proof",
+    "--nonce",
+    "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-proof.launch\\nonce",
+    "--freeze-sha",
+    "none",
+    "--plan-sha",
+    "4e6ac2d02738af78901f13e6b8a5c41f34d267d1703c66870c87022aa81c0175",
+    "--execargv-sha",
+    "50f21957ec3baafe12dcc39e1e113f21e73ddc26241cc2052a028be90e1f520b",
+    "--sentinel",
+    "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\freeze\\sentinel-not-granted.txt",
+    "--identity-json",
+    "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-identity\\identity.json",
+    "--identity-seal",
+    "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\work\\out\\t50c-identity\\identity.seal.json",
+    "--mount-from",
+    "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws\\ref",
+    "--mount-to",
+    "C:\\Dev\\OM3-research"
+  ],
+  "env": {
+    "OM_EMU_MODEL": "E147",
+    "OM_EMU_NVRAM": "off",
+    "SystemRoot": "C:\\WINDOWS",
+    "PATH": "C:\\Dev\\OM3-research\\tooling\\node-v26.12.1-win-x64"
+  },
+  "cwd": "C:\\Dev\\OM3-tasks\\T50-v29-acceptance\\ws",
+  "start": "2026-12-06T23:30:22.308Z",
+  "freezeSha": null,
+  "extensionSha": "710ca3a1903d2358f8b9bbe6607299d4999075633b2cddf4a5eb090e2efd7c02"
+}
