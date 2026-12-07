@@ -5,9 +5,16 @@ would let half press keep the normal AF target and give AF-ON a separate zone,
 size and position configured from the per-button AF page. Both would keep the
 shared S-AF/C-AF setting. AF Home stays independent. Subject Detect for AF-ON
 is left to the stock AF Button setting described under
-[Menu and settings](#menu-and-settings). This design has no working menu or
-persistent profile implementation and is not a firmware patch for
-installation.
+[Menu and settings](#menu-and-settings). Two further features are designed
+on top: **quick move** (while AF-ON is held, the arrow pad moves the AF-ON
+point) and an **AF-ON Position Link** setting (AF-ON uses its own zone at the
+standard target's position).
+
+An emulator harness implements the profile, its persistent storage, the
+quick move, the link and its menu row. Everything here was tested only in
+the emulator. None of it is a firmware patch for installation: no
+installable image exists, the native placement is unsolved, and the hardware
+readiness verdict is **NO-GO**.
 
 ## Inputs and static reproduction
 
@@ -105,9 +112,86 @@ AF Home results test an earlier prototype that reused the AF Home target.
 
 | Test | Design | Result |
 | --- | --- | --- |
+| [Quick move and AF-ON Position Link](#quick-move-and-af-on-position-link) | Current | 3,825 operations; 9,482 checks, 0 failed; 15 reproductions |
+| [Profile persistence](#profile-persistence) | Current | 1,132 operations; 3,223 checks, 0 failed; six reproductions |
 | [Separate AF-ON profile](#separate-af-on-profile) | Current | 324 operations reproduced across two runs; 1,096 checks, 0 failed |
 | [Live AF Home handoff](#live-af-home-handoff) | Earlier prototype | 12/12 handoff edges in each of S-AF and C-AF; full acceptance 0/14 |
 | [Fixture AF Home matrix](#fixture-af-home-matrix) | Earlier prototype | 28/28 profile checks |
+
+### Quick move and AF-ON Position Link
+
+**Observed in the emulator** (E147 1.1 on OM-Emu with archived local
+changes; the acceptance run records the exact revision, patch hashes and
+Node version). A real-mode harness run (v29) compares a hooked candidate
+with matched unhooked controls. Each control is either the accepted K2
+overlay or genuine stock, using the same key presses from the same state.
+
+- **Quick move.** While AF-ON is held:
+  - an arrow moves the AF-ON point by the AF-ON zone's own step and bound,
+    for every stock and custom zone, with every edge stop equal to stock's;
+  - in portrait, the move goes to the bank stock selects for that pose, on
+    the first move;
+  - when AF-ON is released, the arrows move the standard target exactly as
+    stock does.
+- **Position link.** A new row, "AF-ON Position Link", on the AF Button page.
+  - **On:** AF-ON uses its own zone type at the standard target's position.
+  - **Standard set to All:** AF-ON uses its own saved point, and quick move
+    moves that point. Switching the standard target back to a point zone
+    resumes the link.
+  - **Link On with no profile yet:** creates the profile from the factory
+    values.
+- **Storage.** The link is stored in a version-4 profile record. A version-3
+  record upgrades with every field kept. The setting survives a menu save and
+  a new session.
+- **Stock regression.** Free arrows, the direct screen, half-press
+  publication and the AF menu pages equal stock. The one exception is the
+  added row, which is checked against its own record.
+- **Earlier behaviour.** The 436 operation rows of the earlier accepted
+  sessions reproduce unchanged.
+
+The run executed 3,825 of 3,825 operations with 9,482 checks and 0 failed.
+Fifteen further real-mode plans reproduced the sealed result. They are the
+six earlier plans and nine new ones.
+
+**Assumptions and limits:**
+
+- **Emulator boundaries, listed in every run:**
+  - three hold-drop paths are tested only through scripted state;
+  - Subject Detect Human cannot be tested, because the emulator's CPU3 limit
+    stops stock and candidate alike at the first AF-ON release;
+  - a release of an unpressed key is not delivered.
+- **Open for the camera:**
+  - the portrait-bypass case. Its selector reads UI cell `0x2c`, which
+    static analysis maps to a setting the firmware labels `MODE_MOVIE`
+    (key `0x8551`); the case was not exercised;
+  - what the AF target editor shows if it is opened from a menu right after
+    a linked quick move. The editor's working copy catches up at the next
+    free arrow.
+- **Not placed in firmware.** The packaging budget is not met even for the
+  base profile.
+
+The harness, the [plan and its acceptance conditions](https://github.com/tsmkirby/oly_fw_analysis/blob/2067435aa5b195f06fdf4fc93d720bb7c4825515/research/om3_af_profiles/tasks/T30-v29-harness/v29/PLAN.md)
+and the [build with its replay](https://github.com/tsmkirby/oly_fw_analysis/tree/2067435aa5b195f06fdf4fc93d720bb7c4825515/research/om3_af_profiles/tasks/T30-v29-harness/v29/build) are in
+the research archive. The [acceptance run](https://github.com/tsmkirby/oly_fw_analysis/tree/2067435aa5b195f06fdf4fc93d720bb7c4825515/research/om3_af_profiles/tasks/T50-v29-acceptance)
+holds its exit records, completions and file hashes.
+
+### Profile persistence
+
+**Observed in the emulator** (harness v28). The AF-ON profile is stored in
+the stock settings cells and saved with them. Across two-boot sessions it
+behaves like stock:
+
+- store, menu save and reopen in both banks;
+- reset (stock keeps these cells, and so does the profile);
+- C1 assign and recall;
+- a corrupt record decodes as no profile, falling back to All;
+- the art-filter screens;
+- byte comparison of saved settings against an unhooked control.
+
+The run executed 1,132 operations with 3,223 checks and 0 failed. Six
+reproductions passed against the sealed result, and so did the regression
+against the earlier 436 rows. The three cursor-style editors were not
+entered. See the [run record](https://github.com/tsmkirby/oly_fw_analysis/tree/2067435aa5b195f06fdf4fc93d720bb7c4825515/research/om3_af_profiles/tasks/T15-afon-persistence-stage).
 
 ### Separate AF-ON profile
 
@@ -152,8 +236,9 @@ The checks establish:
   and publication timing are unresolved.
 - **Display not covered.** The EVF/monitor frame was not validated: the
   harness's display stage failed in the emulator.
-- **Not implemented:** menu row, persistent storage and the hook's firmware
-  placement.
+- **Superseded in part:** the menu row and persistent storage are now
+  implemented in the emulator harness (above). The hook's firmware placement
+  is still not implemented.
 
 To reproduce (Windows, because the harness uses a directory junction and
 Node's permission model):
